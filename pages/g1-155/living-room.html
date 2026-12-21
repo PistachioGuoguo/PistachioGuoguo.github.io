@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AX-G1-HXFD · 155㎡ 大宽厅客厅效果图系列与设计演进</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #64748b;
+      --primary: #0284c7;
+      --primary-foreground: #ffffff;
+      --warning: #d97706;
+    }
+    html.dark {
+      --background: #0b1120;
+      --card: #111827;
+      --border: #1f2937;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --primary: #38bdf8;
+      --primary-foreground: #082f49;
+      --warning: #f59e0b;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .zoomable {
+      cursor: zoom-in;
+    }
+    .thumb-active {
+      border-color: var(--primary) !important;
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 28%, transparent);
+    }
+    section[id] {
+      scroll-margin-top: 4.5rem;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5">
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div class="space-y-1.5 min-w-0">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-600 text-white">
+            AX-G1-HXFD · 155㎡ 大宽厅效果图系列
+          </span>
+          <span class="text-xs font-medium text-[var(--muted-foreground)]">
+            共 29 张实景与对比图 · 沈阳 28F · 厅宽 4.8m × 深 5.05m
+          </span>
+        </div>
+        <h1 class="text-lg sm:text-2xl font-bold tracking-tight">
+          客厅设计演进与最终定稿工作台（纯大平顶无主灯 × 实拍欧式实木家具）
+        </h1>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+          从首版概念到实拍 5 件欧式实木家具落位、4 色橡木大板选色、毛坯原装三段式窗框改造，最终收口为 <strong>极简平墙 + 纯大平顶无主灯</strong> 退后大广角定稿。
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <a href="./index.html" class="px-3 py-2 rounded-xl border border-[var(--primary)]/40 bg-[var(--primary)]/10 hover:bg-[var(--primary)]/20 text-xs font-semibold text-[var(--primary)] transition-colors inline-flex items-center gap-1.5">
+          ← 返回平面结构设计图
+        </a>
+        <button id="theme-toggle" type="button" class="px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-semibold transition-colors">
+          🌙 深色模式
+        </button>
+      </div>
+    </header>
+
+    <!-- Sticky Jump Nav -->
+    <nav class="sticky top-2 z-30 bg-[var(--card)]/95 backdrop-blur border border-[var(--border)] rounded-2xl px-3 py-2 overflow-x-auto no-scrollbar shadow-sm">
+      <div class="inline-flex sm:flex items-center gap-1.5 min-w-max sm:min-w-0 text-xs font-semibold">
+        <a href="#final" class="px-3 py-1.5 rounded-lg bg-[var(--primary)]/10 text-[var(--primary)] hover:bg-[var(--primary)]/20 transition-colors">★ 最终定稿（纯大平顶）</a>
+        <a href="#site" class="px-3 py-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--background)] transition-colors">毛坯实景改造</a>
+        <a href="#oak" class="px-3 py-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--background)] transition-colors">橡木大板选色（4 色）</a>
+        <a href="#archive" class="px-3 py-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--background)] transition-colors">设计演进档案</a>
+        <a href="#refs" class="px-3 py-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--background)] transition-colors">实拍素材库</a>
+      </div>
+    </nav>
+
+    <!-- Section 1: Hero Final Flat-Ceiling vs Track -->
+    <section id="final" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-amber-500/15 text-amber-600 dark:text-amber-400">最终定稿</span>
+            <h2 class="text-base sm:text-lg font-bold">退后 16:9 大广角 · 纯大平顶无主灯 × 原装窗户 × 5 件实拍家具</h2>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">保留右侧门厅过道与原装三段式深红棕窗框，去掉欧式线条与吊灯黑线，点击图片可全屏放大查看细节</p>
+        </div>
+        <!-- Ceiling Mode Toggle -->
+        <div class="inline-flex p-1 rounded-xl border border-[var(--border)] bg-[var(--background)] shrink-0" role="group" aria-label="吊顶样式切换">
+          <button type="button" data-ceiling="flat" class="ceiling-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">
+            纯大平顶无主灯（定稿）
+          </button>
+          <button type="button" data-ceiling="track" class="ceiling-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">
+            极窄磁吸轨道灯对比
+          </button>
+        </div>
+      </div>
+
+      <!-- Layout Tabs -->
+      <div class="overflow-x-auto no-scrollbar -mx-1 px-1">
+        <div id="final-tabs" class="inline-flex sm:flex flex-wrap gap-2 min-w-max sm:min-w-0"></div>
+      </div>
+
+      <!-- Viewer + CAD Info -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <div class="lg:col-span-8 space-y-3 min-w-0">
+          <div class="relative rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--background)]">
+            <img id="final-main-img" src="./living-room/flat_c.jpg" alt="客厅最终定稿效果图" class="zoomable w-full aspect-video object-cover block" />
+            <span id="final-badge" class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-900/75 text-white backdrop-blur"></span>
+            <a id="final-open-raw" href="./living-room/flat_c.jpg" target="_blank" rel="noopener" class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-900/75 text-white hover:bg-slate-900 backdrop-blur transition-colors">
+              高清原图 ↗
+            </a>
+          </div>
+          <!-- 4 Thumbnails -->
+          <div id="final-thumbs" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+        </div>
+
+        <!-- Side CAD & Lighting Notes -->
+        <aside class="lg:col-span-4 space-y-3">
+          <div id="final-info-card" class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-3"></div>
+          <div class="rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-4 space-y-2 text-xs">
+            <div class="font-bold text-emerald-700 dark:text-emerald-400">纯大平顶无主灯施工速查</div>
+            <ul class="space-y-1.5 text-[var(--foreground)] leading-relaxed list-disc list-inside">
+              <li><strong>吊顶下吊 10–12cm</strong>：纯平无缝石膏板，去掉黑线磁吸轨道与叠级边梁，更平整省预算、无积灰黑缝。</li>
+              <li><strong>统一 3000K / Ra ≥ 95</strong>：深杯无边框防眩小射灯（开孔 Φ55–75mm），暖光下实木与提花织物最温润。</li>
+              <li><strong>分 3 路独立开关</strong>：书墙/电视墙洗墙 · 沙发茶几基础照明 · 窗帘盒氛围灯带。</li>
+              <li><strong>南窗隐藏双轨窗帘盒</strong>：预留 20–22cm 深，通高白纱 + 浅灰米素色棉麻帘遮住左右实墙垛，拉高比例。</li>
+            </ul>
+          </div>
+          <a href="./index.html" class="block text-center px-3 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-semibold text-[var(--primary)] transition-colors">
+            对照 AX-G1-HXFD 平面结构图核对尺寸 →
+          </a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Section 2: Site Photo 1:1 Transformation -->
+    <section id="site" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold">毛坯实景原图 → 4 方案 1:1 改造对比</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">基于原机位毛坯房实拍图直接改造（保留原装三段式深红棕窗框、窗下矮墙、真实楼景与斜射阳光），直观验证实装尺度</p>
+        </div>
+        <a id="site-open-raw" href="./living-room/site_orig.jpg" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg border border-[var(--border)] hover:border-[var(--primary)] text-xs font-medium text-[var(--primary)] transition-colors">
+          查看当前高清图 ↗
+        </a>
+      </div>
+
+      <div class="overflow-x-auto no-scrollbar -mx-1 px-1">
+        <div id="site-tabs" class="inline-flex sm:flex flex-wrap gap-2 min-w-max sm:min-w-0"></div>
+      </div>
+
+      <div class="relative rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--background)]">
+        <img id="site-main-img" src="./living-room/site_orig.jpg" alt="毛坯实景改造对比" class="zoomable w-full max-h-[620px] object-contain mx-auto block" />
+        <span id="site-badge" class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-900/75 text-white backdrop-blur"></span>
+      </div>
+      <p id="site-caption" class="text-xs text-[var(--muted-foreground)] leading-relaxed"></p>
+      <div id="site-thumbs" class="grid grid-cols-2 sm:grid-cols-5 gap-2"></div>
+    </section>
+
+    <!-- Section 3: Oak Floor 4-Color Controlled Comparison -->
+    <section id="oak" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold">全屋通铺橡木大板 · 4 组原木色同机位控变量对比</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">同一机位、同一光线、同一套家具（无地毯遮挡），仅切换橡木大板色阶，方便选定全屋通铺地板颜色</p>
+        </div>
+        <a id="oak-open-raw" href="./living-room/oak_2_natural.jpg" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg border border-[var(--border)] hover:border-[var(--primary)] text-xs font-medium text-[var(--primary)] transition-colors">
+          查看当前高清图 ↗
+        </a>
+      </div>
+
+      <div id="oak-swatches" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+
+      <div class="relative rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--background)]">
+        <img id="oak-main-img" src="./living-room/oak_2_natural.jpg" alt="橡木大板地板颜色对比" class="zoomable w-full aspect-video object-cover block" />
+        <span id="oak-badge" class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-900/75 text-white backdrop-blur"></span>
+      </div>
+
+      <!-- Comparison Table -->
+      <div class="overflow-x-auto rounded-xl border border-[var(--border)]">
+        <table class="w-full text-xs sm:text-sm min-w-[680px]">
+          <thead class="bg-[var(--background)] text-[var(--muted-foreground)] text-xs">
+            <tr>
+              <th class="text-left py-2.5 px-3 font-semibold">地板色阶</th>
+              <th class="text-left py-2.5 px-3 font-semibold">视觉明度与显大感</th>
+              <th class="text-left py-2.5 px-3 font-semibold">与胡桃/焦糖实木家具的层次</th>
+              <th class="text-left py-2.5 px-3 font-semibold">耐脏度与日常打理</th>
+              <th class="text-left py-2.5 px-3 font-semibold">选色建议</th>
+            </tr>
+          </thead>
+          <tbody id="oak-table-body" class="divide-y divide-[var(--border)]"></tbody>
+        </table>
+      </div>
+      <div class="rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs leading-relaxed">
+        <strong>沈阳地暖大板实操提示：</strong>全屋通铺橡木大板优先选 <strong>三层/多层实木复合地暖专用大板</strong>（厚约 15mm、表层橡木 ≥2–3mm、宽 190–220mm），比纯实木抗干燥变形更稳；客餐厅结板高差 <code>FL-0.100 / FL-0.150</code>（50mm）务必提前拉通基准线找平，确保整屋无扣条通铺。
+      </div>
+    </section>
+
+    <!-- Section 4: Design Evolution Archive -->
+    <section id="archive" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold">设计演进档案（早期版本留档）</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">记录从欧式石膏线吊灯版与首版概念双视角一路做减法到「纯大平顶无主灯」的完整对比</p>
+        </div>
+        <div class="inline-flex p-1 rounded-xl border border-[var(--border)] bg-[var(--background)] shrink-0">
+          <button type="button" data-archive="classic" class="archive-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">
+            欧式线条 + 吊灯版（4 张）
+          </button>
+          <button type="button" data-archive="concept" class="archive-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">
+            首版概念 · 南北双视角（2 张）
+          </button>
+        </div>
+      </div>
+
+      <div id="archive-grid" class="grid gap-3"></div>
+    </section>
+
+    <!-- Section 5: Real Furniture & Site References -->
+    <section id="refs" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+      <div>
+        <h2 class="text-base sm:text-lg font-bold">实拍家具与现场参考素材库（7 张）</h2>
+        <p class="text-xs text-[var(--muted-foreground)]">以上效果图均严格按下列实拍家具与现场照片还原；点击任意素材可全屏放大核对细节</p>
+      </div>
+      <div id="refs-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-[var(--muted-foreground)]">
+      <div>AX-G1-HXFD · 155㎡ 东边户（沈阳 28F）客厅设计演进档案 · 与平面结构图工作台双向关联</div>
+      <a href="./index.html" class="px-3.5 py-2 rounded-xl border border-[var(--primary)]/40 bg-[var(--primary)]/10 hover:bg-[var(--primary)]/20 text-xs font-semibold text-[var(--primary)] transition-colors text-center">
+        ← 返回 AX-G1-HXFD 平面结构图与预算工作台
+      </a>
+    </footer>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/90 p-3 sm:p-6" role="dialog" aria-modal="true" aria-label="图片放大预览">
+    <div class="relative max-w-6xl w-full flex flex-col items-center gap-3">
+      <div class="w-full flex items-center justify-between gap-3 text-white text-xs sm:text-sm">
+        <span id="lightbox-caption" class="font-medium truncate"></span>
+        <div class="flex items-center gap-2 shrink-0">
+          <a id="lightbox-raw" href="#" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 transition-colors text-xs">
+            新窗口打开原图 ↗
+          </a>
+          <button id="lightbox-close" type="button" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 transition-colors text-xs font-semibold">
+            关闭 (Esc)
+          </button>
+        </div>
+      </div>
+      <img id="lightbox-img" src="" alt="" class="max-h-[82vh] w-auto max-w-full rounded-xl border border-white/15 object-contain shadow-2xl" />
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Theme sync with index.html
+      const THEME_KEY = 'g1-155-theme';
+      const themeBtn = document.getElementById('theme-toggle');
+      function applyTheme(dark) {
+        document.documentElement.classList.toggle('dark', dark);
+        themeBtn.textContent = dark ? '☀️ 浅色模式' : '🌙 深色模式';
+      }
+      applyTheme(localStorage.getItem(THEME_KEY) === 'dark');
+      themeBtn.addEventListener('click', () => {
+        const nextDark = !document.documentElement.classList.contains('dark');
+        localStorage.setItem(THEME_KEY, nextDark ? 'dark' : 'light');
+        applyTheme(nextDark);
+      });
+
+      // Data
+      const LAYOUTS = {
+        a: {
+          key: 'a',
+          shortLabel: '方案 A · 西墙并排',
+          title: '方案 A：西墙并排「书柜 + 电视柜/电视」+ 东墙沙发靠墙',
+          tag: '需核实测宽度',
+          tagTone: 'amber',
+          wallDesc: '西墙（4.1m）：北侧放三组书柜 + 南侧放电视柜/壁挂电视；东墙（5.05m）：三人沙发靠墙 + 方角几。',
+          cadCheck: '要求「书柜宽 + 电视柜宽 ≤ 4.0m」。常见三组大书柜 2.2–2.6m + 电视柜 1.8–2.2m，可能偏满，建议先卡尺复核。',
+          pros: '5 件家具全部进客厅，沙发靠墙踏实安心。',
+          cons: '电视偏靠南窗一侧，从三人沙发看略带斜角。',
+          rating: '★★★☆☆（需核尺寸）',
+          flat: './living-room/flat_a.jpg',
+          track: './living-room/track_a.jpg'
+        },
+        b: {
+          key: 'b',
+          shortLabel: '方案 B · 东墙分段',
+          title: '方案 B：西墙「电视柜/电视」+ 东墙北侧书柜、南侧沙发靠墙',
+          tag: '建议减角几',
+          tagTone: 'amber',
+          wallDesc: '西墙（4.1m）：居中单放电视柜/电视 + 琴叶榕；东墙（5.05m）：北侧书柜 + 南侧三人沙发靠墙。',
+          cadCheck: '5.05m 东墙排「书柜 + 三人沙发 + 方角几」接近满格，通常需拿掉方角几才能避免挡到书柜南侧柜门。',
+          pros: '电视墙极清爽大气、居中正对采光。',
+          cons: '东墙两件大家具紧挨，层次略紧。',
+          rating: '★★★☆☆（建议减角几）',
+          flat: './living-room/flat_b.jpg',
+          track: './living-room/track_b.jpg'
+        },
+        c: {
+          key: 'c',
+          shortLabel: '方案 C · 西墙纯书柜 ★无电视首选',
+          title: '方案 C：西墙「纯大书柜」（去电视化）+ 东墙沙发靠墙',
+          tag: '★ 无电视首选',
+          tagTone: 'emerald',
+          wallDesc: '西墙（4.1m）：居中独放三组拱顶贝壳大书柜 + 橄榄树（无电视/无电视柜）；东墙（5.05m）：三人沙发靠墙。',
+          cadCheck: '4.1m 西墙居中摆三组书柜两侧留白充足，所有玻璃门与抽屉完全无遮挡，零尺寸挤压。',
+          pros: '对称度与呼吸感满分，最显大宽厅气场与书房韵味。',
+          cons: '电视柜需另放卧室或书房。',
+          rating: '★★★★★（无电视首选）',
+          flat: './living-room/flat_c.jpg',
+          track: './living-room/track_c.jpg'
+        },
+        d: {
+          key: 'd',
+          shortLabel: '方案 D · 沙发前移书墙 ★有电视首选',
+          title: '方案 D：西墙「电视柜/电视」+ 东墙居中书墙 + 沙发前移 80cm',
+          tag: '★ 有电视首选',
+          tagTone: 'sky',
+          wallDesc: '西墙（4.1m）：居中电视柜/电视；东墙（5.05m）：居中三组大书柜做背景；三人沙发前移约 80cm 留过道。',
+          cadCheck: '4.8m 厅宽精确测算：书柜 0.40m + 过道 0.80m + 沙发 0.95m + 茶几区 2.15m + 电视柜 0.50m = 4.80m，全门畅开。',
+          pros: '保留全部 5 件家具的最优解：电视正对居中、大书柜做背景墙气场极强。',
+          cons: '单人椅可放北侧餐客过渡区一侧，视觉更舒展。',
+          rating: '★★★★★（有电视首选）',
+          flat: './living-room/flat_d.jpg',
+          track: './living-room/track_d.jpg'
+        }
+      };
+
+      const SITE_ITEMS = [
+        {
+          key: 'orig',
+          label: '毛坯实景原图',
+          src: './living-room/site_orig.jpg',
+          caption: '用户现场实拍毛坯客厅：原装三段式深红棕窗框、窗下约 45–50cm 矮墙、两侧实墙垛、真实楼景与斜射阳光。'
+        },
+        {
+          key: 'a',
+          label: '方案 A · 西墙并排',
+          src: './living-room/site_a.jpg',
+          caption: '毛坯机位 1:1 改造 · 方案 A：原装三段式深红棕窗框保留，平墙无主灯 + 经典自然橡木大板，西墙并排书柜与电视柜。'
+        },
+        {
+          key: 'b',
+          label: '方案 B · 东墙分段',
+          src: './living-room/site_b.jpg',
+          caption: '毛坯机位 1:1 改造 · 方案 B：西墙电视柜 + 琴叶榕，东墙北侧书柜 + 南侧沙发靠墙，验证原窗下贵妃椅比例。'
+        },
+        {
+          key: 'c',
+          label: '方案 C · 西墙纯书柜',
+          src: './living-room/site_c.jpg',
+          caption: '毛坯机位 1:1 改造 · 方案 C：西墙独放三组大书柜（无电视），配橄榄树与平墙无主灯，光线与呼吸感极佳。（注：茶几台面示意偏石材感，实装为全实木双抽茶几。）'
+        },
+        {
+          key: 'd',
+          label: '方案 D · 沙发前移书墙',
+          src: './living-room/site_d.jpg',
+          caption: '毛坯机位 1:1 改造 · 方案 D：东墙大书柜做背景，沙发前移留过道，完整落位 5 件实拍家具，西墙正对电视。'
+        }
+      ];
+
+      const OAK_ITEMS = [
+        {
+          key: 'oak1',
+          label: '方案 1 · 浅原木奶橡色',
+          swatch: '#decbb0',
+          src: './living-room/oak_1_light.jpg',
+          brightness: '★★★★★ 最显明亮宽敞',
+          harmony: '深色实木书柜与沙发腿轮廓最清晰，上重下轻、年轻松弛',
+          maintenance: '★★★☆☆ 耐浮灰，较显深色毛发/污渍',
+          advice: '优先选哑光木蜡油/极低光漆，避开泛白漆膜'
+        },
+        {
+          key: 'oak2',
+          label: '方案 2 · 经典自然原木色 ★首选',
+          swatch: '#c8a87e',
+          src: './living-room/oak_2_natural.jpg',
+          brightness: '★★★★☆ 明亮均衡、四季百搭',
+          harmony: '木色过渡最稳：比胡桃/栗棕浅一档，带自然麦色温度不抢布艺风头',
+          maintenance: '★★★★☆ 浮灰与细微划痕均不明显',
+          advice: '建议选 AB 级少结疤宽板，最衬欧式精致感（当前定稿采用此色系）'
+        },
+        {
+          key: 'oak3',
+          label: '方案 3 · 暖蜜糖 / 浅琥珀橡木色',
+          swatch: '#ba8c53',
+          src: './living-room/oak_3_honey.jpg',
+          brightness: '★★★☆☆ 温馨复古、阳光感强',
+          harmony: '与棕黄提花布艺同色系呼应最强，建议后期搭浅米软装提亮',
+          maintenance: '★★★★☆ 非常耐脏，几乎不显浮灰',
+          advice: '核对 3000K 灯光色温，避免夜晚开灯偏橙黄'
+        },
+        {
+          key: 'oak4',
+          label: '方案 4 · 轻烟熏中浅胡桃橡木色 ★质感',
+          swatch: '#8f7255',
+          src: './living-room/oak_4_smoked.jpg',
+          brightness: '★★★☆☆ 沉稳端庄、锚定感强',
+          harmony: '最有欧洲庄园书房韵味，比书柜浅半档不显压抑，高级感最强',
+          maintenance: '★★★★★ 最耐脏、抗划痕隐形',
+          advice: '沈阳冬季日照角低，务必拿大样在阴天与晚间灯下同时确认'
+        }
+      ];
+
+      const ARCHIVE_DATA = {
+        classic: [
+          { src: './living-room/classic_a.jpg', title: '欧式线条吊灯版 · 方案 A', desc: '西墙并排书柜 + 电视柜/电视，带石膏线墙框与水晶吊灯' },
+          { src: './living-room/classic_b.jpg', title: '欧式线条吊灯版 · 方案 B', desc: '西墙电视柜/电视 + 东墙北书柜南沙发，石膏线墙框版' },
+          { src: './living-room/classic_c.jpg', title: '欧式线条吊灯版 · 方案 C', desc: '西墙纯大书柜（去电视化），石膏线墙框与吊灯版' },
+          { src: './living-room/classic_d.jpg', title: '欧式线条吊灯版 · 方案 D', desc: '东墙居中大书柜 + 沙发前移 80cm 过道，西墙电视柜版' }
+        ],
+        concept: [
+          { src: './living-room/concept_south.jpg', title: '首版概念 · 北向南主视角', desc: '早期暖奶油硬装 + 满墙东柜（前移沙发）+ 胡桃木欧式书柜概念示意' },
+          { src: './living-room/concept_north.jpg', title: '首版概念 · 南窗向北 11.05m 河景餐厨视廊', desc: '从客厅南窗直望餐厅、全开放式厨房（4.5m 一体柜）及 28F 蒲河河景，联动平面图' }
+        ]
+      };
+
+      const REF_ITEMS = [
+        { src: './living-room/ref_sofa.jpg', title: '实拍 · 沙发 / 单人椅 / 方角几', desc: '深咖金棕大花提花 + 流苏条纹扶手巾 + 大理石面方角几' },
+        { src: './living-room/ref_chaise.jpg', title: '实拍 · 欧式弧背贵妃椅', desc: '焦糖暖棕雕花实木框 + 同款玫瑰大花提花布艺' },
+        { src: './living-room/ref_bookcase.jpg', title: '实拍 · 三组拱顶贝壳大书柜', desc: '中段拱形玻璃门 + 下方开放书格与抽屉柜' },
+        { src: './living-room/ref_tv_console.jpg', title: '实拍 · 三组罗马柱电视柜', desc: '4 根罗马柱 + 中段开放格 + 两侧双开木门' },
+        { src: './living-room/ref_coffee_table.jpg', title: '实拍 · 双抽雕花全实木茶几', desc: '卷草雕花围边 + 下层开放格与双抽' },
+        { src: './living-room/site_orig.jpg', title: '现场 · 毛坯客厅与原装窗户', desc: '三段式深红棕窗框 + 窗下矮墙 + 真实楼景' },
+        { src: './living-room/ref_ceiling.jpg', title: '参考 · 纯大平顶无主灯吊顶', desc: '极简大平顶 + 极小无边框暗装射灯（无黑线轨道）' }
+      ];
+
+      // State
+      const state = {
+        layoutKey: 'c',
+        ceilingMode: 'flat',
+        siteKey: 'orig',
+        oakKey: 'oak2',
+        archiveTab: 'classic'
+      };
+
+      // Parse initial hash (#flat-a .. #flat-d or #track-a ..)
+      function applyHash() {
+        const h = (location.hash || '').replace('#', '').toLowerCase();
+        const m = h.match(/^(flat|track)-([abcd])$/);
+        if (m) {
+          state.ceilingMode = m[1];
+          state.layoutKey = m[2];
+        }
+      }
+      applyHash();
+
+      // Lightbox
+      const lightbox = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lightbox-img');
+      const lbCap = document.getElementById('lightbox-caption');
+      const lbRaw = document.getElementById('lightbox-raw');
+
+      function openLightbox(src, caption) {
+        lbImg.src = src;
+        lbImg.alt = caption || '';
+        lbCap.textContent = caption || '';
+        lbRaw.href = src;
+        lightbox.classList.remove('hidden');
+        lightbox.classList.add('flex');
+      }
+      function closeLightbox() {
+        lightbox.classList.add('hidden');
+        lightbox.classList.remove('flex');
+        lbImg.src = '';
+      }
+      document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+
+      // Render Section 1: Final Hero
+      function renderFinal() {
+        const cur = LAYOUTS[state.layoutKey];
+        const src = state.ceilingMode === 'flat' ? cur.flat : cur.track;
+        const modeLabel = state.ceilingMode === 'flat' ? '纯大平顶无主灯（定稿）' : '极窄磁吸轨道灯（对比）';
+
+        document.querySelectorAll('.ceiling-btn').forEach((btn) => {
+          const active = btn.dataset.ceiling === state.ceilingMode;
+          btn.className = 'ceiling-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ' + (
+            active
+              ? 'bg-[var(--primary)] text-[var(--primary-foreground)] shadow-sm'
+              : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
+          );
+        });
+
+        document.getElementById('final-tabs').innerHTML = Object.values(LAYOUTS).map((l) => {
+          const active = l.key === state.layoutKey;
+          return `<button type="button" data-layout="${l.key}" class="px-3 py-2 rounded-xl border text-xs font-semibold transition-colors ${
+            active
+              ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]'
+              : 'border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)]/60 text-[var(--foreground)]'
+          }">${l.shortLabel}</button>`;
+        }).join('');
+        document.querySelectorAll('[data-layout]').forEach((b) => {
+          b.addEventListener('click', () => {
+            state.layoutKey = b.dataset.layout;
+            history.replaceState(null, '', `#${state.ceilingMode}-${state.layoutKey}`);
+            renderFinal();
+          });
+        });
+
+        const img = document.getElementById('final-main-img');
+        img.src = src;
+        img.alt = `${cur.title}（${modeLabel}）`;
+        img.onclick = () => openLightbox(src, `${cur.title} · ${modeLabel}`);
+        document.getElementById('final-badge').textContent = `${modeLabel} · ${cur.shortLabel.split(' ')[0]}${cur.shortLabel.split(' ')[1] || ''}`;
+        document.getElementById('final-open-raw').href = src;
+
+        const toneCls = cur.tagTone === 'emerald'
+          ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400'
+          : cur.tagTone === 'sky'
+            ? 'bg-sky-500/15 text-sky-700 dark:text-sky-400'
+            : 'bg-amber-500/15 text-amber-700 dark:text-amber-400';
+
+        document.getElementById('final-info-card').innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="px-2 py-0.5 rounded-md text-xs font-semibold ${toneCls}">${cur.tag}</span>
+            <span class="text-xs font-semibold text-[var(--muted-foreground)]">${cur.rating}</span>
+          </div>
+          <h3 class="text-sm font-bold leading-snug">${cur.title}</h3>
+          <div class="space-y-2 text-xs leading-relaxed">
+            <div><span class="font-semibold">墙面分配：</span>${cur.wallDesc}</div>
+            <div><span class="font-semibold">尺寸核验：</span>${cur.cadCheck}</div>
+            <div><span class="font-semibold text-emerald-600 dark:text-emerald-400">优势：</span>${cur.pros}</div>
+            <div><span class="font-semibold text-amber-600 dark:text-amber-400">留意：</span>${cur.cons}</div>
+          </div>
+        `;
+
+        document.getElementById('final-thumbs').innerHTML = Object.values(LAYOUTS).map((l) => {
+          const active = l.key === state.layoutKey;
+          const tSrc = state.ceilingMode === 'flat' ? l.flat : l.track;
+          return `
+            <button type="button" data-fthumb="${l.key}" class="group text-left rounded-xl border border-[var(--border)] overflow-hidden bg-[var(--background)] transition-all ${active ? 'thumb-active' : 'hover:border-[var(--primary)]/50'}">
+              <img src="${tSrc}" alt="${l.shortLabel}" class="w-full aspect-video object-cover block" loading="lazy" />
+              <div class="px-2 py-1.5 text-[11px] font-semibold truncate">${l.shortLabel.replace(/ ★.*$/, '')}</div>
+            </button>
+          `;
+        }).join('');
+        document.querySelectorAll('[data-fthumb]').forEach((b) => {
+          b.addEventListener('click', () => {
+            state.layoutKey = b.dataset.fthumb;
+            history.replaceState(null, '', `#${state.ceilingMode}-${state.layoutKey}`);
+            renderFinal();
+          });
+        });
+      }
+
+      document.querySelectorAll('.ceiling-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.ceilingMode = btn.dataset.ceiling;
+          history.replaceState(null, '', `#${state.ceilingMode}-${state.layoutKey}`);
+          renderFinal();
+        });
+      });
+
+      // Render Section 2: Site Comparison
+      function renderSite() {
+        const cur = SITE_ITEMS.find((x) => x.key === state.siteKey) || SITE_ITEMS[0];
+        document.getElementById('site-tabs').innerHTML = SITE_ITEMS.map((item) => {
+          const active = item.key === state.siteKey;
+          return `<button type="button" data-site="${item.key}" class="px-3 py-1.5 rounded-xl border text-xs font-semibold transition-colors ${
+            active
+              ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]'
+              : 'border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)]/60'
+          }">${item.label}</button>`;
+        }).join('');
+        document.querySelectorAll('[data-site]').forEach((b) => {
+          b.addEventListener('click', () => { state.siteKey = b.dataset.site; renderSite(); });
+        });
+
+        const img = document.getElementById('site-main-img');
+        img.src = cur.src;
+        img.alt = cur.label;
+        img.onclick = () => openLightbox(cur.src, cur.caption);
+        document.getElementById('site-badge').textContent = cur.label;
+        document.getElementById('site-caption').textContent = cur.caption;
+        document.getElementById('site-open-raw').href = cur.src;
+
+        document.getElementById('site-thumbs').innerHTML = SITE_ITEMS.map((item) => {
+          const active = item.key === state.siteKey;
+          return `
+            <button type="button" data-sthumb="${item.key}" class="text-left rounded-xl border border-[var(--border)] overflow-hidden bg-[var(--background)] transition-all ${active ? 'thumb-active' : 'hover:border-[var(--primary)]/50'}">
+              <img src="${item.src}" alt="${item.label}" class="w-full aspect-video object-cover block" loading="lazy" />
+              <div class="px-2 py-1.5 text-[11px] font-semibold truncate">${item.label}</div>
+            </button>
+          `;
+        }).join('');
+        document.querySelectorAll('[data-sthumb]').forEach((b) => {
+          b.addEventListener('click', () => { state.siteKey = b.dataset.sthumb; renderSite(); });
+        });
+      }
+
+      // Render Section 3: Oak Floor Swatches & Table
+      function renderOak() {
+        const cur = OAK_ITEMS.find((x) => x.key === state.oakKey) || OAK_ITEMS[1];
+        document.getElementById('oak-swatches').innerHTML = OAK_ITEMS.map((item) => {
+          const active = item.key === state.oakKey;
+          return `
+            <button type="button" data-oak="${item.key}" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl border text-left transition-all ${
+              active
+                ? 'border-[var(--primary)] bg-[var(--primary)]/10 thumb-active'
+                : 'border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)]/50'
+            }">
+              <span class="w-6 h-6 rounded-full border border-black/15 shrink-0" style="background:${item.swatch}"></span>
+              <span class="text-xs font-semibold leading-tight">${item.label}</span>
+            </button>
+          `;
+        }).join('');
+        document.querySelectorAll('[data-oak]').forEach((b) => {
+          b.addEventListener('click', () => { state.oakKey = b.dataset.oak; renderOak(); });
+        });
+
+        const img = document.getElementById('oak-main-img');
+        img.src = cur.src;
+        img.alt = cur.label;
+        img.onclick = () => openLightbox(cur.src, `${cur.label} · ${cur.brightness} · ${cur.harmony}`);
+        document.getElementById('oak-badge').textContent = cur.label;
+        document.getElementById('oak-open-raw').href = cur.src;
+
+        document.getElementById('oak-table-body').innerHTML = OAK_ITEMS.map((item) => {
+          const active = item.key === state.oakKey;
+          return `
+            <tr data-oakrow="${item.key}" class="cursor-pointer transition-colors ${active ? 'bg-[var(--primary)]/10' : 'hover:bg-[var(--background)]'}">
+              <td class="py-2.5 px-3 font-semibold whitespace-nowrap">
+                <span class="inline-flex items-center gap-2">
+                  <span class="w-3.5 h-3.5 rounded-full border border-black/15 shrink-0" style="background:${item.swatch}"></span>
+                  ${item.label}
+                </span>
+              </td>
+              <td class="py-2.5 px-3">${item.brightness}</td>
+              <td class="py-2.5 px-3">${item.harmony}</td>
+              <td class="py-2.5 px-3">${item.maintenance}</td>
+              <td class="py-2.5 px-3 text-[var(--muted-foreground)]">${item.advice}</td>
+            </tr>
+          `;
+        }).join('');
+        document.querySelectorAll('[data-oakrow]').forEach((tr) => {
+          tr.addEventListener('click', () => { state.oakKey = tr.dataset.oakrow; renderOak(); });
+        });
+      }
+
+      // Render Section 4: Archive
+      function renderArchive() {
+        document.querySelectorAll('.archive-btn').forEach((btn) => {
+          const active = btn.dataset.archive === state.archiveTab;
+          btn.className = 'archive-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ' + (
+            active
+              ? 'bg-[var(--primary)] text-[var(--primary-foreground)] shadow-sm'
+              : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
+          );
+        });
+        const items = ARCHIVE_DATA[state.archiveTab];
+        const grid = document.getElementById('archive-grid');
+        grid.className = state.archiveTab === 'concept'
+          ? 'grid grid-cols-1 md:grid-cols-2 gap-3'
+          : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3';
+        grid.innerHTML = items.map((item, idx) => `
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] overflow-hidden flex flex-col">
+            <img src="${item.src}" alt="${item.title}" data-arch-idx="${idx}" class="zoomable w-full aspect-video object-cover block" loading="lazy" />
+            <div class="p-3 space-y-1">
+              <div class="text-xs font-bold">${item.title}</div>
+              <div class="text-[11px] text-[var(--muted-foreground)] leading-relaxed">${item.desc}</div>
+            </div>
+          </div>
+        `).join('');
+        grid.querySelectorAll('[data-arch-idx]').forEach((img) => {
+          const item = items[Number(img.dataset.archIdx)];
+          img.addEventListener('click', () => openLightbox(item.src, `${item.title} — ${item.desc}`));
+        });
+      }
+      document.querySelectorAll('.archive-btn').forEach((btn) => {
+        btn.addEventListener('click', () => { state.archiveTab = btn.dataset.archive; renderArchive(); });
+      });
+
+      // Render Section 5: Real References
+      function renderRefs() {
+        const grid = document.getElementById('refs-grid');
+        grid.innerHTML = REF_ITEMS.map((item, idx) => `
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] overflow-hidden flex flex-col">
+            <img src="${item.src}" alt="${item.title}" data-ref-idx="${idx}" class="zoomable w-full aspect-[4/3] object-cover block" loading="lazy" />
+            <div class="p-2.5 space-y-0.5">
+              <div class="text-xs font-bold truncate">${item.title}</div>
+              <div class="text-[11px] text-[var(--muted-foreground)] leading-snug">${item.desc}</div>
+            </div>
+          </div>
+        `).join('');
+        grid.querySelectorAll('[data-ref-idx]').forEach((img) => {
+          const item = REF_ITEMS[Number(img.dataset.refIdx)];
+          img.addEventListener('click', () => openLightbox(item.src, `${item.title} — ${item.desc}`));
+        });
+      }
+
+      window.addEventListener('hashchange', () => {
+        applyHash();
+        renderFinal();
+      });
+
+      renderFinal();
+      renderSite();
+      renderOak();
+      renderArchive();
+      renderRefs();
+    })();
+  </script>
+</body>
+</html>
