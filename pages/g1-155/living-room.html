@@ -83,9 +83,9 @@
     <nav class="sticky top-2 z-30 bg-[var(--card)]/95 backdrop-blur border border-[var(--border)] rounded-2xl px-3 py-2 overflow-x-auto no-scrollbar shadow-sm">
       <div class="inline-flex sm:flex items-center gap-1.5 min-w-max sm:min-w-0 text-xs font-semibold">
         <a href="#final" class="px-3 py-1.5 rounded-lg bg-[var(--primary)]/10 text-[var(--primary)] hover:bg-[var(--primary)]/20 transition-colors">★ 最终定稿（纯大平顶）</a>
-        <a href="#site" class="px-3 py-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--background)] transition-colors">毛坯实景改造</a>
         <a href="#oak" class="px-3 py-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--background)] transition-colors">橡木大板选色（8 色）</a>
         <a href="#archive" class="px-3 py-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--background)] transition-colors">设计演进档案</a>
+        <a href="#site" class="px-3 py-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--background)] transition-colors">毛坯实景改造</a>
         <a href="#refs" class="px-3 py-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--background)] transition-colors">实拍素材库</a>
       </div>
     </nav>
@@ -149,31 +149,7 @@
       </div>
     </section>
 
-    <!-- Section 2: Site Photo 1:1 Transformation -->
-    <section id="site" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h2 class="text-base sm:text-lg font-bold">毛坯实景原图 → 4 方案 1:1 改造对比</h2>
-          <p class="text-xs text-[var(--muted-foreground)]">基于原机位毛坯房实拍图直接改造（保留原装三段式深红棕窗框、窗下矮墙、真实楼景与斜射阳光），直观验证实装尺度</p>
-        </div>
-        <a id="site-open-raw" href="./living-room/site_orig.jpg" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg border border-[var(--border)] hover:border-[var(--primary)] text-xs font-medium text-[var(--primary)] transition-colors">
-          查看当前高清图 ↗
-        </a>
-      </div>
-
-      <div class="overflow-x-auto no-scrollbar -mx-1 px-1">
-        <div id="site-tabs" class="inline-flex sm:flex flex-wrap gap-2 min-w-max sm:min-w-0"></div>
-      </div>
-
-      <div class="relative rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--background)]">
-        <img id="site-main-img" src="./living-room/site_orig.jpg" alt="毛坯实景改造对比" class="zoomable w-full max-h-[620px] object-contain mx-auto block" />
-        <span id="site-badge" class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-900/75 text-white backdrop-blur"></span>
-      </div>
-      <p id="site-caption" class="text-xs text-[var(--muted-foreground)] leading-relaxed"></p>
-      <div id="site-thumbs" class="grid grid-cols-2 sm:grid-cols-5 gap-2"></div>
-    </section>
-
-    <!-- Section 3: Oak Floor 4-Color Controlled Comparison -->
+    <!-- Section 2: Oak Floor 8-Color Controlled Comparison -->
     <section id="oak" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
         <div>
@@ -225,7 +201,7 @@
       </div>
     </section>
 
-    <!-- Section 4: Design Evolution Archive -->
+    <!-- Section 3: Design Evolution Archive -->
     <section id="archive" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
@@ -243,6 +219,30 @@
       </div>
 
       <div id="archive-grid" class="grid gap-3"></div>
+    </section>
+
+    <!-- Section 4: Site Photo 1:1 Transformation -->
+    <section id="site" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold">毛坯实景原图 → 4 方案 1:1 改造对比</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">基于原机位毛坯房实拍图直接改造（保留原装三段式深红棕窗框、窗下矮墙、真实楼景与斜射阳光），直观验证实装尺度</p>
+        </div>
+        <a id="site-open-raw" href="./living-room/site_orig.jpg" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg border border-[var(--border)] hover:border-[var(--primary)] text-xs font-medium text-[var(--primary)] transition-colors">
+          查看当前高清图 ↗
+        </a>
+      </div>
+
+      <div class="overflow-x-auto no-scrollbar -mx-1 px-1">
+        <div id="site-tabs" class="inline-flex sm:flex flex-wrap gap-2 min-w-max sm:min-w-0"></div>
+      </div>
+
+      <div class="relative rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--background)]">
+        <img id="site-main-img" src="./living-room/site_orig.jpg" alt="毛坯实景改造对比" class="zoomable w-full max-h-[620px] object-contain mx-auto block" />
+        <span id="site-badge" class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-900/75 text-white backdrop-blur"></span>
+      </div>
+      <p id="site-caption" class="text-xs text-[var(--muted-foreground)] leading-relaxed"></p>
+      <div id="site-thumbs" class="grid grid-cols-2 sm:grid-cols-5 gap-2"></div>
     </section>
 
     <!-- Section 5: Real Furniture & Site References -->
