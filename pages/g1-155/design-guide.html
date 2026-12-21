@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>给小白讲室内设计 · 审美进阶 5 课 | AX-G1-HXFD 专栏</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #64748b;
+      --primary: #0284c7;
+      --primary-foreground: #ffffff;
+      --warning: #d97706;
+    }
+    html.dark {
+      --background: #0b1120;
+      --card: #111827;
+      --border: #1f2937;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --primary: #38bdf8;
+      --primary-foreground: #082f49;
+      --warning: #f59e0b;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .zoomable {
+      cursor: zoom-in;
+    }
+    section[id] {
+      scroll-margin-top: 4.5rem;
+    }
+    input[type="checkbox"] {
+      accent-color: var(--primary);
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div class="max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-6">
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-4">
+      <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+        <div class="space-y-2 min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-500 text-white">
+              给小白讲室内设计 · 审美进阶专栏
+            </span>
+            <span class="text-xs font-medium text-[var(--muted-foreground)]">
+              5 篇图文实操课 · 含互动 A/B 对比 · 零枯燥术语
+            </span>
+          </div>
+          <h1 class="text-xl sm:text-3xl font-bold tracking-tight leading-snug">
+            普通人也能看懂的室内设计 5 课：<br class="hidden sm:inline" />
+            从“堆造型”到“显贵耐看”
+          </h1>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed max-w-2xl">
+            不用背设计史，也不用花冤枉钱砸背景墙。用你最熟悉的 <strong>155㎡ 真实户型与实景 A/B 对比图</strong>，5 分钟拆解真正决定家里“像出租屋还是像杂志封面”的 5 个底层开关。
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <a href="./index.html" class="px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-semibold transition-colors">
+            ← 平面结构设计图
+          </a>
+          <a href="./living-room.html" class="px-3 py-2 rounded-xl border border-[var(--primary)]/40 bg-[var(--primary)]/10 hover:bg-[var(--primary)]/20 text-xs font-semibold text-[var(--primary)] transition-colors">
+            🛋️ 客厅实景方案
+          </a>
+          <button id="theme-toggle" type="button" class="px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-semibold transition-colors">
+            🌙 深色模式
+          </button>
+        </div>
+      </div>
+
+      <!-- Mini Syllabus Cards -->
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 pt-1 text-xs">
+        <a href="#lesson-1" class="rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] px-3 py-2 transition-colors">
+          <div class="font-bold text-[var(--primary)]">01 · 视觉预算</div>
+          <div class="text-[11px] text-[var(--muted-foreground)] truncate">为什么做减法显贵</div>
+        </a>
+        <a href="#lesson-2" class="rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] px-3 py-2 transition-colors">
+          <div class="font-bold text-[var(--primary)]">02 · 地板真相</div>
+          <div class="text-[11px] text-[var(--muted-foreground)] truncate">无结 / 哑光 / 色温</div>
+        </a>
+        <a href="#lesson-3" class="rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] px-3 py-2 transition-colors">
+          <div class="font-bold text-[var(--primary)]">03 · 灯光滤镜</div>
+          <div class="text-[11px] text-[var(--muted-foreground)] truncate">见光不见灯 A/B</div>
+        </a>
+        <a href="#lesson-4" class="rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] px-3 py-2 transition-colors">
+          <div class="font-bold text-[var(--primary)]">04 · 配色材质</div>
+          <div class="text-[11px] text-[var(--muted-foreground)] truncate">60-30-10 与对冲</div>
+        </a>
+        <a href="#lesson-5" class="rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] px-3 py-2 transition-colors col-span-2 sm:col-span-1">
+          <div class="font-bold text-[var(--primary)]">05 · 显大尺度</div>
+          <div class="text-[11px] text-[var(--muted-foreground)] truncate">视廊 / 留白 / 通高</div>
+        </a>
+      </div>
+    </header>
+
+    <!-- Sticky Jump Nav -->
+    <nav class="sticky top-2 z-30 bg-[var(--card)]/95 backdrop-blur border border-[var(--border)] rounded-2xl px-3 py-2 overflow-x-auto no-scrollbar shadow-sm">
+      <div class="inline-flex sm:flex items-center gap-1.5 min-w-max sm:min-w-0 text-xs font-semibold">
+        <a href="#lesson-1" class="px-3 py-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--background)] transition-colors">01 减法与视觉预算</a>
+        <a href="#lesson-2" class="px-3 py-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--background)] transition-colors">02 地板显贵三要素</a>
+        <a href="#lesson-3" class="px-3 py-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--background)] transition-colors">03 灯光滤镜法则</a>
+        <a href="#lesson-4" class="px-3 py-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--background)] transition-colors">04 60-30-10 配色</a>
+        <a href="#lesson-5" class="px-3 py-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--background)] transition-colors">05 视廊与显大</a>
+        <a href="#checklist" class="px-3 py-1.5 rounded-lg bg-amber-500/10 text-amber-700 dark:text-amber-400 hover:bg-amber-500/20 transition-colors">✓ 随身避坑清单</a>
+      </div>
+    </nav>
+
+    <!-- =========================================================
+         LESSON 01: SUBTRACTION & VISUAL BUDGET
+    ========================================================== -->
+    <article id="lesson-1" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-7 space-y-5">
+      <div class="space-y-2">
+        <div class="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">Lesson 01 · 第一性原理</div>
+        <h2 class="text-lg sm:text-2xl font-bold tracking-tight">为什么“做减法”反而最显贵？——看懂「视觉预算」与「硬装做背景」</h2>
+        <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
+          很多人第一次装修容易犯一个直觉错误：<strong>“花了这么多钱，墙和天花板光秃秃的岂不是亏了？”</strong> 于是石膏线、壁灯、岩板背景墙、水晶吊灯、叠级吊顶全部安排上。结果家具一搬进去，整个客厅像 KTV 包厢一样喘不过气。
+        </p>
+      </div>
+
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-2 text-sm leading-relaxed">
+        <div class="font-bold">记住「100 分视觉预算」法则</div>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+          一个房间里，人眼觉得舒服且高级的视觉复杂程度加起来只有 <strong>100 分</strong>：
+          如果你的<strong>家具已经很精致（雕花实木、大花提花布艺，占了 70 分）</strong>，那么硬装（墙、顶、窗帘）只能花剩下的 <strong>30 分</strong>，乖乖当一块安静的画布！反过来，如果你的家具是极简纯色方块（占 30 分），硬装才可以适当做点微水泥肌理或壁炉造型。
+        </p>
+      </div>
+
+      <!-- Interactive 3-Stage Subtraction Comparison -->
+      <div class="space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="text-xs sm:text-sm font-bold">👇 亲眼点着看：同一套实拍家具，做减法前后差多少？</div>
+          <span class="text-xs text-[var(--muted-foreground)]">点击图片可全屏放大</span>
+        </div>
+        <div id="l1-tabs" class="grid grid-cols-1 sm:grid-cols-3 gap-2"></div>
+        <div class="relative rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--background)]">
+          <img id="l1-img" src="./living-room/flat_c.jpg" alt="减法对比" class="zoomable w-full aspect-video object-cover block" />
+          <span id="l1-badge" class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-900/75 text-white backdrop-blur"></span>
+        </div>
+        <div id="l1-note" class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 text-xs sm:text-sm leading-relaxed"></div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+        <div class="rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-4 space-y-1.5">
+          <div class="font-bold text-emerald-700 dark:text-emerald-400">💰 钱该花在哪里（肉眼显贵）</div>
+          <ul class="list-disc list-inside space-y-1 text-[var(--foreground)] leading-relaxed">
+            <li>好地板（脚感与大面积质感）</li>
+            <li>高显色灯光（决定木色与肤色好不好看）</li>
+            <li>垂感好的通高窗帘与五金阻尼</li>
+            <li>1–2 件有存在感的主角家具（沙发/书柜/餐桌）</li>
+          </ul>
+        </div>
+        <div class="rounded-xl border border-rose-500/30 bg-rose-500/5 p-4 space-y-1.5">
+          <div class="font-bold text-rose-700 dark:text-rose-400">🚫 哪里一分钱都别多花（容易过时）</div>
+          <ul class="list-disc list-inside space-y-1 text-[var(--foreground)] leading-relaxed">
+            <li>满墙复杂石膏线雕花框与电视岩板格栅</li>
+            <li>又厚又压层高的双层/三层叠级吊顶</li>
+            <li>积灰又难清理的灯槽花边和繁复水晶灯</li>
+            <li>跟家具体量打架的工业风粗黑线轨道</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- =========================================================
+         LESSON 02: FLOOR LUXURY SECRETS
+    ========================================================== -->
+    <article id="lesson-2" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-7 space-y-5">
+      <div class="space-y-2">
+        <div class="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">Lesson 02 · 大面积质感密码</div>
+        <h2 class="text-lg sm:text-2xl font-bold tracking-tight">地板选对，房子贵一半：无结直纹、超哑光与底层色温</h2>
+        <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
+          当你走进任何一个房间，平视视野里占比最大的两个平面就是<strong>墙面和地面（地板约占 35%–40% 画面）</strong>。为什么同样是“橡木地板”，有的铺完像廉价公寓，有的铺完像纽约上东区千万豪宅？秘密全在这 3 个细节里：
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs leading-relaxed">
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+          <div class="font-bold text-sm">① 结疤纯度（决定“贵不贵”）</div>
+          <p class="text-[var(--muted-foreground)]">满地黑斑和粗狂山纹（ABC 级）在美式乡村小屋挺可爱，但配精致雕花或现代大平层就会显得“花、乱、脏”。美国千万豪宅宁可加价也要 <strong>Prime / AB 无结直纹（Rift-Sawn）</strong>，地面越安静，空间越有雕塑感。</p>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+          <div class="font-bold text-sm">② 光泽度（决定“新不新”）</div>
+          <p class="text-[var(--muted-foreground)]">高光亮面漆反出一道刺眼白光，像老式单位办公室，还特别显灰尘脚印。高级木地板一定是 <strong>5–10° 超哑光隐形漆 / 木蜡油</strong>，阳光落上去是温润的“柔焦散射”。</p>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+          <div class="font-bold text-sm">③ 底层色温（决定“俗不俗”）</div>
+          <p class="text-[var(--muted-foreground)]">两大头号显土色：<strong>偏橘红猪肝黄</strong> 和 <strong>发青发粉冷水泥灰</strong>。最保险、最耐看的是经过“微去黄处理”的 <strong>浅沙白橡、香槟灰褐、烟熏深咖，或纯心材黑胡桃</strong>。</p>
+        </div>
+      </div>
+
+      <!-- A/B #1: Knotty vs Knot-Free -->
+      <div class="space-y-3 pt-1">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="text-xs sm:text-sm font-bold">对比 ①：带微结山纹 vs 100% 无结直纹（看地板有多“安静”）</div>
+          <div class="inline-flex p-1 rounded-xl border border-[var(--border)] bg-[var(--background)]">
+            <button type="button" data-knot="knotty" class="knot-btn px-3 py-1 rounded-lg text-xs font-semibold transition-colors">普通带微结山纹</button>
+            <button type="button" data-knot="clean" class="knot-btn px-3 py-1 rounded-lg text-xs font-semibold transition-colors">★ 无结直纹（Prime）</button>
+          </div>
+        </div>
+        <div class="relative rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--background)]">
+          <img id="l2-knot-img" src="./living-room/final_oak_5_cashmere_rift.jpg?v=2" alt="有结与无结直纹对比" class="zoomable w-full aspect-video object-cover block" />
+          <span id="l2-knot-badge" class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-900/75 text-white backdrop-blur"></span>
+        </div>
+      </div>
+
+      <!-- Interactive 4 Luxury Knot-Free Colors -->
+      <div class="space-y-3 pt-2">
+        <div class="text-xs sm:text-sm font-bold">对比 ②：美国豪宅最显贵的 4 种无结大板色调</div>
+        <div id="l2-lux-tabs" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+        <div class="relative rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--background)]">
+          <img id="l2-lux-img" src="./living-room/final_oak_6_champagne_taupe.jpg?v=2" alt="豪宅无结地板四色对比" class="zoomable w-full aspect-video object-cover block" />
+          <span id="l2-lux-badge" class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-900/75 text-white backdrop-blur"></span>
+        </div>
+        <p id="l2-lux-desc" class="text-xs text-[var(--muted-foreground)] leading-relaxed"></p>
+      </div>
+
+      <div class="rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs leading-relaxed">
+        <strong>建材城选样“三试法”：</strong>展厅射灯都是专业美颜灯，千万别在店里直接下单！把 2–3 块候选大样借回家：① <strong>白天阴天自然光下</strong>看有没有发灰发绿；② <strong>晚上关掉主灯、只开 3000K 射灯</strong>看有没有发橘发红；③ <strong>贴着自家沙发或门套</strong>看色温打不打架。
+      </div>
+    </article>
+
+    <!-- =========================================================
+         LESSON 03: LIGHTING AS A FREE FILTER
+    ========================================================== -->
+    <article id="lesson-3" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-7 space-y-5">
+      <div class="space-y-2">
+        <div class="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">Lesson 03 · 最划算的投资</div>
+        <h2 class="text-lg sm:text-2xl font-bold tracking-tight">灯光是免费的精装滤镜：3000K、高显色与「见光不见灯」</h2>
+        <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
+          同样的装修、同一套家具，到了晚上像“五星酒店套房”还是像“廉价出租屋”，90% 取决于灯光。下面这两张图是<strong>一模一样的房间和家具</strong>——点按钮亲自“开关一次灯”，你一辈子都不会再买 5500K 大白盘吸顶灯了：
+        </p>
+      </div>
+
+      <!-- Dramatic Warm vs Cold A/B Switcher -->
+      <div class="space-y-3">
+        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+          <button type="button" data-light="cold" class="light-btn px-4 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition-colors">
+            ❌ 常见误区：单盏 5500K 冷白吸顶主灯
+          </button>
+          <button type="button" data-light="warm" class="light-btn px-4 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition-colors">
+            ✅ 高级正解：3000K 分层无主灯（见光不见灯）
+          </button>
+        </div>
+        <div class="relative rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--background)]">
+          <img id="l3-img" src="./guide/lighting_warm.jpg" alt="灯光 A/B 对比" class="zoomable w-full aspect-video object-cover block" />
+          <span id="l3-badge" class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-900/75 text-white backdrop-blur"></span>
+        </div>
+        <p id="l3-note" class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed"></p>
+      </div>
+
+      <!-- Color Temperature Visual Scale -->
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-3">
+        <div class="text-xs font-bold">一张图秒懂色温（记住家庭黄金区间：2700K – 3500K）</div>
+        <div class="h-3 rounded-full overflow-hidden border border-black/10" style="background: linear-gradient(90deg, #ffaa4c 0%, #ffd28a 30%, #fff1d4 58%, #e8f1ff 100%);"></div>
+        <div class="grid grid-cols-4 gap-2 text-[11px] leading-tight">
+          <div><div class="font-bold">2700K 暖黄</div><div class="text-[var(--muted-foreground)]">台灯 / 床头 / 氛围</div></div>
+          <div><div class="font-bold text-amber-600 dark:text-amber-400">3000K 柔暖白 ★</div><div class="text-[var(--muted-foreground)]">客厅/卧室/木家具首选</div></div>
+          <div><div class="font-bold">4000K 中性白</div><div class="text-[var(--muted-foreground)]">厨房操作台 / 书桌</div></div>
+          <div><div class="font-bold text-sky-600 dark:text-sky-400">5500K+ 冷白</div><div class="text-[var(--muted-foreground)]">医院/办公室（家用慎选）</div></div>
+        </div>
+      </div>
+
+      <!-- 3-Layer Formula -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs leading-relaxed">
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+          <div class="font-bold text-sm">第 1 层 · 基础照明</div>
+          <p class="text-[var(--muted-foreground)]">少量深杯防眩暗装小射灯（记住：买 <strong>Ra ≥ 95、R9 ≥ 85</strong>，不然木头和水果会发灰），让地面柔和看清即可，别照成审讯室。</p>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+          <div class="font-bold text-sm">第 2 层 · 重点洗墙光</div>
+          <p class="text-[var(--muted-foreground)]">离墙 <strong>15–30cm</strong> 装小射灯打书柜、挂画和窗帘，墙面立刻出现柔和的“小山丘光弧”——高级酒店感就靠它！</p>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+          <div class="font-bold text-sm">第 3 层 · 氛围点光源</div>
+          <p class="text-[var(--muted-foreground)]">窗帘盒暗藏暖灯带 + 沙发旁一盏 <strong>2700K 亚麻灯罩台灯/落地灯</strong>。晚上关掉顶灯只留这两处，电影感拉满。</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- =========================================================
+         LESSON 04: 60-30-10 PALETTE & MATERIAL CONTRAST
+    ========================================================== -->
+    <article id="lesson-4" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-7 space-y-5">
+      <div class="space-y-2">
+        <div class="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">Lesson 04 · 配色不翻车公式</div>
+        <h2 class="text-lg sm:text-2xl font-bold tracking-tight">高级感的配色密码：60-30-10 黄金比例与「材质对冲」</h2>
+        <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
+          色盲也能学会的万能配色比例：<strong>60% 主底色（墙、顶、窗帘）+ 30% 支撑色（地板、大件家具）+ 10% 点睛色（金属、陶罐、绿植、抱枕）</strong>。别担心某样东西“颜色丑”——只要把它收纳进 10% 的小比例呼应里，它反而会变成设计亮点！
+        </p>
+      </div>
+
+      <div class="rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--background)]">
+        <img src="./guide/color_60_30_10.jpg" alt="60-30-10 黄金配色与材质对冲范例" class="zoomable w-full aspect-video object-cover block" />
+      </div>
+
+      <!-- Interactive Palette Breakdown Switcher -->
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="text-xs font-bold">拆解看看：同一套公式怎么用在“杂志范例”和“你家 155㎡ 客厅”？</div>
+          <div class="inline-flex p-1 rounded-lg border border-[var(--border)] bg-[var(--card)]">
+            <button type="button" data-pal="editorial" class="pal-btn px-3 py-1 rounded-md text-xs font-semibold transition-colors">上图杂志范例</button>
+            <button type="button" data-pal="home155" class="pal-btn px-3 py-1 rounded-md text-xs font-semibold transition-colors">★ 你家 155㎡ 实战</button>
+          </div>
+        </div>
+        <!-- 60-30-10 Proportion Bar -->
+        <div id="l4-bar" class="h-8 rounded-xl overflow-hidden flex border border-black/10 text-[11px] font-bold"></div>
+        <div id="l4-cards" class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs"></div>
+      </div>
+
+      <!-- Material Contrast Table -->
+      <div class="space-y-2">
+        <div class="text-xs sm:text-sm font-bold">进阶彩蛋：为什么“同色系”不显单调？因为做了「材质对冲」</div>
+        <div class="overflow-x-auto rounded-xl border border-[var(--border)]">
+          <table class="w-full text-xs sm:text-sm min-w-[540px]">
+            <thead class="bg-[var(--background)] text-[var(--muted-foreground)] text-xs">
+              <tr>
+                <th class="text-left py-2.5 px-3 font-semibold">硬朗 / 理性材质</th>
+                <th class="text-center py-2.5 px-2 font-semibold">×</th>
+                <th class="text-left py-2.5 px-3 font-semibold">柔软 / 温度材质</th>
+                <th class="text-left py-2.5 px-3 font-semibold">搭配效果</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border)]">
+              <tr>
+                <td class="py-2.5 px-3 font-semibold">雕花实木书柜 / 茶几</td>
+                <td class="text-center text-[var(--muted-foreground)]">×</td>
+                <td class="py-2.5 px-3 font-semibold">亚麻白纱 / 棉麻窗帘</td>
+                <td class="py-2.5 px-3 text-[var(--muted-foreground)]">轻纱柔化木头的厚重感，阳光一吹立刻灵动</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-semibold">哑光平墙乳胶漆</td>
+                <td class="text-center text-[var(--muted-foreground)]">×</td>
+                <td class="py-2.5 px-3 font-semibold">微光实木 / 温润石材</td>
+                <td class="py-2.5 px-3 text-[var(--muted-foreground)]">粗哑底衬细腻木纹，层次比全光面高级十倍</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-semibold">深色金属窗框 / 五金</td>
+                <td class="text-center text-[var(--muted-foreground)]">×</td>
+                <td class="py-2.5 px-3 font-semibold">绿植橄榄枝 / 手工陶罐</td>
+                <td class="py-2.5 px-3 text-[var(--muted-foreground)]">一线冷峻秩序 + 一枝自然生命力，立刻有故事感</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </article>
+
+    <!-- =========================================================
+         LESSON 05: SIGHTLINE, NEGATIVE SPACE & SCALE
+    ========================================================== -->
+    <article id="lesson-5" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-7 space-y-5">
+      <div class="space-y-2">
+        <div class="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">Lesson 05 · 空间魔术</div>
+        <h2 class="text-lg sm:text-2xl font-bold tracking-tight">空间为什么会“显大”？——视廊、留白、满墙通高与零门槛</h2>
+        <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
+          两套建筑面积都是 155㎡ 的房子，凭什么有一套看起来像 200㎡？<strong>人眼判断大小靠的不是平方米数字，而是“一眼能望多远”和“有没有东西挡住脚下和墙顶的连贯性”。</strong>
+        </p>
+      </div>
+
+      <div class="rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--background)]">
+        <img src="./guide/proportion_sightline.jpg" alt="视廊留白与通高窗帘显大范例" class="zoomable w-full aspect-video object-cover block" />
+      </div>
+
+      <!-- Real-Home Sightline Pair -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] overflow-hidden">
+          <img src="./living-room/concept_north.jpg" alt="155㎡ 南向北 11.05m 河景视廊" class="zoomable w-full aspect-video object-cover block" loading="lazy" />
+          <div class="p-3 text-xs leading-relaxed">
+            <strong>你家实战 ① · 打通 11.05m 南北视廊</strong>：去掉厨房 1.6m 吊轨门垛后，从客厅南窗一路无遮挡直望北侧 28F 蒲河——视觉纵深直接拉满。
+          </div>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] overflow-hidden">
+          <img src="./kitchen_puhe_realview.jpg" alt="28F 真实蒲河河景开放式餐厨" class="zoomable w-full aspect-video object-cover block" loading="lazy" />
+          <div class="p-3 text-xs leading-relaxed">
+            <strong>你家实战 ② · 统一立面 + 零门槛</strong>：东墙 4.5m 齐平一体柜收住所有杂物，地面无高差通铺（无过门石），比切碎成 3 个小房间显大得多。
+          </div>
+        </div>
+      </div>
+
+      <!-- Breathing Room Layout Switcher -->
+      <div class="space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="text-xs sm:text-sm font-bold">👇 对比看看：“填满墙面” vs “30% 留白” vs “环绕动线”</div>
+          <div class="inline-flex flex-wrap gap-1.5">
+            <button type="button" data-br="a" class="br-btn px-3 py-1.5 rounded-lg border text-xs font-semibold transition-colors">A · 双墙填满</button>
+            <button type="button" data-br="c" class="br-btn px-3 py-1.5 rounded-lg border text-xs font-semibold transition-colors">★ C · 30% 留白对称</button>
+            <button type="button" data-br="d" class="br-btn px-3 py-1.5 rounded-lg border text-xs font-semibold transition-colors">★ D · 沙发前移环绕</button>
+          </div>
+        </div>
+        <div class="relative rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--background)]">
+          <img id="l5-img" src="./living-room/flat_c.jpg" alt="留白与动线对比" class="zoomable w-full aspect-video object-cover block" />
+          <span id="l5-badge" class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-900/75 text-white backdrop-blur"></span>
+        </div>
+        <p id="l5-note" class="text-xs text-[var(--muted-foreground)] leading-relaxed"></p>
+      </div>
+
+      <!-- 5 Tape-Measure Rules -->
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-2.5">
+        <div class="text-xs sm:text-sm font-bold">📏 拿把卷尺就能用的 5 条“黄金尺寸”</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs leading-relaxed">
+          <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]"><strong>主过道 ≥ 80–90cm</strong><br /><span class="text-[var(--muted-foreground)]">沙发后取书、餐椅后过人顺畅不侧身</span></div>
+          <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]"><strong>沙发到茶几 40–45cm</strong><br /><span class="text-[var(--muted-foreground)]">坐着能伸脚，起身拿杯水不绊腿</span></div>
+          <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]"><strong>窗帘满墙顶天立地</strong><br /><span class="text-[var(--muted-foreground)]">帘盒贴顶做，视觉瞬间拉高 15–20cm</span></div>
+          <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]"><strong>茶几长度 = 沙发 1/2–2/3</strong><br /><span class="text-[var(--muted-foreground)]">茶几过大显笨重，过小显小气</span></div>
+          <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]"><strong>墙面留白 ≥ 30%</strong><br /><span class="text-[var(--muted-foreground)]">别把每面墙都贴满柜子，眼睛需要喘气</span></div>
+          <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]"><strong>挂画中心离地 145–155cm</strong><br /><span class="text-[var(--muted-foreground)]">与人站立视线平齐，沙发上方离靠背 15–25cm</span></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- =========================================================
+         BONUS: 10-POINT POCKET CHECKLIST
+    ========================================================== -->
+    <section id="checklist" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-7 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base sm:text-xl font-bold">✓ 小白装修审美 10 条随身自检清单</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">去建材城或跟施工交底前逐条打钩（进度自动保存在本机浏览器）</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="chk-progress" class="px-2.5 py-1 rounded-full text-xs font-bold bg-[var(--primary)]/10 text-[var(--primary)] tabular-nums">0 / 10</span>
+          <button id="chk-reset" type="button" class="px-3 py-1.5 rounded-lg border border-[var(--border)] hover:border-[var(--primary)] text-xs font-medium transition-colors">重置</button>
+        </div>
+      </div>
+      <div id="chk-list" class="grid grid-cols-1 md:grid-cols-2 gap-2"></div>
+    </section>
+
+    <!-- Footer Navigation -->
+    <footer class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-[var(--muted-foreground)]">
+      <div>AX-G1-HXFD · 给小白讲室内设计专栏 · 理论 × 实景 × 图纸闭环</div>
+      <div class="flex flex-wrap gap-2">
+        <a href="./living-room.html" class="px-3.5 py-2 rounded-xl border border-[var(--primary)]/40 bg-[var(--primary)]/10 hover:bg-[var(--primary)]/20 text-xs font-semibold text-[var(--primary)] transition-colors">
+          🛋️ 回到客厅实景对比（36 张图）
+        </a>
+        <a href="./index.html" class="px-3.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-semibold transition-colors">
+          📐 回到平面结构设计图
+        </a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/90 p-3 sm:p-6" role="dialog" aria-modal="true" aria-label="图片放大预览">
+    <div class="relative max-w-6xl w-full flex flex-col items-center gap-3">
+      <div class="w-full flex items-center justify-between gap-3 text-white text-xs sm:text-sm">
+        <span id="lightbox-caption" class="font-medium truncate"></span>
+        <div class="flex items-center gap-2 shrink-0">
+          <a id="lightbox-raw" href="#" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 transition-colors text-xs">新窗口原图 ↗</a>
+          <button id="lightbox-close" type="button" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 transition-colors text-xs font-semibold">关闭 (Esc)</button>
+        </div>
+      </div>
+      <img id="lightbox-img" src="" alt="" class="max-h-[82vh] w-auto max-w-full rounded-xl border border-white/15 object-contain shadow-2xl" />
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Shared theme sync
+      const THEME_KEY = 'g1-155-theme';
+      const themeBtn = document.getElementById('theme-toggle');
+      function applyTheme(dark) {
+        document.documentElement.classList.toggle('dark', dark);
+        themeBtn.textContent = dark ? '☀️ 浅色模式' : '🌙 深色模式';
+      }
+      applyTheme(localStorage.getItem(THEME_KEY) === 'dark');
+      themeBtn.addEventListener('click', () => {
+        const nextDark = !document.documentElement.classList.contains('dark');
+        localStorage.setItem(THEME_KEY, nextDark ? 'dark' : 'light');
+        applyTheme(nextDark);
+      });
+
+      // Lightbox
+      const lightbox = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lightbox-img');
+      const lbCap = document.getElementById('lightbox-caption');
+      const lbRaw = document.getElementById('lightbox-raw');
+      function openLightbox(src, caption) {
+        lbImg.src = src;
+        lbImg.alt = caption || '';
+        lbCap.textContent = caption || '';
+        lbRaw.href = src;
+        lightbox.classList.remove('hidden');
+        lightbox.classList.add('flex');
+      }
+      function closeLightbox() {
+        lightbox.classList.add('hidden');
+        lightbox.classList.remove('flex');
+        lbImg.src = '';
+      }
+      document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+
+      // Make static editorial images zoomable
+      document.querySelectorAll('img.zoomable').forEach((img) => {
+        img.addEventListener('click', () => openLightbox(img.src, img.alt));
+      });
+
+      // =====================================================
+      // LESSON 01: 3-Stage Subtraction Switcher
+      // =====================================================
+      const L1_STAGES = {
+        classic: {
+          label: '① 堆满造型（容易显重）',
+          src: './living-room/classic_c.jpg',
+          note: '<strong>问题在哪？</strong>雕花家具（70 分）+ 满墙石膏线框（25 分）+ 水晶吊灯叠级顶（30 分）+ 壁灯挂画（15 分）= <strong>视觉预算超支到 140 分！</strong>眼睛不知道该先看哪里，而且层高显得更低。'
+        },
+        track: {
+          label: '② 工业黑线（风格打架）',
+          src: './living-room/track_c.jpg',
+          note: '<strong>好了很多，但还差一口气：</strong>去掉石膏线与吊灯后空间立刻清爽了；但天花板两道醒目的黑线磁吸轨道属于冷峻工业风，放在温润古典的雕花实木家具头上会显得有些“割裂抢戏”。'
+        },
+        flat: {
+          label: '③ 减法定稿（★ 最显贵）',
+          src: './living-room/flat_c.jpg',
+          note: '<strong>满分答案：</strong>纯平哑光暖白墙 + 纯大平顶无边框小射灯（只花 20 分视觉预算）！把所有焦点 100% 让位给你的实木书柜、提花沙发与自然光线——<strong>同一套家具，质感直接贵出三倍。</strong>'
+        }
+      };
+      let l1Key = 'flat';
+      function renderL1() {
+        const cur = L1_STAGES[l1Key];
+        document.getElementById('l1-tabs').innerHTML = Object.entries(L1_STAGES).map(([k, v]) => `
+          <button type="button" data-l1="${k}" class="px-3 py-2 rounded-xl border text-xs font-semibold transition-colors text-left sm:text-center ${
+            k === l1Key
+              ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]'
+              : 'border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)]/60'
+          }">${v.label}</button>
+        `).join('');
+        document.querySelectorAll('[data-l1]').forEach((b) => {
+          b.addEventListener('click', () => { l1Key = b.dataset.l1; renderL1(); });
+        });
+        const img = document.getElementById('l1-img');
+        img.src = cur.src;
+        img.alt = cur.label;
+        document.getElementById('l1-badge').textContent = cur.label;
+        document.getElementById('l1-note').innerHTML = cur.note;
+      }
+
+      // =====================================================
+      // LESSON 02: Knotty vs Clean + 4 Luxury Floor Shades
+      // =====================================================
+      const KNOT_DATA = {
+        knotty: { src: './living-room/flat_c.jpg', badge: '普通带微结山纹（注意看地板上的小黑点与弧纹）' },
+        clean: { src: './living-room/final_oak_5_cashmere_rift.jpg?v=2', badge: '★ 100% 无结直纹（Prime 级 · 地面像整块画布一样安静）' }
+      };
+      let knotKey = 'clean';
+      function renderKnot() {
+        document.querySelectorAll('.knot-btn').forEach((btn) => {
+          const active = btn.dataset.knot === knotKey;
+          btn.className = 'knot-btn px-3 py-1 rounded-lg text-xs font-semibold transition-colors ' + (
+            active ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
+          );
+        });
+        const cur = KNOT_DATA[knotKey];
+        const img = document.getElementById('l2-knot-img');
+        img.src = cur.src;
+        img.alt = cur.badge;
+        document.getElementById('l2-knot-badge').textContent = cur.badge;
+      }
+      document.querySelectorAll('.knot-btn').forEach((btn) => {
+        btn.addEventListener('click', () => { knotKey = btn.dataset.knot; renderKnot(); });
+      });
+
+      const LUX_DATA = [
+        { key: 'o5', label: '比弗利羊绒白橡', swatch: '#dfd2bc', src: './living-room/final_oak_5_cashmere_rift.jpg?v=2', desc: '<strong>最显大年轻：</strong>浅象牙沙色去除了讨厌的橘黄底，配深色实木家具形成清爽的“上重下轻”，比弗利现代有机豪宅标配。' },
+        { key: 'o6', label: '香槟灰褐橡木 ★', swatch: '#b8a58e', src: './living-room/final_oak_6_champagne_taupe.jpg?v=2', desc: '<strong>静奢综合首选：</strong>无橘无冷灰的暖蘑菇灰褐，同时托住焦糖实木、深咖提花和深红棕窗框，耐脏度与高级感双满分。' },
+        { key: 'o7', label: '上东区烟熏深咖', swatch: '#574337', src: './living-room/final_oak_7_fumed_umber.jpg?v=2', desc: '<strong>老钱庄园气场：</strong>5° 死哑光深咖黑棕稳稳压场，反差强烈。前提是家里采光够好且 3000K 射灯配足。' },
+        { key: 'o8', label: '美国黑胡桃大板', swatch: '#6b4735', src: './living-room/final_oak_8_black_walnut.jpg?v=2', desc: '<strong>硬木天花板：</strong>纯心材无白边，油脂光泽温润如丝绸，与深咖大花提花和深红棕窗框天然绝配（地暖选复合版）。' }
+      ];
+      let luxKey = 'o6';
+      function renderLux() {
+        const cur = LUX_DATA.find((x) => x.key === luxKey) || LUX_DATA[1];
+        document.getElementById('l2-lux-tabs').innerHTML = LUX_DATA.map((x) => `
+          <button type="button" data-lux="${x.key}" class="flex items-center gap-2 px-3 py-2 rounded-xl border text-xs font-semibold transition-all ${
+            x.key === luxKey
+              ? 'border-[var(--primary)] bg-[var(--primary)]/10 text-[var(--foreground)]'
+              : 'border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)]/60 text-[var(--muted-foreground)]'
+          }">
+            <span class="w-4 h-4 rounded-full border border-black/15 shrink-0" style="background:${x.swatch}"></span>
+            <span class="truncate">${x.label}</span>
+          </button>
+        `).join('');
+        document.querySelectorAll('[data-lux]').forEach((b) => {
+          b.addEventListener('click', () => { luxKey = b.dataset.lux; renderLux(); });
+        });
+        const img = document.getElementById('l2-lux-img');
+        img.src = cur.src;
+        img.alt = cur.label;
+        document.getElementById('l2-lux-badge').textContent = cur.label;
+        document.getElementById('l2-lux-desc').innerHTML = cur.desc;
+      }
+
+      // =====================================================
+      // LESSON 03: Lighting A/B Switcher
+      // =====================================================
+      const LIGHT_DATA = {
+        cold: {
+          src: './guide/lighting_cold.jpg',
+          badge: '❌ 反面教材：单盏 5500K 冷白吸顶主灯',
+          note: '<strong>是不是一秒变出租屋？</strong>同一套家具，单盏冷白顶灯从正中间死照下去：木头失去温度变成灰褐色，沙发发惨白，墙面平得像纸板——再贵的家具也被这盏灯毁了一半。'
+        },
+        warm: {
+          src: './guide/lighting_warm.jpg',
+          badge: '✅ 高级正解：3000K 分层无主灯（见光不见灯）',
+          note: '<strong>这就是“精装滤镜”：</strong>关掉大白盘，改用「柔和洗墙小射灯 + 窗帘盒暗藏灯带 + 一盏 2700K 亚麻台灯」。室内暖意与窗外蓝调夜空形成高级冷暖对比，橡木与胡桃木瞬间活了过来！'
+        }
+      };
+      let lightKey = 'warm';
+      function renderLight() {
+        document.querySelectorAll('.light-btn').forEach((btn) => {
+          const active = btn.dataset.light === lightKey;
+          const isCold = btn.dataset.light === 'cold';
+          btn.className = 'light-btn px-4 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition-colors ' + (
+            active
+              ? (isCold ? 'border-rose-500 bg-rose-600 text-white' : 'border-emerald-600 bg-emerald-600 text-white')
+              : 'border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)]/60 text-[var(--foreground)]'
+          );
+        });
+        const cur = LIGHT_DATA[lightKey];
+        const img = document.getElementById('l3-img');
+        img.src = cur.src;
+        img.alt = cur.badge;
+        document.getElementById('l3-badge').textContent = cur.badge;
+        document.getElementById('l3-note').innerHTML = cur.note;
+      }
+      document.querySelectorAll('.light-btn').forEach((btn) => {
+        btn.addEventListener('click', () => { lightKey = btn.dataset.light; renderLight(); });
+      });
+
+      // =====================================================
+      // LESSON 04: 60-30-10 Palette Switcher
+      // =====================================================
+      const PAL_DATA = {
+        editorial: [
+          { pct: 60, bg: '#ece7df', fg: '#334155', title: '60% 主底色', items: '暖白微水泥墙、纯大平顶、奶油白棉麻纱帘' },
+          { pct: 30, bg: '#b8a58e', fg: '#ffffff', title: '30% 支撑色', items: '无结香槟橡木大板、胡桃木边柜、燕麦羊羔绒沙发' },
+          { pct: 10, bg: '#4a3a2f', fg: '#ffffff', title: '10% 点睛色', items: '深古铜细窗框/落地灯、黑陶罐、焦糖毯、橄榄枝' }
+        ],
+        home155: [
+          { pct: 60, bg: '#f1ede6', fg: '#334155', title: '60% 主底色', items: '极简暖白平墙、纯大平顶、通高白纱与浅灰米棉麻帘' },
+          { pct: 30, bg: '#a87d56', fg: '#ffffff', title: '30% 支撑色', items: '无结香槟灰褐/浅白橡木大板、焦糖实木大书柜与茶几' },
+          { pct: 10, bg: '#5a3228', fg: '#ffffff', title: '10% 点睛色（化腐朽为神奇！）', items: '把开发商原装深红棕窗框变成主动设计的 10% 呼应色，配深咖提花与橄榄绿植' }
+        ]
+      };
+      let palKey = 'home155';
+      function renderPal() {
+        document.querySelectorAll('.pal-btn').forEach((btn) => {
+          const active = btn.dataset.pal === palKey;
+          btn.className = 'pal-btn px-3 py-1 rounded-md text-xs font-semibold transition-colors ' + (
+            active ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
+          );
+        });
+        const segs = PAL_DATA[palKey];
+        document.getElementById('l4-bar').innerHTML = segs.map((s) => `
+          <div style="width:${s.pct}%;background:${s.bg};color:${s.fg}" class="flex items-center justify-center whitespace-nowrap px-1">${s.pct}%</div>
+        `).join('');
+        document.getElementById('l4-cards').innerHTML = segs.map((s) => `
+          <div class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-3 space-y-1">
+            <div class="flex items-center gap-2 font-bold">
+              <span class="w-3.5 h-3.5 rounded-sm border border-black/15 shrink-0" style="background:${s.bg}"></span>
+              <span>${s.title}</span>
+            </div>
+            <div class="text-[var(--muted-foreground)] leading-relaxed">${s.items}</div>
+          </div>
+        `).join('');
+      }
+      document.querySelectorAll('.pal-btn').forEach((btn) => {
+        btn.addEventListener('click', () => { palKey = btn.dataset.pal; renderPal(); });
+      });
+
+      // =====================================================
+      // LESSON 05: Breathing Room Switcher
+      // =====================================================
+      const BR_DATA = {
+        a: {
+          src: './living-room/flat_a.jpg',
+          badge: 'A · 双墙填满（收纳足，但略偏满）',
+          note: '西墙同时并排大书柜和电视柜，虽然把 5 件家具都塞进了客厅，但视觉留白变少，电视还被迫偏到南窗一侧。'
+        },
+        c: {
+          src: './living-room/flat_c.jpg',
+          badge: '★ C · 30% 留白对称（最显大）',
+          note: '西墙只放居中大书柜，两侧留白呼吸感十足，东墙沙发靠墙上方整面留白——视觉重心极稳，一眼望进去最敞亮。'
+        },
+        d: {
+          src: './living-room/flat_d.jpg',
+          badge: '★ D · 沙发前移环绕（4.8m 宽厅绝招）',
+          note: '别以为沙发必须死贴墙！厅宽超过 4.5m 时，沙发前移 80cm 露出背后书墙与通道，空间立刻多出一层“前中后景”的电影纵深感。'
+        }
+      };
+      let brKey = 'c';
+      function renderBR() {
+        document.querySelectorAll('.br-btn').forEach((btn) => {
+          const active = btn.dataset.br === brKey;
+          btn.className = 'br-btn px-3 py-1.5 rounded-lg border text-xs font-semibold transition-colors ' + (
+            active ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]' : 'border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)]/60'
+          );
+        });
+        const cur = BR_DATA[brKey];
+        const img = document.getElementById('l5-img');
+        img.src = cur.src;
+        img.alt = cur.badge;
+        document.getElementById('l5-badge').textContent = cur.badge;
+        document.getElementById('l5-note').textContent = cur.note;
+      }
+      document.querySelectorAll('.br-btn').forEach((btn) => {
+        btn.addEventListener('click', () => { brKey = btn.dataset.br; renderBR(); });
+      });
+
+      // =====================================================
+      // BONUS: 10-Point Checklist (localStorage)
+      // =====================================================
+      const CHK_KEY = 'g1-155-guide-chk';
+      const CHK_ITEMS = [
+        '硬装做减法：家具越复杂，墙面和吊顶越要保持纯平干净',
+        '能不做复杂背景墙和叠级吊顶就不做，预算留给地板和灯光',
+        '选地板优先看：无结直纹（AB/Prime）+ 5–10° 超哑光 + 去黄自然底色',
+        '地板样板必须借回家：阴天自然光 + 晚间 3000K 暖光各看一遍',
+        '客厅/卧室拒绝 5500K 大白盘冷白吸顶灯，主力色温锁死 3000K',
+        '射灯认准 Ra ≥ 95（最好 R9 ≥ 85），深杯防眩、离墙 15–30cm 洗墙',
+        '提前预埋 20–22cm 双轨隐藏式窗帘盒 + 留好窗帘盒灯带电源',
+        '严守 60-30-10 配色：不喜欢的原装元素（如深色窗框）收进 10% 做呼应',
+        '窗帘满墙顶天立地、地板全屋无过门石通铺，墙面至少留白 30%',
+        '买大家具前先量卷尺：主过道 ≥ 80cm，沙发茶几间距 40–45cm'
+      ];
+      let chkState = {};
+      try { chkState = JSON.parse(localStorage.getItem(CHK_KEY) || '{}') || {}; } catch (_) { chkState = {}; }
+
+      function renderChk() {
+        let done = 0;
+        document.getElementById('chk-list').innerHTML = CHK_ITEMS.map((text, idx) => {
+          const checked = !!chkState[idx];
+          if (checked) done++;
+          return `
+            <label class="flex items-start gap-2.5 p-3 rounded-xl border cursor-pointer transition-colors ${
+              checked
+                ? 'border-[var(--primary)]/35 bg-[var(--primary)]/5 text-[var(--muted-foreground)]'
+                : 'border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)]/45'
+            }">
+              <input type="checkbox" data-idx="${idx}" ${checked ? 'checked' : ''} class="w-4 h-4 mt-0.5 shrink-0" />
+              <span class="text-xs leading-relaxed ${checked ? 'line-through' : ''}">${idx + 1}. ${text}</span>
+            </label>
+          `;
+        }).join('');
+        document.getElementById('chk-progress').textContent = `${done} / ${CHK_ITEMS.length}`;
+        document.querySelectorAll('[data-idx]').forEach((inp) => {
+          inp.addEventListener('change', () => {
+            chkState[inp.dataset.idx] = inp.checked;
+            localStorage.setItem(CHK_KEY, JSON.stringify(chkState));
+            renderChk();
+          });
+        });
+      }
+      document.getElementById('chk-reset').addEventListener('click', () => {
+        chkState = {};
+        localStorage.removeItem(CHK_KEY);
+        renderChk();
+      });
+
+      renderL1();
+      renderKnot();
+      renderLux();
+      renderLight();
+      renderPal();
+      renderBR();
+      renderChk();
+    })();
+  </script>
+</body>
+</html>
