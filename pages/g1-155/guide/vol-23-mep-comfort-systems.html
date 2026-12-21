@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vol.23 · 隐蔽工程、舒适系统与必留电位 | 给小白讲室内设计</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --background:#f8fafc; --card:#ffffff; --border:#e2e8f0; --foreground:#0f172a; --muted-foreground:#64748b; --primary:#0284c7; --primary-foreground:#ffffff; }
+    html.dark { --background:#0b1120; --card:#111827; --border:#1f2937; --foreground:#f1f5f9; --muted-foreground:#94a3b8; --primary:#38bdf8; --primary-foreground:#082f49; }
+    .zoomable { cursor: zoom-in; }
+    .plan-grid {
+      background-image:
+        linear-gradient(to right, color-mix(in srgb, var(--border) 42%, transparent) 1px, transparent 1px),
+        linear-gradient(to bottom, color-mix(in srgb, var(--border) 42%, transparent) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-5 sm:py-8 space-y-6">
+    <nav class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+      <a href="../design-guide.html#renovation" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">← 返回专栏目录（24 篇）</a>
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="../index.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">📐 平面图</a>
+        <a href="../living-room.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🛋️ 客厅方案</a>
+        <button id="theme-toggle" type="button" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🌙 深色模式</button>
+      </div>
+    </nav>
+
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-3">
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="px-2.5 py-0.5 rounded-full font-bold bg-rose-600 text-white">Vol.23</span>
+        <span class="px-2.5 py-0.5 rounded-full font-semibold bg-rose-500/10 text-rose-700 dark:text-rose-400">第五辑 · 家装落地实战</span>
+        <span class="text-[var(--muted-foreground)]">阅读约 5 分钟 · 含 4 图层舒适系统剖面 + 16 电位清单</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight leading-snug">隐蔽工程与舒适系统：中央空调、地暖、新风、全屋净水与必留 16 个电位</h1>
+      <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
+        硬装和沙发看腻了随时能换，只有埋进天花板和地板里的<strong>空调、新风、地暖、净水和水电点位</strong>一旦封死就再难后悔。把钱先花在“看不见的舒服”上，才是成熟业主的智慧。
+      </p>
+    </header>
+
+    <figure class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden">
+      <img src="./reno_mep_comfort.jpg" alt="公寓隐藏式空调地暖与设备间 3D 剖面模型" class="zoomable w-full aspect-video object-cover block" />
+      <figcaption class="px-4 py-3 text-xs text-[var(--muted-foreground)] leading-relaxed">
+        <strong>把“设备机器”藏进极简纯平外壳：</strong>极窄线性风口沿边吊隐藏、地暖均匀散热于无结橡木大板之下、净水与洗烘集中收进家政柜——安静、恒温、干净。
+      </figcaption>
+    </figure>
+
+    <!-- Interactive 4-Layer MEP Cutaway -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-4">
+      <div>
+        <h2 class="text-base sm:text-lg font-bold">互动剖面：切换查看 4 大隐藏系统落地结构</h2>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="mep-btns">
+        <button type="button" data-mep="ac" class="px-3 py-2 rounded-xl border text-xs font-semibold transition-colors">① 空调/新风藏顶</button>
+        <button type="button" data-mep="water" class="px-3 py-2 rounded-xl border text-xs font-semibold transition-colors">② 四级全屋净水</button>
+        <button type="button" data-mep="heat" class="px-3 py-2 rounded-xl border text-xs font-semibold transition-colors">③ 北方地暖×木地板</button>
+        <button type="button" data-mep="outlet" class="px-3 py-2 rounded-xl border text-xs font-semibold transition-colors">④ 极易漏留电位</button>
+      </div>
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] plan-grid p-3 overflow-x-auto">
+        <div id="mep-stage"></div>
+      </div>
+      <div id="mep-note" class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 text-sm leading-relaxed"></div>
+    </section>
+
+    <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-4 text-sm sm:text-base leading-relaxed">
+      <h2 class="text-lg sm:text-xl font-bold">一、水电交底直接照抄：最容易后悔的 16 个“救命电位”</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm">
+        <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)]">1. <strong>入户鞋柜底/中空</strong>：扫地/烘鞋器插座 + 感应灯带电源</div>
+        <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)]">2. <strong>门厅 800 库内部</strong>：无线吸尘器充电壁挂插座</div>
+        <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)]">3. <strong>窗帘盒内部两侧</strong>：电动窗帘预留插座（离顶 15cm）</div>
+        <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)]">4. <strong>沙发两侧地面/墙脚</strong>：手机快充 + 落地灯供电</div>
+        <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)]">5. <strong>书柜/餐边柜背后</strong>：24V 灯带变压器检修藏线位</div>
+        <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)]">6. <strong>餐边柜/中岛台面</strong>：轨道插座 + 管线机直饮水 PE 管</div>
+        <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)]">7. <strong>厨房水槽柜底</strong>：RO 反渗透 + 洗碗机 + 垃圾处理器</div>
+        <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)]">8. <strong>燃气灶下柜底</strong>：若装集成灶/烘干机留独立大功率</div>
+        <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)]">9. <strong>家政间洗烘叠放</strong>：4mm² 独立回路 + 双三孔错位</div>
+        <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)]">10. <strong>扫拖机器人基站</strong>：预埋自动上下水 + 10A 插座</div>
+        <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)]">11. <strong>主次卫马桶侧后</strong>：智能马桶防水防溅盒（离地 30cm）</div>
+        <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)]">12. <strong>浴室镜柜内部</strong>：电吹风、电动牙刷隐形充电（离水！）</div>
+        <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)]">13. <strong>浴室柜旁高处</strong>：电热毛巾架专用插座（暗线最佳）</div>
+        <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)]">14. <strong>卧室床头上方</strong>：距床垫上沿 15–20cm（配 USB-C）</div>
+        <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)]">15. <strong>弱电箱内部</strong>：预留双插座 + 光猫路由 + 全屋超六类网线</div>
+        <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)]">16. <strong>吊顶内 AP 面板</strong>：隐蔽吸顶 Wi-Fi（告别路由器丑天线）</div>
+      </div>
+    </article>
+
+    <footer class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-semibold">
+      <a href="./vol-22-walls-doors-trim.html" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">← 上一篇：Vol.22 白墙选色与收口</a>
+      <a href="../design-guide.html#renovation" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">返回家装实战目录</a>
+      <a href="./vol-24-renovation-roadmap-budget.html" class="px-4 py-3 rounded-xl border border-[var(--primary)]/40 bg-[var(--primary)]/10 hover:bg-[var(--primary)]/20 text-[var(--primary)] transition-colors text-center">下一篇：Vol.24 装修流程与预算 →</a>
+    </footer>
+  </div>
+
+  <script src="./guide-shared.js"></script>
+  <script>
+    (function () {
+      const DATA = {
+        ac: {
+          note: '<strong>① 空调/新风与纯大平顶共存：</strong>想保住层高又不要满屋厚吊顶，把<strong>中央空调内机（约 25–30cm 厚）只藏在门口/过道/窗边局部边吊</strong>，搭配<strong>加长线性出风口（同白漆刷平）</strong>；客厅中央依然是高挑舒展的纯大平顶！新风管走梁下过梁器，<strong>绝不允许在主承重梁上乱打大孔</strong>。',
+          svg: `<svg viewBox="0 0 680 215" class="w-full min-w-[460px] h-auto block">
+            <rect x="60" y="18" width="560" height="170" fill="var(--card)" stroke="var(--foreground)" stroke-width="3"/>
+            <rect x="60" y="18" width="150" height="54" fill="#0284c7" fill-opacity="0.2" stroke="#0284c7" stroke-width="2"/>
+            <text x="135" y="42" font-size="10" font-weight="700" fill="#0284c7" text-anchor="middle">局部边吊藏内机</text>
+            <text x="135" y="57" font-size="9" fill="var(--muted-foreground)" text-anchor="middle">下吊 26–30cm（留检修口）</text>
+            <rect x="210" y="56" width="10" height="14" fill="#0f172a"/>
+            <line x1="220" y1="63" x2="360" y2="85" stroke="#0284c7" stroke-width="2.5" stroke-dasharray="6 4"/>
+            <text x="300" y="64" font-size="10" font-weight="700" fill="#0284c7">极窄线性出风口</text>
+            <rect x="210" y="18" width="410" height="14" fill="#10b981" fill-opacity="0.25"/>
+            <text x="415" y="44" font-size="12" font-weight="700" fill="#10b981" text-anchor="middle">客厅中央保持纯大平顶（零黑线 · 层高最大化 ✓）</text>
+            <text x="340" y="150" font-size="11" fill="var(--muted-foreground)" text-anchor="middle">回风口与检修口务必合二为一，藏进边吊阴角线</text>
+          </svg>`
+        },
+        water: {
+          note: '<strong>② 四级全屋净水顺序（按预算裁剪）：</strong>入户总阀后依次是 <strong>① 前置过滤器（拦泥沙铁锈，必装） → ② 中央净水（去余氯异味） → ③ 中央软水（洗澡不干皮、花洒不结垢） → ④ 厨下 RO 反渗透（直饮）+ 餐厅管线机</strong>。预算有限优先保「① + ④」。',
+          svg: `<svg viewBox="0 0 680 215" class="w-full min-w-[460px] h-auto block">
+            <line x1="65" y1="108" x2="615" y2="108" stroke="#0284c7" stroke-width="6"/>
+            <g font-size="11" font-weight="700" text-anchor="middle">
+              <rect x="60" y="64" width="110" height="88" rx="10" fill="var(--card)" stroke="#0284c7" stroke-width="2.5"/>
+              <text x="115" y="96" fill="#0284c7">① 前置过滤</text><text x="115" y="118" font-size="10" fill="var(--muted-foreground)">必装 · ¥300–800</text>
+              <rect x="200" y="64" width="110" height="88" rx="10" fill="var(--card)" stroke="#0ea5e9" stroke-width="2"/>
+              <text x="255" y="96" fill="#0284c7">② 中央净水</text><text x="255" y="118" font-size="10" fill="var(--muted-foreground)">选配 · 去余氯</text>
+              <rect x="340" y="64" width="110" height="88" rx="10" fill="var(--card)" stroke="#6366f1" stroke-width="2"/>
+              <text x="395" y="96" fill="#6366f1">③ 中央软水</text><text x="395" y="118" font-size="10" fill="var(--muted-foreground)">选配 · 护肤护水具</text>
+              <rect x="480" y="64" width="136" height="88" rx="10" fill="var(--card)" stroke="#10b981" stroke-width="2.5"/>
+              <text x="548" y="96" fill="#10b981">④ RO直饮+管线机</text><text x="548" y="118" font-size="10" fill="var(--muted-foreground)">必装 · 直饮/泡茶</text>
+            </g>
+            <text x="340" y="182" font-size="11" fill="var(--muted-foreground)" text-anchor="middle">提示：②③需在厨房/家政间预留空间、插座与地漏；④管线机需在水电阶段预埋 50 管穿 PE 线</text>
+          </svg>`
+        },
+        heat: {
+          note: '<strong>③ 北方地暖 × 无结宽板橡木：</strong>自下而上依次为「原楼板 → 保温层 → 反射膜 → 地暖盘管 → 豆石混凝土找平（顺便消掉 155㎡ 50mm 标高差！）→ 防潮垫/地暖胶 → <strong>地暖专用三层/多层实木复合无结大板</strong>」。<strong>切记不可铺厚纯实木</strong>，导热差还极易干裂！',
+          svg: `<svg viewBox="0 0 680 215" class="w-full min-w-[460px] h-auto block">
+            <g transform="translate(80,26)" font-size="11" font-weight="700">
+              <rect x="0" y="0" width="520" height="32" fill="#c4ad91" stroke="#78350f"/>
+              <text x="260" y="20" fill="#292524" text-anchor="middle">面层：地暖专用三层/多层无结橡木大板（厚 12–15mm）</text>
+              <rect x="0" y="34" width="520" height="14" fill="#10b981" fill-opacity="0.35"/>
+              <text x="260" y="45" font-size="9" fill="#065f46" text-anchor="middle">防潮垫 / 满胶铺装（零空气阻热层）</text>
+              <rect x="0" y="50" width="520" height="44" fill="#94a3b8" fill-opacity="0.3" stroke="var(--border)"/>
+              <circle cx="90" cy="72" r="9" fill="#ef4444"/><circle cx="175" cy="72" r="9" fill="#ef4444"/>
+              <circle cx="260" cy="72" r="9" fill="#ef4444"/><circle cx="345" cy="72" r="9" fill="#ef4444"/>
+              <circle cx="430" cy="72" r="9" fill="#ef4444"/>
+              <text x="260" y="112" fill="#ef4444" text-anchor="middle">豆石混凝土找平层 + 地暖盘管（兼顾消除 50mm 标高差）</text>
+              <rect x="0" y="96" width="520" height="28" fill="#fbbf24" fill-opacity="0.22" stroke="#d97706"/>
+              <rect x="0" y="126" width="520" height="30" fill="#334155"/>
+              <text x="260" y="145" fill="#fff" text-anchor="middle">原建筑钢筋混凝土楼板</text>
+            </g>
+          </svg>`
+        },
+        outlet: {
+          note: '<strong>④ 电位规划 3 个黄金原则：</strong>① <strong>宁多勿少</strong>（水电阶段多加一个点位几百块，封墙后加一根明线丑十年）；② <strong>隐藏优先</strong>（变压器、路由器、扫地机、管线机全部躲进柜体或 800 库）；③ <strong>拍照留档</strong>（封槽前全屋拍高清水平照，以后打孔挂画绝不打爆水管电线！）。',
+          svg: `<svg viewBox="0 0 680 215" class="w-full min-w-[460px] h-auto block">
+            <rect x="70" y="20" width="540" height="170" rx="6" fill="var(--card)" stroke="var(--foreground)" stroke-width="2.5"/>
+            <g font-size="10" font-weight="700" text-anchor="middle">
+              <circle cx="130" cy="60" r="14" fill="#e11d48"/><text x="130" y="64" fill="#fff">800</text>
+              <text x="130" y="88" fill="var(--foreground)">吸尘器/弱电</text>
+              <circle cx="255" cy="60" r="14" fill="#0284c7"/><text x="255" y="64" fill="#fff">RO</text>
+              <text x="255" y="88" fill="var(--foreground)">厨下净水/洗碗</text>
+              <circle cx="400" cy="60" r="14" fill="#f59e0b"/><text x="400" y="64" fill="#fff">岛</text>
+              <text x="400" y="88" fill="var(--foreground)">轨道插座/PE管</text>
+              <circle cx="535" cy="60" r="14" fill="#10b981"/><text x="535" y="64" fill="#fff">洗</text>
+              <text x="535" y="88" fill="var(--foreground)">洗烘/扫地机</text>
+              <circle cx="180" cy="140" r="14" fill="#6366f1"/><text x="180" y="144" fill="#fff">帘</text>
+              <text x="180" y="168" fill="var(--foreground)">电动窗帘盒</text>
+              <circle cx="340" cy="140" r="14" fill="#e11d48"/><text x="340" y="144" fill="#fff">AP</text>
+              <text x="340" y="168" fill="var(--foreground)">吸顶 Wi-Fi</text>
+              <circle cx="495" cy="140" r="14" fill="#0284c7"/><text x="495" y="144" fill="#fff">卫</text>
+              <text x="495" y="168" fill="var(--foreground)">智能马桶/镜柜</text>
+            </g>
+          </svg>`
+        }
+      };
+      const btns = document.querySelectorAll('#mep-btns button');
+      function setMep(k) {
+        document.getElementById('mep-stage').innerHTML = DATA[k].svg;
+        document.getElementById('mep-note').innerHTML = DATA[k].note;
+        btns.forEach((b) => {
+          const act = b.dataset.mep === k;
+          b.className = act
+            ? 'px-3 py-2 rounded-xl border text-xs font-semibold transition-colors border-rose-600 bg-rose-600 text-white'
+            : 'px-3 py-2 rounded-xl border text-xs font-semibold transition-colors border-[var(--border)] bg-[var(--background)] hover:border-rose-500/60 text-[var(--foreground)]';
+        });
+      }
+      btns.forEach((b) => b.addEventListener('click', () => setMep(b.dataset.mep)));
+      setMep('ac');
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vol.19 · 玄关与全屋收纳系统 | 给小白讲室内设计</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --background:#f8fafc; --card:#ffffff; --border:#e2e8f0; --foreground:#0f172a; --muted-foreground:#64748b; --primary:#0284c7; --primary-foreground:#ffffff; }
+    html.dark { --background:#0b1120; --card:#111827; --border:#1f2937; --foreground:#f1f5f9; --muted-foreground:#94a3b8; --primary:#38bdf8; --primary-foreground:#082f49; }
+    .zoomable { cursor: zoom-in; }
+    .plan-grid {
+      background-image:
+        linear-gradient(to right, color-mix(in srgb, var(--border) 42%, transparent) 1px, transparent 1px),
+        linear-gradient(to bottom, color-mix(in srgb, var(--border) 42%, transparent) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-5 sm:py-8 space-y-6">
+    <nav class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+      <a href="../design-guide.html#renovation" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">← 返回专栏目录（24 篇）</a>
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="../index.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">📐 平面图</a>
+        <a href="../living-room.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🛋️ 客厅方案</a>
+        <button id="theme-toggle" type="button" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🌙 深色模式</button>
+      </div>
+    </nav>
+
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-3">
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="px-2.5 py-0.5 rounded-full font-bold bg-rose-600 text-white">Vol.19</span>
+        <span class="px-2.5 py-0.5 rounded-full font-semibold bg-rose-500/10 text-rose-700 dark:text-rose-400">第五辑 · 家装落地实战</span>
+        <span class="text-[var(--muted-foreground)]">阅读约 5 分钟 · 含 3 大收纳剖面解剖器</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight leading-snug">玄关与全屋收纳系统：800 库、独立家政间与「二八藏露」秩序法则</h1>
+      <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
+        房子入住 3 个月就乱成灾，通常不是“柜子打少了”，而是<strong>深度打错了、位置放远了、大件没处藏</strong>。把玄关鞋柜、800 杂物库、满墙衣柜和家政间做成“就近顺手”的系统，客厅才能永远像刚拍完杂志。
+      </p>
+    </header>
+
+    <figure class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden">
+      <img src="./reno_storage_entry.jpg" alt="极简温润木纹玄关与步入式储物间" class="zoomable w-full aspect-video object-cover block" />
+      <figcaption class="px-4 py-3 text-xs text-[var(--muted-foreground)] leading-relaxed">
+        <strong>好玄关的标准是“空无一物”：</strong>底部留空放常穿拖鞋、3000K 感应灯带迎接归家、洞石台面落钥匙、转角藏进一扇 800 库——快递、行李箱和冬季外套全在客厅视线之外解决。
+      </figcaption>
+    </figure>
+
+    <!-- Interactive 3-System Storage Section Viewer -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-4">
+      <div>
+        <h2 class="text-base sm:text-lg font-bold">互动剖面台：切换查看全屋 3 大黄金收纳系统</h2>
+        <p class="text-xs text-[var(--muted-foreground)]">每格高度与深度都是实操验证过的黄金尺寸，做全屋定制前可直接照着画图</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2" id="st-btns">
+        <button type="button" data-st="entry" class="px-3 py-2 rounded-xl border text-xs font-semibold transition-colors">① 玄关鞋柜 + 800 库</button>
+        <button type="button" data-st="wardrobe" class="px-3 py-2 rounded-xl border text-xs font-semibold transition-colors">② 满墙衣柜黄金格局</button>
+        <button type="button" data-st="laundry" class="px-3 py-2 rounded-xl border text-xs font-semibold transition-colors">③ 独立洗烘家政间</button>
+      </div>
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] plan-grid p-3 overflow-x-auto">
+        <div id="st-stage"></div>
+      </div>
+      <div id="st-note" class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 text-sm leading-relaxed"></div>
+    </section>
+
+    <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-6 text-sm sm:text-base leading-relaxed">
+      <section class="space-y-3">
+        <h2 class="text-lg sm:text-xl font-bold">一、「二八藏露」法则：为什么开放格越少越显贵？</h2>
+        <p>小白装修最爱在电视墙和餐边柜做一排排开放式展示格——入住后很快就被纸抽、数据线、药盒、玩具塞满，打扫积灰更是噩梦。记住这条铁律：<strong>80% 做了实门隐藏杂物（藏）+ 20% 留出克制的灯光展示龛放真花器和书（露）</strong>。把杂物彻底关进平直温暖的木门背后，屋子就自带静奢秩序感。</p>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="text-lg sm:text-xl font-bold">二、全屋柜体黄金深度速查表（别多做也别做浅）</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm border-collapse">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-left text-[var(--muted-foreground)]">
+                <th class="py-2 pr-3 font-semibold">柜体类型</th>
+                <th class="py-2 px-3 font-semibold">黄金净深</th>
+                <th class="py-2 pl-3 font-semibold">小白最容易踩的坑</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border)]">
+              <tr><td class="py-2 pr-3 font-semibold">玄关平放鞋柜</td><td class="py-2 px-3 font-semibold text-rose-600 dark:text-rose-400">35 cm</td><td class="py-2 pl-3">做成 28cm 男鞋门关不上；做成 50cm 又白白占过道</td></tr>
+              <tr><td class="py-2 pr-3 font-semibold">餐边柜 / 咖啡水吧</td><td class="py-2 px-3 font-semibold text-rose-600 dark:text-rose-400">40–45 cm</td><td class="py-2 pl-3">低于 35cm 放不下咖啡机和烧水壶；记得留轨道插座</td></tr>
+              <tr><td class="py-2 pr-3 font-semibold">标准挂衣柜</td><td class="py-2 px-3 font-semibold text-rose-600 dark:text-rose-400">60 cm</td><td class="py-2 pl-3">含门板需 ≥ 60cm（推拉门需 65cm），否则大衣袖子夹门</td></tr>
+              <tr><td class="py-2 pr-3 font-semibold">洗烘叠放家政柜</td><td class="py-2 px-3 font-semibold text-rose-600 dark:text-rose-400">65–70 cm</td><td class="py-2 pl-3">必须预留后背排水管与弯头空间，避免洗衣机凸出柜门</td></tr>
+              <tr><td class="py-2 pr-3 font-semibold">800 杂物库（黄金库）</td><td class="py-2 px-3 font-semibold text-rose-600 dark:text-rose-400">80 cm</td><td class="py-2 pl-3">能竖塞 28 寸行李箱、婴儿车、吸尘器和成箱饮用水</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="rounded-xl border border-rose-500/30 bg-rose-500/5 p-5 space-y-2 text-xs sm:text-sm">
+        <div class="font-bold text-rose-700 dark:text-rose-400">🏠 对标自家 155㎡：为什么保留「门厅 800 库 + 东侧家政间」？</div>
+        <p class="leading-relaxed">
+          在 <a href="../index.html" class="underline font-semibold text-[var(--primary)]">AX-G1-HXFD 平面图</a> 里，西侧门厅旁特意留了 <strong>800 库</strong>，东侧独立辟出<strong>洗烘家政间</strong>——全屋所有“丑东西”（吸尘器、登机箱、快递纸箱、洗衣凝珠、脏衣篓）全部就近吞噬，才让 4.8m 南向大宽厅敢大胆做到<strong>不打满墙柜、纯白平墙衬托欧式实木书柜</strong>的松弛高级感。
+        </p>
+      </section>
+    </article>
+
+    <footer class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-semibold">
+      <a href="./vol-18-us-luxury-floorplans.html" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">← 上一篇：Vol.18 美国豪宅布局</a>
+      <a href="../design-guide.html#renovation" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">返回家装实战目录</a>
+      <a href="./vol-20-master-suite.html" class="px-4 py-3 rounded-xl border border-[var(--primary)]/40 bg-[var(--primary)]/10 hover:bg-[var(--primary)]/20 text-[var(--primary)] transition-colors text-center">下一篇：Vol.20 酒店级主卧套房 →</a>
+    </footer>
+  </div>
+
+  <script src="./guide-shared.js"></script>
+  <script>
+    (function () {
+      const DATA = {
+        entry: {
+          note: '<strong>① 玄关 + 800 库分层心法：</strong>外侧 35cm 浅柜解决高频日常鞋履与随手小物（中间 45cm 洞石台面落钥匙、底部留空 18cm 放拖鞋）；旁侧 80cm 深库内部别全打死隔板——<strong>留出 120cm 高整格竖放婴儿车/行李箱，墙面挂吸尘器充电座</strong>。',
+          svg: `<svg viewBox="0 0 680 245" class="w-full min-w-[480px] h-auto block">
+            <!-- Shoe Cabinet 35cm -->
+            <g transform="translate(50,24)">
+              <rect x="0" y="0" width="210" height="190" fill="var(--card)" stroke="var(--foreground)" stroke-width="2.5"/>
+              <rect x="6" y="6" width="198" height="44" fill="#f59e0b" fill-opacity="0.16" stroke="var(--border)"/>
+              <text x="105" y="32" font-size="11" font-weight="700" fill="var(--foreground)" text-anchor="middle">换季鞋盒 / 低频囤货</text>
+              <rect x="6" y="54" width="198" height="42" fill="#0ea5e9" fill-opacity="0.14" stroke="#0284c7" stroke-dasharray="4 2"/>
+              <text x="105" y="79" font-size="11" font-weight="700" fill="#0284c7" text-anchor="middle">45cm 高台面龛（钥匙/包包）</text>
+              <rect x="6" y="100" width="198" height="62" fill="var(--background)" stroke="var(--border)"/>
+              <line x1="6" y1="120" x2="204" y2="120" stroke="var(--border)" stroke-dasharray="3 2"/>
+              <line x1="6" y1="140" x2="204" y2="140" stroke="var(--border)" stroke-dasharray="3 2"/>
+              <text x="105" y="135" font-size="10" fill="var(--muted-foreground)" text-anchor="middle">活动层板（可调靴高）</text>
+              <rect x="6" y="166" width="198" height="20" fill="#f59e0b" fill-opacity="0.28"/>
+              <text x="105" y="180" font-size="10" font-weight="700" fill="#d97706" text-anchor="middle">底部悬空 18cm + 3000K 灯带</text>
+              <text x="105" y="210" font-size="11" font-weight="700" fill="var(--foreground)" text-anchor="middle">常规鞋柜（净深 35cm）</text>
+            </g>
+            <!-- 800 Storage Room -->
+            <g transform="translate(330,24)">
+              <rect x="0" y="0" width="295" height="190" fill="var(--card)" stroke="#e11d48" stroke-width="2.5"/>
+              <rect x="8" y="8" width="279" height="44" fill="#e11d48" fill-opacity="0.12" stroke="var(--border)"/>
+              <text x="147" y="34" font-size="11" font-weight="700" fill="var(--foreground)" text-anchor="middle">顶部：备品/换季棉被/纸巾箱</text>
+              <rect x="8" y="58" width="118" height="124" fill="#10b981" fill-opacity="0.14" stroke="#10b981"/>
+              <text x="67" y="114" font-size="10" font-weight="700" fill="#10b981" text-anchor="middle">无底板高格</text>
+              <text x="67" y="130" font-size="10" fill="var(--muted-foreground)" text-anchor="middle">行李箱 / 婴儿车</text>
+              <rect x="132" y="58" width="84" height="124" fill="#6366f1" fill-opacity="0.14" stroke="#6366f1"/>
+              <text x="174" y="114" font-size="10" font-weight="700" fill="#6366f1" text-anchor="middle">大件挂区</text>
+              <text x="174" y="130" font-size="10" fill="var(--muted-foreground)" text-anchor="middle">吸尘器/拖把</text>
+              <rect x="222" y="58" width="65" height="124" fill="#f59e0b" fill-opacity="0.14" stroke="#f59e0b"/>
+              <text x="254" y="114" font-size="10" font-weight="700" fill="#d97706" text-anchor="middle">洞洞板</text>
+              <text x="254" y="130" font-size="9" fill="var(--muted-foreground)" text-anchor="middle">工具/雨伞</text>
+              <text x="147" y="210" font-size="11" font-weight="700" fill="#e11d48" text-anchor="middle">门厅 800 库（净深 80cm · 全屋杂物黑洞）</text>
+            </g>
+          </svg>`
+        },
+        wardrobe: {
+          note: '<strong>② 满墙衣柜黄金内部公式：</strong>记住四个字——<strong>“多挂少叠”</strong>！把 80% 衣服挂起来，找衣服 1 秒完成、永远不用叠成豆腐块。柜底不打层板，用可抽拉塑料收纳箱（换季一换位置即可），省钱又灵活！',
+          svg: `<svg viewBox="0 0 680 245" class="w-full min-w-[480px] h-auto block">
+            <g transform="translate(80,20)">
+              <rect x="0" y="0" width="520" height="196" fill="var(--card)" stroke="var(--foreground)" stroke-width="2.5"/>
+              <!-- Top quilt zone -->
+              <rect x="6" y="6" width="508" height="44" fill="#f59e0b" fill-opacity="0.16" stroke="var(--border)"/>
+              <text x="260" y="32" font-size="11" font-weight="700" fill="var(--foreground)" text-anchor="middle">被褥 / 换季箱区（高 45–55cm · 顶层不放常用物）</text>
+              <!-- Left short hang x2 -->
+              <rect x="6" y="54" width="166" height="68" fill="#0ea5e9" fill-opacity="0.14" stroke="#0284c7"/>
+              <text x="89" y="92" font-size="11" font-weight="700" fill="#0284c7" text-anchor="middle">上短衣挂区 90–100cm</text>
+              <rect x="6" y="126" width="166" height="64" fill="#0ea5e9" fill-opacity="0.14" stroke="#0284c7"/>
+              <text x="89" y="162" font-size="11" font-weight="700" fill="#0284c7" text-anchor="middle">下短衣/裤架 90cm</text>
+              <!-- Middle long coat -->
+              <rect x="178" y="54" width="162" height="136" fill="#10b981" fill-opacity="0.15" stroke="#10b981"/>
+              <text x="259" y="118" font-size="11" font-weight="700" fill="#10b981" text-anchor="middle">长衣/大衣挂区</text>
+              <text x="259" y="136" font-size="10" fill="var(--muted-foreground)" text-anchor="middle">高 140–150cm（下留箱位）</text>
+              <!-- Right drawers -->
+              <rect x="346" y="54" width="168" height="72" fill="#0ea5e9" fill-opacity="0.1" stroke="var(--border)"/>
+              <text x="430" y="94" font-size="10" font-weight="700" fill="var(--foreground)" text-anchor="middle">衬衫/针织叠挂</text>
+              <rect x="346" y="130" width="168" height="28" fill="#6366f1" fill-opacity="0.2" stroke="#6366f1"/>
+              <text x="430" y="148" font-size="10" font-weight="700" fill="#6366f1" text-anchor="middle">抽屉 1（内衣/配饰）</text>
+              <rect x="346" y="162" width="168" height="28" fill="#6366f1" fill-opacity="0.2" stroke="#6366f1"/>
+              <text x="430" y="180" font-size="10" font-weight="700" fill="#6366f1" text-anchor="middle">抽屉 2（袜子/睡衣）</text>
+              <text x="260" y="216" font-size="11" font-weight="700" fill="var(--muted-foreground)" text-anchor="middle">总净深 ≥ 60cm（含门板）· 挂衣杆距顶 4–5cm · 优先装感应灯</text>
+            </g>
+          </svg>`
+        },
+        laundry: {
+          note: '<strong>③ 独立洗烘家政间：</strong>只要 1.5–2㎡ 就能彻底解放南向景观阳台！记得留足<strong> 65–70cm 深</strong>容下洗烘叠放机与后背水管，台下腾出 35cm 宽放<strong>扫拖一体基站（预埋自动上下水 + 电源）</strong>。',
+          svg: `<svg viewBox="0 0 680 245" class="w-full min-w-[480px] h-auto block">
+            <g transform="translate(100,20)">
+              <rect x="0" y="0" width="480" height="196" fill="var(--card)" stroke="var(--foreground)" stroke-width="2.5"/>
+              <!-- Stacked W/D -->
+              <rect x="12" y="12" width="146" height="84" rx="6" fill="#0ea5e9" fill-opacity="0.18" stroke="#0284c7" stroke-width="2"/>
+              <circle cx="85" cy="54" r="24" fill="var(--card)" stroke="#0284c7" stroke-width="2"/>
+              <text x="85" y="28" font-size="10" font-weight="700" fill="#0284c7" text-anchor="middle">热泵烘干机</text>
+              <rect x="12" y="102" width="146" height="84" rx="6" fill="#0ea5e9" fill-opacity="0.22" stroke="#0284c7" stroke-width="2"/>
+              <circle cx="85" cy="144" r="24" fill="var(--card)" stroke="#0284c7" stroke-width="2"/>
+              <text x="85" y="118" font-size="10" font-weight="700" fill="#0284c7" text-anchor="middle">滚筒洗衣机</text>
+              <!-- Sink & Counter -->
+              <rect x="170" y="12" width="170" height="58" fill="#f59e0b" fill-opacity="0.14" stroke="var(--border)"/>
+              <text x="255" y="45" font-size="11" font-weight="700" fill="var(--foreground)" text-anchor="middle">吊柜：洗衣液/备品囤货</text>
+              <rect x="170" y="96" width="170" height="16" fill="#64748b" rx="2"/>
+              <text x="255" y="88" font-size="10" fill="var(--muted-foreground)" text-anchor="middle">迷你手洗台 / 叠衣操作台</text>
+              <rect x="170" y="118" width="90" height="68" fill="#10b981" fill-opacity="0.16" stroke="#10b981"/>
+              <text x="215" y="156" font-size="10" font-weight="700" fill="#10b981" text-anchor="middle">污衣拉篮</text>
+              <rect x="266" y="118" width="74" height="68" fill="#6366f1" fill-opacity="0.18" stroke="#6366f1"/>
+              <text x="303" y="150" font-size="10" font-weight="700" fill="#6366f1" text-anchor="middle">扫地机</text>
+              <text x="303" y="164" font-size="9" fill="var(--muted-foreground)" text-anchor="middle">上下水基站</text>
+              <!-- Tall broom locker -->
+              <rect x="352" y="12" width="116" height="174" fill="#e11d48" fill-opacity="0.12" stroke="#e11d48"/>
+              <text x="410" y="96" font-size="10" font-weight="700" fill="#e11d48" text-anchor="middle">高柜 / 洞洞板</text>
+              <text x="410" y="114" font-size="9" fill="var(--muted-foreground)" text-anchor="middle">烫衣板/吸尘器</text>
+              <text x="240" y="216" font-size="11" font-weight="700" fill="var(--muted-foreground)" text-anchor="middle">净深 65–70cm · 独立 4mm² 电源回路 · 地面必留防臭地漏与止水阀</text>
+            </g>
+          </svg>`
+        }
+      };
+      const btns = document.querySelectorAll('#st-btns button');
+      function setSt(k) {
+        document.getElementById('st-stage').innerHTML = DATA[k].svg;
+        document.getElementById('st-note').innerHTML = DATA[k].note;
+        btns.forEach((b) => {
+          const act = b.dataset.st === k;
+          b.className = act
+            ? 'px-3 py-2 rounded-xl border text-xs font-semibold transition-colors border-rose-600 bg-rose-600 text-white'
+            : 'px-3 py-2 rounded-xl border text-xs font-semibold transition-colors border-[var(--border)] bg-[var(--background)] hover:border-rose-500/60 text-[var(--foreground)]';
+        });
+      }
+      btns.forEach((b) => b.addEventListener('click', () => setSt(b.dataset.st)));
+      setSt('entry');
+    })();
+  </script>
+</body>
+</html>

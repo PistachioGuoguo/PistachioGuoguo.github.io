@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vol.21 · 全屋定制柜避坑与高定感秘籍 | 给小白讲室内设计</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --background:#f8fafc; --card:#ffffff; --border:#e2e8f0; --foreground:#0f172a; --muted-foreground:#64748b; --primary:#0284c7; --primary-foreground:#ffffff; }
+    html.dark { --background:#0b1120; --card:#111827; --border:#1f2937; --foreground:#f1f5f9; --muted-foreground:#94a3b8; --primary:#38bdf8; --primary-foreground:#082f49; }
+    .zoomable { cursor: zoom-in; }
+    .plan-grid {
+      background-image:
+        linear-gradient(to right, color-mix(in srgb, var(--border) 42%, transparent) 1px, transparent 1px),
+        linear-gradient(to bottom, color-mix(in srgb, var(--border) 42%, transparent) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-5 sm:py-8 space-y-6">
+    <nav class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+      <a href="../design-guide.html#renovation" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">← 返回专栏目录（24 篇）</a>
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="../index.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">📐 平面图</a>
+        <a href="../living-room.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🛋️ 客厅方案</a>
+        <button id="theme-toggle" type="button" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🌙 深色模式</button>
+      </div>
+    </nav>
+
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-3">
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="px-2.5 py-0.5 rounded-full font-bold bg-rose-600 text-white">Vol.21</span>
+        <span class="px-2.5 py-0.5 rounded-full font-semibold bg-rose-500/10 text-rose-700 dark:text-rose-400">第五辑 · 家装落地实战</span>
+        <span class="text-[var(--muted-foreground)]">阅读约 5 分钟 · 含 4 处高定收口 A/B 对照</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight leading-snug">全屋定制柜避坑与显贵秘籍：板材真相、封边工艺、极窄收口与免拉手高定感</h1>
+      <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
+        全屋定制动辄花掉 6–15 万，为什么有的像出租房“拼装大衣柜”，有的却像意式高定木作？<strong>板材只决定环保和耐用，真正决定“一眼贵不贵”的，是封边、收口条、缝隙与见光板！</strong>
+      </p>
+    </header>
+
+    <figure class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden">
+      <img src="./reno_custom_cabinetry.jpg" alt="意式高定极简无拉手通顶定制柜" class="zoomable w-full aspect-video object-cover block" />
+      <figcaption class="px-4 py-3 text-xs text-[var(--muted-foreground)] leading-relaxed">
+        <strong>真正的高定感长这样：</strong>2mm 极细门缝、齐平顶棚的极窄封板、无明显胶线的哑光肤感门板，加上温暖的同色橡木展示龛位——没有任何多余的“大白边”和廉价亮面拉手。
+      </figcaption>
+    </figure>
+
+    <!-- Interactive Cabinetry Detail Comparison -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-4">
+      <div>
+        <h2 class="text-base sm:text-lg font-bold">互动对照 A/B：一眼分辨「廉价感」与「高定感」的 4 个细节</h2>
+      </div>
+      <div class="grid grid-cols-2 gap-2" id="cab-btns">
+        <button type="button" data-cab="cheap" class="px-3 py-2 rounded-xl border text-xs font-semibold transition-colors">❌ 廉价拼装感</button>
+        <button type="button" data-cab="lux" class="px-3 py-2 rounded-xl border text-xs font-semibold transition-colors">✓ 极简高定感 ★</button>
+      </div>
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] plan-grid p-3 overflow-x-auto">
+        <div id="cab-stage"></div>
+      </div>
+      <div id="cab-note" class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 text-sm leading-relaxed"></div>
+    </section>
+
+    <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-6 text-sm sm:text-base leading-relaxed">
+      <section class="space-y-3">
+        <h2 class="text-lg sm:text-xl font-bold">一、板材真相速查表（别再被销售术语绕晕）</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm border-collapse">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-left text-[var(--muted-foreground)]">
+                <th class="py-2 pr-3 font-semibold">板材</th>
+                <th class="py-2 px-3 font-semibold">强项</th>
+                <th class="py-2 pl-3 font-semibold">最适合用在</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border)]">
+              <tr><td class="py-2 pr-3 font-semibold">颗粒板（爱格/国产 ENF）</td><td class="py-2 px-3">抗变形强、平整度高、性价比王者</td><td class="py-2 pl-3">干燥区柜体 & 通顶平板门主力</td></tr>
+              <tr><td class="py-2 pr-3 font-semibold">欧松板 OSB</td><td class="py-2 px-3">握钉力极强、防潮稳定性更优</td><td class="py-2 pl-3">2.4m+ 超高一门到顶门板</td></tr>
+              <tr><td class="py-2 pr-3 font-semibold">多层实木夹板</td><td class="py-2 px-3">防潮防水最好，但超长门板易翘</td><td class="py-2 pl-3"><strong>浴室柜、厨房水槽柜、阳台柜</strong></td></tr>
+              <tr><td class="py-2 pr-3 font-semibold">实木贴皮 / 原木</td><td class="py-2 px-3">触感与木纹最高级、无可替代的包浆</td><td class="py-2 pl-3">预算充足时的客厅展示柜、岛台背板</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)]"><strong>封边优先级：</strong>激光封边（无缝几乎看不见胶线）＞ PUR 热熔胶（耐潮不开胶）＞ EVA（容易留黑胶线、潮湿处易翘边）。<strong>环保等级认准 ENF 级或日本 F4 星。</strong></p>
+      </section>
+
+      <section class="rounded-xl border border-amber-500/35 bg-amber-500/10 p-5 space-y-2 text-xs sm:text-sm">
+        <div class="font-bold text-amber-800 dark:text-amber-300">⚠️ 签全屋定制合同前，必问清的 5 个增项黑洞</div>
+        <ul class="list-disc list-inside space-y-1 leading-relaxed">
+          <li>按<strong>投影面积</strong>还是<strong>展开面积</strong>算？套餐默认送几个抽屉、几根拉直器？</li>
+          <li><strong>同色见光板</strong>（柜子侧面暴露的那块板）是不是另收费？不买默认给你贴难看的白柜体板！</li>
+          <li>铰链导轨写清楚品牌型号（如 <strong>Blum 百隆 / Hettich 海蒂诗</strong>阻尼款）与全屋五金质保年限。</li>
+          <li><strong>一门到顶超 2.2m</strong> 务必用 ≥ 22mm 门板或标配内置拉直器，防止北方地暖季翘成香蕉。</li>
+          <li>必须<strong>二次复尺</strong>（油漆腻子完工、墙面顺平之后）才允许下单生产！</li>
+        </ul>
+      </section>
+    </article>
+
+    <footer class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-semibold">
+      <a href="./vol-20-master-suite.html" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">← 上一篇：Vol.20 酒店级主卧套房</a>
+      <a href="../design-guide.html#renovation" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">返回家装实战目录</a>
+      <a href="./vol-22-walls-doors-trim.html" class="px-4 py-3 rounded-xl border border-[var(--primary)]/40 bg-[var(--primary)]/10 hover:bg-[var(--primary)]/20 text-[var(--primary)] transition-colors text-center">下一篇：Vol.22 白墙选色与收口 →</a>
+    </footer>
+  </div>
+
+  <script src="./guide-shared.js"></script>
+  <script>
+    (function () {
+      const DATA = {
+        cheap: {
+          note: '<strong>❌ 廉价拼装感 4 大特征：</strong>① 顶部和靠墙打着 <strong>8cm 宽的大丑封板</strong>（像补丁）；② 浅色门板边缘发黑的 <strong>EVA 胶线</strong>；③ 上下分两截门板 + 密密麻麻金属小把手；④ 侧面露出一块颜色格格不入的白柜体板。',
+          svg: `<svg viewBox="0 0 680 230" class="w-full min-w-[480px] h-auto block">
+            <g transform="translate(150,18)">
+              <!-- Big ugly top filler -->
+              <rect x="0" y="0" width="380" height="28" fill="#ef4444" fill-opacity="0.3" stroke="#ef4444"/>
+              <text x="190" y="18" font-size="10" font-weight="700" fill="#ef4444" text-anchor="middle">✕ 8cm 宽笨重封板</text>
+              <!-- Split doors -->
+              <rect x="0" y="28" width="188" height="58" fill="#cbd5e1" stroke="#0f172a" stroke-width="2"/>
+              <rect x="192" y="28" width="188" height="58" fill="#cbd5e1" stroke="#0f172a" stroke-width="2"/>
+              <rect x="0" y="90" width="188" height="100" fill="#cbd5e1" stroke="#0f172a" stroke-width="2"/>
+              <rect x="192" y="90" width="188" height="100" fill="#cbd5e1" stroke="#0f172a" stroke-width="2"/>
+              <!-- Mixed chunky handles -->
+              <rect x="172" y="54" width="10" height="22" fill="#475569"/>
+              <rect x="198" y="54" width="10" height="22" fill="#475569"/>
+              <rect x="172" y="120" width="10" height="32" fill="#475569"/>
+              <rect x="198" y="120" width="10" height="32" fill="#475569"/>
+              <!-- Mismatched side panel -->
+              <rect x="380" y="0" width="22" height="190" fill="#ffffff" stroke="#ef4444" stroke-dasharray="4 2"/>
+              <text x="415" y="98" font-size="10" font-weight="700" fill="#ef4444">✕ 异色裸白侧板</text>
+              <text x="94" y="148" font-size="10" font-weight="700" fill="#0f172a" text-anchor="middle">黑胶线明显</text>
+              <text x="190" y="208" font-size="11" font-weight="700" fill="#ef4444" text-anchor="middle">门板碎 + 缝粗 + 收口像打补丁</text>
+            </g>
+          </svg>`
+        },
+        lux: {
+          note: '<strong>✓ 极简高定感 4 大特征：</strong>① 提前冲筋找平，<strong>顶部仅留 1.5–2cm 极窄阴影缝</strong>；② <strong>一门到顶免拉手</strong>（下挂 1.5cm 或 45° 斜切/反弹器）；③ <strong>PUR/激光无缝封边</strong>；④ <strong>同色见光板</strong>浑然一体。',
+          svg: `<svg viewBox="0 0 680 230" class="w-full min-w-[480px] h-auto block">
+            <g transform="translate(150,18)">
+              <!-- Razor-thin shadow gap -->
+              <rect x="0" y="0" width="380" height="6" fill="#0f172a"/>
+              <text x="190" y="-4" font-size="9" font-weight="700" fill="#10b981" text-anchor="middle">≤ 2cm 极窄内收阴影缝 ✓</text>
+              <!-- Full-height flush doors -->
+              <rect x="0" y="8" width="124" height="182" fill="#e7e0d6" stroke="#a8a29e" stroke-width="1"/>
+              <rect x="128" y="8" width="124" height="182" fill="#e7e0d6" stroke="#a8a29e" stroke-width="1"/>
+              <rect x="256" y="8" width="124" height="182" fill="#e7e0d6" stroke="#a8a29e" stroke-width="1"/>
+              <!-- Matching side panel -->
+              <rect x="380" y="8" width="14" height="182" fill="#d6cbbd" stroke="#10b981" stroke-width="1.5"/>
+              <text x="406" y="102" font-size="10" font-weight="700" fill="#10b981">✓ 同色见光板</text>
+              <text x="62" y="104" font-size="10" font-weight="700" fill="#44403c" text-anchor="middle">2.4m</text>
+              <text x="62" y="120" font-size="10" fill="#57534e" text-anchor="middle">一门到顶</text>
+              <text x="190" y="104" font-size="10" font-weight="700" fill="#44403c" text-anchor="middle">免拉手</text>
+              <text x="190" y="120" font-size="10" fill="#57534e" text-anchor="middle">激光/PUR封边</text>
+              <text x="318" y="104" font-size="10" font-weight="700" fill="#44403c" text-anchor="middle">2mm</text>
+              <text x="318" y="120" font-size="10" fill="#57534e" text-anchor="middle">均匀门缝</text>
+              <text x="190" y="208" font-size="11" font-weight="700" fill="#10b981" text-anchor="middle">整体感如一整块建筑墙面，高级感翻倍 ✓</text>
+            </g>
+          </svg>`
+        }
+      };
+      const btns = document.querySelectorAll('#cab-btns button');
+      function setCab(k) {
+        document.getElementById('cab-stage').innerHTML = DATA[k].svg;
+        document.getElementById('cab-note').innerHTML = DATA[k].note;
+        btns.forEach((b) => {
+          const act = b.dataset.cab === k;
+          b.className = act
+            ? 'px-3 py-2 rounded-xl border text-xs font-semibold transition-colors border-rose-600 bg-rose-600 text-white'
+            : 'px-3 py-2 rounded-xl border text-xs font-semibold transition-colors border-[var(--border)] bg-[var(--background)] hover:border-rose-500/60 text-[var(--foreground)]';
+        });
+      }
+      btns.forEach((b) => b.addEventListener('click', () => setCab(b.dataset.cab)));
+      setCab('lux');
+    })();
+  </script>
+</body>
+</html>

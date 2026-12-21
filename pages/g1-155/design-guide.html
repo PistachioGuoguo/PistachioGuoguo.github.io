@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>给小白讲室内设计 · 审美与户型进阶专栏（共 18 篇独立专题）| AX-G1-HXFD</title>
+  <title>给小白讲室内设计 · 审美、户型与家装落地专栏（共 24 篇独立专题）| AX-G1-HXFD</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
@@ -41,14 +41,14 @@
               给小白讲室内设计 · 独立杂志专栏
             </span>
             <span class="text-xs font-medium text-[var(--muted-foreground)]">
-              共 4 辑 · 18 篇独立图文专题 · 新增平面图与户型空间专辑
+              共 5 辑 · 24 篇独立图文专题 · 新增家装落地实战专辑
             </span>
           </div>
           <h1 class="text-xl sm:text-3xl font-bold tracking-tight leading-snug">
-            普通人也能看懂的室内设计与户型 18 篇：从“看懂图纸”到“显贵耐看”
+            普通人也能看懂的室内设计、户型与家装实战 24 篇：从“看图”到“入住”
           </h1>
           <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed max-w-2xl">
-            每篇独立成章、留白舒展。从底层视觉法则、美国顶豪公寓与独栋庄园、厨卫软装专项，一直讲到<strong>平面图扫盲、公私分区、动线洄游、中国户型图谱、好坏红黑榜、从刚需到改善、改造案例与美国豪宅平面布局</strong>。
+            每篇独立成章、留白舒展。覆盖审美底层心法、美国顶豪公寓与庄园、厨卫软装、平面图与户型空间，以及最新上线的<strong>玄关收纳与 800 库、酒店级主卧、全屋定制柜避坑、白墙选色与极简收口、隐蔽工程与预算全流程</strong>。
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2 shrink-0">
@@ -70,18 +70,18 @@
       </div>
     </header>
 
-    <!-- 18 Issue Cards Grid -->
+    <!-- 24 Issue Cards Grid -->
     <main id="issues-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></main>
 
     <!-- Bonus: 10-Point Pocket Checklist -->
     <section id="checklist" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-7 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 class="text-base sm:text-xl font-bold">✓ 小白装修审美与户型 16 条随身自检清单</h2>
+          <h2 class="text-base sm:text-xl font-bold">✓ 小白装修审美、户型与施工 22 条随身自检清单</h2>
           <p class="text-xs text-[var(--muted-foreground)]">看房看图纸、逛建材城或与施工交底前逐条打钩（进度自动保存在本机浏览器）</p>
         </div>
         <div class="flex items-center gap-2">
-          <span id="chk-progress" class="px-2.5 py-1 rounded-full text-xs font-bold bg-[var(--primary)]/10 text-[var(--primary)] tabular-nums">0 / 16</span>
+          <span id="chk-progress" class="px-2.5 py-1 rounded-full text-xs font-bold bg-[var(--primary)]/10 text-[var(--primary)] tabular-nums">0 / 22</span>
           <button id="chk-reset" type="button" class="px-3 py-1.5 rounded-lg border border-[var(--border)] hover:border-[var(--primary)] text-xs font-medium transition-colors">重置</button>
         </div>
       </div>
@@ -119,8 +119,9 @@
       });
 
       const FILTERS = [
-        { key: 'all', label: '全部 18 篇' },
-        { key: 'floorplan', label: '第四辑 · 平面图与户型空间（11–18）★ 新' },
+        { key: 'all', label: '全部 24 篇' },
+        { key: 'renovation', label: '第五辑 · 家装落地实战（19–24）★ 新' },
+        { key: 'floorplan', label: '第四辑 · 平面图与户型空间（11–18）' },
         { key: 'core', label: '第一辑 · 底层心法（01–05）' },
         { key: 'us-luxury', label: '第二辑 · 美国顶豪视野（06–07）' },
         { key: 'spaces', label: '第三辑 · 空间与软装专项（08–10）' }
@@ -247,11 +248,53 @@
           desc: 'S 型借位墙、折叠玻璃借光、独立洗烘房与自家 155㎡ 复盘，一键切换拆改前后蓝图。'
         },
         {
-          vol: 'Vol.18', series: 'floorplan', seriesLabel: '平面图与户型空间', time: '6 分钟', tag: '专题收官 · 3 态蓝图',
+          vol: 'Vol.18', series: 'floorplan', seriesLabel: '平面图与户型空间', time: '6 分钟', tag: '3 态蓝图',
           href: './guide/vol-18-us-luxury-floorplans.html',
           cover: './guide/plan_us_luxury_estate.jpg',
           title: '美国顶级豪宅的平面布局密码与落地偷师',
           desc: 'Gallery 画廊、Scullery 隐形后台厨、Split-Wing 双翼、Mudroom 与 155㎡ 平层 4 招平替。'
+        },
+        {
+          vol: 'Vol.19', series: 'renovation', seriesLabel: '家装落地实战', time: '5 分钟', tag: '3 大收纳剖面',
+          href: './guide/vol-19-entryway-storage.html',
+          cover: './guide/reno_storage_entry.jpg',
+          title: '玄关与全屋收纳系统：800 库与家政间',
+          desc: '「二八藏露」秩序法则与全屋柜体黄金深度表，附玄关、衣柜、独立洗烘间剖面尺寸图。'
+        },
+        {
+          vol: 'Vol.20', series: 'renovation', seriesLabel: '家装落地实战', time: '4 分钟', tag: '防眩光剖面 A/B',
+          href: './guide/vol-20-master-suite.html',
+          cover: './guide/reno_master_suite.jpg',
+          title: '酒店级主卧套房与睡眠设计',
+          desc: '2700K 躺下不刺眼布光、双层交叉轨全遮光盒、静音三件套与必抄床头人体尺度。'
+        },
+        {
+          vol: 'Vol.21', series: 'renovation', seriesLabel: '家装落地实战', time: '5 分钟', tag: '高定收口 A/B',
+          href: './guide/vol-21-custom-cabinetry.html',
+          cover: './guide/reno_custom_cabinetry.jpg',
+          title: '全屋定制柜避坑与高定感秘籍',
+          desc: 'ENF 板材与 PUR/激光封边真相，≤2cm 极窄阴影缝、同色见光板与 5 大合同增项黑洞。'
+        },
+        {
+          vol: 'Vol.22', series: 'renovation', seriesLabel: '家装落地实战', time: '5 分钟', tag: '白墙色温模拟',
+          href: './guide/vol-22-walls-doors-trim.html',
+          cover: './guide/reno_walls_doors_trim.jpg',
+          title: '白墙选色、极简门窗与四大收口细节',
+          desc: '4 大白墙底色 × 日光/暖光实时模拟，2.4m 通高极窄门、3cm 踢脚线与零过门石收口。'
+        },
+        {
+          vol: 'Vol.23', series: 'renovation', seriesLabel: '家装落地实战', time: '5 分钟', tag: '4 图层 + 16 电位',
+          href: './guide/vol-23-mep-comfort-systems.html',
+          cover: './guide/reno_mep_comfort.jpg',
+          title: '隐蔽工程、舒适系统与必留 16 个电位',
+          desc: '空调/新风藏入纯大平顶、北方地暖×无结大板结构、四级全屋净水与水电交底救命电位。'
+        },
+        {
+          vol: 'Vol.24', series: 'renovation', seriesLabel: '家装落地实战', time: '6 分钟', tag: '收官 · 预算计算器',
+          href: './guide/vol-24-renovation-roadmap-budget.html',
+          cover: './guide/reno_roadmap_budget.jpg',
+          title: '家装全流程时间线与预算分配避坑指南',
+          desc: '交互式 35/35/25/5 预算分配器、8 步施工黄金顺序与 6 大闭口合同防增项要点。'
         }
       ];
 
@@ -284,13 +327,15 @@
 
         const visible = activeFilter === 'all' ? ISSUES : ISSUES.filter((x) => x.series === activeFilter);
         document.getElementById('issues-grid').innerHTML = visible.map((item) => {
-          const badgeCls = item.series === 'floorplan'
-            ? 'bg-indigo-600 text-white'
-            : item.series === 'us-luxury'
-              ? 'bg-amber-600 text-white'
-              : item.series === 'spaces'
-                ? 'bg-emerald-600 text-white'
-                : 'bg-[var(--primary)] text-[var(--primary-foreground)]';
+          const badgeCls = item.series === 'renovation'
+            ? 'bg-rose-600 text-white'
+            : item.series === 'floorplan'
+              ? 'bg-indigo-600 text-white'
+              : item.series === 'us-luxury'
+                ? 'bg-amber-600 text-white'
+                : item.series === 'spaces'
+                  ? 'bg-emerald-600 text-white'
+                  : 'bg-[var(--primary)] text-[var(--primary-foreground)]';
           return `
             <a href="${item.href}" class="group bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] rounded-2xl overflow-hidden flex flex-col transition-all hover:shadow-md">
               <div class="relative overflow-hidden bg-[var(--background)]">
@@ -330,7 +375,13 @@
         '【户型】严查真·南北通透、面宽进深比（1:1.2–1:1.5）与楼板标高差',
         '【户型】优先做公私分区、动静分离，避免入户直望卫生间门或主卧床',
         '【户型】能挤出 800 杂物库与独立洗烘房，别让洗衣机霸占南向景观阳台',
-        '【户型】中大户型尽量打通 LDKB 视廊轴线，或用岛台/双门打造洄游动线'
+        '【户型】中大户型尽量打通 LDKB 视廊轴线，或用岛台/双门打造洄游动线',
+        '【实战】坚持「二八藏露」，鞋柜净深 35cm、衣柜 60cm、家政柜 65–70cm',
+        '【实战】主卧避开枕头正上方射灯（锁定 2700K），配交叉轨全遮光与门底密封条',
+        '【实战】全屋定制认准 ENF + PUR/激光封边、同色见光板与 ≤2cm 极窄收口，必二次复尺',
+        '【实战】白墙优先暖珍珠白哑光，门拉高 2.3–2.4m 配 3–4cm 极窄踢脚线',
+        '【实战】水电封槽前必留扫地机上下水、电动窗帘、800库/镜柜充电位并全屋拍照留档',
+        '【实战】预算严守 35/35/25/5 比例，合同约定闭口增项上限与 5% 尾款质保'
       ];
       let chkState = {};
       try { chkState = JSON.parse(localStorage.getItem(CHK_KEY) || '{}') || {}; } catch (_) { chkState = {}; }

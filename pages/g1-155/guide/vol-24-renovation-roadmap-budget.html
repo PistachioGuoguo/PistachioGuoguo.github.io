@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vol.24 · 家装全流程时间线与预算分配避坑指南 | 给小白讲室内设计</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --background:#f8fafc; --card:#ffffff; --border:#e2e8f0; --foreground:#0f172a; --muted-foreground:#64748b; --primary:#0284c7; --primary-foreground:#ffffff; }
+    html.dark { --background:#0b1120; --card:#111827; --border:#1f2937; --foreground:#f1f5f9; --muted-foreground:#94a3b8; --primary:#38bdf8; --primary-foreground:#082f49; }
+    .zoomable { cursor: zoom-in; }
+    input[type="range"] { accent-color: #e11d48; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-5 sm:py-8 space-y-6">
+    <nav class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+      <a href="../design-guide.html#renovation" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">← 返回专栏目录（24 篇）</a>
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="../index.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">📐 平面图</a>
+        <a href="../living-room.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🛋️ 客厅方案</a>
+        <button id="theme-toggle" type="button" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🌙 深色模式</button>
+      </div>
+    </nav>
+
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-3">
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="px-2.5 py-0.5 rounded-full font-bold bg-rose-600 text-white">Vol.24 · 全专栏收官</span>
+        <span class="px-2.5 py-0.5 rounded-full font-semibold bg-rose-500/10 text-rose-700 dark:text-rose-400">第五辑 · 家装落地实战</span>
+        <span class="text-[var(--muted-foreground)]">阅读约 6 分钟 · 含互动预算计算器 + 8 步流程</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight leading-snug">家装全流程时间线与预算分配避坑指南：从毛坯收房到软装入住的 8 步闭环</h1>
+      <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
+        十个装修九个超支、八个延期——原因几乎都不是材料太贵，而是<strong>没有提前定预算盘子、施工顺序搞反、漏签闭口合同</strong>。拖动下面滑块，一秒算清你的钱该怎么分！
+      </p>
+    </header>
+
+    <figure class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden">
+      <img src="./reno_roadmap_budget.jpg" alt="家装材质小样与规划手稿情绪板" class="zoomable w-full aspect-video object-cover block" />
+      <figcaption class="px-4 py-3 text-xs text-[var(--muted-foreground)] leading-relaxed">
+        <strong>开工前最重要的一步——做一块“实体材质情绪板”：</strong>把地板小样、洞石瓷砖、白漆色卡、窗帘亚麻与五金拉手放在一起晒真实自然光，比看 100 张效果图都管用。
+      </figcaption>
+    </figure>
+
+    <!-- Interactive Budget Allocator -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold">实用工具：家装总预算黄金分配器（35 / 35 / 25 / 5）</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">点击预设或拖动滑块，自动按健康比例拆出四大块预算</p>
+        </div>
+        <div class="flex flex-wrap gap-1.5" id="b-presets">
+          <button type="button" data-val="25" class="px-3 py-1.5 rounded-lg border text-xs font-semibold transition-colors">25 万</button>
+          <button type="button" data-val="45" class="px-3 py-1.5 rounded-lg border text-xs font-semibold transition-colors">45 万</button>
+          <button type="button" data-val="65" class="px-3 py-1.5 rounded-lg border text-xs font-semibold transition-colors">65 万</button>
+          <button type="button" data-val="100" class="px-3 py-1.5 rounded-lg border text-xs font-semibold transition-colors">100 万</button>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <input type="range" id="b-slider" min="15" max="150" step="1" value="65" class="flex-1" />
+        <div class="text-right shrink-0 w-24">
+          <span id="b-total" class="text-2xl font-bold text-rose-600 dark:text-rose-400 tabular-nums">65</span>
+          <span class="text-xs text-[var(--muted-foreground)]">万元</span>
+        </div>
+      </div>
+
+      <div id="b-bar" class="h-8 rounded-xl overflow-hidden flex text-[11px] font-bold text-white border border-[var(--border)]">
+        <div class="bg-sky-600 flex items-center justify-center" style="width:35%">硬装 35%</div>
+        <div class="bg-emerald-600 flex items-center justify-center" style="width:35%">主材定制 35%</div>
+        <div class="bg-amber-500 flex items-center justify-center" style="width:25%">家具软装 25%</div>
+        <div class="bg-slate-500 flex items-center justify-center" style="width:5%">5%</div>
+      </div>
+
+      <div id="b-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs"></div>
+    </section>
+
+    <!-- 8-Stage Chronological SVG Roadmap -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-4">
+      <h2 class="text-base sm:text-lg font-bold">8 步施工黄金先后顺序（标星为必验收节点 ★）</h2>
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3 overflow-x-auto">
+        <svg viewBox="0 0 700 220" class="w-full min-w-[540px] h-auto block">
+          <!-- Row 1 arrows -->
+          <path d="M 162 56 L 190 56 M 334 56 L 362 56 M 506 56 L 534 56" stroke="#e11d48" stroke-width="2.5"/>
+          <!-- Turn down -->
+          <path d="M 606 94 L 606 116 L 94 116 L 94 128" fill="none" stroke="#e11d48" stroke-width="2" stroke-dasharray="5 3"/>
+          <!-- Row 2 arrows -->
+          <path d="M 162 162 L 190 162 M 334 162 L 362 162 M 506 162 L 534 162" stroke="#e11d48" stroke-width="2.5"/>
+          <g font-size="11" font-weight="700" text-anchor="middle">
+            <!-- Row 1 -->
+            <rect x="20" y="20" width="142" height="72" rx="10" fill="var(--card)" stroke="#e11d48" stroke-width="2"/>
+            <text x="91" y="48" fill="#e11d48">1. 设计与报备</text><text x="91" y="68" font-size="9" fill="var(--muted-foreground)">量房·定图·签闭口合同</text>
+            <rect x="190" y="20" width="144" height="72" rx="10" fill="var(--card)" stroke="#0284c7" stroke-width="2"/>
+            <text x="262" y="48" fill="#0284c7">2. 拆改与门窗</text><text x="262" y="68" font-size="9" fill="var(--muted-foreground)">只砸轻质墙·换窗框</text>
+            <rect x="362" y="20" width="144" height="72" rx="10" fill="var(--card)" stroke="#f59e0b" stroke-width="2"/>
+            <text x="434" y="48" fill="#d97706">3. 水电与设备 ★</text><text x="434" y="68" font-size="9" fill="var(--muted-foreground)">空调新风地暖·拍全屋照</text>
+            <rect x="534" y="20" width="144" height="72" rx="10" fill="var(--card)" stroke="#10b981" stroke-width="2"/>
+            <text x="606" y="48" fill="#10b981">4. 瓦工与防水 ★</text><text x="606" y="68" font-size="9" fill="var(--muted-foreground)">48h闭水·找平50mm差</text>
+            <!-- Row 2 -->
+            <rect x="20" y="128" width="142" height="72" rx="10" fill="var(--card)" stroke="#6366f1" stroke-width="2"/>
+            <text x="91" y="156" fill="#6366f1">5. 木工吊顶</text><text x="91" y="176" font-size="9" fill="var(--muted-foreground)">纯平顶·埋20cm窗帘盒</text>
+            <rect x="190" y="128" width="144" height="72" rx="10" fill="var(--card)" stroke="#0284c7" stroke-width="2"/>
+            <text x="262" y="156" fill="#0284c7">6. 油漆与二次复尺 ★</text><text x="262" y="176" font-size="9" fill="var(--muted-foreground)">顺平打磨·下单定制柜</text>
+            <rect x="362" y="128" width="144" height="72" rx="10" fill="var(--card)" stroke="#10b981" stroke-width="2"/>
+            <text x="434" y="156" fill="#10b981">7. 地板·木门·定制</text><text x="434" y="176" font-size="9" fill="var(--muted-foreground)">先装地板还是柜子提前约</text>
+            <rect x="534" y="128" width="144" height="72" rx="10" fill="var(--card)" stroke="#e11d48" stroke-width="2.5"/>
+            <text x="606" y="156" fill="#e11d48">8. 灯光·家电·软装</text><text x="606" y="176" font-size="9" fill="var(--muted-foreground)">补漆收尾·开荒·入住!</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-4 text-sm sm:text-base leading-relaxed">
+      <h2 class="text-lg sm:text-xl font-bold">一、签装修合同前，务必堵死的 6 大增项黑洞</h2>
+      <ul class="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+        <li><strong>水电按米算（最深坑）：</strong>提前让施工方按图纸估算总价并约定<strong>“总误差超 ±5%–8% 由施工方承担”</strong>，别签上不封顶的开口合同。</li>
+        <li><strong>漏算基层找平 / 冲筋归方：</strong>无主灯墙面找平和 50mm 地面高差找平必须在开工前白纸黑字列进报价单。</li>
+        <li><strong>瓷砖美缝与阳角海棠角：</strong>大规格砖人工费、倒 45° 海棠角和环氧彩砂美缝常被当增项另收好几千。</li>
+        <li><strong>垃圾清运与材料上楼费：</strong>高层无电梯或电梯搬运超长板材（如 2.4m 大板）提前写明由谁负责。</li>
+        <li><strong>拆除后的“隐蔽修复”：</strong>铲墙皮、换老旧铸铁下水管、做二次防水都要提前约定单价上限。</li>
+        <li><strong>环保与质保期：</strong>写清「水电防水质保 ≥ 5 年，基础工程 ≥ 2 年」，留出 <strong>5% 尾款</strong>验收合格 30 天后再付清。</li>
+      </ul>
+    </article>
+
+    <footer class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-semibold">
+      <a href="./vol-23-mep-comfort-systems.html" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">← 上一篇：Vol.23 隐蔽工程与电位</a>
+      <a href="../design-guide.html" class="px-4 py-3 rounded-xl border border-[var(--primary)]/40 bg-[var(--primary)]/10 hover:bg-[var(--primary)]/20 text-[var(--primary)] transition-colors text-center">✓ 回到目录 & 22 条自检清单</a>
+      <a href="../living-room.html" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">前往 155㎡ 客厅实景方案 →</a>
+    </footer>
+  </div>
+
+  <script src="./guide-shared.js"></script>
+  <script>
+    (function () {
+      const slider = document.getElementById('b-slider');
+      const totalEl = document.getElementById('b-total');
+      const cardsEl = document.getElementById('b-cards');
+      const pBtns = document.querySelectorAll('#b-presets button');
+      function render(v) {
+        const val = Number(v);
+        totalEl.textContent = val;
+        const rows = [
+          ['基础硬装', 0.35, 'text-sky-600 dark:text-sky-400', '拆改、水电、防水找平、吊顶油漆、人工辅料'],
+          ['主材与全屋定制', 0.35, 'text-emerald-600 dark:text-emerald-400', '无结地板、瓷砖、木门、窗、橱柜与定制衣柜'],
+          ['家具家电与软装', 0.25, 'text-amber-600 dark:text-amber-400', '空调新风净水、厨电、沙发床垫、灯光窗帘地毯'],
+          ['应急机动金', 0.05, 'text-slate-600 dark:text-slate-400', '应对现场拆墙惊喜、升级五金或零星增项']
+        ];
+        cardsEl.innerHTML = rows.map(([name, pct, cls, desc]) => `
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-1">
+            <div class="flex items-center justify-between font-bold">
+              <span>${name}</span>
+              <span class="${cls} tabular-nums">${(val * pct).toFixed(1)} 万</span>
+            </div>
+            <p class="text-[11px] text-[var(--muted-foreground)] leading-relaxed">${desc}</p>
+          </div>
+        `).join('');
+        pBtns.forEach((b) => {
+          const act = Number(b.dataset.val) === val;
+          b.className = act
+            ? 'px-3 py-1.5 rounded-lg border text-xs font-semibold transition-colors border-rose-600 bg-rose-600 text-white'
+            : 'px-3 py-1.5 rounded-lg border text-xs font-semibold transition-colors border-[var(--border)] bg-[var(--background)] hover:border-rose-500/60';
+        });
+      }
+      slider.addEventListener('input', () => render(slider.value));
+      pBtns.forEach((b) => b.addEventListener('click', () => { slider.value = b.dataset.val; render(b.dataset.val); }));
+      render(65);
+    })();
+  </script>
+</body>
+</html>

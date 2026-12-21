@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vol.22 · 白墙选色、极简门窗与四大收口 | 给小白讲室内设计</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --background:#f8fafc; --card:#ffffff; --border:#e2e8f0; --foreground:#0f172a; --muted-foreground:#64748b; --primary:#0284c7; --primary-foreground:#ffffff; }
+    html.dark { --background:#0b1120; --card:#111827; --border:#1f2937; --foreground:#f1f5f9; --muted-foreground:#94a3b8; --primary:#38bdf8; --primary-foreground:#082f49; }
+    .zoomable { cursor: zoom-in; }
+    .plan-grid {
+      background-image:
+        linear-gradient(to right, color-mix(in srgb, var(--border) 42%, transparent) 1px, transparent 1px),
+        linear-gradient(to bottom, color-mix(in srgb, var(--border) 42%, transparent) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-5 sm:py-8 space-y-6">
+    <nav class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+      <a href="../design-guide.html#renovation" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">← 返回专栏目录（24 篇）</a>
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="../index.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">📐 平面图</a>
+        <a href="../living-room.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🛋️ 客厅方案</a>
+        <button id="theme-toggle" type="button" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🌙 深色模式</button>
+      </div>
+    </nav>
+
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-3">
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="px-2.5 py-0.5 rounded-full font-bold bg-rose-600 text-white">Vol.22</span>
+        <span class="px-2.5 py-0.5 rounded-full font-semibold bg-rose-500/10 text-rose-700 dark:text-rose-400">第五辑 · 家装落地实战</span>
+        <span class="text-[var(--muted-foreground)]">阅读约 5 分钟 · 含白墙色温模拟器 + 门套踢脚线 A/B</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight leading-snug">墙面漆选色、极简门窗与四大收口细节：为什么同样白墙，别人家像美术馆？</h1>
+      <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
+        “我就刷个白墙就行了吧？”——结果一刷出来像出租屋惨白！<strong>白墙和白墙之间差着底色冷暖、墙面平整度和那 3 厘米的踢脚线与门套。</strong>
+      </p>
+    </header>
+
+    <figure class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden">
+      <img src="./reno_walls_doors_trim.jpg" alt="美术馆级暖珍珠白墙面与2.4m极简通高木门" class="zoomable w-full aspect-video object-cover block" />
+      <figcaption class="px-4 py-3 text-xs text-[var(--muted-foreground)] leading-relaxed">
+        <strong>美术馆级墙面的 3 个密码：</strong>低饱和暖珍珠白哑光墙漆 + 2.4m 通高极窄边框橡木门 + 3cm 极细内嵌踢脚线，阳光擦过墙面时像奶油一样温润。
+      </figcaption>
+    </figure>
+
+    <!-- Interactive Paint Undertone x Light Simulator -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold">互动实验室：4 大网红白墙底色 × 光源色温模拟</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">先选白漆色系，再切换“北向自然光 / 3000K 晚间暖光”看显色偏移</p>
+        </div>
+        <div class="inline-flex rounded-xl border border-[var(--border)] p-0.5 bg-[var(--background)] shrink-0">
+          <button type="button" id="lt-day" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-colors">北向冷白日光</button>
+          <button type="button" id="lt-warm" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-colors">3000K 晚间暖光</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="paint-btns">
+        <button type="button" data-p="pure" class="px-3 py-2 rounded-xl border text-xs font-semibold transition-colors">① 纯冷白</button>
+        <button type="button" data-p="pearl" class="px-3 py-2 rounded-xl border text-xs font-semibold transition-colors">② 暖珍珠白 ★</button>
+        <button type="button" data-p="cream" class="px-3 py-2 rounded-xl border text-xs font-semibold transition-colors">③ 奶油菱花白</button>
+        <button type="button" data-p="greige" class="px-3 py-2 rounded-xl border text-xs font-semibold transition-colors">④ 低饱和暖灰</button>
+      </div>
+
+      <div id="paint-preview" class="rounded-2xl border border-[var(--border)] h-44 sm:h-52 relative overflow-hidden transition-colors duration-300 flex flex-col justify-end">
+        <div id="paint-light-overlay" class="absolute inset-0 pointer-events-none transition-opacity duration-300"></div>
+        <!-- Fake minimalist baseboard & oak floor strip -->
+        <div class="relative z-10 h-4 bg-white/60 border-t border-black/10"></div>
+        <div class="relative z-10 h-10" style="background: linear-gradient(90deg, #b89f82 0%, #c4ad91 50%, #b39a7d 100%);"></div>
+        <span id="paint-badge" class="absolute top-3 left-3 z-10 px-3 py-1 rounded-full text-xs font-bold bg-slate-900/75 text-white backdrop-blur"></span>
+      </div>
+      <div id="paint-note" class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 text-sm leading-relaxed"></div>
+    </section>
+
+    <!-- Door & Baseboard Trim A/B SVG -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-base sm:text-lg font-bold">收口对比 A/B：传统厚门套 vs 2.4m 通高极窄收口</h2>
+        <div class="inline-flex rounded-xl border border-[var(--border)] p-0.5 bg-[var(--background)]">
+          <button type="button" id="trim-old" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-colors">传统做法</button>
+          <button type="button" id="trim-new" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-colors">极简高定做法 ★</button>
+        </div>
+      </div>
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] plan-grid p-3 overflow-x-auto">
+        <div id="trim-stage"></div>
+      </div>
+    </section>
+
+    <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-4 text-sm sm:text-base leading-relaxed">
+      <h2 class="text-lg sm:text-xl font-bold">一、决定美术馆质感的「四大魔鬼收口」</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1">
+          <div class="font-bold text-rose-600 dark:text-rose-400">① 踢脚线：3–4cm 极窄 / 内嵌齐平</div>
+          <p class="text-[var(--muted-foreground)]">告别笨重的 10cm 深棕大踢脚线！选 <strong>3–4cm 极窄同色木纹/哑光白铝合金踢脚线</strong>（或做墙体开槽内嵌齐平），视觉立刻轻盈一倍。</p>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1">
+          <div class="font-bold text-rose-600 dark:text-rose-400">② 房门：拉高到 2.2–2.4m 极窄套</div>
+          <p class="text-[var(--muted-foreground)]">普通 2.0m 房门会让层高显矮；拉高到 <strong>2.3–2.4m 通高门（配 2cm 极窄套线或无框隐形门）</strong>，客厅和走廊瞬间多出 20cm “拔高感”。</p>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1">
+          <div class="font-bold text-rose-600 dark:text-rose-400">③ 窗套：能不包厚套就不包</div>
+          <p class="text-[var(--muted-foreground)]">卧室和客厅普通窗洞直接<strong>用阴阳角护角条 + 乳胶漆刷到底</strong>，极简又省钱；只在湿气大的卫生间/厨房做细金属或石材收边。</p>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1">
+          <div class="font-bold text-rose-600 dark:text-rose-400">④ 地面衔接：极窄 T 型条取代过门石</div>
+          <p class="text-[var(--muted-foreground)]">全屋木地板通铺零过门石；厨卫砖和木地板交界处，用 <strong>1cm 哑光古铜/同色极窄金属平扣条</strong>，告别丑丑的黑色大理石宽门槛。</p>
+        </div>
+      </div>
+      <p class="text-xs sm:text-sm text-[var(--muted-foreground)]"><strong>油漆施工铁律：</strong>一定要让油工做<strong>全屋哑光/蛋壳光（低光泽）</strong> + 无主灯洗墙射灯照得到的墙面做<strong>冲筋找平</strong>——不然一开射灯，波浪纹全现原形！</p>
+    </article>
+
+    <footer class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-semibold">
+      <a href="./vol-21-custom-cabinetry.html" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">← 上一篇：Vol.21 全屋定制柜避坑</a>
+      <a href="../design-guide.html#renovation" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">返回家装实战目录</a>
+      <a href="./vol-23-mep-comfort-systems.html" class="px-4 py-3 rounded-xl border border-[var(--primary)]/40 bg-[var(--primary)]/10 hover:bg-[var(--primary)]/20 text-[var(--primary)] transition-colors text-center">下一篇：Vol.23 隐蔽工程与电位 →</a>
+    </footer>
+  </div>
+
+  <script src="./guide-shared.js"></script>
+  <script>
+    (function () {
+      const PAINTS = {
+        pure: { label: '纯冷白 #F8FAFC', day: '#F1F5F9', warm: '#FAF3E7', note: '<strong>纯冷白提醒：</strong>在北向采光房间或沈阳阴天冬季容易<strong>泛青泛冷，像医院墙壁</strong>；只有南向巨窗爆晒时才勉强不冷。' },
+        pearl: { label: '暖珍珠白 #F4F0E8（★ 首选百搭）', day: '#EFECE6', warm: '#F5ECDC', note: '<strong>暖珍珠白（最稳之选）：</strong>带一丝丝极克制的暖米灰底色，<strong>白天干净清爽、晚上开 3000K 灯温润如丝绸</strong>——也是 155㎡ 极简外壳与老欧式实木家具的完美画布！' },
+        cream: { label: '奶油菱花白 #F0E6D6', day: '#EAE0D2', warm: '#F2E0C4', note: '<strong>奶油菱花白提醒：</strong>温柔甜美，但<strong>遇到 3000K 暖灯 + 黄橡木地板时容易二次叠加发黄</strong>，必须配合去黄浅色/灰褐无结地板才高级。' },
+        greige: { label: '低饱和暖灰 #E2DDD4', day: '#DDD8D0', warm: '#E5DAC8', note: '<strong>低饱和暖灰：</strong>高级美术馆最爱的静奢基调，但会吸收一点光线——<strong>建议只刷在采光充足的大宽厅，小暗房慎用。</strong>' }
+      };
+      let curP = 'pearl', curL = 'warm';
+      const pBtns = document.querySelectorAll('#paint-btns button');
+      const dBtn = document.getElementById('lt-day'), wBtn = document.getElementById('lt-warm');
+      function renderPaint() {
+        const p = PAINTS[curP];
+        document.getElementById('paint-preview').style.backgroundColor = curL === 'day' ? p.day : p.warm;
+        document.getElementById('paint-light-overlay').style.background = curL === 'warm'
+          ? 'radial-gradient(circle at 75% 15%, rgba(251,191,36,0.28), transparent 62%)'
+          : 'linear-gradient(120deg, rgba(186,230,253,0.16), transparent 60%)';
+        document.getElementById('paint-badge').textContent = `${p.label} · ${curL === 'day' ? '北向日光' : '3000K 暖光'}`;
+        document.getElementById('paint-note').innerHTML = p.note;
+        pBtns.forEach((b) => {
+          const act = b.dataset.p === curP;
+          b.className = act
+            ? 'px-3 py-2 rounded-xl border text-xs font-semibold transition-colors border-rose-600 bg-rose-600 text-white'
+            : 'px-3 py-2 rounded-xl border text-xs font-semibold transition-colors border-[var(--border)] bg-[var(--background)] hover:border-rose-500/60 text-[var(--foreground)]';
+        });
+        dBtn.className = curL === 'day' ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-600 text-white' : 'px-3 py-1.5 rounded-lg text-xs font-bold text-[var(--muted-foreground)]';
+        wBtn.className = curL === 'warm' ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-white' : 'px-3 py-1.5 rounded-lg text-xs font-bold text-[var(--muted-foreground)]';
+      }
+      pBtns.forEach((b) => b.addEventListener('click', () => { curP = b.dataset.p; renderPaint(); }));
+      dBtn.addEventListener('click', () => { curL = 'day'; renderPaint(); });
+      wBtn.addEventListener('click', () => { curL = 'warm'; renderPaint(); });
+      renderPaint();
+
+      const TRIMS = {
+        old: `<svg viewBox="0 0 680 215" class="w-full min-w-[460px] h-auto block">
+          <rect x="80" y="16" width="520" height="175" fill="var(--card)" stroke="var(--border)"/>
+          <!-- Low 2.0m door with chunky 8cm frame -->
+          <rect x="275" y="54" width="130" height="137" fill="#7c2d12" fill-opacity="0.35" stroke="#7c2d12" stroke-width="10"/>
+          <text x="340" y="126" font-size="11" font-weight="700" fill="#7c2d12" text-anchor="middle">2.0m 矮门 + 8cm 粗门套</text>
+          <!-- Tall 10cm baseboard -->
+          <rect x="80" y="166" width="190" height="25" fill="#7c2d12" fill-opacity="0.55"/>
+          <rect x="410" y="166" width="190" height="25" fill="#7c2d12" fill-opacity="0.55"/>
+          <text x="175" y="182" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">10cm 深棕笨重踢脚线</text>
+          <text x="340" y="38" font-size="11" font-weight="700" fill="#ef4444" text-anchor="middle">门顶留一大截白墙，视觉层高被截矮 ✕</text>
+        </svg>`,
+        new: `<svg viewBox="0 0 680 215" class="w-full min-w-[460px] h-auto block">
+          <rect x="80" y="16" width="520" height="175" fill="#f4f0e8" stroke="var(--border)"/>
+          <!-- Tall 2.4m ultra-slim framed oak door -->
+          <rect x="282" y="16" width="116" height="175" fill="#c4ad91" stroke="#57534e" stroke-width="3"/>
+          <circle cx="380" cy="112" r="4" fill="#92400e"/>
+          <text x="340" y="108" font-size="11" font-weight="700" fill="#292524" text-anchor="middle">2.4m 通高极窄门</text>
+          <text x="340" y="126" font-size="9" fill="#44403c" text-anchor="middle">仅 2cm 极细套线/无框</text>
+          <!-- Ultra slim 3cm baseboard -->
+          <rect x="80" y="184" width="202" height="7" fill="#a89882"/>
+          <rect x="398" y="184" width="202" height="7" fill="#a89882"/>
+          <text x="180" y="176" font-size="10" font-weight="700" fill="#10b981" text-anchor="middle">3cm 极窄同色踢脚线 ✓</text>
+          <text x="500" y="176" font-size="10" font-weight="700" fill="#10b981" text-anchor="middle">视觉层高直拉到顶 ✓</text>
+        </svg>`
+      };
+      const tOld = document.getElementById('trim-old'), tNew = document.getElementById('trim-new');
+      function setTrim(k) {
+        document.getElementById('trim-stage').innerHTML = TRIMS[k];
+        tOld.className = k === 'old' ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-600 text-white' : 'px-3 py-1.5 rounded-lg text-xs font-bold text-[var(--muted-foreground)]';
+        tNew.className = k === 'new' ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white' : 'px-3 py-1.5 rounded-lg text-xs font-bold text-[var(--muted-foreground)]';
+      }
+      tOld.addEventListener('click', () => setTrim('old'));
+      tNew.addEventListener('click', () => setTrim('new'));
+      setTrim('new');
+    })();
+  </script>
+</body>
+</html>

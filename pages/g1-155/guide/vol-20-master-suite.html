@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vol.20 · 酒店级主卧套房与睡眠设计 | 给小白讲室内设计</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --background:#f8fafc; --card:#ffffff; --border:#e2e8f0; --foreground:#0f172a; --muted-foreground:#64748b; --primary:#0284c7; --primary-foreground:#ffffff; }
+    html.dark { --background:#0b1120; --card:#111827; --border:#1f2937; --foreground:#f1f5f9; --muted-foreground:#94a3b8; --primary:#38bdf8; --primary-foreground:#082f49; }
+    .zoomable { cursor: zoom-in; }
+    .plan-grid {
+      background-image:
+        linear-gradient(to right, color-mix(in srgb, var(--border) 42%, transparent) 1px, transparent 1px),
+        linear-gradient(to bottom, color-mix(in srgb, var(--border) 42%, transparent) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-5 sm:py-8 space-y-6">
+    <nav class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+      <a href="../design-guide.html#renovation" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">← 返回专栏目录（24 篇）</a>
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="../index.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">📐 平面图</a>
+        <a href="../living-room.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🛋️ 客厅方案</a>
+        <button id="theme-toggle" type="button" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🌙 深色模式</button>
+      </div>
+    </nav>
+
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-3">
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="px-2.5 py-0.5 rounded-full font-bold bg-rose-600 text-white">Vol.20</span>
+        <span class="px-2.5 py-0.5 rounded-full font-semibold bg-rose-500/10 text-rose-700 dark:text-rose-400">第五辑 · 家装落地实战</span>
+        <span class="text-[var(--muted-foreground)]">阅读约 4 分钟 · 含防眩光剖面 A/B 切换</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight leading-snug">酒店级主卧套房与睡眠设计：防眩无主灯、极致隔音、全遮光与人体尺度</h1>
+      <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
+        人一生有三分之一的时间都在卧室里度过。真正决定睡眠质量的，不是床头背景墙贴多少格栅，而是<strong>躺下刺不刺眼、早六点漏不漏光、门外脚步听不听见</strong>。
+      </p>
+    </header>
+
+    <figure class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden">
+      <img src="./reno_master_suite.jpg" alt="静奢五星酒店风主卧套房" class="zoomable w-full aspect-video object-cover block" />
+      <figcaption class="px-4 py-3 text-xs text-[var(--muted-foreground)] leading-relaxed">
+        <strong>酒店级主卧的秘密：</strong>没有刺眼大吸顶灯，只靠 2700K 床头见光不见灯的洗墙暗槽 + 低位吊灯 + 满墙隐藏窗帘盒全遮光纱帘，情绪一进门自动调低半档。
+      </figcaption>
+    </figure>
+
+    <!-- Interactive Bedroom A/B Cross-Section -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold">互动剖面 A/B：卧室“躺下不刺眼”怎么做？</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">点击切换对比常见翻车灯光/窗帘/门缝 vs 五星酒店级做法</p>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-2" id="bed-btns">
+        <button type="button" data-bed="bad" class="px-3 py-2 rounded-xl border text-xs font-semibold transition-colors">❌ 常见翻车做法</button>
+        <button type="button" data-bed="good" class="px-3 py-2 rounded-xl border text-xs font-semibold transition-colors">✓ 五星酒店级做法 ★</button>
+      </div>
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] plan-grid p-3 overflow-x-auto">
+        <div id="bed-stage"></div>
+      </div>
+      <div id="bed-note" class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 text-sm leading-relaxed"></div>
+    </section>
+
+    <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-6 text-sm sm:text-base leading-relaxed">
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+          <div class="font-bold text-rose-600 dark:text-rose-400">① 灯光铁律：2700K 暖光 + 绝不照枕头</div>
+          <p class="text-[var(--muted-foreground)]">卧室不是手术室。<strong>主力色温锁定 2700K–3000K</strong>；射灯只打在床尾 40cm 外的过道或挂画墙上，绝不能正对着枕头垂直射下；床头配一盏可调光小吊灯或壁灯，睡前只开这一盏。</p>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+          <div class="font-bold text-rose-600 dark:text-rose-400">② 全遮光铁律：交叉轨 + 隐藏窗帘盒</div>
+          <p class="text-[var(--muted-foreground)]">想周末睡到自然醒不透出一道“金光刺眼缝”，窗帘选<strong>95–100% 物理遮光雪尼尔/绒布</strong> + <strong>双层电动交叉轨道</strong>（两片窗帘中间交叠 15cm 彻底闭合）+ 20cm 深隐藏窗帘盒。</p>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+          <div class="font-bold text-rose-600 dark:text-rose-400">③ 静音三件套：磁吸锁 + 门底条 + 实木芯</div>
+          <p class="text-[var(--muted-foreground)]">选<strong>实木复合填充门（门厚 ≥ 4.5cm）</strong> + 静音磁吸门锁 + <strong>底部自动升降密封条</strong>（关门自动压住门底 1cm 缝隙，隔音立升一档，还能顺便挡空调冷风和客厅灯缝）。</p>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+          <div class="font-bold text-rose-600 dark:text-rose-400">④ 必抄人体尺度（拿卷尺核对）</div>
+          <p class="text-[var(--muted-foreground)]">床头插座面板中心<strong>比床垫上表面高 15–20cm</strong>（离地约 65–70cm，切忌被床头柜挡住！）；双人床两侧过道 <strong>≥ 60–70cm</strong>；步入式衣帽间中间过道 <strong>≥ 85–90cm</strong>。</p>
+        </div>
+      </section>
+    </article>
+
+    <footer class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-semibold">
+      <a href="./vol-19-entryway-storage.html" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">← 上一篇：Vol.19 玄关与全屋收纳</a>
+      <a href="../design-guide.html#renovation" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">返回家装实战目录</a>
+      <a href="./vol-21-custom-cabinetry.html" class="px-4 py-3 rounded-xl border border-[var(--primary)]/40 bg-[var(--primary)]/10 hover:bg-[var(--primary)]/20 text-[var(--primary)] transition-colors text-center">下一篇：Vol.21 全屋定制柜避坑 →</a>
+    </footer>
+  </div>
+
+  <script src="./guide-shared.js"></script>
+  <script>
+    (function () {
+      const DATA = {
+        bad: {
+          note: '<strong>❌ 常见翻车做法：</strong>① 床正上方装吸顶灯或射灯，<strong>人一平躺直直刺眼</strong>；② 罗马杆挂窗帘，顶部和左右疯狂漏光；③ 普通木门底留 1.5cm 大缝，客厅看电视声、门廊光全灌进卧室。',
+          svg: `<svg viewBox="0 0 680 230" class="w-full min-w-[480px] h-auto block">
+            <rect x="60" y="24" width="560" height="175" fill="var(--card)" stroke="var(--foreground)" stroke-width="3"/>
+            <!-- Harsh ceiling light straight above pillow -->
+            <rect x="280" y="24" width="90" height="12" rx="3" fill="#ef4444"/>
+            <polygon points="285,36 365,36 420,165 200,165" fill="#ef4444" fill-opacity="0.18"/>
+            <text x="325" y="74" font-size="11" font-weight="700" fill="#ef4444" text-anchor="middle">✕ 5500K 强光直射眼球！</text>
+            <!-- Leaky roman rod window -->
+            <rect x="598" y="34" width="16" height="118" fill="#fbbf24" fill-opacity="0.5"/>
+            <line x1="598" y1="38" x2="540" y2="56" stroke="#f59e0b" stroke-width="3" stroke-dasharray="5 3"/>
+            <text x="530" y="42" font-size="10" font-weight="700" fill="#d97706" text-anchor="end">罗马杆顶部漏光</text>
+            <!-- Bed -->
+            <rect x="190" y="135" width="220" height="60" rx="6" fill="var(--background)" stroke="var(--foreground)" stroke-width="2"/>
+            <rect x="194" y="122" width="48" height="16" rx="4" fill="#94a3b8"/>
+            <text x="300" y="170" font-size="11" font-weight="600" fill="var(--muted-foreground)" text-anchor="middle">平躺正对刺眼光源</text>
+            <!-- Leaky door gap -->
+            <rect x="60" y="64" width="10" height="118" fill="#94a3b8"/>
+            <rect x="60" y="182" width="10" height="15" fill="#ef4444"/>
+            <text x="80" y="190" font-size="10" font-weight="700" fill="#ef4444">门底漏音/漏光</text>
+          </svg>`
+        },
+        good: {
+          note: '<strong>✓ 五星酒店级做法：</strong>① <strong>2700K 暗槽洗墙灯带</strong>见光不见灯 + 低位防眩床头吊灯，光只照床尾与地面，<strong>躺下视野零眩光</strong>；② 隐藏窗帘盒 + 交叉双轨 100% 物理遮光；③ 磁吸静音锁 + 门底自动升降隔音条。',
+          svg: `<svg viewBox="0 0 680 230" class="w-full min-w-[480px] h-auto block">
+            <rect x="60" y="24" width="560" height="175" fill="var(--card)" stroke="var(--foreground)" stroke-width="3"/>
+            <!-- Soft cove lighting on headboard wall -->
+            <rect x="176" y="70" width="8" height="64" rx="2" fill="#f59e0b"/>
+            <polygon points="184,70 250,48 250,145 184,134" fill="#f59e0b" fill-opacity="0.16"/>
+            <text x="235" y="62" font-size="10" font-weight="700" fill="#d97706">2700K 反光柔和洗墙</text>
+            <!-- Foot-of-bed downlight away from eyes -->
+            <circle cx="468" cy="28" r="5" fill="#f59e0b"/>
+            <polygon points="463,33 473,33 525,196 410,196" fill="#f59e0b" fill-opacity="0.14"/>
+            <text x="468" y="114" font-size="10" font-weight="700" fill="#10b981" text-anchor="middle">床尾防眩射灯</text>
+            <text x="468" y="128" font-size="9" fill="var(--muted-foreground)" text-anchor="middle">避开枕头正上方</text>
+            <!-- Hidden curtain pocket -->
+            <rect x="580" y="24" width="38" height="20" fill="#1e293b"/>
+            <rect x="590" y="44" width="18" height="152" fill="#64748b" fill-opacity="0.45"/>
+            <text x="572" y="40" font-size="10" font-weight="700" fill="#10b981" text-anchor="end">隐藏盒+交叉轨全遮光</text>
+            <!-- Bed -->
+            <rect x="190" y="135" width="220" height="60" rx="6" fill="var(--background)" stroke="#10b981" stroke-width="2"/>
+            <rect x="194" y="122" width="48" height="16" rx="4" fill="#10b981" fill-opacity="0.35"/>
+            <text x="300" y="170" font-size="11" font-weight="700" fill="#10b981" text-anchor="middle">枕头区零眩光 · 一秒入睡 ✓</text>
+            <!-- Acoustic sealed door -->
+            <rect x="60" y="64" width="10" height="133" fill="#10b981"/>
+            <text x="78" y="190" font-size="10" font-weight="700" fill="#10b981">门底升降密封条</text>
+          </svg>`
+        }
+      };
+      const btns = document.querySelectorAll('#bed-btns button');
+      function setBed(k) {
+        document.getElementById('bed-stage').innerHTML = DATA[k].svg;
+        document.getElementById('bed-note').innerHTML = DATA[k].note;
+        btns.forEach((b) => {
+          const act = b.dataset.bed === k;
+          b.className = act
+            ? 'px-3 py-2 rounded-xl border text-xs font-semibold transition-colors border-rose-600 bg-rose-600 text-white'
+            : 'px-3 py-2 rounded-xl border text-xs font-semibold transition-colors border-[var(--border)] bg-[var(--background)] hover:border-rose-500/60 text-[var(--foreground)]';
+        });
+      }
+      btns.forEach((b) => b.addEventListener('click', () => setBed(b.dataset.bed)));
+      setBed('good');
+    })();
+  </script>
+</body>
+</html>
