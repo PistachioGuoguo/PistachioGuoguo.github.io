@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vol.35 · 世界级大师图鉴（上）：静奢与极简宗师 | 给小白讲室内设计</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --background:#f8fafc; --card:#ffffff; --border:#e2e8f0; --foreground:#0f172a; --muted-foreground:#64748b; --primary:#0284c7; --primary-foreground:#ffffff; }
+    html.dark { --background:#0b1120; --card:#111827; --border:#1f2937; --foreground:#f1f5f9; --muted-foreground:#94a3b8; --primary:#38bdf8; --primary-foreground:#082f49; }
+    .zoomable { cursor: zoom-in; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-5 sm:py-8 space-y-6">
+    <nav class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+      <a href="../design-guide.html#aesthetics" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">← 返回专栏目录（38 篇）</a>
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="../index.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">📐 平面图</a>
+        <a href="../living-room.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🛋️ 客厅方案</a>
+        <button id="theme-toggle" type="button" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🌙 深色模式</button>
+      </div>
+    </nav>
+
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-3">
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="px-2.5 py-0.5 rounded-full font-bold bg-violet-600 text-white">Vol.35</span>
+        <span class="px-2.5 py-0.5 rounded-full font-semibold bg-violet-500/10 text-violet-700 dark:text-violet-400">第七辑 · 美学原理与大师思想</span>
+        <span class="text-[var(--muted-foreground)]">阅读约 5 分钟 · 含 4 位宗师档案切换台</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight leading-snug">世界级室内与建筑大师图鉴（上）：密斯、安藤忠雄、Axel Vervoordt 与 Vincent Van Duysen</h1>
+      <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
+        今天刷屏全球顶豪的“静奢、赤贫风、极简大平顶”，其实全是由这 4 位大师用一百年时间铺出来的路。读懂他们每人的一句话，你就站上了审美的巨人肩膀。
+      </p>
+    </header>
+
+    <figure class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden">
+      <img src="./aes_masters_minimal.jpg" alt="比利时静奢与安藤忠雄光影建筑圣殿" class="zoomable w-full aspect-video object-cover block" />
+      <figcaption class="px-4 py-3 text-xs text-[var(--muted-foreground)] leading-relaxed">
+        <strong>宗师们从不靠堆砌装饰炫富：</strong>只用一道斜切入室的自然光、两块沉静的石灰基平墙、一张原木长凳，就能让时间安静下来。
+      </figcaption>
+    </figure>
+
+    <!-- Interactive 4 Masters Cards -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-4">
+      <h2 class="text-base sm:text-lg font-bold">互动档案：点选 4 位静奢与极简宗师</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="m1-btns"></div>
+      <div id="m1-panel" class="rounded-2xl border border-[var(--border)] bg-[var(--background)] p-5 space-y-4"></div>
+    </section>
+
+    <footer class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-semibold">
+      <a href="./vol-34-material-tactile-philosophy.html" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">← 上一篇：Vol.34 材质触觉哲学</a>
+      <a href="../design-guide.html#aesthetics" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">返回美学大师目录</a>
+      <a href="./vol-36-masters-warm-eclectic-east.html" class="px-4 py-3 rounded-xl border border-[var(--primary)]/40 bg-[var(--primary)]/10 hover:bg-[var(--primary)]/20 text-[var(--primary)] transition-colors text-center">下一篇：Vol.36 温润与东方大师 →</a>
+    </footer>
+  </div>
+
+  <script src="./guide-shared.js"></script>
+  <script>
+    (function () {
+      const MASTERS = [
+        { k: 'mies', name: '密斯·凡·德·罗', meta: '1886–1969 · 德国建筑宗师', quote: '“Less is more（少即是多），God is in the details（上帝藏在细节里）。”', dna: '现代大平顶、极窄黑框玻璃幕墙、流动开放平面（LDK 的老祖宗！）与精密金属收口。', mats: '洞石 + 玻璃 + 钢 + 意大利皮革', apply: ['把多余的叠级吊顶和复杂背景墙全删掉，保住纯净水平天花。', '把钱花在门窗收口、极窄踢脚线与精准 2mm 缝隙上。'] },
+        { k: 'ando', name: '安藤忠雄', meta: '1941– · 日本普利兹克奖大师', quote: '“光赋予美以戏剧性，阴影赋予空间以深度。”', dna: '纯粹几何体块、清水混凝土/哑光石灰壁、用窄长采光口引入流动的时间光束。', mats: '清水混凝土 + 原木 + 玻璃 + 自然光', apply: ['不要把全屋照成 1:1 无影亮白！留下温柔的明暗层次。', '打通 11.05m 河景视廊，让一天早晚的阳光成为家里最贵的动态挂画。'] },
+        { k: 'axel', name: 'Axel Vervoordt', meta: '1947– · 比利时赤贫/静奢鼻祖', quote: '“真正完美的房子，必须容许不完美与时间的存在。”', dna: '把东方侘寂融入欧洲古堡，Kanye West 和众多欧美富豪的御用大师；最爱粗糙石灰墙配古董木家具。', mats: '古董原木 + 粗犷灰泥 + 亚麻 + 素陶', apply: ['你家的老欧式实木雕花家具根本不用扔——放进安静哑光白墙里就是 Axel 式跨时代高级感！', '入住留 20% 空白，慢慢添置有故事的器物与老木凳。'] },
+        { k: 'vincent', name: 'Vincent Van Duysen', meta: '1962– · 比利时当代静奢大师', quote: '“极简不是冰冷，而是剥去喧嚣后让人感到被温柔包裹。”', dna: '用暖灰褐（Greige）、橡木、米洞石和厚亚麻，把极简主义变得极其温暖治愈。', mats: '无结暖橡木 + 米色洞石 + 亚麻 + 拉丝古铜', apply: ['地板选去黄低饱和的香槟灰褐无结大板，墙漆选暖珍珠白。', '把窗帘做到顶天立地满墙垂坠，用厚重柔和织物“抱住”硬朗墙面。'] }
+      ];
+      let cur = 'axel';
+      function render() {
+        document.getElementById('m1-btns').innerHTML = MASTERS.map(m => `<button type="button" data-m="${m.k}" class="px-2.5 py-2 rounded-xl border text-xs font-semibold transition-colors ${m.k === cur ? 'border-violet-600 bg-violet-600 text-white' : 'border-[var(--border)] bg-[var(--background)] hover:border-violet-500/60'}">${m.name}</button>`).join('');
+        const m = MASTERS.find(x => x.k === cur);
+        document.getElementById('m1-panel').innerHTML = `
+          <div class="space-y-1">
+            <div class="text-lg font-bold">${m.name}</div>
+            <div class="text-xs text-[var(--muted-foreground)]">${m.meta}</div>
+          </div>
+          <blockquote class="border-l-4 border-violet-500 pl-4 py-1 text-sm sm:text-base font-semibold italic">${m.quote}</blockquote>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 space-y-1"><div class="font-bold text-violet-600 dark:text-violet-400">空间基因</div><p class="text-[var(--muted-foreground)]">${m.dna}</p></div>
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 space-y-1"><div class="font-bold text-violet-600 dark:text-violet-400">标志材质组合</div><p class="text-[var(--muted-foreground)]">${m.mats}</p></div>
+          </div>
+          <div class="rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-3.5 text-xs sm:text-sm space-y-1">
+            <div class="font-bold text-emerald-700 dark:text-emerald-400">普通人家可直接偷师 2 招：</div>
+            <ul class="list-disc list-inside space-y-1">${m.apply.map(x => `<li>${x}</li>`).join('')}</ul>
+          </div>
+        `;
+        document.querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', () => { cur = b.dataset.m; render(); }));
+      }
+      render();
+    })();
+  </script>
+</body>
+</html>

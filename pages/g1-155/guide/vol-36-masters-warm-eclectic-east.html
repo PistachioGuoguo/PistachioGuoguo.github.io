@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vol.36 · 世界级大师图鉴（下）：温润与东方当代 | 给小白讲室内设计</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --background:#f8fafc; --card:#ffffff; --border:#e2e8f0; --foreground:#0f172a; --muted-foreground:#64748b; --primary:#0284c7; --primary-foreground:#ffffff; }
+    html.dark { --background:#0b1120; --card:#111827; --border:#1f2937; --foreground:#f1f5f9; --muted-foreground:#94a3b8; --primary:#38bdf8; --primary-foreground:#082f49; }
+    .zoomable { cursor: zoom-in; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-5 sm:py-8 space-y-6">
+    <nav class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+      <a href="../design-guide.html#aesthetics" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">← 返回专栏目录（38 篇）</a>
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="../index.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">📐 平面图</a>
+        <a href="../living-room.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🛋️ 客厅方案</a>
+        <button id="theme-toggle" type="button" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🌙 深色模式</button>
+      </div>
+    </nav>
+
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-3">
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="px-2.5 py-0.5 rounded-full font-bold bg-violet-600 text-white">Vol.36</span>
+        <span class="px-2.5 py-0.5 rounded-full font-semibold bg-violet-500/10 text-violet-700 dark:text-violet-400">第七辑 · 美学原理与大师思想</span>
+        <span class="text-[var(--muted-foreground)]">阅读约 4 分钟 · 含 4 大温润派系档案</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight leading-snug">世界级室内设计大师图鉴（下）：Ilse Crawford、美式有机派、Kelly Wearstler 与东方当代诗意</h1>
+      <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
+        如果上一篇的宗师教会你“克制与安静”，这一篇的 4 组大师则教会你<strong>如何让房子充满烟火气、触感、幽默感与东方留白的诗意</strong>。
+      </p>
+    </header>
+
+    <figure class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden">
+      <img src="./aes_masters_warm.jpg" alt="加州与伦敦温润触感人文客厅" class="zoomable w-full aspect-video object-cover block" />
+      <figcaption class="px-4 py-3 text-xs text-[var(--muted-foreground)] leading-relaxed">
+        <strong>好家不是冷冰冰的展览馆：</strong>深坐亚麻沙发、温暖胡桃木茶几、手作粗陶与一盏柔和台灯——人窝在里面会本能地卸下防备。
+      </figcaption>
+    </figure>
+
+    <!-- Interactive 4 Warm Designers -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-4">
+      <h2 class="text-base sm:text-lg font-bold">互动切换：4 位温润人文与东方诗意代表</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="m2-btns"></div>
+      <div id="m2-panel" class="rounded-2xl border border-[var(--border)] bg-[var(--background)] p-5 space-y-4"></div>
+    </section>
+
+    <footer class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-semibold">
+      <a href="./vol-35-masters-minimal-quiet-luxury.html" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">← 上一篇：Vol.35 静奢与极简宗师</a>
+      <a href="../design-guide.html#aesthetics" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">返回美学大师目录</a>
+      <a href="./vol-37-aesthetic-philosophies.html" class="px-4 py-3 rounded-xl border border-[var(--primary)]/40 bg-[var(--primary)]/10 hover:bg-[var(--primary)]/20 text-[var(--primary)] transition-colors text-center">下一篇：Vol.37 6 大核心美学理念 →</a>
+    </footer>
+  </div>
+
+  <script src="./guide-shared.js"></script>
+  <script>
+    (function () {
+      const LIST = [
+        { k: 'ilse', name: 'Ilse Crawford', meta: '英国 · 感官与人文设计大师', quote: '“先问人在这里会怎么感受，再决定摆什么家具。”', desc: '反对冷冰冰的视觉样板间，坚持设计要照顾五感——赤脚踩地板的温度、扶手的弧度、柔和的餐桌灯与松弛的座椅深度。', tip: '把你每天手摸、脚踩最高频的东西买好：门把手、地板、床品、沙发坐垫。' },
+        { k: 'mcgee', name: '美式温润派', meta: 'Studio McGee & Amber Lewis · 美国', quote: '“让新房子看起来像是被深爱地住过十年。”', desc: '当代美国最火的居家标杆：用奶油白墙面、温润白橡、古董抱枕、编织黄麻地毯与旧黄铜小台灯，把大空间做得极其亲切好住。', tip: '最容易照抄！选一套舒服的主沙发 + 拼 2 个有复古花纹的靠枕 + 铺一张足够大的素色地毯。' },
+        { k: 'kelly', name: 'Kelly Wearstler', meta: '美国 · 雕塑张力女王', quote: '“大胆而克制地制造一场材质对话。”', desc: '加州顶豪与精品酒店常客，擅长用夸张肌理天然洞石、深邃黑檀木与柔和圆弧家具碰撞出画廊级戏剧张力。', tip: '普通家庭只偷 10% 就够：在安静客厅里放 1 件雕塑感极强的洞石茶几或粗陶大花器做焦点。' },
+        { k: 'east', name: '当代东方诗意', meta: '梁志天 · 琚宾 · 卢志荣 · 华语界', quote: '“计白当黑，移步换景，藏锋于温润。”', desc: '告别满屋笨重红木大龙雕，把中国古典园林的“留白、借景、框景、轴线”融入极简当代建筑外壳，克制而有书卷气。', tip: '把窗外蒲河景框成一幅流动山水画；走廊尽头挂一幅墨意大画或摆一枝季节枝条，就是最高级的东方意境。' }
+      ];
+      let cur = 'ilse';
+      function render() {
+        document.getElementById('m2-btns').innerHTML = LIST.map(m => `<button type="button" data-m2="${m.k}" class="px-2.5 py-2 rounded-xl border text-xs font-semibold transition-colors ${m.k === cur ? 'border-violet-600 bg-violet-600 text-white' : 'border-[var(--border)] bg-[var(--background)] hover:border-violet-500/60'}">${m.name}</button>`).join('');
+        const m = LIST.find(x => x.k === cur);
+        document.getElementById('m2-panel').innerHTML = `
+          <div><div class="text-lg font-bold">${m.name}</div><div class="text-xs text-[var(--muted-foreground)]">${m.meta}</div></div>
+          <blockquote class="border-l-4 border-violet-500 pl-4 py-1 text-sm sm:text-base font-semibold italic">${m.quote}</blockquote>
+          <p class="text-xs sm:text-sm leading-relaxed text-[var(--muted-foreground)]">${m.desc}</p>
+          <div class="rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-3.5 text-xs sm:text-sm"><strong>🏠 落地偷师：</strong>${m.tip}</div>
+        `;
+        document.querySelectorAll('[data-m2]').forEach(b => b.addEventListener('click', () => { cur = b.dataset.m2; render(); }));
+      }
+      render();
+    })();
+  </script>
+</body>
+</html>

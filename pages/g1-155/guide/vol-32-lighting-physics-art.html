@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vol.32 · 灯光进阶光学课：照度、R9 与光束角 | 给小白讲室内设计</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --background:#f8fafc; --card:#ffffff; --border:#e2e8f0; --foreground:#0f172a; --muted-foreground:#64748b; --primary:#0284c7; --primary-foreground:#ffffff; }
+    html.dark { --background:#0b1120; --card:#111827; --border:#1f2937; --foreground:#f1f5f9; --muted-foreground:#94a3b8; --primary:#38bdf8; --primary-foreground:#082f49; }
+    .zoomable { cursor: zoom-in; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-5 sm:py-8 space-y-6">
+    <nav class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+      <a href="../design-guide.html#aesthetics" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">← 返回专栏目录（38 篇）</a>
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="../index.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">📐 平面图</a>
+        <a href="../living-room.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🛋️ 客厅方案</a>
+        <button id="theme-toggle" type="button" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🌙 深色模式</button>
+      </div>
+    </nav>
+
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-3">
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="px-2.5 py-0.5 rounded-full font-bold bg-violet-600 text-white">Vol.32</span>
+        <span class="px-2.5 py-0.5 rounded-full font-semibold bg-violet-500/10 text-violet-700 dark:text-violet-400">第七辑 · 美学原理与大师思想</span>
+        <span class="text-[var(--muted-foreground)]">阅读约 5 分钟 · 含光束角洗墙光学模拟器</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight leading-snug">灯光进阶光学课：照度(Lux)、明暗对比度、Ra/R9 显色、光束角与「光影画画」</h1>
+      <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
+        在 <a href="./vol-03-lighting.html" class="underline font-semibold text-[var(--primary)]">Vol.03</a> 我们学会了选 3000K；这一篇往光学大师深走一步——搞懂<strong>光束角、R9、UGR 防眩和 4:1 明暗对比度</strong>，真正学会用光“画”出高级感。
+      </p>
+    </header>
+
+    <figure class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden">
+      <img src="./aes_lighting_physics.jpg" alt="24度优雅小山丘洗墙光影暮色客厅" class="zoomable w-full aspect-video object-cover block" />
+      <figcaption class="px-4 py-3 text-xs text-[var(--muted-foreground)] leading-relaxed">
+        <strong>高级酒店为什么总让人放松？</strong>因为它从来不是 1:1 照亮所有角落，而是靠<strong>24° 优雅小山丘洗墙光 + 4:1 柔和明暗对比</strong>，让视线安静地落到木纹和器物上。
+      </figcaption>
+    </figure>
+
+    <!-- Interactive Beam Angle Simulator -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-4">
+      <h2 class="text-base sm:text-lg font-bold">互动光学模拟器：切换 4 档射灯光束角（Beam Angle）</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="bm-btns">
+        <button type="button" data-bm="15" class="px-3 py-2 rounded-xl border text-xs font-semibold transition-colors">15° 聚光雕塑</button>
+        <button type="button" data-bm="24" class="px-3 py-2 rounded-xl border text-xs font-semibold transition-colors">24° 优雅小山丘 ★</button>
+        <button type="button" data-bm="36" class="px-3 py-2 rounded-xl border text-xs font-semibold transition-colors">36° 柔和漫射</button>
+        <button type="button" data-bm="60" class="px-3 py-2 rounded-xl border text-xs font-semibold transition-colors">60° 泛光平铺</button>
+      </div>
+      <div class="rounded-2xl border border-[var(--border)] bg-slate-950 p-3 overflow-x-auto">
+        <div id="bm-stage"></div>
+      </div>
+      <div id="bm-note" class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 text-sm leading-relaxed"></div>
+    </section>
+
+    <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-4 text-sm sm:text-base leading-relaxed">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+          <div class="font-bold text-violet-600 dark:text-violet-400">R9 ≥ 85（比 Ra 更关键！）</div>
+          <p class="text-[var(--muted-foreground)]">Ra 是平均显色；<strong>R9 专门衡量“暖红色还原度”</strong>。家里有实木家具、棕黄花纹沙发、或红烧肉餐桌，R9 低了木头会发灰发死！</p>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+          <div class="font-bold text-violet-600 dark:text-violet-400">UGR ≤ 19 深杯防眩</div>
+          <p class="text-[var(--muted-foreground)]">抬头看不见刺眼灯珠，就是好射灯。认准<strong>深杯遮光角 ≥ 30° + 哑光黑/白防眩杯</strong>，见光不见灯。</p>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+          <div class="font-bold text-violet-600 dark:text-violet-400">明暗对比度 3:1 ~ 5:1</div>
+          <p class="text-[var(--muted-foreground)]">办公室追求 1:1 均匀无影（容易疲惫）；家和安缦酒店追求<strong>焦点亮、过渡柔、阴影深</strong>的电影层次。</p>
+        </div>
+      </div>
+    </article>
+
+    <footer class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-semibold">
+      <a href="./vol-31-home-aesthetics-principles.html" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">← 上一篇：Vol.31 美学 6 大原理</a>
+      <a href="../design-guide.html#aesthetics" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">返回美学大师目录</a>
+      <a href="./vol-33-flooring-craft-science.html" class="px-4 py-3 rounded-xl border border-[var(--primary)]/40 bg-[var(--primary)]/10 hover:bg-[var(--primary)]/20 text-[var(--primary)] transition-colors text-center">下一篇：Vol.33 地板工艺深潜 →</a>
+    </footer>
+  </div>
+
+  <script src="./guide-shared.js"></script>
+  <script>
+    (function () {
+      const BMS = {
+        '15': { w: 46, off: '离墙 10–15cm', ratio: '对比度 8:1', use: '专打<strong>花器、雕塑、艺术摆件、餐桌中央</strong>，戏剧张力极强，别拿来做全屋照明。' },
+        '24': { w: 86, off: '离墙 15–25cm', ratio: '对比度 4:1', use: '<strong>★ 洗墙黄金光束角！</strong>打在暖珍珠白墙上形成如美术馆般优雅的“小山丘光弧”，显墙面平整又温柔。' },
+        '36': { w: 132, off: '离墙 25–35cm', ratio: '对比度 2.5:1', use: '适合<strong>客厅过道、茶几、挂画与书柜前区</strong>，光斑衔接柔和，容错率最高。' },
+        '60': { w: 220, off: '居中分布', ratio: '对比度 1.2:1', use: '适合<strong>厨房操作台、衣帽间、阳台</strong>等需要均匀看清的功能区，客厅主墙慎用以免平淡。' }
+      };
+      const btns = document.querySelectorAll('#bm-btns button');
+      function setBm(k) {
+        const b = BMS[k];
+        document.getElementById('bm-stage').innerHTML = `
+          <svg viewBox="0 0 680 210" class="w-full min-w-[460px] h-auto block">
+            <rect x="40" y="18" width="600" height="172" rx="8" fill="#1e293b"/>
+            <defs>
+              <linearGradient id="sg-${k}" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fde68a" stop-opacity="0.88"/>
+                <stop offset="70%" stop-color="#f59e0b" stop-opacity="0.34"/>
+                <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.04"/>
+              </linearGradient>
+            </defs>
+            <ellipse cx="340" cy="24" rx="14" ry="5" fill="#fef3c7"/>
+            <polygon points="330,26 350,26 ${340 + b.w},190 ${340 - b.w},190" fill="url(#sg-${k})"/>
+            <path d="M ${340 - b.w * 0.65} 190 Q 340 ${72 - b.w * 0.08} ${340 + b.w * 0.65} 190" fill="none" stroke="#fde68a" stroke-width="2" stroke-dasharray="5 3" opacity="0.7"/>
+            <text x="340" y="176" font-size="12" font-weight="700" fill="#fef3c7" text-anchor="middle">${k}° 光束角 · ${b.off} · ${b.ratio}</text>
+          </svg>
+        `;
+        document.getElementById('bm-note').innerHTML = `<strong>${k}° 光学特点：</strong>${b.use}`;
+        btns.forEach((btn) => {
+          const act = btn.dataset.bm === k;
+          btn.className = act
+            ? 'px-3 py-2 rounded-xl border text-xs font-semibold transition-colors border-violet-600 bg-violet-600 text-white'
+            : 'px-3 py-2 rounded-xl border text-xs font-semibold transition-colors border-[var(--border)] bg-[var(--background)] hover:border-violet-500/60';
+        });
+      }
+      btns.forEach((b) => b.addEventListener('click', () => setBm(b.dataset.bm)));
+      setBm('24');
+    })();
+  </script>
+</body>
+</html>

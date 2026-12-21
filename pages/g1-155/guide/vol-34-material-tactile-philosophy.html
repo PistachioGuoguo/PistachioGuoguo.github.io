@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vol.34 · 材质哲学与触觉美学 | 给小白讲室内设计</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --background:#f8fafc; --card:#ffffff; --border:#e2e8f0; --foreground:#0f172a; --muted-foreground:#64748b; --primary:#0284c7; --primary-foreground:#ffffff; }
+    html.dark { --background:#0b1120; --card:#111827; --border:#1f2937; --foreground:#f1f5f9; --muted-foreground:#94a3b8; --primary:#38bdf8; --primary-foreground:#082f49; }
+    .zoomable { cursor: zoom-in; }
+    .plan-grid { background-image: linear-gradient(to right, color-mix(in srgb, var(--border) 42%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in srgb, var(--border) 42%, transparent) 1px, transparent 1px); background-size: 22px 22px; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-5 sm:py-8 space-y-6">
+    <nav class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+      <a href="../design-guide.html#aesthetics" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">← 返回专栏目录（38 篇）</a>
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="../index.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">📐 平面图</a>
+        <a href="../living-room.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🛋️ 客厅方案</a>
+        <button id="theme-toggle" type="button" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🌙 深色模式</button>
+      </div>
+    </nav>
+
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-3">
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="px-2.5 py-0.5 rounded-full font-bold bg-violet-600 text-white">Vol.34</span>
+        <span class="px-2.5 py-0.5 rounded-full font-semibold bg-violet-500/10 text-violet-700 dark:text-violet-400">第七辑 · 美学原理与大师思想</span>
+        <span class="text-[var(--muted-foreground)]">阅读约 4 分钟 · 含光泽度反射物理实验室</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight leading-snug">材质哲学与触觉美学：「诚实材质」、光泽度阶梯、冷暖对冲与「时间包浆」</h1>
+      <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
+        顶级设计的秘密不在“买了多少贵东西”，而在<strong>你赤脚踩上去的脚感、指尖划过的温度，以及 10 年后它会不会越用越美（Patina 包浆）</strong>。
+      </p>
+    </header>
+
+    <figure class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden">
+      <img src="./aes_material_patina.jpg" alt="诚实自然材质洞石未镀膜黄铜胡桃木与亚麻" class="zoomable w-full aspect-video object-cover block" />
+      <figcaption class="px-4 py-3 text-xs text-[var(--muted-foreground)] leading-relaxed">
+        <strong>经得起时间的四种诚实材质：</strong>多孔洞石、会悄悄氧化变温润的未镀膜拉丝黄铜、手织羊羔绒亚麻、木蜡油胡桃木。
+      </figcaption>
+    </figure>
+
+    <!-- Interactive Sheen Physics Lab -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-4">
+      <h2 class="text-base sm:text-lg font-bold">互动实验室：光泽度反射物理（为什么 85% 哑光最显贵？）</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="sh-btns">
+        <button type="button" data-sh="5" class="px-3 py-2 rounded-xl border text-xs font-semibold transition-colors">5° 超哑光（漫反射）</button>
+        <button type="button" data-sh="15" class="px-3 py-2 rounded-xl border text-xs font-semibold transition-colors">15° 蛋壳柔光 ★</button>
+        <button type="button" data-sh="40" class="px-3 py-2 rounded-xl border text-xs font-semibold transition-colors">40° 丝光拉丝</button>
+        <button type="button" data-sh="85" class="px-3 py-2 rounded-xl border text-xs font-semibold transition-colors">85° 镜面高光</button>
+      </div>
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] plan-grid p-3 overflow-x-auto">
+        <div id="sh-stage"></div>
+      </div>
+      <div id="sh-note" class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 text-sm leading-relaxed"></div>
+    </section>
+
+    <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-4 text-sm sm:text-base leading-relaxed">
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+          <div class="font-bold text-violet-600 dark:text-violet-400">什么是「诚实材质」（Honesty of Materials）？</div>
+          <p class="text-[var(--muted-foreground)]">木头就做木头的温润，石头就留石头的微孔。尽量少用“印着假木纹的塑料贴纸”“画着假大理石的亮面砖”——人眼哪怕说不上来，大脑也会瞬间识别出假货的廉价感。</p>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+          <div class="font-bold text-violet-600 dark:text-violet-400">黄金光泽配比：85 / 10 / 5</div>
+          <p class="text-[var(--muted-foreground)]">全屋 <strong>85% 哑光底色</strong>（墙漆、地板、亚麻布艺）+ <strong>10% 丝光过渡</strong>（拉丝古铜、木作漆面）+ <strong>5% 闪光点睛</strong>（玻璃书柜门、水龙头、小镜子）。</p>
+        </div>
+      </section>
+      <p class="text-xs sm:text-sm text-[var(--muted-foreground)]"><strong>包浆哲学（Patina）：</strong>烤漆塑料、亮面岩板只有“买回来第一天”好看，划一道痕就报废；而<strong>实木、头层鞍革、天然亚麻、未镀膜拉丝黄铜</strong>，会被岁月擦拭出越来越迷人的光泽——这就是豪宅和样板间的根本区别。</p>
+    </article>
+
+    <footer class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-semibold">
+      <a href="./vol-33-flooring-craft-science.html" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">← 上一篇：Vol.33 地板工艺深潜</a>
+      <a href="../design-guide.html#aesthetics" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">返回美学大师目录</a>
+      <a href="./vol-35-masters-minimal-quiet-luxury.html" class="px-4 py-3 rounded-xl border border-[var(--primary)]/40 bg-[var(--primary)]/10 hover:bg-[var(--primary)]/20 text-[var(--primary)] transition-colors text-center">下一篇：Vol.35 静奢与极简宗师 →</a>
+    </footer>
+  </div>
+
+  <script src="./guide-shared.js"></script>
+  <script>
+    (function () {
+      const DATA = {
+        '5': { note: '<strong>5° 超哑光（完全漫反射）：</strong>光线柔和散向四面八方，<strong>像天鹅绒一样吃掉刺眼眩光</strong>！最适合大面积墙面、纯大平顶与无结橡木大板。', rays: `<line x1="340" y1="142" x2="210" y2="38"/><line x1="340" y1="142" x2="275" y2="28"/><line x1="340" y1="142" x2="340" y2="22"/><line x1="340" y1="142" x2="405" y2="28"/><line x1="340" y1="142" x2="470" y2="38"/>`, color: '#10b981' },
+        '15': { note: '<strong>15° 蛋壳柔光（★ 最耐擦洗兼顾高级）：</strong>保留极克制柔和丝光，既没有廉价反光，又方便湿布擦拭墙面污渍——墙漆与高端瓷砖黄金甜点区。', rays: `<line x1="340" y1="142" x2="415" y2="36"/><line x1="340" y1="142" x2="465" y2="48"/><line x1="340" y1="142" x2="505" y2="68"/>`, color: '#7c3aed' },
+        '40': { note: '<strong>40° 丝光拉丝：</strong>呈现细腻温柔的高光带，最适合占全屋 10% 的<strong>拉丝古铜五金、木蜡油实木餐桌、丝绸靠枕</strong>，给空间注入精致对比。', rays: `<line x1="340" y1="142" x2="470" y2="42"/><line x1="340" y1="142" x2="496" y2="54"/>`, color: '#d97706' },
+        '85': { note: '<strong>85° 镜面高光（谨慎克制！）：</strong>光线几乎 100% 集中射进人眼形成刺眼眩光！只能占全屋 5%（玻璃/水龙头），满地铺亮面瓷砖会瞬间毁掉安静高级感。', rays: `<line x1="340" y1="142" x2="510" y2="38" stroke-width="5"/>`, color: '#e11d48' }
+      };
+      const btns = document.querySelectorAll('#sh-btns button');
+      function setSh(k) {
+        const d = DATA[k];
+        document.getElementById('sh-stage').innerHTML = `
+          <svg viewBox="0 0 680 185" class="w-full min-w-[460px] h-auto block">
+            <rect x="80" y="142" width="520" height="22" rx="4" fill="#c4ad91" stroke="#78350f"/>
+            <line x1="160" y1="36" x2="340" y2="142" stroke="#f59e0b" stroke-width="4"/>
+            <text x="200" y="54" font-size="11" font-weight="700" fill="#d97706">入射光 3000K</text>
+            <g stroke="${d.color}" stroke-width="3" stroke-linecap="round">${d.rays}</g>
+            <text x="495" y="128" font-size="12" font-weight="700" fill="${d.color}" text-anchor="middle">${k}° 反射特征</text>
+          </svg>
+        `;
+        document.getElementById('sh-note').innerHTML = d.note;
+        btns.forEach((b) => {
+          const act = b.dataset.sh === k;
+          b.className = act
+            ? 'px-3 py-2 rounded-xl border text-xs font-semibold transition-colors border-violet-600 bg-violet-600 text-white'
+            : 'px-3 py-2 rounded-xl border text-xs font-semibold transition-colors border-[var(--border)] bg-[var(--background)] hover:border-violet-500/60';
+        });
+      }
+      btns.forEach((b) => b.addEventListener('click', () => setSh(b.dataset.sh)));
+      setSh('15');
+    })();
+  </script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>给小白讲室内设计 · 30 篇完整审美、户型与家装百科 | AX-G1-HXFD</title>
+  <title>给小白讲室内设计 · 38 篇完整审美、户型、落地与大师百科 | AX-G1-HXFD</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
@@ -41,14 +41,14 @@
               给小白讲室内设计 · 独立杂志专栏
             </span>
             <span class="text-xs font-medium text-[var(--muted-foreground)]">
-              共 6 辑 · 30 篇完整独立图文专题 · 含 28 条自检清单
+              共 7 辑 · 38 篇独立图文专题 · 含 34 条终极自检清单
             </span>
           </div>
           <h1 class="text-xl sm:text-3xl font-bold tracking-tight leading-snug">
-            普通人也能看懂的室内设计与家装全百科（30 篇）：从审美、户型到落地入住
+            普通人也能看懂的室内设计与家居美学全百科（38 篇）：从原理、大师到落地入住
           </h1>
           <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed max-w-2xl">
-            六大独立专辑、留白舒展，从底层审美心法、美国顶豪公寓与庄园、厨卫软装、平面图与户型空间、家装落地实战，一直收官到<strong>全球 6 大风格图鉴、石材岩板鉴赏、百年经典家具灯具、可成长书房、全屋智能灯光与北方高层实战</strong>。
+            七大独立专辑、留白舒展。新增第七辑深度聚焦<strong>家居美学原理、光学灯光、地板锯切与分级、诚实材质与包浆、全球建筑/室内大师图鉴、6 大美学理念与 30 天审美训练法</strong>。
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2 shrink-0">
@@ -70,18 +70,18 @@
       </div>
     </header>
 
-    <!-- 30 Issue Cards Grid -->
+    <!-- 38 Issue Cards Grid -->
     <main id="issues-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></main>
 
     <!-- Bonus: 10-Point Pocket Checklist -->
     <section id="checklist" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-7 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 class="text-base sm:text-xl font-bold">✓ 小白装修审美、户型与落地 28 条终极自检清单</h2>
+          <h2 class="text-base sm:text-xl font-bold">✓ 小白装修审美、户型与大师心法 34 条终极自检清单</h2>
           <p class="text-xs text-[var(--muted-foreground)]">看房看图纸、逛建材城或与施工交底前逐条打钩（进度自动保存在本机浏览器）</p>
         </div>
         <div class="flex items-center gap-2">
-          <span id="chk-progress" class="px-2.5 py-1 rounded-full text-xs font-bold bg-[var(--primary)]/10 text-[var(--primary)] tabular-nums">0 / 28</span>
+          <span id="chk-progress" class="px-2.5 py-1 rounded-full text-xs font-bold bg-[var(--primary)]/10 text-[var(--primary)] tabular-nums">0 / 34</span>
           <button id="chk-reset" type="button" class="px-3 py-1.5 rounded-lg border border-[var(--border)] hover:border-[var(--primary)] text-xs font-medium transition-colors">重置</button>
         </div>
       </div>
@@ -119,8 +119,9 @@
       });
 
       const FILTERS = [
-        { key: 'all', label: '全部 30 篇' },
-        { key: 'advanced', label: '第六辑 · 风格鉴赏与高阶专题（25–30）★ 新' },
+        { key: 'all', label: '全部 38 篇' },
+        { key: 'aesthetics', label: '第七辑 · 美学原理与大师思想（31–38）★ 新' },
+        { key: 'advanced', label: '第六辑 · 风格鉴赏与高阶专题（25–30）' },
         { key: 'renovation', label: '第五辑 · 家装落地实战（19–24）' },
         { key: 'floorplan', label: '第四辑 · 平面图与户型空间（11–18）' },
         { key: 'core', label: '第一辑 · 底层心法（01–05）' },
@@ -333,11 +334,67 @@
           desc: '预留零线 + 本地协议断网秒控，一键切换归家/会客/观影/起夜 4 大温柔场景。'
         },
         {
-          vol: 'Vol.30', series: 'advanced', seriesLabel: '风格鉴赏与高阶专题', time: '5 分钟', tag: '全百科收官 · 南北对照',
+          vol: 'Vol.30', series: 'advanced', seriesLabel: '风格鉴赏与高阶专题', time: '5 分钟', tag: '南北对照',
           href: './guide/vol-30-northern-climate-design.html',
           cover: './guide/adv_northern_climate.jpg',
           title: '北方高层与南北气候家装实战专篇',
           desc: '沈阳 28F 三玻两腔封窗防结露、供暖季防实木干裂、金属止逆阀与高纬度暖光补偿。'
+        },
+        {
+          vol: 'Vol.31', series: 'aesthetics', seriesLabel: '美学原理与大师思想', time: '5 分钟', tag: '平衡天平实验室',
+          href: './guide/vol-31-home-aesthetics-principles.html',
+          cover: './guide/aes_principles.jpg',
+          title: '家居美学的 6 大底层原理',
+          desc: '黄金比例、视觉重力、38% 负空间留白、三次重复节奏与单一视觉锚点。'
+        },
+        {
+          vol: 'Vol.32', series: 'aesthetics', seriesLabel: '美学原理与大师思想', time: '5 分钟', tag: '光束角光学模拟',
+          href: './guide/vol-32-lighting-physics-art.html',
+          cover: './guide/aes_lighting_physics.jpg',
+          title: '灯光进阶光学课：照度、R9 与光束角',
+          desc: '15°/24°/36°/60° 洗墙光斑模拟、4:1 酒店级明暗对比度、UGR≤19 与 R9≥85 秘诀。'
+        },
+        {
+          vol: 'Vol.33', series: 'aesthetics', seriesLabel: '美学原理与大师思想', time: '5 分钟', tag: '锯切与拼花图鉴',
+          href: './guide/vol-33-flooring-craft-science.html',
+          cover: './guide/aes_flooring_craft.jpg',
+          title: '地板深潜工艺课：锯切法、分级与拼花',
+          desc: '弦切山纹 vs 径切/Rift 极品直纹、欧标 Prime/AB 分级、木蜡油与鱼骨/人字拼损耗。'
+        },
+        {
+          vol: 'Vol.34', series: 'aesthetics', seriesLabel: '美学原理与大师思想', time: '4 分钟', tag: '光泽反射实验室',
+          href: './guide/vol-34-material-tactile-philosophy.html',
+          cover: './guide/aes_material_patina.jpg',
+          title: '材质哲学与触觉美学：诚实材质与包浆',
+          desc: '5°/15°/40°/85° 反射物理演示、85/10/5 光泽配比与越用越美的自然时间包浆。'
+        },
+        {
+          vol: 'Vol.35', series: 'aesthetics', seriesLabel: '美学原理与大师思想', time: '5 分钟', tag: '4 位极简宗师',
+          href: './guide/vol-35-masters-minimal-quiet-luxury.html',
+          cover: './guide/aes_masters_minimal.jpg',
+          title: '世界级大师图鉴（上）：静奢与极简宗师',
+          desc: '密斯、安藤忠雄、Axel Vervoordt 与 Vincent Van Duysen 的核心理念与偷师法。'
+        },
+        {
+          vol: 'Vol.36', series: 'aesthetics', seriesLabel: '美学原理与大师思想', time: '4 分钟', tag: '4 大温润派系',
+          href: './guide/vol-36-masters-warm-eclectic-east.html',
+          cover: './guide/aes_masters_warm.jpg',
+          title: '世界级大师图鉴（下）：温润与东方当代',
+          desc: 'Ilse Crawford、美式温润派、Kelly Wearstler 与梁志天/琚宾/卢志荣东方造境。'
+        },
+        {
+          vol: 'Vol.37', series: 'aesthetics', seriesLabel: '美学原理与大师思想', time: '5 分钟', tag: '二维理念坐标图',
+          href: './guide/vol-37-aesthetic-philosophies.html',
+          cover: './guide/aes_philosophies.jpg',
+          title: '影响全球的 6 大核心美学理念',
+          desc: '包豪斯、侘寂、丹麦 Hygge、静奢、极简与有机建筑的二维坐标定位与居家落地。'
+        },
+        {
+          vol: 'Vol.38', series: 'aesthetics', seriesLabel: '美学原理与大师思想', time: '5 分钟', tag: '38 篇收官 · 5 层拆图',
+          href: './guide/vol-38-design-thinking-eye-training.html',
+          cover: './guide/aes_eye_training.svg',
+          title: '五层剥洋葱拆图法与 30 天审美训练',
+          desc: '拿自家 155㎡ 客厅实景图练拆解：比例、光影、色比、对冲、收口与 4 周打卡。'
         }
       ];
 
@@ -370,17 +427,19 @@
 
         const visible = activeFilter === 'all' ? ISSUES : ISSUES.filter((x) => x.series === activeFilter);
         document.getElementById('issues-grid').innerHTML = visible.map((item) => {
-          const badgeCls = item.series === 'advanced'
-            ? 'bg-teal-600 text-white'
-            : item.series === 'renovation'
-              ? 'bg-rose-600 text-white'
-              : item.series === 'floorplan'
-                ? 'bg-indigo-600 text-white'
-                : item.series === 'us-luxury'
-                  ? 'bg-amber-600 text-white'
-                  : item.series === 'spaces'
-                    ? 'bg-emerald-600 text-white'
-                    : 'bg-[var(--primary)] text-[var(--primary-foreground)]';
+          const badgeCls = item.series === 'aesthetics'
+            ? 'bg-violet-600 text-white'
+            : item.series === 'advanced'
+              ? 'bg-teal-600 text-white'
+              : item.series === 'renovation'
+                ? 'bg-rose-600 text-white'
+                : item.series === 'floorplan'
+                  ? 'bg-indigo-600 text-white'
+                  : item.series === 'us-luxury'
+                    ? 'bg-amber-600 text-white'
+                    : item.series === 'spaces'
+                      ? 'bg-emerald-600 text-white'
+                      : 'bg-[var(--primary)] text-[var(--primary-foreground)]';
           return `
             <a href="${item.href}" class="group bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] rounded-2xl overflow-hidden flex flex-col transition-all hover:shadow-md">
               <div class="relative overflow-hidden bg-[var(--background)]">
@@ -432,7 +491,13 @@
         '【高阶】学会「一真带十平」：把预算砸向 1–2 件百年经典或传家实木主角',
         '【高阶】小次卧慎打榻榻米，保持干净外壳 + 活动家具住满 15 年不重装',
         '【高阶】每个开关底盒务必预留零线，优先本地协议与 4 个一键灯光场景',
-        '【高阶】北方高层认准三玻两腔暖边窗、无雾加湿 40–50% RH 与金属止逆阀'
+        '【高阶】北方高层认准三玻两腔暖边窗、无雾加湿 40–50% RH 与金属止逆阀',
+        '【美学】摆大件先测视觉重力平衡，墙面留 30–40% 负空间与唯一焦点',
+        '【美学】射灯认准 R9 ≥ 85 + UGR ≤ 19 深杯防眩，洗墙黄金角选 24°',
+        '【美学】顶豪级木地板优先径切/Rift 无结 AB/Prime 级 + 5–10° 硬质木蜡油',
+        '【美学】严格遵守 85% 哑光 / 10% 丝光 / 5% 亮光配比，偏爱带包浆的真材质',
+        '【美学】东北漫长冬日善用 Hygge 哲学：暖光、羊毛毯与让人松弛的五感材质',
+        '【美学】看到喜欢的美图先做「五层剥洋葱拆解」，再动手买家具软装'
       ];
       let chkState = {};
       try { chkState = JSON.parse(localStorage.getItem(CHK_KEY) || '{}') || {}; } catch (_) { chkState = {}; }

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vol.31 · 家居美学的 6 大底层原理 | 给小白讲室内设计</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --background:#f8fafc; --card:#ffffff; --border:#e2e8f0; --foreground:#0f172a; --muted-foreground:#64748b; --primary:#0284c7; --primary-foreground:#ffffff; }
+    html.dark { --background:#0b1120; --card:#111827; --border:#1f2937; --foreground:#f1f5f9; --muted-foreground:#94a3b8; --primary:#38bdf8; --primary-foreground:#082f49; }
+    .zoomable { cursor: zoom-in; }
+    .plan-grid { background-image: linear-gradient(to right, color-mix(in srgb, var(--border) 42%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in srgb, var(--border) 42%, transparent) 1px, transparent 1px); background-size: 22px 22px; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-5 sm:py-8 space-y-6">
+    <nav class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+      <a href="../design-guide.html#aesthetics" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">← 返回专栏目录（38 篇）</a>
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="../index.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">📐 平面图</a>
+        <a href="../living-room.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🛋️ 客厅方案</a>
+        <button id="theme-toggle" type="button" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🌙 深色模式</button>
+      </div>
+    </nav>
+
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-3">
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="px-2.5 py-0.5 rounded-full font-bold bg-violet-600 text-white">Vol.31</span>
+        <span class="px-2.5 py-0.5 rounded-full font-semibold bg-violet-500/10 text-violet-700 dark:text-violet-400">第七辑 · 美学原理与大师思想</span>
+        <span class="text-[var(--muted-foreground)]">阅读约 5 分钟 · 含视觉重力与负空间平衡台</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight leading-snug">家居美学的 6 大底层原理：黄金比例、视觉重力、负空间留白、节奏与视觉锚点</h1>
+      <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
+        审美从来不是玄学！无论风格怎么变，人类眼睛觉得“舒服、高级、耐看”的底层算法几千年都没变过——掌握这 6 条构图原理，你就能把家里摆得像艺术画册。
+      </p>
+    </header>
+
+    <figure class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden">
+      <img src="./aes_principles.jpg" alt="黄金比例与视觉平衡美学客厅" class="zoomable w-full aspect-video object-cover block" />
+      <figcaption class="px-4 py-3 text-xs text-[var(--muted-foreground)] leading-relaxed">
+        <strong>一秒读懂视觉平衡：</strong>左侧厚重的洞石壁炉用右侧一棵高挑舒展的橄榄树轻轻托住，中间留出大片温柔呼吸的暖白灰泥负空间。
+      </figcaption>
+    </figure>
+
+    <!-- Interactive Visual Weight & Negative Space Lab -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-4">
+      <h2 class="text-base sm:text-lg font-bold">互动实验室：视觉重力与负空间（留白）平衡天平</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2" id="vw-btns">
+        <button type="button" data-vw="left" class="px-3 py-2 rounded-xl border text-xs font-semibold transition-colors">① 左重右轻（失衡）</button>
+        <button type="button" data-vw="full" class="px-3 py-2 rounded-xl border text-xs font-semibold transition-colors">② 满屏零留白（窒息）</button>
+        <button type="button" data-vw="bal" class="px-3 py-2 rounded-xl border text-xs font-semibold transition-colors">③ 黄金平衡 + 38% 留白 ★</button>
+      </div>
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] plan-grid p-3 overflow-x-auto">
+        <div id="vw-stage"></div>
+      </div>
+      <div id="vw-note" class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 text-sm leading-relaxed"></div>
+    </section>
+
+    <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-5 text-sm sm:text-base leading-relaxed">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1">
+          <div class="font-bold text-violet-600 dark:text-violet-400">① 黄金比例 1 : 1.618</div>
+          <p class="text-[var(--muted-foreground)]">别把所有东西正对半切！墙面挂画宽度≈沙发宽的 <strong>2/3（0.618）</strong>，茶几长度≈沙发的 <strong>2/3</strong>，比例自然悦目。</p>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1">
+          <div class="font-bold text-violet-600 dark:text-violet-400">② 视觉重力（Visual Weight）</div>
+          <p class="text-[var(--muted-foreground)]">深色、雕花、大体积、实心家具“很重”；浅色、细腿、玻璃、留白“很轻”。<strong>一面墙的一端放了重物，另一端一定要用轻盈高挑元素（绿植/落地灯）托平衡。</strong></p>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1">
+          <div class="font-bold text-violet-600 dark:text-violet-400">③ 负空间（Negative Space）</div>
+          <p class="text-[var(--muted-foreground)]">墙面和地面至少留出 <strong>30–40% 的空白呼吸区</strong>。空白不是浪费，而是衬托好家具的“画框”。</p>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1">
+          <div class="font-bold text-violet-600 dark:text-violet-400">④ 三次重复节奏（Rule of Three）</div>
+          <p class="text-[var(--muted-foreground)]">茶几摆饰、书架陶罐、色系呼应都用<strong>奇数（3 件高低错落组合）</strong>，并在房间 3 处轻轻重复同一材质或颜色，全屋立刻像连贯乐章。</p>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1">
+          <div class="font-bold text-violet-600 dark:text-violet-400">⑤ 单一视觉锚点（Focal Point）</div>
+          <p class="text-[var(--muted-foreground)]">一个空间只能有 <strong>1 个绝对主角</strong>（如你家那组实木雕花书柜，或窗外蒲河景观），其余全部退后当配角。</p>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1">
+          <div class="font-bold text-violet-600 dark:text-violet-400">⑥ 尺度与视高秩序</div>
+          <p class="text-[var(--muted-foreground)]">把挂画中心、壁灯、门把手大致收在人眼最舒服的 <strong>145–155cm 水平基准线</strong>附近，杂乱瞬间消失。</p>
+        </div>
+      </div>
+    </article>
+
+    <footer class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-semibold">
+      <a href="./vol-30-northern-climate-design.html" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">← 上一篇：Vol.30 北方高层实战</a>
+      <a href="../design-guide.html#aesthetics" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">返回美学大师目录</a>
+      <a href="./vol-32-lighting-physics-art.html" class="px-4 py-3 rounded-xl border border-[var(--primary)]/40 bg-[var(--primary)]/10 hover:bg-[var(--primary)]/20 text-[var(--primary)] transition-colors text-center">下一篇：Vol.32 灯光进阶光学课 →</a>
+    </footer>
+  </div>
+
+  <script src="./guide-shared.js"></script>
+  <script>
+    (function () {
+      const DATA = {
+        left: {
+          note: '<strong>① 左重右轻失衡：</strong>大体积深色实木书柜全压在左侧，右侧空荡荡没有配重，<strong>人眼一看就觉得整个房间像要往左边倾倒</strong>。',
+          svg: `<svg viewBox="0 0 680 220" class="w-full min-w-[460px] h-auto block">
+            <rect x="80" y="18" width="520" height="145" fill="#f4f0e8" stroke="var(--border)"/>
+            <rect x="104" y="34" width="165" height="129" fill="#6E4730"/>
+            <text x="186" y="102" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">重实木书柜</text>
+            <text x="450" y="96" font-size="11" fill="#94a3b8" text-anchor="middle">空白过散，缺少平衡支点</text>
+            <g transform="translate(340,185)">
+              <polygon points="0,0 -10,16 10,16" fill="#e11d48"/>
+              <line x1="-180" y1="14" x2="180" y2="-16" stroke="#e11d48" stroke-width="5"/>
+              <text x="0" y="31" font-size="10" font-weight="700" fill="#e11d48" text-anchor="middle">天平向左倾斜 · 负空间虽多但失衡</text>
+            </g>
+          </svg>`
+        },
+        full: {
+          note: '<strong>② 满屏零留白窒息：</strong>柜子、拼图小画、摆件塞满每一寸墙壁，负空间跌到不足 8%——<strong>眼睛没有一秒歇脚的地方</strong>，显小、显吵、显廉价。',
+          svg: `<svg viewBox="0 0 680 220" class="w-full min-w-[460px] h-auto block">
+            <rect x="80" y="18" width="520" height="145" fill="#f4f0e8" stroke="var(--border)"/>
+            <rect x="92" y="28" width="150" height="135" fill="#6E4730"/>
+            <rect x="252" y="28" width="90" height="60" fill="#475569"/>
+            <rect x="352" y="28" width="80" height="60" fill="#475569"/>
+            <rect x="252" y="96" width="180" height="67" fill="#9a6b48"/>
+            <rect x="442" y="28" width="146" height="135" fill="#6E4730"/>
+            <text x="340" y="186" font-size="11" font-weight="700" fill="#e11d48" text-anchor="middle">留白 &lt; 8% · 满屏抢戏，无呼吸感与主次 ✕</text>
+          </svg>`
+        },
+        bal: {
+          note: '<strong>③ 黄金视觉平衡 + 38% 负空间（★ 教科书级）：</strong>左侧实木大书柜做唯一视觉锚点，右侧用<strong>1 棵纤细高挑绿植 + 1 盏落地灯</strong>轻轻平衡，中间保留舒展的暖珍珠白留白！',
+          svg: `<svg viewBox="0 0 680 220" class="w-full min-w-[460px] h-auto block">
+            <rect x="80" y="18" width="520" height="145" fill="#f4f0e8" stroke="var(--border)"/>
+            <rect x="108" y="34" width="156" height="129" fill="#6E4730"/>
+            <text x="186" y="102" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">主角书柜（锚点）</text>
+            <text x="356" y="96" font-size="11" font-weight="700" fill="#7c3aed" text-anchor="middle">38% 呼吸留白区</text>
+            <rect x="478" y="124" width="38" height="39" rx="4" fill="#c4ad91"/>
+            <line x1="497" y1="62" x2="497" y2="124" stroke="#57534e" stroke-width="4"/>
+            <circle cx="497" cy="56" r="22" fill="#5e6856" fill-opacity="0.85"/>
+            <line x1="550" y1="74" x2="550" y2="163" stroke="#92400e" stroke-width="3"/>
+            <ellipse cx="550" cy="68" rx="16" ry="11" fill="#fef3c7" stroke="#d97706"/>
+            <g transform="translate(340,185)">
+              <polygon points="0,0 -10,16 10,16" fill="#10b981"/>
+              <line x1="-180" y1="0" x2="180" y2="0" stroke="#10b981" stroke-width="5"/>
+              <text x="0" y="31" font-size="10" font-weight="700" fill="#10b981" text-anchor="middle">视觉天平水平平衡 · 主次分明、舒展耐看 ✓</text>
+            </g>
+          </svg>`
+        }
+      };
+      const btns = document.querySelectorAll('#vw-btns button');
+      function setVw(k) {
+        document.getElementById('vw-stage').innerHTML = DATA[k].svg;
+        document.getElementById('vw-note').innerHTML = DATA[k].note;
+        btns.forEach((b) => {
+          const act = b.dataset.vw === k;
+          b.className = act
+            ? 'px-3 py-2 rounded-xl border text-xs font-semibold transition-colors border-violet-600 bg-violet-600 text-white'
+            : 'px-3 py-2 rounded-xl border text-xs font-semibold transition-colors border-[var(--border)] bg-[var(--background)] hover:border-violet-500/60';
+        });
+      }
+      btns.forEach((b) => b.addEventListener('click', () => setVw(b.dataset.vw)));
+      setVw('bal');
+    })();
+  </script>
+</body>
+</html>

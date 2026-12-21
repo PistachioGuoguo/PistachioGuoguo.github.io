@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vol.37 · 影响全球的 6 大核心美学理念 | 给小白讲室内设计</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --background:#f8fafc; --card:#ffffff; --border:#e2e8f0; --foreground:#0f172a; --muted-foreground:#64748b; --primary:#0284c7; --primary-foreground:#ffffff; }
+    html.dark { --background:#0b1120; --card:#111827; --border:#1f2937; --foreground:#f1f5f9; --muted-foreground:#94a3b8; --primary:#38bdf8; --primary-foreground:#082f49; }
+    .zoomable { cursor: zoom-in; }
+    .plan-grid { background-image: linear-gradient(to right, color-mix(in srgb, var(--border) 42%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in srgb, var(--border) 42%, transparent) 1px, transparent 1px); background-size: 22px 22px; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-5 sm:py-8 space-y-6">
+    <nav class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+      <a href="../design-guide.html#aesthetics" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">← 返回专栏目录（38 篇）</a>
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="../index.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">📐 平面图</a>
+        <a href="../living-room.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🛋️ 客厅方案</a>
+        <button id="theme-toggle" type="button" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🌙 深色模式</button>
+      </div>
+    </nav>
+
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-3">
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="px-2.5 py-0.5 rounded-full font-bold bg-violet-600 text-white">Vol.37</span>
+        <span class="px-2.5 py-0.5 rounded-full font-semibold bg-violet-500/10 text-violet-700 dark:text-violet-400">第七辑 · 美学原理与大师思想</span>
+        <span class="text-[var(--muted-foreground)]">阅读约 5 分钟 · 含二维美学理念坐标图</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight leading-snug">影响全球的 6 大核心美学理念：包豪斯、侘寂、Hygge、静奢、极简与有机建筑</h1>
+      <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
+        “风格”会每隔五年过时一次，但“美学理念”能活一百年。看懂这张二维坐标图，你再也不会被营销号发明的新词绕晕。
+      </p>
+    </header>
+
+    <figure class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden">
+      <img src="./aes_philosophies.jpg" alt="侘寂与北欧Hygge诗意一角" class="zoomable w-full aspect-video object-cover block" />
+      <figcaption class="px-4 py-3 text-xs text-[var(--muted-foreground)] leading-relaxed">
+        <strong>侘寂（接纳不完美）× Hygge（冬日温暖庇护）：</strong>最适合漫长沈阳冬季的两种治愈哲学。
+      </figcaption>
+    </figure>
+
+    <!-- Interactive 2D Aesthetic Coordinate Map -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-4">
+      <h2 class="text-base sm:text-lg font-bold">互动坐标图：点击定位 6 大美学理念的灵魂象限</h2>
+      <div class="flex flex-wrap gap-2" id="ph-btns"></div>
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] plan-grid p-3 overflow-x-auto">
+        <svg id="ph-svg" viewBox="0 0 640 280" class="w-full min-w-[460px] h-auto block"></svg>
+      </div>
+      <div id="ph-note" class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 text-sm leading-relaxed"></div>
+    </section>
+
+    <footer class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-semibold">
+      <a href="./vol-36-masters-warm-eclectic-east.html" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">← 上一篇：Vol.36 温润与东方大师</a>
+      <a href="../design-guide.html#aesthetics" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">返回美学大师目录</a>
+      <a href="./vol-38-design-thinking-eye-training.html" class="px-4 py-3 rounded-xl border border-[var(--primary)]/40 bg-[var(--primary)]/10 hover:bg-[var(--primary)]/20 text-[var(--primary)] transition-colors text-center">下一篇：Vol.38 五层剥洋葱拆图法 →</a>
+    </footer>
+  </div>
+
+  <script src="./guide-shared.js"></script>
+  <script>
+    (function () {
+      const PHS = [
+        { k: 'bauhaus', name: '包豪斯 Bauhaus', x: 165, y: 74, motto: '形式追随功能（Form Follows Function）', body: '1919 年德国诞生，现代工业与好家具的源头：拒绝无用雕花，每一道线条都有功能目的（如 Cesca 藤编椅、极简无把手橱柜）。' },
+        { k: 'min', name: '极简 Minimalism', x: 195, y: 120, motto: '剥离到无可再减', body: '用纯大平顶、隐形收口与极致留白给大脑“降噪”，但切记给家里保留温度，别装成手术室。' },
+        { k: 'ql', name: '静奢 Quiet Luxury', x: 350, y: 105, motto: '把贵藏进没人喊出来的细节里', body: '零 logo、零土豪金，把预算悄悄花在无结直纹地板、冲筋找平、Ra≥95 好灯光与真亚麻上。' },
+        { k: 'wabi', name: '侘寂 Wabi-Sabi', x: 470, y: 82, motto: '不完美、无常与自然老去之美', body: '源于日本茶道：欣赏微孔洞石、手工粗陶的不对称与老木头的包浆，放下“怕划伤”的强迫症。' },
+        { k: 'hygge', name: '丹麦 Hygge ★', x: 495, y: 196, motto: '冬日烛光、毛毯与被拥抱的松弛感', body: '<strong>特别适合沈阳漫长冬季！</strong>2700K 暖光灯、厚羊毛毯、一杯热茶和一张窝进去就不想起来的沙发，就是最顶级的居家幸福感。' },
+        { k: 'organic', name: '有机建筑 Organic', x: 295, y: 210, motto: '房子应该从土地里长出来', body: '赖特提出：让室内外通过大窗景与自然材质（石、木、植物）无缝呼吸，像自然的一部分一样舒展。' }
+      ];
+      let cur = 'hygge';
+      function render() {
+        document.getElementById('ph-btns').innerHTML = PHS.map(p => `<button type="button" data-p="${p.k}" class="px-3 py-1.5 rounded-xl border text-xs font-semibold transition-colors ${p.k === cur ? 'border-violet-600 bg-violet-600 text-white' : 'border-[var(--border)] bg-[var(--background)] hover:border-violet-500/60'}">${p.name}</button>`).join('');
+        document.getElementById('ph-svg').innerHTML = `
+          <line x1="320" y1="24" x2="320" y2="256" stroke="var(--border)" stroke-width="2" stroke-dasharray="4 4"/>
+          <line x1="40" y1="140" x2="600" y2="140" stroke="var(--border)" stroke-width="2" stroke-dasharray="4 4"/>
+          <g font-size="11" font-weight="700" fill="var(--muted-foreground)" text-anchor="middle">
+            <text x="320" y="18">克制极简 ↑</text><text x="320" y="272">↓ 丰沛故事感</text>
+            <text x="72" y="132">← 理性秩序</text><text x="562" y="132">感性温度 →</text>
+          </g>
+          ${PHS.map(p => {
+            const act = p.k === cur;
+            return `<g class="cursor-pointer" data-dot="${p.k}">
+              <circle cx="${p.x}" cy="${p.y}" r="${act ? 16 : 9}" fill="${act ? '#7c3aed' : '#94a3b8'}" fill-opacity="${act ? 0.25 : 0.25}"/>
+              <circle cx="${p.x}" cy="${p.y}" r="${act ? 8 : 5}" fill="${act ? '#7c3aed' : '#64748b'}"/>
+              <text x="${p.x}" y="${p.y - 16}" font-size="${act ? 12 : 10}" font-weight="${act ? 800 : 600}" fill="${act ? '#7c3aed' : 'var(--foreground)'}" text-anchor="middle">${p.name}</text>
+            </g>`;
+          }).join('')}
+        `;
+        const p = PHS.find(x => x.k === cur);
+        document.getElementById('ph-note').innerHTML = `<div class="font-bold text-violet-700 dark:text-violet-400 mb-1">${p.name} ——「${p.motto}」</div><p class="leading-relaxed">${p.body}</p>`;
+        document.querySelectorAll('[data-p],[data-dot]').forEach(el => el.addEventListener('click', () => { cur = el.dataset.p || el.dataset.dot; render(); }));
+      }
+      render();
+    })();
+  </script>
+</body>
+</html>

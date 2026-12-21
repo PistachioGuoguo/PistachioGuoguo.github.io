@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vol.38 · 五层剥洋葱拆图法与 30 天练出设计师的眼睛 | 给小白讲室内设计</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --background:#f8fafc; --card:#ffffff; --border:#e2e8f0; --foreground:#0f172a; --muted-foreground:#64748b; --primary:#0284c7; --primary-foreground:#ffffff; }
+    html.dark { --background:#0b1120; --card:#111827; --border:#1f2937; --foreground:#f1f5f9; --muted-foreground:#94a3b8; --primary:#38bdf8; --primary-foreground:#082f49; }
+    .zoomable { cursor: zoom-in; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-5 sm:py-8 space-y-6">
+    <nav class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+      <a href="../design-guide.html#aesthetics" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">← 返回专栏目录（38 篇）</a>
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="../index.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">📐 平面图</a>
+        <a href="../living-room.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🛋️ 客厅方案</a>
+        <button id="theme-toggle" type="button" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🌙 深色模式</button>
+      </div>
+    </nav>
+
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-3">
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="px-2.5 py-0.5 rounded-full font-bold bg-violet-600 text-white">Vol.38 · 全 38 篇收官</span>
+        <span class="px-2.5 py-0.5 rounded-full font-semibold bg-violet-500/10 text-violet-700 dark:text-violet-400">第七辑 · 美学原理与大师思想</span>
+        <span class="text-[var(--muted-foreground)]">阅读约 5 分钟 · 含 5 层拆图互动练习台</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight leading-snug">设计思维与审美训练法：「五层剥洋葱拆图法」与 30 天练出设计师的眼睛</h1>
+      <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
+        看完 37 篇之后，最后送你一套可以受用终身的“看图方法论”——以后打开任何一张神仙美图，别再只会感叹“真好看！”，用下面 5 层剥开它，好品味就真正长在你眼睛里了。
+      </p>
+    </header>
+
+    <figure class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden">
+      <img src="./aes_eye_training.svg" alt="室内设计师材质情绪板与审美训练工作台" class="zoomable w-full aspect-video object-cover block" />
+      <figcaption class="px-4 py-3 text-xs text-[var(--muted-foreground)] leading-relaxed">
+        <strong>真正的高手都先练“拆图”，再动手花钱：</strong>先写下生活剧本，再定平面骨相，最后摆出一块真实的材质情绪板晒太阳。
+      </figcaption>
+    </figure>
+
+    <!-- Interactive 5-Layer Onion Teardown on the User's Own 155㎡ Render -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-4">
+      <div>
+        <h2 class="text-base sm:text-lg font-bold">互动实战练习台：用「五层剥洋葱法」拆解自家 155㎡ 定稿图</h2>
+        <p class="text-xs text-[var(--muted-foreground)]">依次点击 5 层开关，看同一个画面里同时藏着多少设计师巧思</p>
+      </div>
+      <div class="flex flex-wrap gap-2" id="on-btns">
+        <button type="button" data-on="1" class="px-3 py-1.5 rounded-xl border text-xs font-semibold transition-colors">① 比例与留白</button>
+        <button type="button" data-on="2" class="px-3 py-1.5 rounded-xl border text-xs font-semibold transition-colors">② 3000K 灯光</button>
+        <button type="button" data-on="3" class="px-3 py-1.5 rounded-xl border text-xs font-semibold transition-colors">③ 60-30-10 色比</button>
+        <button type="button" data-on="4" class="px-3 py-1.5 rounded-xl border text-xs font-semibold transition-colors">④ 材质对冲</button>
+        <button type="button" data-on="5" class="px-3 py-1.5 rounded-xl border text-xs font-semibold transition-colors">⑤ 主角与收口</button>
+      </div>
+      <div class="relative rounded-2xl overflow-hidden border border-[var(--border)]">
+        <img src="../living-room/final_oak_6_champagne_taupe.jpg?v=2" alt="155㎡ 客厅五层剥洋葱拆解" class="zoomable w-full aspect-video object-cover block" />
+        <div id="on-overlay" class="pointer-events-none absolute inset-0 flex items-end p-3 sm:p-5 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent">
+          <div id="on-badge" class="bg-slate-950/80 text-white backdrop-blur rounded-xl px-4 py-3 text-xs sm:text-sm leading-relaxed border border-white/15 max-w-2xl"></div>
+        </div>
+      </div>
+    </section>
+
+    <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-5 text-sm sm:text-base leading-relaxed">
+      <h2 class="text-lg sm:text-xl font-bold">一、30 天练出“设计师眼睛”的 4 周极简打卡</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1">
+          <div class="font-bold text-violet-600 dark:text-violet-400">第 1 周 · 只看光与留白</div>
+          <p class="text-[var(--muted-foreground)]">每天存 3 张喜欢的高级案例（优先 *Architectural Digest* / *Kinfolk* / *Casa Brutus*），遮住家具只看<strong>光线从哪来、墙留了多少白</strong>。</p>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1">
+          <div class="font-bold text-violet-600 dark:text-violet-400">第 2 周 · 只看地板与收口</div>
+          <p class="text-[var(--muted-foreground)]">把镜头拉近看脚下：木板有没有黑结疤、踢脚线多高、窗帘怎么藏进吊顶盒、过门有没有丑门槛。</p>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1">
+          <div class="font-bold text-violet-600 dark:text-violet-400">第 3 周 · 线下用眼睛摸真材</div>
+          <p class="text-[var(--muted-foreground)]">逛一次精品酒店大堂或买手店，闭眼摸一遍真洞石、拉丝黄铜、原木与亚麻，记住“真材质”的手感基准。</p>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1">
+          <div class="font-bold text-violet-600 dark:text-violet-400">第 4 周 · 学会做减法复盘</div>
+          <p class="text-[var(--muted-foreground)]">拿出自家效果图，按「100 分视觉预算」删掉 2 件最抢戏但没必要的多余装饰——你的审美品味就此毕业！</p>
+        </div>
+      </div>
+    </article>
+
+    <footer class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-semibold">
+      <a href="./vol-37-aesthetic-philosophies.html" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">← 上一篇：Vol.37 6 大美学理念</a>
+      <a href="../design-guide.html" class="px-4 py-3 rounded-xl border border-[var(--primary)]/40 bg-[var(--primary)]/10 hover:bg-[var(--primary)]/20 text-[var(--primary)] transition-colors text-center">🏆 回到 38 篇总目录 & 34 条自检清单</a>
+      <a href="../index.html" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">打开 155㎡ 交互平面图 →</a>
+    </footer>
+  </div>
+
+  <script src="./guide-shared.js"></script>
+  <script>
+    (function () {
+      const LAYERS = {
+        '1': '<strong>① 比例与留白层：</strong>纯大平顶 + 整面平白墙制造超过 40% 的干净负空间，把 4.8m × 5.05m 的真实尺度完全释放出来；大广角退后视线一眼望通门厅。',
+        '2': '<strong>② 3000K 灯光层：</strong>彻底告别笨重水晶灯和割裂黑线，改用极小无边框深杯防眩筒射灯，用温柔 3000K 暖光把雕花实木色泽完整还原。',
+        '3': '<strong>③ 60-30-10 色比层：</strong>60% 暖珍珠白墙顶 + 30% 无结香槟灰褐橡木大板与焦糖实木家具 + 10% 原装深红棕窗框与提花棕金靠包——连开发商窗户都变成了和谐配色！',
+        '4': '<strong>④ 材质对冲层：</strong>硬朗平墙与平滑地板（哑光静背景）× 精致雕花实木与织锦花纹布艺（温润复古肌理）× 玻璃书柜门微反光，层次自然不腻。',
+        '5': '<strong>⑤ 主角与收口层：</strong>整组实拍三门拱顶大书柜占据唯一视觉锚点，其余踢脚线、窗垛、天花全部克制隐身——这正是教科书级的 Transitional 老钱静奢混搭！'
+      };
+      const btns = document.querySelectorAll('#on-btns button');
+      function setOn(k) {
+        document.getElementById('on-badge').innerHTML = LAYERS[k];
+        btns.forEach((b) => {
+          const act = b.dataset.on === k;
+          b.className = act
+            ? 'px-3 py-1.5 rounded-xl border text-xs font-semibold transition-colors border-violet-600 bg-violet-600 text-white'
+            : 'px-3 py-1.5 rounded-xl border text-xs font-semibold transition-colors border-[var(--border)] bg-[var(--background)] hover:border-violet-500/60';
+        });
+      }
+      btns.forEach((b) => b.addEventListener('click', () => setOn(b.dataset.on)));
+      setOn('1');
+    })();
+  </script>
+</body>
+</html>

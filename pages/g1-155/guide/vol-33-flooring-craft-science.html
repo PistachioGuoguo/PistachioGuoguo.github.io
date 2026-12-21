@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vol.33 · 地板深潜工艺课：锯切法、分级与拼花美学 | 给小白讲室内设计</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --background:#f8fafc; --card:#ffffff; --border:#e2e8f0; --foreground:#0f172a; --muted-foreground:#64748b; --primary:#0284c7; --primary-foreground:#ffffff; }
+    html.dark { --background:#0b1120; --card:#111827; --border:#1f2937; --foreground:#f1f5f9; --muted-foreground:#94a3b8; --primary:#38bdf8; --primary-foreground:#082f49; }
+    .zoomable { cursor: zoom-in; }
+    .plan-grid { background-image: linear-gradient(to right, color-mix(in srgb, var(--border) 42%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in srgb, var(--border) 42%, transparent) 1px, transparent 1px); background-size: 22px 22px; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-5 sm:py-8 space-y-6">
+    <nav class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+      <a href="../design-guide.html#aesthetics" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">← 返回专栏目录（38 篇）</a>
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="../index.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">📐 平面图</a>
+        <a href="../living-room.html#oak" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🪵 8 色地板对比</a>
+        <button id="theme-toggle" type="button" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🌙 深色模式</button>
+      </div>
+    </nav>
+
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-3">
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="px-2.5 py-0.5 rounded-full font-bold bg-violet-600 text-white">Vol.33</span>
+        <span class="px-2.5 py-0.5 rounded-full font-semibold bg-violet-500/10 text-violet-700 dark:text-violet-400">第七辑 · 美学原理与大师思想</span>
+        <span class="text-[var(--muted-foreground)]">阅读约 5 分钟 · 含锯切原理与拼花图鉴</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight leading-snug">地板深潜工艺课：弦切/径切/Rift 锯切法、木业分级、木蜡油与拼花美学</h1>
+      <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
+        为什么美国千万豪宅的无结橡木大板比普通橡木贵 3 倍？秘密不在树种本身，而在<strong>怎么下锯切开原木、挑哪个木业等级、用什么涂装封住毛孔</strong>。
+      </p>
+    </header>
+
+    <figure class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden">
+      <img src="./aes_flooring_craft.jpg" alt="三种欧标橡木大板工艺特写" class="zoomable w-full aspect-video object-cover block" />
+      <figcaption class="px-4 py-3 text-xs text-[var(--muted-foreground)] leading-relaxed">
+        <strong>一眼分辨木板身价：</strong>无结径切直纹（静奢天花板）· 优雅人字/鱼骨拼（法式老钱节奏）· 拉丝哑光烟熏橡木（沉稳高级）。
+      </figcaption>
+    </figure>
+
+    <!-- Interactive Sawing & Pattern Lab -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-4">
+      <h2 class="text-base sm:text-lg font-bold">互动图鉴：原木锯切原理 & 3 大经典拼法美学</h2>
+      <div class="flex flex-wrap gap-2" id="fl-btns">
+        <button type="button" data-fl="plain" class="px-3 py-1.5 rounded-xl border text-xs font-semibold transition-colors">① 弦切山纹 Plain Sawn</button>
+        <button type="button" data-fl="rift" class="px-3 py-1.5 rounded-xl border text-xs font-semibold transition-colors">② 径切/Rift 极品直纹 ★</button>
+        <button type="button" data-fl="straight" class="px-3 py-1.5 rounded-xl border text-xs font-semibold transition-colors">③ 大板直铺</button>
+        <button type="button" data-fl="herring" class="px-3 py-1.5 rounded-xl border text-xs font-semibold transition-colors">④ 人字拼 Herringbone</button>
+        <button type="button" data-fl="chevron" class="px-3 py-1.5 rounded-xl border text-xs font-semibold transition-colors">⑤ 鱼骨拼 Chevron</button>
+      </div>
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] plan-grid p-3 overflow-x-auto">
+        <div id="fl-stage"></div>
+      </div>
+      <div id="fl-note" class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 text-sm leading-relaxed"></div>
+    </section>
+
+    <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-4 text-sm sm:text-base leading-relaxed">
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs sm:text-sm border-collapse">
+          <thead>
+            <tr class="border-b border-[var(--border)] text-left text-[var(--muted-foreground)]">
+              <th class="py-2 pr-3 font-semibold">欧标等级</th>
+              <th class="py-2 px-3 font-semibold">结疤与色差</th>
+              <th class="py-2 pl-3 font-semibold">视觉与身价</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--border)]">
+            <tr><td class="py-2 pr-3 font-bold text-violet-600 dark:text-violet-400">Prime / AB 级</td><td class="py-2 px-3">几乎无黑结、无白边、极均匀</td><td class="py-2 pl-3">美国顶豪 & 美术馆御用，干净显贵</td></tr>
+            <tr><td class="py-2 pr-3 font-semibold">Select 精选级</td><td class="py-2 px-3">极少细小针眼结，轻微色差</td><td class="py-2 pl-3">性价比最高，耐看又自然</td></tr>
+            <tr><td class="py-2 pr-3 font-semibold">Natural / Rustic 级</td><td class="py-2 px-3">大黑结疤、粗犷山纹明显</td><td class="py-2 pl-3">美式乡村/侘寂风适合；配雕花家具显花哨</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-xs sm:text-sm text-[var(--muted-foreground)]"><strong>涂装真相：</strong>认准 <strong>5–10° 超哑光硬质木蜡油（Hardwax Oil）或哑光 UV 漆</strong>——能摸到真实的木头微孔又抗污耐刮，彻底告别“油腻反光地板革感”。</p>
+    </article>
+
+    <footer class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-semibold">
+      <a href="./vol-32-lighting-physics-art.html" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">← 上一篇：Vol.32 灯光光学课</a>
+      <a href="../design-guide.html#aesthetics" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">返回美学大师目录</a>
+      <a href="./vol-34-material-tactile-philosophy.html" class="px-4 py-3 rounded-xl border border-[var(--primary)]/40 bg-[var(--primary)]/10 hover:bg-[var(--primary)]/20 text-[var(--primary)] transition-colors text-center">下一篇：Vol.34 材质触觉哲学 →</a>
+    </footer>
+  </div>
+
+  <script src="./guide-shared.js"></script>
+  <script>
+    (function () {
+      const DATA = {
+        plain: {
+          note: '<strong>① 弦切法（Plain Sawn）：</strong>一刀刀平行切片，出材率最高、成本低，但表面满是大弧度“山水纹”，视觉存在感强，容易与雕花家具抢戏。',
+          svg: `<svg viewBox="0 0 640 190" class="w-full min-w-[440px] h-auto block"><circle cx="170" cy="95" r="72" fill="#d4be9e" stroke="#78350f" stroke-width="3"/><circle cx="170" cy="95" r="52" fill="none" stroke="#92400e" stroke-width="1.5"/><circle cx="170" cy="95" r="32" fill="none" stroke="#92400e" stroke-width="1.5"/><g stroke="#0284c7" stroke-width="2.5"><line x1="98" y1="62" x2="242" y2="62"/><line x1="98" y1="95" x2="242" y2="95"/><line x1="98" y1="128" x2="242" y2="128"/></g><rect x="330" y="38" width="250" height="114" rx="4" fill="#c9b08a" stroke="#78350f" stroke-width="2"/><path d="M335 120 Q455 45 575 120 M335 140 Q455 75 575 140 M335 90 Q455 30 575 90" fill="none" stroke="#854d0e" stroke-width="2.5" opacity="0.6"/><text x="455" y="174" font-size="11" font-weight="700" fill="var(--muted-foreground)" text-anchor="middle">粗犷山纹 · 常见平价款</text></svg>`
+        },
+        rift: {
+          note: '<strong>② 径切/Rift Sawn（★ 顶豪御用）：</strong>垂直穿过年轮以 30°–60° 角精密开切，<strong>出材率不足 40% 但木纹笔直如丝绸、零杂乱、抗变形能力最强</strong>！你家 5–8 号无结款即复刻此纹理。',
+          svg: `<svg viewBox="0 0 640 190" class="w-full min-w-[440px] h-auto block"><circle cx="170" cy="95" r="72" fill="#d4be9e" stroke="#78350f" stroke-width="3"/><circle cx="170" cy="95" r="52" fill="none" stroke="#92400e" stroke-width="1.5"/><circle cx="170" cy="95" r="32" fill="none" stroke="#92400e" stroke-width="1.5"/><g stroke="#7c3aed" stroke-width="2.5"><line x1="170" y1="95" x2="232" y2="55"/><line x1="170" y1="95" x2="240" y2="112"/><line x1="170" y1="95" x2="108" y2="55"/><line x1="170" y1="95" x2="100" y2="112"/></g><rect x="330" y="38" width="250" height="114" rx="4" fill="#d3c2ab" stroke="#78350f" stroke-width="2"/><g stroke="#8c7459" stroke-width="1.4" opacity="0.65"><line x1="330" y1="54" x2="580" y2="54"/><line x1="330" y1="70" x2="580" y2="70"/><line x1="330" y1="86" x2="580" y2="86"/><line x1="330" y1="102" x2="580" y2="102"/><line x1="330" y1="118" x2="580" y2="118"/><line x1="330" y1="134" x2="580" y2="134"/></g><text x="455" y="174" font-size="11" font-weight="700" fill="#7c3aed" text-anchor="middle">极细笔直年轮 · 无结静奢天花板 ✓</text></svg>`
+        },
+        straight: {
+          note: '<strong>③ 大板直铺（损耗 3–5%）：</strong>单板宽 19–24cm、长 1.8–2.2m，顺着采光方向通铺进阳台与卧室，<strong>最显大、缝最少、最衬复杂家具</strong>（155㎡ 最优选）。',
+          svg: `<svg viewBox="0 0 640 190" class="w-full min-w-[440px] h-auto block"><g stroke="#78350f" stroke-width="1.5" fill="#d3c2ab"><rect x="100" y="30" width="220" height="30"/><rect x="320" y="30" width="220" height="30"/><rect x="100" y="60" width="120" height="30"/><rect x="220" y="60" width="220" height="30"/><rect x="440" y="60" width="100" height="30"/><rect x="100" y="90" width="220" height="30"/><rect x="320" y="90" width="220" height="30"/><rect x="100" y="120" width="150" height="30"/><rect x="250" y="120" width="220" height="30"/><rect x="470" y="120" width="70" height="30"/></g><text x="320" y="174" font-size="11" font-weight="700" fill="var(--muted-foreground)" text-anchor="middle">损耗约 3–5% · 顺光通铺最显宁静大气</text></svg>`
+        },
+        herring: {
+          note: '<strong>④ 人字拼 Herringbone（损耗 8–12%）：</strong>90° 直角矩形短板错落咬合，自带曼哈顿战前公寓与中古书卷气；小面积玄关或书房非常出彩。',
+          svg: `<svg viewBox="0 0 640 190" class="w-full min-w-[440px] h-auto block"><g transform="translate(170,22)" stroke="#78350f" stroke-width="1.5"><rect x="0" y="0" width="60" height="24" fill="#d3c2ab" transform="rotate(45 30 12)"/><rect x="32" y="26" width="60" height="24" fill="#c4ad91" transform="rotate(-45 62 38)"/><rect x="64" y="0" width="60" height="24" fill="#d3c2ab" transform="rotate(45 94 12)"/><rect x="96" y="26" width="60" height="24" fill="#c4ad91" transform="rotate(-45 126 38)"/><rect x="128" y="0" width="60" height="24" fill="#d3c2ab" transform="rotate(45 158 12)"/><rect x="160" y="26" width="60" height="24" fill="#c4ad91" transform="rotate(-45 190 38)"/><rect x="0" y="56" width="60" height="24" fill="#d3c2ab" transform="rotate(45 30 68)"/><rect x="32" y="82" width="60" height="24" fill="#c4ad91" transform="rotate(-45 62 94)"/><rect x="64" y="56" width="60" height="24" fill="#d3c2ab" transform="rotate(45 94 68)"/><rect x="96" y="82" width="60" height="24" fill="#c4ad91" transform="rotate(-45 126 94)"/><rect x="128" y="56" width="60" height="24" fill="#d3c2ab" transform="rotate(45 158 68)"/><rect x="160" y="82" width="60" height="24" fill="#c4ad91" transform="rotate(-45 190 94)"/></g><text x="320" y="174" font-size="11" font-weight="700" fill="var(--muted-foreground)" text-anchor="middle">损耗约 8–12% · 经典纽约战前公寓韵味</text></svg>`
+        },
+        chevron: {
+          note: '<strong>⑤ 鱼骨拼 Chevron（损耗 12–15%）：</strong>端头切成 45°/60° 斜角严丝合缝对齐成一道道“箭羽”，<strong>巴黎奥斯曼豪宅灵魂</strong>，线条拉伸纵深极美，但工费与损耗最高。',
+          svg: `<svg viewBox="0 0 640 190" class="w-full min-w-[440px] h-auto block"><g stroke="#78350f" stroke-width="1.5"><polygon points="200,32 280,62 280,92 200,62" fill="#d3c2ab"/><polygon points="280,62 360,32 360,62 280,92" fill="#c0a686"/><polygon points="360,32 440,62 440,92 360,62" fill="#d3c2ab"/><polygon points="200,62 280,92 280,122 200,92" fill="#cbb69b"/><polygon points="280,92 360,62 360,92 280,122" fill="#b79c7b"/><polygon points="360,62 440,92 440,122 360,92" fill="#cbb69b"/><polygon points="200,92 280,122 280,152 200,122" fill="#d3c2ab"/><polygon points="280,122 360,92 360,122 280,152" fill="#c0a686"/><polygon points="360,92 440,122 440,152 360,122" fill="#d3c2ab"/></g><text x="320" y="174" font-size="11" font-weight="700" fill="var(--muted-foreground)" text-anchor="middle">损耗约 12–15% · 中缝对齐 · 法式高定仪式感</text></svg>`
+        }
+      };
+      const btns = document.querySelectorAll('#fl-btns button');
+      function setFl(k) {
+        document.getElementById('fl-stage').innerHTML = DATA[k].svg;
+        document.getElementById('fl-note').innerHTML = DATA[k].note;
+        btns.forEach((b) => {
+          const act = b.dataset.fl === k;
+          b.className = act
+            ? 'px-3 py-1.5 rounded-xl border text-xs font-semibold transition-colors border-violet-600 bg-violet-600 text-white'
+            : 'px-3 py-1.5 rounded-xl border text-xs font-semibold transition-colors border-[var(--border)] bg-[var(--background)] hover:border-violet-500/60';
+        });
+      }
+      btns.forEach((b) => b.addEventListener('click', () => setFl(b.dataset.fl)));
+      setFl('rift');
+    })();
+  </script>
+</body>
+</html>
