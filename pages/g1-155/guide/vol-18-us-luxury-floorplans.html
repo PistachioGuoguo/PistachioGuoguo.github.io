@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vol.18 · 美国顶级豪宅的平面布局密码 | 给小白讲室内设计</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --background:#f8fafc; --card:#ffffff; --border:#e2e8f0; --foreground:#0f172a; --muted-foreground:#64748b; --primary:#0284c7; --primary-foreground:#ffffff; }
+    html.dark { --background:#0b1120; --card:#111827; --border:#1f2937; --foreground:#f1f5f9; --muted-foreground:#94a3b8; --primary:#38bdf8; --primary-foreground:#082f49; }
+    .zoomable { cursor: zoom-in; }
+    .plan-grid {
+      background-image:
+        linear-gradient(to right, color-mix(in srgb, var(--border) 42%, transparent) 1px, transparent 1px),
+        linear-gradient(to bottom, color-mix(in srgb, var(--border) 42%, transparent) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-5 sm:py-8 space-y-6">
+    <nav class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+      <a href="../design-guide.html#floorplan" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">← 返回专栏目录（18 篇）</a>
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="../index.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">📐 平面图</a>
+        <a href="../living-room.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🛋️ 客厅方案</a>
+        <button id="theme-toggle" type="button" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🌙 深色模式</button>
+      </div>
+    </nav>
+
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-3">
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="px-2.5 py-0.5 rounded-full font-bold bg-indigo-600 text-white">Vol.18 · 平面图专题收官</span>
+        <span class="px-2.5 py-0.5 rounded-full font-semibold bg-indigo-500/10 text-indigo-700 dark:text-indigo-400">第四辑 · 平面图与户型空间</span>
+        <span class="text-[var(--muted-foreground)]">阅读约 6 分钟 · 含 3 态中美顶豪平面蓝图</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight leading-snug">美国顶级豪宅的平面布局密码：与中式户型的 6 大本质差异与落地偷师</h1>
+      <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
+        在 <a href="./vol-06-us-luxury-apartment.html" class="underline font-semibold text-[var(--primary)]">Vol.06</a> / <a href="./vol-07-us-luxury-estate.html" class="underline font-semibold text-[var(--primary)]">Vol.07</a> 我们拆过美国豪宅的风格、灯光和真石材；这一篇把视角抬高到建筑师俯瞰高度，专讲<strong>美国千万美金级豪宅到底是怎么排平面图的</strong>，以及普通中国改善房能偷师哪 4 招！
+      </p>
+    </header>
+
+    <figure class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden">
+      <img src="./plan_us_luxury_estate.jpg" alt="美国顶级独栋豪宅平面布局 3D 剖面模型" class="zoomable w-full aspect-video object-cover block" />
+      <figcaption class="px-4 py-3 text-xs text-[var(--muted-foreground)] leading-relaxed">
+        <strong>美式顶豪平面图的灵魂在于「礼仪 + 前后台分离」：</strong>前台永远像美术馆一样安静优雅，所有的油烟、脏鞋、洗衣、快递全藏在看不见的后台走廊（Scullery + Mudroom）里。
+      </figcaption>
+    </figure>
+
+    <!-- Interactive 3-Mode US Luxury Blueprint -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-4">
+      <div>
+        <h2 class="text-base sm:text-lg font-bold">互动蓝图：中美顶豪平面格局 3 态切换</h2>
+        <p class="text-xs text-[var(--muted-foreground)]">依次对比曼哈顿亿级公寓、加州千万独栋，以及自家 155㎡ 平层如何偷师精髓</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2" id="us-btns">
+        <button type="button" data-us="nyc" class="px-3 py-2 rounded-xl border text-xs font-semibold transition-colors">① 曼哈顿公寓（画廊+双翼）</button>
+        <button type="button" data-us="ca" class="px-3 py-2 rounded-xl border text-xs font-semibold transition-colors">② 加州独栋（前后台+Loggia）</button>
+        <button type="button" data-us="cn" class="px-3 py-2 rounded-xl border text-xs font-semibold transition-colors">③ 155㎡ 平层偷师版 ★</button>
+      </div>
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] plan-grid p-3 overflow-x-auto">
+        <div id="us-stage"></div>
+      </div>
+      <div id="us-note" class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 text-sm leading-relaxed"></div>
+    </section>
+
+    <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-6 text-sm sm:text-base leading-relaxed">
+      <section class="space-y-3">
+        <h2 class="text-lg sm:text-xl font-bold">一、中美顶豪平面图的 6 大本质差异</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+            <div class="font-bold text-indigo-600 dark:text-indigo-400">1. 礼仪序列：Foyer → Gallery → Great Room</div>
+            <p class="text-[var(--muted-foreground)]">美国顶级公寓绝不会一开门就撞见沙发电视，而是先过<strong>仪式门厅（Foyer）</strong>，再踏进挂满名画的<strong>艺术画廊长廊（Gallery）</strong>，最后豁然开朗进入 <strong>Great Room</strong>——情绪起伏拉满。</p>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+            <div class="font-bold text-indigo-600 dark:text-indigo-400">2. 前后台双系统：Show Kitchen × Scullery</div>
+            <p class="text-[var(--muted-foreground)]">客厅里那座像大理石雕塑一样的开放厨房只负责社交、倒香槟；<strong>真正洗碗、备菜、藏咖啡机和凌乱锅具的地方，是藏在背墙后面的隐形后台厨房（Scullery / Butler's Pantry）</strong>。</p>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+            <div class="font-bold text-indigo-600 dark:text-indigo-400">3. 公私羽翼彻底分离（Split-Wing Plan）</div>
+            <p class="text-[var(--muted-foreground)]"><strong>主卧套房翼（Primary Wing）</strong>与<strong>客卧/儿童翼</strong>被整个大客厅隔在房子最东与最西两端，连电梯都分主人梯与服务梯（Service Wing）。</p>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+            <div class="font-bold text-indigo-600 dark:text-indigo-400">4. 室内外口袋门消融（Loggia 灰空间）</div>
+            <p class="text-[var(--muted-foreground)]">加州豪宅最核心的设计是把整面玻璃墙推进墙槽（<strong>Pocket Doors</strong>），让 Great Room 无缝连进有屋顶遮阳的<strong>柱廊露台（Covered Loggia）</strong>与泳池，内外彻底融为一体。</p>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+            <div class="font-bold text-indigo-600 dark:text-indigo-400">5. 尺度永远优先于“多塞一间房”</div>
+            <p class="text-[var(--muted-foreground)]">中式 220㎡ 常要做 5 房 3 卫；纽约亿级公寓 <strong>250㎡ 可能只做 2 房 2.5 卫</strong>——把惊人的面积砸给单间 60㎡ 的客厅、男女双步入衣帽间（His & Hers）与宽敞浴缸窗景。</p>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+            <div class="font-bold text-indigo-600 dark:text-indigo-400">6. Powder Room（客用半卫）的社交体面</div>
+            <p class="text-[var(--muted-foreground)]">只有马桶和艺术洗手盆（没有淋浴湿气），独立藏在玄关/画廊边。它是<strong>家里最舍得用夸张暗黑石材或真丝壁纸的小盒子</strong>，既保护主客隐私又像五星酒店。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="text-lg sm:text-xl font-bold">二、对照速查表：美国顶豪 vs 中国高层改善</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm border-collapse">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-left text-[var(--muted-foreground)]">
+                <th class="py-2 pr-3 font-semibold">维度</th>
+                <th class="py-2 px-3 font-semibold">美国顶豪公寓 / 独栋</th>
+                <th class="py-2 pl-3 font-semibold">中国主流改善高层</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border)]">
+              <tr><td class="py-2 pr-3 font-semibold">走廊态度</td><td class="py-2 px-3">故意做宽做成 <strong>Art Gallery 画廊</strong></td><td class="py-2 pl-3">拼命压缩，避免浪费公摊/套内面积</td></tr>
+              <tr><td class="py-2 pr-3 font-semibold">入户收纳</td><td class="py-2 px-3">独立 <strong>Mudroom 落尘房</strong> + 衣帽间</td><td class="py-2 pl-3">入户鞋柜 → 升级款做 <strong>800 杂物库</strong></td></tr>
+              <tr><td class="py-2 pr-3 font-semibold">厨房逻辑</td><td class="py-2 px-3">社交岛台 + 隐形 Scullery 后台</td><td class="py-2 pl-3">中餐重油烟，需高静压烟机或中西双厨</td></tr>
+              <tr><td class="py-2 pr-3 font-semibold">卫生间配置</td><td class="py-2 px-3">每房独卫 + 客用半卫（如 3.5 卫）</td><td class="py-2 pl-3">常见 2–3 全卫，主卫逐步升级双台盆</td></tr>
+              <tr><td class="py-2 pr-3 font-semibold">房间数量</td><td class="py-2 px-3">宁少勿挤，重尺度与套房完整度</td><td class="py-2 pl-3">倾向多留 1 间灵活房应付三代同住</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-5 space-y-2 text-xs sm:text-sm">
+        <div class="font-bold text-emerald-700 dark:text-emerald-400">✨ 120–160㎡ 中国改善房，可直接低成本“偷师”的 4 个顶豪布局心法</div>
+        <ol class="list-decimal list-inside space-y-1.5 leading-relaxed">
+          <li><strong>造一个“微型 Mudroom”：</strong>不需要 10㎡，像 155㎡ 一样在门厅紧贴一个 <strong>800mm 深储藏库</strong>，外套、快递、推车全藏进去，前台瞬间清爽得像纽约样板间。</li>
+          <li><strong>用“视廊长轴”平替 Gallery：</strong>打通北厨拉长南北视线，再把走廊房门做成同色隐形门挂一幅画，155㎡ 也能走出错落有致的画廊感。</li>
+          <li><strong>把家电藏进“隐形高柜墙”：</strong>没有 Scullery 没关系，用整面带口袋门的平板高柜把咖啡机、烤面包机、乱七八糟的调料关在里面，前台永远只留干净台面。</li>
+          <li><strong>克制房间数，成全尺度：</strong>如果常住就 2–3 人，把多余小房变成书房/大套房/衣帽间，<strong>留给自己的呼吸感，才是最贵的不动产。</strong></li>
+        </ol>
+      </section>
+    </article>
+
+    <footer class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-semibold">
+      <a href="./vol-17-layout-optimization-cases.html" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">← 上一篇：Vol.17 优化与改造案例</a>
+      <a href="../design-guide.html" class="px-4 py-3 rounded-xl border border-[var(--primary)]/40 bg-[var(--primary)]/10 hover:bg-[var(--primary)]/20 text-[var(--primary)] transition-colors text-center">✓ 回到目录 & 16 条自检清单</a>
+      <a href="../index.html" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">打开 155㎡ 交互式平面图 →</a>
+    </footer>
+  </div>
+
+  <script src="./guide-shared.js"></script>
+  <script>
+    (function () {
+      const PLANS = {
+        nyc: {
+          note: '<strong>① 曼哈顿顶豪公寓（Gallery + Split-Wing）：</strong>私人电梯直达 <strong>Entry Foyer</strong> → 转入挂满艺术品的 <strong>Gallery 画廊</strong> → 东侧迎向无敌视野 <strong>Great Room</strong>。主卧套房与次卧被彻底劈在两翼，中间留出安静优雅的 <strong>Powder Room</strong> 给客人。',
+          svg: `<svg viewBox="0 0 680 265" class="w-full min-w-[500px] h-auto block">
+            <rect x="40" y="24" width="600" height="216" fill="var(--card)" stroke="var(--foreground)" stroke-width="4"/>
+            <rect x="44" y="28" width="166" height="208" fill="#10b981" fill-opacity="0.18"/>
+            <rect x="212" y="28" width="216" height="72" fill="#f59e0b" fill-opacity="0.18"/>
+            <rect x="212" y="102" width="216" height="134" fill="#0ea5e9" fill-opacity="0.16"/>
+            <rect x="430" y="28" width="206" height="106" fill="#6366f1" fill-opacity="0.15"/>
+            <rect x="430" y="136" width="206" height="100" fill="#10b981" fill-opacity="0.13"/>
+            <g stroke="var(--foreground)" stroke-width="2">
+              <line x1="211" y1="28" x2="211" y2="236"/><line x1="429" y1="28" x2="429" y2="236"/>
+              <line x1="211" y1="101" x2="429" y2="101"/><line x1="429" y1="135" x2="636" y2="135"/>
+            </g>
+            <g font-size="11" font-weight="700" text-anchor="middle" fill="var(--foreground)">
+              <text x="127" y="106">Primary Suite Wing</text><text x="127" y="126" font-size="10" fill="#10b981">主卧 + 男女双衣帽 + Spa</text>
+              <text x="320" y="58">Entry Foyer → Art Gallery</text><text x="320" y="76" font-size="10" fill="#d97706">仪式门厅 + 客用 Powder Room</text>
+              <text x="320" y="168" font-size="13" fill="#0284c7">Great Room（客厅+餐厅）</text><text x="320" y="190" font-size="10" fill="var(--muted-foreground)">宽幕城市 / 公园落地窗</text>
+              <text x="533" y="78">Show Kitchen + Butler's</text><text x="533" y="96" font-size="10" fill="#6366f1">含服务电梯 Service Entry</text>
+              <text x="533" y="186">Guest Wing（客卧翼）</text><text x="533" y="204" font-size="10" fill="var(--muted-foreground)">与主卧彻底隔离</text>
+            </g>
+          </svg>`
+        },
+        ca: {
+          note: '<strong>② 加州现代有机独栋（Great Room + Scullery + Loggia）：</strong>最大的秘密是<strong>前后台双线分离</strong>——主人和客人走正门享受 Great Room 与户外 <strong>Covered Loggia 泳池露台</strong>；车库归家走 <strong>Mudroom</strong> 卸脏鞋、洗菜藏进隐形 <strong>Scullery</strong>。',
+          svg: `<svg viewBox="0 0 680 265" class="w-full min-w-[500px] h-auto block">
+            <rect x="40" y="20" width="600" height="222" fill="var(--card)" stroke="var(--foreground)" stroke-width="4"/>
+            <rect x="44" y="24" width="142" height="148" fill="#10b981" fill-opacity="0.18"/>
+            <rect x="188" y="24" width="280" height="148" fill="#0ea5e9" fill-opacity="0.16"/>
+            <rect x="470" y="24" width="166" height="72" fill="#f59e0b" fill-opacity="0.22"/>
+            <rect x="470" y="98" width="166" height="74" fill="#6366f1" fill-opacity="0.16"/>
+            <rect x="120" y="174" width="440" height="64" fill="#0284c7" fill-opacity="0.12" stroke="#0284c7" stroke-dasharray="6 4"/>
+            <g stroke="var(--foreground)" stroke-width="2">
+              <line x1="187" y1="24" x2="187" y2="172"/><line x1="469" y1="24" x2="469" y2="172"/>
+              <line x1="469" y1="97" x2="636" y2="97"/>
+            </g>
+            <g font-size="11" font-weight="700" text-anchor="middle" fill="var(--foreground)">
+              <text x="115" y="96">Primary Wing</text><text x="115" y="114" font-size="10" fill="#10b981">独享花园露台</text>
+              <text x="328" y="88" font-size="13" fill="#0284c7">Great Room + Show Kitchen</text><text x="328" y="112" font-size="10" fill="var(--muted-foreground)">整墙 Pocket Doors 口袋门全推开</text>
+              <text x="553" y="56" fill="#d97706">Scullery 隐形后台厨</text><text x="553" y="74" font-size="10" fill="var(--muted-foreground)">洗碗·备菜·藏杂物</text>
+              <text x="553" y="132" fill="#6366f1">Mudroom 落尘房</text><text x="553" y="150" font-size="10" fill="var(--muted-foreground)">连车库·洗衣房</text>
+              <text x="340" y="210" font-size="12" fill="#0284c7">Covered Loggia 柱廊灰空间 → 室外泳池庭院</text>
+            </g>
+          </svg>`
+        },
+        cn: {
+          note: '<strong>③ 自家 155㎡ 平层偷师版：</strong>把美国顶豪的 4 大精髓本土化浓缩——<strong>800 库 = 微型 Mudroom</strong>；<strong>独立洗烘房 = 后台家政区</strong>；<strong>11.05m 河景视廊 = 微缩 Gallery</strong>；<strong>4.8m 宽厅纯大平顶 = 极简松弛的 Great Room</strong>！',
+          svg: `<svg viewBox="0 0 680 265" class="w-full min-w-[500px] h-auto block">
+            <rect x="90" y="22" width="500" height="218" fill="var(--card)" stroke="var(--foreground)" stroke-width="4"/>
+            <rect x="94" y="26" width="120" height="90" fill="#6366f1" fill-opacity="0.18"/>
+            <rect x="94" y="118" width="120" height="118" fill="#10b981" fill-opacity="0.14"/>
+            <rect x="216" y="26" width="210" height="210" fill="#0ea5e9" fill-opacity="0.14"/>
+            <rect x="428" y="26" width="158" height="82" fill="#f59e0b" fill-opacity="0.2"/>
+            <rect x="428" y="110" width="158" height="126" fill="#10b981" fill-opacity="0.2"/>
+            <line x1="321" y1="32" x2="321" y2="230" stroke="#f59e0b" stroke-width="3" stroke-dasharray="7 4"/>
+            <g font-size="11" font-weight="700" text-anchor="middle" fill="var(--foreground)">
+              <text x="154" y="66" fill="#6366f1">门厅 800 库</text><text x="154" y="84" font-size="10" fill="var(--muted-foreground)">≈ 微型 Mudroom</text>
+              <text x="154" y="180">西翼次卧</text>
+              <text x="321" y="60" fill="#0284c7">开放餐厨 · 28F 蒲河</text><text x="321" y="78" font-size="10" fill="var(--muted-foreground)">≈ Show Kitchen</text>
+              <text x="321" y="132" fill="#d97706">11.05m 视廊轴线 ≈ Gallery</text>
+              <text x="321" y="196" fill="#0284c7">4.8m 宽厅 ≈ Great Room</text>
+              <text x="507" y="64" fill="#d97706">独立洗烘间</text><text x="507" y="82" font-size="10" fill="var(--muted-foreground)">≈ 后台家政区</text>
+              <text x="507" y="176">东翼主卧套</text><text x="507" y="194" font-size="10" fill="#10b981">≈ Primary Wing</text>
+            </g>
+          </svg>`
+        }
+      };
+      const btns = document.querySelectorAll('#us-btns button');
+      function setUS(k) {
+        document.getElementById('us-stage').innerHTML = PLANS[k].svg;
+        document.getElementById('us-note').innerHTML = PLANS[k].note;
+        btns.forEach((b) => {
+          const act = b.dataset.us === k;
+          b.className = act
+            ? 'px-3 py-2 rounded-xl border text-xs font-semibold transition-colors border-indigo-600 bg-indigo-600 text-white'
+            : 'px-3 py-2 rounded-xl border text-xs font-semibold transition-colors border-[var(--border)] bg-[var(--background)] hover:border-indigo-500/60 text-[var(--foreground)]';
+        });
+      }
+      btns.forEach((b) => b.addEventListener('click', () => setUS(b.dataset.us)));
+      setUS('nyc');
+    })();
+  </script>
+</body>
+</html>

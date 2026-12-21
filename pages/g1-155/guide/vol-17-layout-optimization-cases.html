@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vol.17 · 布局优化 8 大手法与 4 个 Before/After 改造案例 | 给小白讲室内设计</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --background:#f8fafc; --card:#ffffff; --border:#e2e8f0; --foreground:#0f172a; --muted-foreground:#64748b; --primary:#0284c7; --primary-foreground:#ffffff; }
+    html.dark { --background:#0b1120; --card:#111827; --border:#1f2937; --foreground:#f1f5f9; --muted-foreground:#94a3b8; --primary:#38bdf8; --primary-foreground:#082f49; }
+    .zoomable { cursor: zoom-in; }
+    .plan-grid {
+      background-image:
+        linear-gradient(to right, color-mix(in srgb, var(--border) 42%, transparent) 1px, transparent 1px),
+        linear-gradient(to bottom, color-mix(in srgb, var(--border) 42%, transparent) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+    .cad-wall { fill: #1e293b; }
+    html.dark .cad-wall { fill: #e2e8f0; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-5 sm:py-8 space-y-6">
+    <nav class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+      <a href="../design-guide.html#floorplan" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">← 返回专栏目录（18 篇）</a>
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="../index.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">📐 平面图</a>
+        <a href="../living-room.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🛋️ 客厅方案</a>
+        <button id="theme-toggle" type="button" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🌙 深色模式</button>
+      </div>
+    </nav>
+
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-3">
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="px-2.5 py-0.5 rounded-full font-bold bg-indigo-600 text-white">Vol.17</span>
+        <span class="px-2.5 py-0.5 rounded-full font-semibold bg-indigo-500/10 text-indigo-700 dark:text-indigo-400">第四辑 · 平面图与户型空间</span>
+        <span class="text-[var(--muted-foreground)]">阅读约 6 分钟 · 含 4 大案例 Before/After 切换台</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight leading-snug">布局优化 8 大黄金手法 + 4 个硬核 Before / After 真实改造案例</h1>
+      <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
+        看懂好坏户型只是第一步，真正的“设计魔法”是用几堵非承重轻质墙的进退，<strong>把 100 分住出 150 分的体验</strong>。下面 4 个高频翻车户型，一键切换看它们怎么脱胎换骨！
+      </p>
+    </header>
+
+    <figure class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden">
+      <img src="./plan_before_after_remodel.jpg" alt="户型优化改造后 3D 剖面模型" class="zoomable w-full aspect-video object-cover block" />
+      <figcaption class="px-4 py-3 text-xs text-[var(--muted-foreground)] leading-relaxed">
+        <strong>改造的核心从来不是“大拆大建”：</strong>打开一堵非承重厨房墙做半岛、给书房装一扇折叠玻璃门引光、给玄关借位出 60cm 深柜体，往往花最少的钱换回最大的质变。
+      </figcaption>
+    </figure>
+
+    <!-- Interactive Before/After Case Workbench -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold">互动拆改台：4 大典型户型 × Before / After 一键对比</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">红虚线 = 拆除轻质墙 · 蓝实线 = 新建墙体/柜体 · 绿箭头 = 优化后动线</p>
+        </div>
+        <div class="inline-flex rounded-xl border border-[var(--border)] p-0.5 bg-[var(--background)] shrink-0">
+          <button type="button" id="ba-before" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors">改造前 Before</button>
+          <button type="button" id="ba-after" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors">改造后 After ★</button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-2" id="case-btns">
+        <button type="button" data-case="c1" class="px-3 py-1.5 rounded-xl border text-xs font-semibold transition-colors">案例 1 · 95㎡ 无玄关+门对卫</button>
+        <button type="button" data-case="c2" class="px-3 py-1.5 rounded-xl border text-xs font-semibold transition-colors">案例 2 · 115㎡ 暗厅长过道</button>
+        <button type="button" data-case="c3" class="px-3 py-1.5 rounded-xl border text-xs font-semibold transition-colors">案例 3 · 138㎡ 洗衣霸占阳台</button>
+        <button type="button" data-case="c4" class="px-3 py-1.5 rounded-xl border text-xs font-semibold transition-colors">案例 4 · 自家 155㎡ 复盘</button>
+      </div>
+
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] plan-grid p-3 overflow-x-auto">
+        <div id="case-stage"></div>
+      </div>
+      <div id="case-note" class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 text-sm leading-relaxed"></div>
+    </section>
+
+    <!-- 8 Golden Moves -->
+    <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-5 text-sm sm:text-base leading-relaxed">
+      <h2 class="text-lg sm:text-xl font-bold">一、室内设计师最爱用的 8 大布局优化手法</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1">
+          <div class="font-bold text-indigo-600 dark:text-indigo-400">① 墙体 S 型借位</div>
+          <p class="text-[var(--muted-foreground)]">两间房共用一堵轻质墙时，把墙“凹进去半米”做成 S 型——A 房多出整面衣柜/玄关柜，B 房刚好嵌入书柜或冰箱，互不亏欠。</p>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1">
+          <div class="font-bold text-indigo-600 dark:text-indigo-400">② 45° 斜切 / 弧形导流</div>
+          <p class="text-[var(--muted-foreground)]">玄关或转角太挤时，切掉一个尖角或做微弧过渡，视线瞬间舒展、走路不磕胯。</p>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1">
+          <div class="font-bold text-indigo-600 dark:text-indigo-400">③ 干湿分离 / 日式三分离</div>
+          <p class="text-[var(--muted-foreground)]">把洗手台挪到卫生间门外，顺便拐个弯——既破解“门正对餐桌”，又能让刷牙和上厕所同时进行。</p>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1">
+          <div class="font-bold text-indigo-600 dark:text-indigo-400">④ 拆厨墙做 LDK 半岛/岛台</div>
+          <p class="text-[var(--muted-foreground)]">瞬间打通餐厨光线、增加 2 米操作台面，并激活全屋最爽的环形洄游动线。</p>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1">
+          <div class="font-bold text-indigo-600 dark:text-indigo-400">⑤ 合并鸡肋小房做舒展套房</div>
+          <p class="text-[var(--muted-foreground)]">把常年空置的 6㎡ 小北房并入主卧，秒变带衣帽间+书桌角的酒店级大套房。</p>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1">
+          <div class="font-bold text-indigo-600 dark:text-indigo-400">⑥ 挤出 800 库与独立家政间</div>
+          <p class="text-[var(--muted-foreground)]">只要 1.5–2㎡ 的边角深槽，就能藏起全屋行李箱、吸尘器、洗烘叠放机，客厅颜值立涨两档。</p>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1">
+          <div class="font-bold text-indigo-600 dark:text-indigo-400">⑦ 去电视化 / 沙发前移不靠墙</div>
+          <p class="text-[var(--muted-foreground)]">根据自家习惯把主墙让给满墙书柜（如 155㎡ 方案 C），沙发前移 60–80cm 围合出更亲密的交流圈。</p>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1">
+          <div class="font-bold text-indigo-600 dark:text-indigo-400">⑧ 隐形门拉平走廊立面</div>
+          <p class="text-[var(--muted-foreground)]">走廊连着 3 个房门和电箱显得碎？把门框藏进同色墙板或护墙里，瞬间合成一道安静的艺术画廊墙。</p>
+        </div>
+      </div>
+
+      <section class="rounded-xl border border-rose-500/35 bg-rose-500/5 p-5 space-y-2 text-xs sm:text-sm">
+        <div class="font-bold text-rose-700 dark:text-rose-400">🛑 改造前 4 条结构安全红线（碰一条都可能赔全楼）</div>
+        <ul class="list-disc list-inside space-y-1">
+          <li>绝不动<strong>剪力墙、承重柱、横梁</strong>（含墙内钢筋横开长槽）。</li>
+          <li>绝不敲<strong>阳台门垛下的配重墙</strong>，不擅自拆保温层。</li>
+          <li>绝不私改<strong>燃气主立管与公共排污/烟道主井</strong>；开放厨房前务必确认当地燃气开通政策！</li>
+          <li>卫生间移位马桶尽量不超 1m，超距优先用<strong>壁挂马桶+墙排/同层降板</strong>，防后期返臭堵塞。</li>
+        </ul>
+      </section>
+    </article>
+
+    <footer class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-semibold">
+      <a href="./vol-16-starter-to-upgrade.html" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">← 上一篇：Vol.16 从刚学到改善</a>
+      <a href="../design-guide.html#floorplan" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">返回平面图专题目录</a>
+      <a href="./vol-18-us-luxury-floorplans.html" class="px-4 py-3 rounded-xl border border-[var(--primary)]/40 bg-[var(--primary)]/10 hover:bg-[var(--primary)]/20 text-[var(--primary)] transition-colors text-center">下一篇：Vol.18 美国豪宅布局 →</a>
+    </footer>
+  </div>
+
+  <script src="./guide-shared.js"></script>
+  <script>
+    (function () {
+      const CASES = {
+        c1: {
+          beforeNote: '<strong>案例 1 · 95㎡ 改造前痛点：</strong>入户门一开直望餐厅和卫生间门，鞋子堆满门口；封闭小厨房转不开身，吃饭时抬头就看见厕所门。',
+          afterNote: '<strong>案例 1 · 改造后亮点：</strong>① <strong>拆厨房轻质墙（红虚线）</strong>改半岛，餐厨面积翻倍；② <strong>玄关侧砌薄柜墙（蓝线）</strong>遮挡视线顺便造出 1.2m 鞋柜；③ <strong>洗手台外移并转角 90°</strong>，彻底化解“厕所正对餐桌”！',
+          beforeSvg: `<svg viewBox="0 0 640 250" class="w-full min-w-[460px] h-auto block">
+            <rect x="90" y="25" width="460" height="200" fill="var(--card)" stroke="var(--foreground)" stroke-width="4"/>
+            <rect x="94" y="29" width="130" height="90" fill="#ef4444" fill-opacity="0.12" stroke="var(--foreground)" stroke-width="2"/>
+            <rect x="420" y="29" width="126" height="90" fill="#ef4444" fill-opacity="0.16" stroke="var(--foreground)" stroke-width="2"/>
+            <rect x="275" y="106" width="90" height="44" rx="4" fill="var(--background)" stroke="var(--border)"/>
+            <line x1="420" y1="74" x2="365" y2="128" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="5 3"/>
+            <circle cx="320" cy="25" r="7" fill="#ef4444"/>
+            <g font-size="11" font-weight="700" text-anchor="middle" fill="var(--foreground)">
+              <text x="320" y="15" fill="#ef4444">入户门（直冲客厅无玄关）</text>
+              <text x="159" y="78">局促封闭厨</text><text x="320" y="132">餐桌</text>
+              <text x="483" y="78" fill="#ef4444">卫生间门直对餐桌!</text><text x="320" y="196" fill="var(--muted-foreground)">客厅区域</text>
+            </g>
+          </svg>`,
+          afterSvg: `<svg viewBox="0 0 640 250" class="w-full min-w-[460px] h-auto block">
+            <rect x="90" y="25" width="460" height="200" fill="var(--card)" stroke="var(--foreground)" stroke-width="4"/>
+            <line x1="224" y1="29" x2="224" y2="119" stroke="#ef4444" stroke-width="3" stroke-dasharray="6 4"/>
+            <rect x="176" y="88" width="90" height="28" rx="4" fill="#0284c7" fill-opacity="0.2" stroke="#0284c7" stroke-width="2"/>
+            <rect x="355" y="29" width="14" height="58" fill="#0284c7"/>
+            <rect x="420" y="29" width="126" height="90" fill="#10b981" fill-opacity="0.14"/>
+            <rect x="420" y="88" width="52" height="31" fill="#0284c7" fill-opacity="0.22" stroke="#0284c7" stroke-width="1.5"/>
+            <line x1="472" y1="29" x2="472" y2="119" stroke="var(--foreground)" stroke-width="2"/>
+            <rect x="275" y="142" width="90" height="38" rx="4" fill="var(--background)" stroke="var(--border)"/>
+            <path d="M 320 34 L 320 82 L 290 120" fill="none" stroke="#10b981" stroke-width="2.5" stroke-dasharray="5 3"/>
+            <circle cx="320" cy="25" r="7" fill="#10b981"/>
+            <g font-size="11" font-weight="700" text-anchor="middle" fill="var(--foreground)">
+              <text x="221" y="106" fill="#0284c7" font-size="10">新建半岛台</text>
+              <text x="380" y="60" fill="#0284c7" font-size="10" transform="rotate(-90 380 60)">新建玄关柜</text>
+              <text x="446" y="108" fill="#0284c7" font-size="10">干区外移</text>
+              <text x="509" y="78" fill="#10b981" font-size="10">湿区隔断</text>
+              <text x="320" y="165">餐桌</text>
+              <text x="155" y="54" fill="#10b981" font-size="10">敞亮开放厨</text>
+              <text x="320" y="210" fill="#10b981">视线遮蔽 + 餐厨翻倍 + 干湿分离 ✓</text>
+            </g>
+          </svg>`
+        },
+        c2: {
+          beforeNote: '<strong>案例 2 · 115㎡ 改造前痛点：</strong>餐厅夹在中间常年无自然光，白天也得开灯；紧挨着的小书房用实墙封死，浪费了一整扇好采光窗，走廊黑乎乎。',
+          afterNote: '<strong>案例 2 · 改造后亮点：</strong>① <strong>拆掉书房实墙（红虚线）改极窄黑框三扇折叠玻璃门</strong>，白天拉开直接把自然光灌进暗餐厅和过道；② <strong>过道侧墙内嵌 35cm 薄餐边柜（蓝线）</strong>，黑走廊变身咖啡水吧画廊！',
+          beforeSvg: `<svg viewBox="0 0 640 250" class="w-full min-w-[460px] h-auto block">
+            <rect x="90" y="25" width="460" height="200" fill="var(--card)" stroke="var(--foreground)" stroke-width="4"/>
+            <rect x="94" y="29" width="146" height="90" fill="#f59e0b" fill-opacity="0.14" stroke="var(--foreground)" stroke-width="3"/>
+            <rect x="242" y="29" width="304" height="90" fill="#334155" fill-opacity="0.18"/>
+            <rect x="94" y="121" width="452" height="32" fill="#ef4444" fill-opacity="0.18"/>
+            <line x1="120" y1="25" x2="210" y2="25" stroke="#0284c7" stroke-width="5"/>
+            <g font-size="11" font-weight="700" text-anchor="middle" fill="var(--foreground)">
+              <text x="167" y="78">封闭书房（浪费采光）</text>
+              <text x="394" y="78" fill="#ef4444">暗餐厅（白天不开灯漆黑!）</text>
+              <text x="320" y="141" fill="#ef4444" font-size="10">漆黑长过道（无收纳无光线）</text>
+              <text x="320" y="196" fill="var(--muted-foreground)">卧室区</text>
+            </g>
+          </svg>`,
+          afterSvg: `<svg viewBox="0 0 640 250" class="w-full min-w-[460px] h-auto block">
+            <rect x="90" y="25" width="460" height="200" fill="var(--card)" stroke="var(--foreground)" stroke-width="4"/>
+            <polygon points="120,29 210,29 440,150 180,150" fill="#f59e0b" fill-opacity="0.22"/>
+            <line x1="240" y1="29" x2="240" y2="119" stroke="#0284c7" stroke-width="3" stroke-dasharray="7 4"/>
+            <rect x="255" y="122" width="230" height="16" fill="#0284c7" fill-opacity="0.28" stroke="#0284c7" stroke-width="1.5"/>
+            <line x1="120" y1="25" x2="210" y2="25" stroke="#0284c7" stroke-width="5"/>
+            <g font-size="11" font-weight="700" text-anchor="middle" fill="var(--foreground)">
+              <text x="167" y="78">折叠玻璃书房</text>
+              <text x="394" y="78" fill="#10b981">阳光穿过玻璃照亮餐厅 ✓</text>
+              <text x="370" y="134" fill="#0284c7" font-size="10">内嵌 35cm 餐边咖啡水吧柜</text>
+              <text x="320" y="196" fill="var(--muted-foreground)">过道 + 餐厅瞬间通透明亮</text>
+            </g>
+          </svg>`
+        },
+        c3: {
+          beforeNote: '<strong>案例 3 · 138㎡ 改造前痛点：</strong>明明买了改善房，南向大阳台却塞满了洗衣机和滴水衣架，遮挡了客厅一半光线；主卧衣柜只有可怜的 1.8m，四季衣服满床堆。',
+          afterNote: '<strong>案例 3 · 改造后亮点：</strong>① <strong>借走廊与次卫死角砌出 1.8㎡ 独立洗烘家政间（蓝框）</strong>，洗烘套装+污衣篮全部隐形，南阳台 100% 变回阳光茶室；② <strong>主卧与次卧轻质墙 S 型借位</strong>，凭空长出步入式 L 型衣柜！',
+          beforeSvg: `<svg viewBox="0 0 640 250" class="w-full min-w-[460px] h-auto block">
+            <rect x="90" y="25" width="460" height="200" fill="var(--card)" stroke="var(--foreground)" stroke-width="4"/>
+            <rect x="94" y="29" width="140" height="100" fill="var(--background)" stroke="var(--foreground)" stroke-width="2"/>
+            <rect x="380" y="29" width="166" height="145" fill="var(--background)" stroke="var(--foreground)" stroke-width="2"/>
+            <rect x="94" y="182" width="280" height="39" fill="#ef4444" fill-opacity="0.22" stroke="#ef4444"/>
+            <g font-size="11" font-weight="700" text-anchor="middle" fill="var(--foreground)">
+              <text x="164" y="82">浪费宽次卫</text>
+              <text x="463" y="96">主卧（衣柜仅 1.8m）</text>
+              <text x="234" y="206" fill="#ef4444">南向景观阳台被洗衣机+晾衣架霸占!</text>
+            </g>
+          </svg>`,
+          afterSvg: `<svg viewBox="0 0 640 250" class="w-full min-w-[460px] h-auto block">
+            <rect x="90" y="25" width="460" height="200" fill="var(--card)" stroke="var(--foreground)" stroke-width="4"/>
+            <rect x="94" y="29" width="90" height="100" fill="var(--background)" stroke="var(--foreground)" stroke-width="2"/>
+            <rect x="186" y="29" width="70" height="100" fill="#0284c7" fill-opacity="0.22" stroke="#0284c7" stroke-width="2"/>
+            <rect x="380" y="29" width="48" height="145" fill="#10b981" fill-opacity="0.25" stroke="#10b981" stroke-width="2"/>
+            <rect x="428" y="29" width="118" height="145" fill="var(--background)" stroke="var(--foreground)" stroke-width="2"/>
+            <rect x="94" y="182" width="280" height="39" fill="#f59e0b" fill-opacity="0.22" stroke="#f59e0b"/>
+            <g font-size="10" font-weight="700" text-anchor="middle" fill="var(--foreground)">
+              <text x="139" y="82">紧凑次卫</text>
+              <text x="221" y="74" fill="#0284c7">独立</text><text x="221" y="90" fill="#0284c7">洗烘房</text>
+              <text x="404" y="102" fill="#10b981" transform="rotate(-90 404 102)">S 墙步入衣帽间</text>
+              <text x="487" y="102">舒展主卧</text>
+              <text x="234" y="206" fill="#d97706" font-size="11">纯阳光休闲阳台 · 零晾晒零杂物 ✓</text>
+            </g>
+          </svg>`
+        },
+        c4: {
+          beforeNote: '<strong>案例 4 · 自家 155㎡ 原始毛坯态：</strong>北侧封闭厨房截断了河景视线；南客厅与北餐厅存在 50mm 标高差；杂物与洗烘缺乏专属独立空间。',
+          afterNote: '<strong>案例 4 · 155㎡ 方案定稿复盘：</strong>① <strong>拆北厨隔墙</strong>拉通 <strong>11.05m 蒲河贯通视廊</strong>；② 门厅设 <strong>800 库</strong>吸纳大件杂物；③ 东侧辟出<strong>独立洗烘家政间</strong>；④ 找平 50mm 标高差后全屋零门槛无结大板通铺，4.8m 宽厅从容摆放实拍欧式大书柜！<a href="../index.html" class="underline font-bold text-[var(--primary)] ml-1">点击打开完整 CAD 方案 →</a>',
+          beforeSvg: `<svg viewBox="0 0 640 250" class="w-full min-w-[460px] h-auto block">
+            <rect x="130" y="20" width="380" height="206" fill="var(--card)" stroke="var(--foreground)" stroke-width="4"/>
+            <rect x="134" y="24" width="160" height="62" fill="#ef4444" fill-opacity="0.16" stroke="var(--foreground)" stroke-width="2"/>
+            <rect x="296" y="24" width="210" height="62" fill="var(--background)" stroke="var(--border)"/>
+            <line x1="134" y1="126" x2="506" y2="126" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="6 4"/>
+            <g font-size="11" font-weight="700" text-anchor="middle" fill="var(--foreground)">
+              <text x="214" y="59" fill="#ef4444">封闭北厨挡住河景</text>
+              <text x="401" y="59">餐厅（FL-0.100）</text>
+              <text x="320" y="120" fill="#d97706" font-size="10">⚠ 天然 50mm 标高差</text>
+              <text x="320" y="182">南大宽厅（FL-0.150）</text>
+            </g>
+          </svg>`,
+          afterSvg: `<svg viewBox="0 0 640 250" class="w-full min-w-[460px] h-auto block">
+            <rect x="130" y="20" width="380" height="206" fill="var(--card)" stroke="var(--foreground)" stroke-width="4"/>
+            <rect x="134" y="24" width="68" height="72" fill="#0284c7" fill-opacity="0.2" stroke="#0284c7"/>
+            <rect x="204" y="24" width="212" height="198" fill="#0ea5e9" fill-opacity="0.12"/>
+            <rect x="418" y="24" width="88" height="72" fill="#10b981" fill-opacity="0.18" stroke="#10b981"/>
+            <line x1="310" y1="28" x2="310" y2="218" stroke="#f59e0b" stroke-width="3.5" stroke-dasharray="7 4"/>
+            <rect x="208" y="142" width="18" height="66" rx="2" fill="#d97706"/>
+            <g font-size="10" font-weight="700" text-anchor="middle" fill="var(--foreground)">
+              <text x="168" y="64" fill="#0284c7">800 库</text>
+              <text x="310" y="52" fill="#0284c7">开放餐厨 · 28F 蒲河景</text>
+              <text x="310" y="114" fill="#d97706" font-size="11">11.05m 零门槛视廊轴线</text>
+              <text x="322" y="182" font-size="11">4.8m 大宽厅 · 纯大平顶</text>
+              <text x="235" y="176" fill="#d97706" font-size="9" transform="rotate(-90 235 176)">大书柜主角</text>
+              <text x="462" y="64" fill="#10b981">洗烘家政间</text>
+            </g>
+          </svg>`
+        }
+      };
+
+      let curCase = 'c4';
+      let curMode = 'after';
+      const caseBtns = document.querySelectorAll('#case-btns button');
+      const btnB = document.getElementById('ba-before');
+      const btnA = document.getElementById('ba-after');
+
+      function render() {
+        const c = CASES[curCase];
+        document.getElementById('case-stage').innerHTML = curMode === 'before' ? c.beforeSvg : c.afterSvg;
+        document.getElementById('case-note').innerHTML = curMode === 'before' ? c.beforeNote : c.afterNote;
+        caseBtns.forEach((b) => {
+          const act = b.dataset.case === curCase;
+          b.className = act
+            ? 'px-3 py-1.5 rounded-xl border text-xs font-semibold transition-colors border-indigo-600 bg-indigo-600 text-white'
+            : 'px-3 py-1.5 rounded-xl border text-xs font-semibold transition-colors border-[var(--border)] bg-[var(--background)] hover:border-indigo-500/60 text-[var(--foreground)]';
+        });
+        btnB.className = curMode === 'before'
+          ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors bg-rose-600 text-white'
+          : 'px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors text-[var(--muted-foreground)]';
+        btnA.className = curMode === 'after'
+          ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors bg-emerald-600 text-white'
+          : 'px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors text-[var(--muted-foreground)]';
+      }
+      caseBtns.forEach((b) => b.addEventListener('click', () => { curCase = b.dataset.case; render(); }));
+      btnB.addEventListener('click', () => { curMode = 'before'; render(); });
+      btnA.addEventListener('click', () => { curMode = 'after'; render(); });
+      render();
+    })();
+  </script>
+</body>
+</html>

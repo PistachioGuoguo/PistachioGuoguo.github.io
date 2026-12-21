@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vol.13 · 动线设计全解与洄游动线 | 给小白讲室内设计</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --background:#f8fafc; --card:#ffffff; --border:#e2e8f0; --foreground:#0f172a; --muted-foreground:#64748b; --primary:#0284c7; --primary-foreground:#ffffff; }
+    html.dark { --background:#0b1120; --card:#111827; --border:#1f2937; --foreground:#f1f5f9; --muted-foreground:#94a3b8; --primary:#38bdf8; --primary-foreground:#082f49; }
+    .zoomable { cursor: zoom-in; }
+    .plan-grid {
+      background-image:
+        linear-gradient(to right, color-mix(in srgb, var(--border) 42%, transparent) 1px, transparent 1px),
+        linear-gradient(to bottom, color-mix(in srgb, var(--border) 42%, transparent) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+    .cad-wall { fill: #1e293b; }
+    html.dark .cad-wall { fill: #e2e8f0; }
+    @keyframes dashMove { to { stroke-dashoffset: -28; } }
+    .flow-anim { animation: dashMove 1.6s linear infinite; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-5 sm:py-8 space-y-6">
+    <nav class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+      <a href="../design-guide.html#floorplan" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">← 返回专栏目录（18 篇）</a>
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="../index.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">📐 平面图</a>
+        <a href="../living-room.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🛋️ 客厅方案</a>
+        <button id="theme-toggle" type="button" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🌙 深色模式</button>
+      </div>
+    </nav>
+
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-3">
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="px-2.5 py-0.5 rounded-full font-bold bg-indigo-600 text-white">Vol.13</span>
+        <span class="px-2.5 py-0.5 rounded-full font-semibold bg-indigo-500/10 text-indigo-700 dark:text-indigo-400">第四辑 · 平面图与户型空间</span>
+        <span class="text-[var(--muted-foreground)]">阅读约 5 分钟 · 含 4 线动态动线模拟器</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight leading-snug">动线设计全解：归家、家务、访客三条命脉与显大秘诀「洄游动线」</h1>
+      <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
+        “住着顺不顺手，全看走路绕不绕弯。”哪怕软装再漂亮，如果每次买菜回来要穿越客厅进厨房、上个厕所要经过孩子房门、两人同时在厨房转身就撞屁股——住三个月你就会天天烦躁。
+      </p>
+    </header>
+
+    <figure class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden">
+      <img src="./plan_circulation_loop.jpg" alt="岛台与衣帽间洄游动线 3D 剖面模型" class="zoomable w-full aspect-video object-cover block" />
+      <figcaption class="px-4 py-3 text-xs text-[var(--muted-foreground)] leading-relaxed">
+        <strong>洄游动线的魔力：</strong>把中岛、客厅和玄关串成一条首尾相连的圆环，没有“死胡同”，两个人做饭端菜永不堵车，小孩都能在家里自在绕圈跑。
+      </figcaption>
+    </figure>
+
+    <!-- Interactive 4-Flow Simulator -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-4">
+      <div>
+        <h2 class="text-base sm:text-lg font-bold">互动模拟器：切换查看 4 条核心生活动线</h2>
+        <p class="text-xs text-[var(--muted-foreground)]">虚线箭头会沿真实生活顺序流动，观察它们如何做到“互不打架”</p>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="flow-btns">
+        <button type="button" data-flow="home" class="px-3 py-2 rounded-xl border text-xs font-semibold transition-colors">① 归家落尘动线</button>
+        <button type="button" data-flow="chore" class="px-3 py-2 rounded-xl border text-xs font-semibold transition-colors">② 厨房三角与家务</button>
+        <button type="button" data-flow="guest" class="px-3 py-2 rounded-xl border text-xs font-semibold transition-colors">③ 访客不扰私密</button>
+        <button type="button" data-flow="loop" class="px-3 py-2 rounded-xl border text-xs font-semibold transition-colors">④ 岛台洄游动线</button>
+      </div>
+
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] plan-grid p-2 sm:p-4 overflow-x-auto">
+        <svg viewBox="0 0 720 370" class="w-full min-w-[540px] h-auto block" role="img" aria-label="4条生活动线模拟平面图">
+          <defs>
+            <marker id="fa-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706" />
+            </marker>
+            <marker id="fa-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981" />
+            </marker>
+            <marker id="fa-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7" />
+            </marker>
+            <marker id="fa-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#6366f1" />
+            </marker>
+          </defs>
+          <!-- Slab -->
+          <rect x="70" y="45" width="580" height="275" rx="4" fill="var(--card)" stroke="var(--border)" />
+          <!-- Rooms -->
+          <g fill="var(--background)" stroke="var(--border)" stroke-width="1">
+            <rect x="76" y="51" width="90" height="82" /> <!-- Entry + 800库 -->
+            <rect x="170" y="51" width="160" height="82" /> <!-- Kitchen -->
+            <rect x="470" y="51" width="174" height="82" /> <!-- Laundry -->
+            <rect x="76" y="138" width="106" height="82" /> <!-- Guest bath -->
+            <rect x="470" y="140" width="174" height="174" /> <!-- Primary suite -->
+          </g>
+          <!-- Walls -->
+          <g class="cad-wall">
+            <rect x="70" y="45" width="580" height="6" />
+            <rect x="70" y="314" width="580" height="6" />
+            <rect x="70" y="45" width="6" height="275" />
+            <rect x="644" y="45" width="6" height="275" />
+            <rect x="466" y="140" width="6" height="60" />
+            <rect x="466" y="246" width="6" height="68" />
+          </g>
+          <!-- Island & Dining -->
+          <rect x="242" y="128" width="122" height="36" rx="4" fill="var(--card)" stroke="#64748b" stroke-width="1.5" />
+          <text x="303" y="150" font-size="11" font-weight="700" fill="var(--foreground)" text-anchor="middle">中岛台</text>
+          <rect x="248" y="206" width="110" height="44" rx="4" fill="var(--card)" stroke="#64748b" stroke-width="1.5" />
+          <text x="303" y="232" font-size="11" font-weight="600" fill="var(--muted-foreground)" text-anchor="middle">餐桌</text>
+          <!-- Sofa -->
+          <rect x="330" y="274" width="116" height="28" rx="4" fill="var(--card)" stroke="#64748b" stroke-width="1.5" />
+          <text x="388" y="292" font-size="10" fill="var(--muted-foreground)" text-anchor="middle">沙发会客区</text>
+          <!-- Room titles -->
+          <g font-size="11" font-weight="600" fill="var(--muted-foreground)" text-anchor="middle">
+            <text x="121" y="90">玄关/800库</text>
+            <text x="250" y="76">厨房（冰箱·水槽·灶）</text>
+            <text x="557" y="96">独立洗烘家政间</text>
+            <text x="129" y="182">客卫干区</text>
+            <text x="557" y="226">主卧私密套房</text>
+          </g>
+
+          <!-- Flow 1: Coming home -->
+          <g id="flow-home">
+            <path d="M 118 40 L 118 118 L 138 158 L 218 158 L 218 286 L 318 286" fill="none" stroke="#d97706" stroke-width="4" stroke-dasharray="10 5" class="flow-anim" marker-end="url(#fa-amber)" />
+            <g font-size="11" font-weight="700" text-anchor="middle">
+              <circle cx="118" cy="70" r="10" fill="#d97706" /><text x="118" y="74" fill="#fff">1</text>
+              <circle cx="118" cy="112" r="10" fill="#d97706" /><text x="118" y="116" fill="#fff">2</text>
+              <circle cx="144" cy="158" r="10" fill="#d97706" /><text x="144" y="162" fill="#fff">3</text>
+              <circle cx="218" cy="242" r="10" fill="#d97706" /><text x="218" y="246" fill="#fff">4</text>
+            </g>
+            <text x="360" y="346" font-size="11" font-weight="700" fill="#d97706" text-anchor="middle">①换鞋落包 → ②存快递入800库 → ③客卫洗手 → ④轻松进厅（零脏污带入！）</text>
+          </g>
+
+          <!-- Flow 2: Kitchen triangle & chore -->
+          <g id="flow-chore" class="hidden">
+            <polygon points="195,104 256,88 308,108" fill="#10b981" fill-opacity="0.16" stroke="#10b981" stroke-width="3" stroke-dasharray="6 4" />
+            <path d="M 326 98 L 520 98" fill="none" stroke="#10b981" stroke-width="3.5" stroke-dasharray="9 5" class="flow-anim" marker-end="url(#fa-emerald)" />
+            <g font-size="10" font-weight="700" text-anchor="middle">
+              <circle cx="195" cy="104" r="11" fill="#10b981" /><text x="195" y="108" fill="#fff">冰</text>
+              <circle cx="256" cy="88" r="11" fill="#10b981" /><text x="256" y="92" fill="#fff">洗</text>
+              <circle cx="308" cy="108" r="11" fill="#10b981" /><text x="308" y="112" fill="#fff">灶</text>
+            </g>
+            <text x="360" y="346" font-size="11" font-weight="700" fill="#10b981" text-anchor="middle">厨房工作三角总长 3.6–6.6m；顺直线直达东侧洗烘家政间，做饭与洗衣互不穿插客厅</text>
+          </g>
+
+          <!-- Flow 3: Guest flow -->
+          <g id="flow-guest" class="hidden">
+            <path d="M 118 40 L 118 118 L 210 118 L 210 288 L 320 288" fill="none" stroke="#0284c7" stroke-width="4" stroke-dasharray="10 5" class="flow-anim" marker-end="url(#fa-sky)" />
+            <path d="M 320 264 L 200 264 L 200 184 L 160 184" fill="none" stroke="#0284c7" stroke-width="3" stroke-dasharray="7 4" class="flow-anim" marker-end="url(#fa-sky)" />
+            <rect x="480" y="152" width="154" height="150" rx="8" fill="#ef4444" fill-opacity="0.08" stroke="#ef4444" stroke-dasharray="4 3" />
+            <text x="557" y="264" font-size="11" font-weight="700" fill="#ef4444" text-anchor="middle">隐私保护：零穿透</text>
+            <text x="360" y="346" font-size="11" font-weight="700" fill="#0284c7" text-anchor="middle">客人只在「玄关→客厅→客卫」半区活动，绝不瞥见卧室床铺与家人晾晒衣物</text>
+          </g>
+
+          <!-- Flow 4: Island loop -->
+          <g id="flow-loop" class="hidden">
+            <rect x="208" y="108" width="194" height="158" rx="36" fill="none" stroke="#6366f1" stroke-width="4.5" stroke-dasharray="12 6" class="flow-anim" />
+            <path d="M 303 108 L 315 108" stroke="#6366f1" stroke-width="4.5" marker-end="url(#fa-indigo)" />
+            <path d="M 303 266 L 291 266" stroke="#6366f1" stroke-width="4.5" marker-end="url(#fa-indigo)" />
+            <rect x="415" y="180" width="90" height="44" rx="8" fill="#6366f1" />
+            <text x="460" y="199" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">左右皆可通</text>
+            <text x="460" y="214" font-size="10" fill="#e0e7ff" text-anchor="middle">0 死胡同</text>
+            <text x="360" y="346" font-size="11" font-weight="700" fill="#6366f1" text-anchor="middle">围绕中岛形成 360° 闭环洄游：两人备菜不撞腰，空间自由度与体感面积暴涨 30%！</text>
+          </g>
+        </svg>
+      </div>
+      <div id="flow-note" class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 text-sm leading-relaxed"></div>
+    </section>
+
+    <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-6 text-sm sm:text-base leading-relaxed">
+      <section class="space-y-2.5">
+        <h2 class="text-lg sm:text-xl font-bold">一、评价好动线的 4 字诀：短、直、分、宽</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-xs sm:text-sm">
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1">
+            <div class="font-bold text-indigo-600 dark:text-indigo-400">短（省步数）</div>
+            <p class="text-[var(--muted-foreground)]">端汤上桌、拿快递归位不超过 5–8 步，拒绝绕远路。</p>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1">
+            <div class="font-bold text-indigo-600 dark:text-indigo-400">直（少转弯）</div>
+            <p class="text-[var(--muted-foreground)]">少折线、少穿过其他房间门口，拎大件箱子也畅通。</p>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1">
+            <div class="font-bold text-indigo-600 dark:text-indigo-400">分（不交叉）</div>
+            <p class="text-[var(--muted-foreground)]">归家/家务/访客三条线最好各自独立，互不打扰。</p>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1">
+            <div class="font-bold text-indigo-600 dark:text-indigo-400">宽（不侧身）</div>
+            <p class="text-[var(--muted-foreground)]">单人主过道 <strong>≥ 85–90cm</strong>；双人错身 <strong>≥ 110–120cm</strong>。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="space-y-2.5">
+        <h2 class="text-lg sm:text-xl font-bold">二、小白最容易忽略的两个“黄金效率区”</h2>
+        <p><strong>1. 厨房黄金工作三角：</strong>冰箱（取）→ 水槽（洗）→ 台面（切）→ 灶台（炒）→ 备餐（盛）。三个核心点连成三角形，<strong>三边总长控制在 3.6–6.6 米之间</strong>最省腰——太短转不开身，太长炒个菜跑出健身步数。</p>
+        <p><strong>2. 独立洗烘家政闭环：</strong>以前阳台既要晾湿衣服又要喝茶晒太阳，美观和家务全毁。把洗衣机、烘干机、污衣篮和家政柜收进靠近卫生间/次净区的<strong>1.5–2㎡ 独立家政间</strong>（就像 <a href="../index.html" class="underline font-semibold text-[var(--primary)]">155㎡ 东侧独立洗烘家政间</a>），阳台终于还给阳光与茶几。</p>
+      </section>
+
+      <section class="space-y-2.5">
+        <h2 class="text-lg sm:text-xl font-bold">三、为什么豪宅和设计师都疯狂迷恋「洄游动线」？</h2>
+        <p>普通房子的走廊走到头是一堵墙（死胡同），你只能原路折返。而<strong>洄游动线（Loop Flow）</strong>是指通过一个岛台、一堵双面柜体、或双开口的衣帽间/卫生间，让室内出现一条“能绕回起点”的闭环通道。<strong>哪怕面积完全没变，人的大脑因为随时能选择“向左走还是向右走”，会本能觉得空间大了一整圈</strong>——而且夫妻俩早高峰一个刷牙、一个拿衣服，再也不用互相说“借过一下”。</p>
+      </section>
+    </article>
+
+    <section class="rounded-2xl border border-amber-500/35 bg-amber-500/10 p-5 space-y-2 text-xs sm:text-sm">
+      <div class="font-bold text-amber-800 dark:text-amber-300">✓ 动线自检 3 问</div>
+      <ul class="list-disc list-inside space-y-1 leading-relaxed">
+        <li>双手拎着两袋菜推门进来，能不能<strong>不穿过沙发电视之间</strong>就直接放到厨房台面？</li>
+        <li>家里来客人去客卫洗手，会不会<strong>迎面撞见主卧大床或满阳台晾晒的衣服</strong>？</li>
+        <li>全屋有没有哪条走廊<strong>宽度不足 80cm</strong>，或者只能单线掉头？</li>
+      </ul>
+    </section>
+
+    <footer class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-semibold">
+      <a href="./vol-12-spatial-zoning.html" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">← 上一篇：Vol.12 空间的骨相</a>
+      <a href="../design-guide.html#floorplan" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">返回平面图专题目录</a>
+      <a href="./vol-14-chinese-floorplans.html" class="px-4 py-3 rounded-xl border border-[var(--primary)]/40 bg-[var(--primary)]/10 hover:bg-[var(--primary)]/20 text-[var(--primary)] transition-colors text-center">下一篇：Vol.14 中国主流户型图谱 →</a>
+    </footer>
+  </div>
+
+  <script src="./guide-shared.js"></script>
+  <script>
+    (function () {
+      const NOTES = {
+        home: '<strong>① 归家落尘动线：</strong>把“脱鞋→挂外套→卸快递→洗手”全消化在入户 2 米半径内，最好紧挨一个 800mm 深储藏库（800 库），行李箱和成箱纸巾一推门就藏进去，客厅永远干干净净。',
+        chore: '<strong>② 厨房三角与家务动线：</strong>拿菜、洗菜、切菜、爆炒顺时针一气呵成；餐厨到独立家政间走直线不横穿客厅，做完饭顺手收烘干衣物，一天少走上千步冤枉路。',
+        guest: '<strong>③ 访客动线：</strong>客人的理想活动半径严格锁死在「玄关 → 餐厅/客厅 → 客卫」，和右侧主卧私密套房彻底隔开，主人自在、客人也不尴尬。',
+        loop: '<strong>④ 岛台洄游动线：</strong>只要岛台四周都留出 ≥ 95cm 通道，厨房瞬间从“单行道”变成“环形立交桥”。端菜左右皆通，是 120㎡+ 户型提升高级感和居住乐趣的大杀器！'
+      };
+      const keys = ['home', 'chore', 'guest', 'loop'];
+      const btns = document.querySelectorAll('#flow-btns button');
+      function setFlow(k) {
+        keys.forEach((id) => document.getElementById('flow-' + id).classList.toggle('hidden', id !== k));
+        btns.forEach((b) => {
+          const act = b.dataset.flow === k;
+          b.className = act
+            ? 'px-3 py-2 rounded-xl border text-xs font-semibold transition-colors border-indigo-600 bg-indigo-600 text-white'
+            : 'px-3 py-2 rounded-xl border text-xs font-semibold transition-colors border-[var(--border)] bg-[var(--background)] hover:border-indigo-500/60 text-[var(--foreground)]';
+        });
+        document.getElementById('flow-note').innerHTML = NOTES[k];
+      }
+      btns.forEach((b) => b.addEventListener('click', () => setFlow(b.dataset.flow)));
+      setFlow('loop');
+    })();
+  </script>
+</body>
+</html>

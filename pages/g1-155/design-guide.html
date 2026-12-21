@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>给小白讲室内设计 · 审美进阶专栏（共 10 篇独立专题）| AX-G1-HXFD</title>
+  <title>给小白讲室内设计 · 审美与户型进阶专栏（共 18 篇独立专题）| AX-G1-HXFD</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
@@ -41,14 +41,14 @@
               给小白讲室内设计 · 独立杂志专栏
             </span>
             <span class="text-xs font-medium text-[var(--muted-foreground)]">
-              共 3 辑 · 10 篇独立图文专题 · 含互动 A/B 对比
+              共 4 辑 · 18 篇独立图文专题 · 新增平面图与户型空间专辑
             </span>
           </div>
           <h1 class="text-xl sm:text-3xl font-bold tracking-tight leading-snug">
-            普通人也能看懂的室内设计 10 篇：从“堆造型”到“显贵耐看”
+            普通人也能看懂的室内设计与户型 18 篇：从“看懂图纸”到“显贵耐看”
           </h1>
           <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed max-w-2xl">
-            每篇独立成章、留白舒展，不用再挤在一个长页面里翻。从底层视觉法则、美国千万级顶豪公寓与独栋庄园，一直拆到开放厨房、五星主卫与软装混搭。
+            每篇独立成章、留白舒展。从底层视觉法则、美国顶豪公寓与独栋庄园、厨卫软装专项，一直讲到<strong>平面图扫盲、公私分区、动线洄游、中国户型图谱、好坏红黑榜、从刚需到改善、改造案例与美国豪宅平面布局</strong>。
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2 shrink-0">
@@ -70,18 +70,18 @@
       </div>
     </header>
 
-    <!-- 10 Issue Cards Grid -->
+    <!-- 18 Issue Cards Grid -->
     <main id="issues-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></main>
 
     <!-- Bonus: 10-Point Pocket Checklist -->
     <section id="checklist" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-7 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 class="text-base sm:text-xl font-bold">✓ 小白装修审美 10 条随身自检清单</h2>
-          <p class="text-xs text-[var(--muted-foreground)]">逛建材城或与施工交底前逐条打钩（进度自动保存在本机浏览器）</p>
+          <h2 class="text-base sm:text-xl font-bold">✓ 小白装修审美与户型 16 条随身自检清单</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">看房看图纸、逛建材城或与施工交底前逐条打钩（进度自动保存在本机浏览器）</p>
         </div>
         <div class="flex items-center gap-2">
-          <span id="chk-progress" class="px-2.5 py-1 rounded-full text-xs font-bold bg-[var(--primary)]/10 text-[var(--primary)] tabular-nums">0 / 10</span>
+          <span id="chk-progress" class="px-2.5 py-1 rounded-full text-xs font-bold bg-[var(--primary)]/10 text-[var(--primary)] tabular-nums">0 / 16</span>
           <button id="chk-reset" type="button" class="px-3 py-1.5 rounded-lg border border-[var(--border)] hover:border-[var(--primary)] text-xs font-medium transition-colors">重置</button>
         </div>
       </div>
@@ -119,7 +119,8 @@
       });
 
       const FILTERS = [
-        { key: 'all', label: '全部 10 篇' },
+        { key: 'all', label: '全部 18 篇' },
+        { key: 'floorplan', label: '第四辑 · 平面图与户型空间（11–18）★ 新' },
         { key: 'core', label: '第一辑 · 底层心法（01–05）' },
         { key: 'us-luxury', label: '第二辑 · 美国顶豪视野（06–07）' },
         { key: 'spaces', label: '第三辑 · 空间与软装专项（08–10）' }
@@ -190,15 +191,79 @@
           desc: '大规格哑光石材同色美缝、悬空木纹柜 + 背光镜、拉丝古铜告别亮面镀铬，以及沈阳防水防冻避坑。'
         },
         {
-          vol: 'Vol.10', series: 'spaces', seriesLabel: '空间与软装专项', time: '5 分钟', tag: '收官 · 混搭心法',
+          vol: 'Vol.10', series: 'spaces', seriesLabel: '空间与软装专项', time: '5 分钟', tag: '混搭心法',
           href: './guide/vol-10-soft-furnishing.html',
           cover: './guide/soft_styling.jpg',
           title: '软装与“去样板间化”混搭心法',
           desc: '窗帘 2 倍褶皱、地毯压前腿、挂画高度、一棵高挑树与 80/20 新旧混搭，把房子真正住成自己的家。'
+        },
+        {
+          vol: 'Vol.11', series: 'floorplan', seriesLabel: '平面图与户型空间', time: '5 分钟', tag: '4 图层 CAD 解剖',
+          href: './guide/vol-11-plan-reading-101.html',
+          cover: './guide/plan_reading_101.jpg',
+          title: '平面图零基础扫盲：3 分钟看懂图纸猫腻',
+          desc: '承重墙、烟道立管、标高差（FL-0.100 vs -0.150）与开发商彩平图「缩水家具」照妖镜。'
+        },
+        {
+          vol: 'Vol.12', series: 'floorplan', seriesLabel: '平面图与户型空间', time: '5 分钟', tag: '空间骨相切换',
+          href: './guide/vol-12-spatial-zoning.html',
+          cover: './guide/plan_spatial_zoning.jpg',
+          title: '空间的骨相：公私分区、动静分离与视廊轴线',
+          desc: '用三层隐私递进与 LDKB 合并对比传统格子间，揭秘显大 30% 的贯通视廊轴线。'
+        },
+        {
+          vol: 'Vol.13', series: 'floorplan', seriesLabel: '平面图与户型空间', time: '5 分钟', tag: '4 线动态模拟',
+          href: './guide/vol-13-circulation-flow.html',
+          cover: './guide/plan_circulation_loop.jpg',
+          title: '动线设计全解与显大秘诀「洄游动线」',
+          desc: '归家落尘、厨房工作三角、访客不扰私密与 360° 岛台洄游动态模拟，彻底告别堵车死胡同。'
+        },
+        {
+          vol: 'Vol.14', series: 'floorplan', seriesLabel: '平面图与户型空间', time: '6 分钟', tag: '5 大矢量图谱',
+          href: './guide/vol-14-chinese-floorplans.html',
+          cover: './guide/plan_chinese_archetypes.jpg',
+          title: '中国主流户型图谱：竖厅、眼镜、四叶草与大平层',
+          desc: '一图看懂中国高密度公寓的 5 大经典原型，拆解过道浪费率、连廊隐私与大横厅摆法。'
+        },
+        {
+          vol: 'Vol.15', series: 'floorplan', seriesLabel: '平面图与户型空间', time: '6 分钟', tag: '100 分打分器',
+          href: './guide/vol-15-good-vs-bad-layouts.html',
+          cover: './guide/plan_good_vs_bad.jpg',
+          title: '好户型 vs 坏户型红黑榜 + 在线打分器',
+          desc: '3 组红黑蓝图对决 + 10 项快速看房评分器，分清哪些毛病装修能救、哪些硬伤神仙难救。'
+        },
+        {
+          vol: 'Vol.16', series: 'floorplan', seriesLabel: '平面图与户型空间', time: '5 分钟', tag: '4 档面积演变',
+          href: './guide/vol-16-starter-to-upgrade.html',
+          cover: './guide/plan_starter_to_upgrade.jpg',
+          title: '从刚学到改善：75㎡ 到 220㎡ 空间跃迁全解',
+          desc: '小白看图 3 阶认知进阶，对比 75/110/155/220㎡ 面积预算如何转向公区、800库与家政秩序。'
+        },
+        {
+          vol: 'Vol.17', series: 'floorplan', seriesLabel: '平面图与户型空间', time: '6 分钟', tag: 'Before/After 拆改台',
+          href: './guide/vol-17-layout-optimization-cases.html',
+          cover: './guide/plan_before_after_remodel.jpg',
+          title: '布局优化 8 大手法与 4 个硬核改造案例',
+          desc: 'S 型借位墙、折叠玻璃借光、独立洗烘房与自家 155㎡ 复盘，一键切换拆改前后蓝图。'
+        },
+        {
+          vol: 'Vol.18', series: 'floorplan', seriesLabel: '平面图与户型空间', time: '6 分钟', tag: '专题收官 · 3 态蓝图',
+          href: './guide/vol-18-us-luxury-floorplans.html',
+          cover: './guide/plan_us_luxury_estate.jpg',
+          title: '美国顶级豪宅的平面布局密码与落地偷师',
+          desc: 'Gallery 画廊、Scullery 隐形后台厨、Split-Wing 双翼、Mudroom 与 155㎡ 平层 4 招平替。'
         }
       ];
 
-      let activeFilter = 'all';
+      // Support initial series selection via ?series=floorplan or #floorplan
+      function detectInitialFilter() {
+        const params = new URLSearchParams(window.location.search);
+        const q = params.get('series');
+        const h = (window.location.hash || '').replace('#', '');
+        const candidate = q || h;
+        return FILTERS.some((f) => f.key === candidate) ? candidate : 'all';
+      }
+      let activeFilter = detectInitialFilter();
       function renderHub() {
         document.getElementById('filter-bar').innerHTML = FILTERS.map((f) => {
           const act = f.key === activeFilter;
@@ -209,16 +274,23 @@
           }">${f.label}</button>`;
         }).join('');
         document.querySelectorAll('[data-filter]').forEach((b) => {
-          b.addEventListener('click', () => { activeFilter = b.dataset.filter; renderHub(); });
+          b.addEventListener('click', () => {
+            activeFilter = b.dataset.filter;
+            const newHash = activeFilter === 'all' ? '' : '#' + activeFilter;
+            if (window.location.hash !== newHash) history.replaceState(null, '', window.location.pathname + window.location.search + newHash);
+            renderHub();
+          });
         });
 
         const visible = activeFilter === 'all' ? ISSUES : ISSUES.filter((x) => x.series === activeFilter);
         document.getElementById('issues-grid').innerHTML = visible.map((item) => {
-          const badgeCls = item.series === 'us-luxury'
-            ? 'bg-amber-600 text-white'
-            : item.series === 'spaces'
-              ? 'bg-emerald-600 text-white'
-              : 'bg-[var(--primary)] text-[var(--primary-foreground)]';
+          const badgeCls = item.series === 'floorplan'
+            ? 'bg-indigo-600 text-white'
+            : item.series === 'us-luxury'
+              ? 'bg-amber-600 text-white'
+              : item.series === 'spaces'
+                ? 'bg-emerald-600 text-white'
+                : 'bg-[var(--primary)] text-[var(--primary-foreground)]';
           return `
             <a href="${item.href}" class="group bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] rounded-2xl overflow-hidden flex flex-col transition-all hover:shadow-md">
               <div class="relative overflow-hidden bg-[var(--background)]">
@@ -252,7 +324,13 @@
         '提前预埋 20–22cm 双轨隐藏式窗帘盒 + 留好窗帘盒灯带电源',
         '严守 60-30-10 配色：不喜欢的原装元素（如深色窗框）收进 10% 做呼应',
         '窗帘满墙顶天立地、地板全屋无过门石通铺，墙面至少留白 30%',
-        '买大家具前先量卷尺：主过道 ≥ 80cm，沙发茶几间距 40–45cm'
+        '买大家具前先量卷尺：主过道 ≥ 80cm，沙发茶几间距 40–45cm',
+        '【户型】拿到图纸先圈剪力墙、烟道、燃气立管与排污管，绝不盲砸',
+        '【户型】用真实尺寸复核彩平图：1.8×2.0m 床、0.95m 进深沙发',
+        '【户型】严查真·南北通透、面宽进深比（1:1.2–1:1.5）与楼板标高差',
+        '【户型】优先做公私分区、动静分离，避免入户直望卫生间门或主卧床',
+        '【户型】能挤出 800 杂物库与独立洗烘房，别让洗衣机霸占南向景观阳台',
+        '【户型】中大户型尽量打通 LDKB 视廊轴线，或用岛台/双门打造洄游动线'
       ];
       let chkState = {};
       try { chkState = JSON.parse(localStorage.getItem(CHK_KEY) || '{}') || {}; } catch (_) { chkState = {}; }

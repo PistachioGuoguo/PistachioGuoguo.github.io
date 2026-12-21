@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vol.15 · 好户型 vs 坏户型红黑榜 | 给小白讲室内设计</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --background:#f8fafc; --card:#ffffff; --border:#e2e8f0; --foreground:#0f172a; --muted-foreground:#64748b; --primary:#0284c7; --primary-foreground:#ffffff; }
+    html.dark { --background:#0b1120; --card:#111827; --border:#1f2937; --foreground:#f1f5f9; --muted-foreground:#94a3b8; --primary:#38bdf8; --primary-foreground:#082f49; }
+    .zoomable { cursor: zoom-in; }
+    .plan-grid {
+      background-image:
+        linear-gradient(to right, color-mix(in srgb, var(--border) 42%, transparent) 1px, transparent 1px),
+        linear-gradient(to bottom, color-mix(in srgb, var(--border) 42%, transparent) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+    input[type="checkbox"] { accent-color: #4f46e5; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-5 sm:py-8 space-y-6">
+    <nav class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+      <a href="../design-guide.html#floorplan" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">← 返回专栏目录（18 篇）</a>
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="../index.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">📐 平面图</a>
+        <a href="../living-room.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🛋️ 客厅方案</a>
+        <button id="theme-toggle" type="button" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🌙 深色模式</button>
+      </div>
+    </nav>
+
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-3">
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="px-2.5 py-0.5 rounded-full font-bold bg-indigo-600 text-white">Vol.15</span>
+        <span class="px-2.5 py-0.5 rounded-full font-semibold bg-indigo-500/10 text-indigo-700 dark:text-indigo-400">第四辑 · 平面图与户型空间</span>
+        <span class="text-[var(--muted-foreground)]">阅读约 6 分钟 · 含红黑对决图 + 100 分户型打分器</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight leading-snug">好户型 vs 坏户型红黑榜：一眼识破 12 大“硬伤”与“王炸”，附 100 分看房打分器</h1>
+      <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
+        买房不怕面积小，就怕花几百万买回一套“设计师都救不活”的硬伤户型。本篇给你一份直观的<strong>红黑蓝图对决</strong>和<strong>在线打分工具</strong>——哪些毛病装修能轻松救，哪些硬伤神仙也救不了，一清二楚。
+      </p>
+    </header>
+
+    <figure class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden">
+      <img src="./plan_good_vs_bad.jpg" alt="好户型宽面宽采光模型" class="zoomable w-full aspect-video object-cover block" />
+      <figcaption class="px-4 py-3 text-xs text-[var(--muted-foreground)] leading-relaxed">
+        <strong>好户型的底色就 4 个字：方正、明亮。</strong>宽面宽、短进深、少过道、承重墙尽量贴外围——哪怕毛坯状态也能一眼感到舒展。
+      </figcaption>
+    </figure>
+
+    <!-- Part A: 3 Red vs Green Comparisons -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-4">
+      <div>
+        <h2 class="text-base sm:text-lg font-bold">互动对决：3 组经典「坏户型 vs 好户型」并排蓝图</h2>
+        <p class="text-xs text-[var(--muted-foreground)]">左侧红色是典型翻车硬伤，右侧绿色是高溢价神仙格局</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2" id="duel-btns">
+        <button type="button" data-duel="corridor" class="px-3 py-2 rounded-xl border text-xs font-semibold transition-colors">① 手枪长过道 vs 零浪费</button>
+        <button type="button" data-duel="dark" class="px-3 py-2 rounded-xl border text-xs font-semibold transition-colors">② 暗厨暗卫门对门 vs 明厨明卫</button>
+        <button type="button" data-duel="shear" class="px-3 py-2 rounded-xl border text-xs font-semibold transition-colors">③ 剪力墙死锁 vs 高弹性宽厅</button>
+      </div>
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] plan-grid p-3 overflow-x-auto">
+        <div id="duel-stage"></div>
+      </div>
+      <div id="duel-note" class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 text-sm leading-relaxed"></div>
+    </section>
+
+    <!-- Part B: Interactive 100-pt Scorer -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold">实用工具：小白看房户型 100 分快速打分器</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">对照你想买/刚买的户型逐条打钩（每项 10 分），实时算出等级</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="score-num" class="px-3 py-1 rounded-full text-sm font-bold bg-indigo-600 text-white tabular-nums">0 分</span>
+          <span id="score-grade" class="px-3 py-1 rounded-full text-xs font-bold border border-[var(--border)] bg-[var(--background)]">请勾选评估项</span>
+        </div>
+      </div>
+      <div id="score-list" class="grid grid-cols-1 md:grid-cols-2 gap-2"></div>
+      <div class="flex justify-end">
+        <button id="score-reset" type="button" class="px-3 py-1.5 rounded-lg border border-[var(--border)] hover:border-indigo-500 text-xs font-semibold transition-colors">清空重测</button>
+      </div>
+    </section>
+
+    <!-- Long-Form Body: Fixable vs Unfixable -->
+    <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-6 text-sm sm:text-base leading-relaxed">
+      <section class="space-y-3">
+        <h2 class="text-lg sm:text-xl font-bold">一、最关键的分水岭：哪些毛病“装修能救”，哪些“神仙也难救”？</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+          <div class="rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-4 space-y-2">
+            <div class="font-bold text-emerald-700 dark:text-emerald-400">✓ 装修能救（遇到好地段可以买）</div>
+            <ul class="list-disc list-inside space-y-1.5 leading-relaxed">
+              <li><strong>无玄关 / 进门见厅：</strong>借侧柜、长虹玻璃屏风或 S 型墙体造缓冲区</li>
+              <li><strong>卫生间门正对餐桌 / 大门：</strong>改隐形门 + 干区外移转角</li>
+              <li><strong>客厅太长 / 餐厅偏暗：</strong>拆非承重厨房墙做开放岛台或书房折叠玻璃门借光</li>
+              <li><strong>缺乏收纳 / 没家政间：</strong>重组次卫或走廊边角挤出 800 库与洗烘塔</li>
+              <li><strong>多出一条无用走廊：</strong>内嵌薄柜或拉平隐形门变成艺术画廊墙</li>
+            </ul>
+          </div>
+          <div class="rounded-xl border border-rose-500/30 bg-rose-500/5 p-4 space-y-2">
+            <div class="font-bold text-rose-700 dark:text-rose-400">✕ 几乎没救（买房直接一票否决）</div>
+            <ul class="list-disc list-inside space-y-1.5 leading-relaxed">
+              <li><strong>楼间距过近 / 低楼层常年无光：</strong>室内刷再白也救不了白天开灯</li>
+              <li><strong>全暗厨且远离外墙无烟道：</strong>中餐油烟闷散不出去，潮气重</li>
+              <li><strong>满屋内部黑粗剪力墙死锁：</strong>想打通显大却连一堵墙都不让砸</li>
+              <li><strong>面宽极窄（客厅 &lt; 3.2m / 卧室 &lt; 2.4m）：</strong>大沙发、双人床塞进去只能爬床</li>
+              <li><strong>奇形怪状锐角 / 大斜边 + 西晒：</strong>家具全要天价定制，夏天热如蒸笼</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </article>
+
+    <footer class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-semibold">
+      <a href="./vol-14-chinese-floorplans.html" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">← 上一篇：Vol.14 中国户型图谱</a>
+      <a href="../design-guide.html#floorplan" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">返回平面图专题目录</a>
+      <a href="./vol-16-starter-to-upgrade.html" class="px-4 py-3 rounded-xl border border-[var(--primary)]/40 bg-[var(--primary)]/10 hover:bg-[var(--primary)]/20 text-[var(--primary)] transition-colors text-center">下一篇：Vol.16 从刚学到改善 →</a>
+    </footer>
+  </div>
+
+  <script src="./guide-shared.js"></script>
+  <script>
+    (function () {
+      const DUELS = {
+        corridor: {
+          note: '<strong>黑榜（手枪长过道）：</strong>光走廊就吃掉 12–15㎡，按每平米 3 万算就是 <strong>白扔 40 万买了一条漆黑跑道</strong>！<strong>红榜（紧凑四叶草/方正厅）：</strong>把交通面积并入客厅餐厅，每一分房价都花在真正能晒到太阳的居住空间里。',
+          svg: `
+            <svg viewBox="0 0 680 230" class="w-full min-w-[500px] h-auto block">
+              <!-- Bad -->
+              <g transform="translate(20,18)">
+                <rect x="0" y="0" width="290" height="190" rx="8" fill="var(--card)" stroke="#ef4444" stroke-width="2.5"/>
+                <rect x="14" y="28" width="262" height="36" fill="#ef4444" fill-opacity="0.22" stroke="#ef4444" stroke-dasharray="4 3"/>
+                <text x="145" y="50" font-size="11" font-weight="700" fill="#ef4444" text-anchor="middle">✕ 漆黑长过道（浪费 12㎡+）</text>
+                <rect x="14" y="72" width="80" height="104" fill="var(--background)" stroke="var(--border)"/>
+                <rect x="102" y="72" width="80" height="104" fill="var(--background)" stroke="var(--border)"/>
+                <rect x="190" y="72" width="86" height="104" fill="var(--background)" stroke="var(--border)"/>
+                <g font-size="10" fill="var(--muted-foreground)" text-anchor="middle">
+                  <text x="54" y="128">暗厨</text><text x="142" y="128">小次卧</text><text x="233" y="128">远主卧</text>
+                </g>
+                <text x="145" y="19" font-size="12" font-weight="700" fill="#ef4444" text-anchor="middle">黑榜 · 手枪长走廊户型</text>
+              </g>
+              <!-- Good -->
+              <g transform="translate(370,18)">
+                <rect x="0" y="0" width="290" height="190" rx="8" fill="var(--card)" stroke="#10b981" stroke-width="2.5"/>
+                <rect x="14" y="28" width="76" height="70" fill="#10b981" fill-opacity="0.14" stroke="var(--border)"/>
+                <rect x="14" y="106" width="76" height="70" fill="#10b981" fill-opacity="0.14" stroke="var(--border)"/>
+                <rect x="98" y="28" width="94" height="148" fill="#0ea5e9" fill-opacity="0.18" stroke="#0284c7"/>
+                <rect x="200" y="28" width="76" height="70" fill="#10b981" fill-opacity="0.14" stroke="var(--border)"/>
+                <rect x="200" y="106" width="76" height="70" fill="#10b981" fill-opacity="0.22" stroke="var(--border)"/>
+                <g font-size="10" font-weight="700" fill="var(--foreground)" text-anchor="middle">
+                  <text x="52" y="67">次卧</text><text x="52" y="145">老人房</text>
+                  <text x="145" y="100" fill="#0284c7">中央大公区</text>
+                  <text x="145" y="116" fill="#10b981" font-size="9">过道浪费 &lt; 4%</text>
+                  <text x="238" y="67">书房</text><text x="238" y="145">主卧套</text>
+                </g>
+                <text x="145" y="19" font-size="12" font-weight="700" fill="#10b981" text-anchor="middle">红榜 · 四角分布零浪费</text>
+              </g>
+            </svg>`
+        },
+        dark: {
+          note: '<strong>黑榜（暗厨暗卫 + 门对门）：</strong>没有外窗通风的卫生间常年潮湿发霉，而且门正对着餐桌或主卧床，味觉和视觉双灾难！<strong>红榜（明厨明卫 + 公私分离）：</strong>厨卫贴外墙有自然采光对流，卫生间门藏进转角视线死角。',
+          svg: `
+            <svg viewBox="0 0 680 230" class="w-full min-w-[500px] h-auto block">
+              <g transform="translate(20,18)">
+                <rect x="0" y="0" width="290" height="190" rx="8" fill="var(--card)" stroke="#ef4444" stroke-width="2.5"/>
+                <rect x="95" y="42" width="100" height="60" fill="#ef4444" fill-opacity="0.22" stroke="#ef4444"/>
+                <text x="145" y="75" font-size="10" font-weight="700" fill="#ef4444" text-anchor="middle">暗卫（无窗）</text>
+                <rect x="95" y="128" width="100" height="44" fill="var(--background)" stroke="var(--border)"/>
+                <text x="145" y="154" font-size="10" fill="var(--muted-foreground)" text-anchor="middle">餐桌 / 主卧门</text>
+                <line x1="145" y1="102" x2="145" y2="128" stroke="#ef4444" stroke-width="3" stroke-dasharray="4 2"/>
+                <text x="145" y="120" font-size="10" font-weight="800" fill="#ef4444" text-anchor="middle">门直对!</text>
+                <text x="145" y="19" font-size="12" font-weight="700" fill="#ef4444" text-anchor="middle">黑榜 · 暗厨暗卫 + 门对门</text>
+              </g>
+              <g transform="translate(370,18)">
+                <rect x="0" y="0" width="290" height="190" rx="8" fill="var(--card)" stroke="#10b981" stroke-width="2.5"/>
+                <rect x="14" y="34" width="84" height="68" fill="#10b981" fill-opacity="0.18" stroke="#10b981"/>
+                <line x1="14" y1="34" x2="98" y2="34" stroke="#0284c7" stroke-width="4"/>
+                <text x="56" y="72" font-size="10" font-weight="700" fill="#10b981" text-anchor="middle">明卫（外窗）</text>
+                <rect x="192" y="34" width="84" height="68" fill="#10b981" fill-opacity="0.18" stroke="#10b981"/>
+                <line x1="192" y1="34" x2="276" y2="34" stroke="#0284c7" stroke-width="4"/>
+                <text x="234" y="72" font-size="10" font-weight="700" fill="#10b981" text-anchor="middle">明厨（外窗）</text>
+                <rect x="108" y="114" width="76" height="58" fill="#0ea5e9" fill-opacity="0.14" stroke="#0284c7"/>
+                <text x="146" y="147" font-size="10" font-weight="700" fill="#0284c7" text-anchor="middle">错位餐厅</text>
+                <text x="145" y="19" font-size="12" font-weight="700" fill="#10b981" text-anchor="middle">红榜 · 明厨明卫 + 视线错开</text>
+              </g>
+            </svg>`
+        },
+        shear: {
+          note: '<strong>黑榜（内部剪力墙死锁）：</strong>屋子正中全是黑粗承重墙，未来二胎/退休想把两间小房合并成大套房，物业直接说 NO。<strong>红榜（框架剪力外置）：</strong>主力承重墙尽量靠外墙和边角，室内用轻质隔墙，10 年后还能随家庭生命周期重新演变！',
+          svg: `
+            <svg viewBox="0 0 680 230" class="w-full min-w-[500px] h-auto block">
+              <g transform="translate(20,18)">
+                <rect x="0" y="0" width="290" height="190" rx="8" fill="var(--card)" stroke="#ef4444" stroke-width="2.5"/>
+                <g fill="#ef4444">
+                  <rect x="92" y="34" width="12" height="140"/>
+                  <rect x="184" y="34" width="12" height="140"/>
+                  <rect x="16" y="102" width="258" height="12"/>
+                </g>
+                <text x="145" y="19" font-size="12" font-weight="700" fill="#ef4444" text-anchor="middle">黑榜 · 承重墙切割死（零弹性）</text>
+                <text x="145" y="184" font-size="10" font-weight="700" fill="#ef4444" text-anchor="middle">十字承重墙，一堵也不能砸！</text>
+              </g>
+              <g transform="translate(370,18)">
+                <rect x="0" y="0" width="290" height="190" rx="8" fill="var(--card)" stroke="#10b981" stroke-width="2.5"/>
+                <g fill="var(--foreground)">
+                  <rect x="12" y="32" width="10" height="44"/>
+                  <rect x="268" y="32" width="10" height="44"/>
+                  <rect x="12" y="132" width="10" height="44"/>
+                  <rect x="268" y="132" width="10" height="44"/>
+                </g>
+                <g stroke="#10b981" stroke-width="2.5" stroke-dasharray="6 4">
+                  <line x1="96" y1="36" x2="96" y2="170"/>
+                  <line x1="194" y1="36" x2="194" y2="170"/>
+                </g>
+                <text x="145" y="106" font-size="11" font-weight="700" fill="#10b981" text-anchor="middle">全轻质内墙 · 可随人生合并</text>
+                <text x="145" y="19" font-size="12" font-weight="700" fill="#10b981" text-anchor="middle">红榜 · 承重外置（高成长性）</text>
+                <text x="145" y="184" font-size="10" fill="var(--muted-foreground)" text-anchor="middle">想做三房、大横厅或书房套都能变</text>
+              </g>
+            </svg>`
+        }
+      };
+      const duelBtns = document.querySelectorAll('#duel-btns button');
+      function setDuel(k) {
+        document.getElementById('duel-stage').innerHTML = DUELS[k].svg;
+        document.getElementById('duel-note').innerHTML = DUELS[k].note;
+        duelBtns.forEach((b) => {
+          const act = b.dataset.duel === k;
+          b.className = act
+            ? 'px-3 py-2 rounded-xl border text-xs font-semibold transition-colors border-indigo-600 bg-indigo-600 text-white'
+            : 'px-3 py-2 rounded-xl border text-xs font-semibold transition-colors border-[var(--border)] bg-[var(--background)] hover:border-indigo-500/60 text-[var(--foreground)]';
+        });
+      }
+      duelBtns.forEach((b) => b.addEventListener('click', () => setDuel(b.dataset.duel)));
+      setDuel('corridor');
+
+      // 100-pt Interactive Scorer
+      const ITEMS = [
+        '户型整体方正，无尖角/缺角/异形斜边',
+        '真·南北通透，开窗可形成直通穿堂风',
+        '面宽进深比健康（约 1:1.2 ~ 1:1.5），客厅面宽 ≥ 3.8m',
+        '明厨明卫，厨卫均有可开启自然外窗',
+        '入户有独立玄关缓冲，不一眼望穿卧室床和马桶',
+        '严格动静分离，公区与私密卧室互不贴墙干扰',
+        '过道占比低（≤ 7%），无漆黑长“手枪走廊”',
+        '卫生间门不正对餐桌、入户门或主卧床头',
+        '内部轻质隔墙多，未来有合并/打通改装弹性',
+        '有独立家政/储藏空间潜力（不靠阳台死堆杂物）'
+      ];
+      let state = new Array(ITEMS.length).fill(false);
+      function renderScore() {
+        const pts = state.filter(Boolean).length * 10;
+        document.getElementById('score-num').textContent = pts + ' 分';
+        const g = document.getElementById('score-grade');
+        if (pts >= 90) { g.textContent = '🏆 王炸神户型（闭眼冲）'; g.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30'; }
+        else if (pts >= 70) { g.textContent = '👍 优质改善（细节微调即可）'; g.className = 'px-3 py-1 rounded-full text-xs font-bold bg-sky-500/15 text-sky-700 dark:text-sky-400 border border-sky-500/30'; }
+        else if (pts >= 50) { g.textContent = '⚠️ 中规中矩（需靠拆改补救）'; g.className = 'px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/30'; }
+        else if (pts > 0) { g.textContent = '🚫 硬伤偏多（建议慎买）'; g.className = 'px-3 py-1 rounded-full text-xs font-bold bg-rose-500/15 text-rose-700 dark:text-rose-400 border border-rose-500/30'; }
+        else { g.textContent = '请勾选评估项'; g.className = 'px-3 py-1 rounded-full text-xs font-bold border border-[var(--border)] bg-[var(--background)]'; }
+
+        document.getElementById('score-list').innerHTML = ITEMS.map((t, i) => `
+          <label class="flex items-start gap-2.5 p-3 rounded-xl border cursor-pointer transition-colors ${state[i] ? 'border-indigo-500/50 bg-indigo-500/5' : 'border-[var(--border)] bg-[var(--background)] hover:border-indigo-500/35'}">
+            <input type="checkbox" data-si="${i}" ${state[i] ? 'checked' : ''} class="w-4 h-4 mt-0.5 shrink-0" />
+            <span class="text-xs leading-relaxed">${i + 1}. ${t}</span>
+          </label>
+        `).join('');
+        document.querySelectorAll('[data-si]').forEach((inp) => {
+          inp.addEventListener('change', () => { state[Number(inp.dataset.si)] = inp.checked; renderScore(); });
+        });
+      }
+      document.getElementById('score-reset').addEventListener('click', () => { state = state.map(() => false); renderScore(); });
+      renderScore();
+    })();
+  </script>
+</body>
+</html>

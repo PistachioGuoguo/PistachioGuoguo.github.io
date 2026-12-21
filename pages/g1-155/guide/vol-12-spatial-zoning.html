@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vol.12 · 空间的骨相：公私分区、动静分离与视廊轴线 | 给小白讲室内设计</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --background:#f8fafc; --card:#ffffff; --border:#e2e8f0; --foreground:#0f172a; --muted-foreground:#64748b; --primary:#0284c7; --primary-foreground:#ffffff; }
+    html.dark { --background:#0b1120; --card:#111827; --border:#1f2937; --foreground:#f1f5f9; --muted-foreground:#94a3b8; --primary:#38bdf8; --primary-foreground:#082f49; }
+    .zoomable { cursor: zoom-in; }
+    .plan-grid {
+      background-image:
+        linear-gradient(to right, color-mix(in srgb, var(--border) 42%, transparent) 1px, transparent 1px),
+        linear-gradient(to bottom, color-mix(in srgb, var(--border) 42%, transparent) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+    .cad-wall { fill: #1e293b; }
+    html.dark .cad-wall { fill: #e2e8f0; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-5 sm:py-8 space-y-6">
+    <nav class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+      <a href="../design-guide.html#floorplan" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">← 返回专栏目录（18 篇）</a>
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="../index.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">📐 平面图</a>
+        <a href="../living-room.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🛋️ 客厅方案</a>
+        <button id="theme-toggle" type="button" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🌙 深色模式</button>
+      </div>
+    </nav>
+
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-3">
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="px-2.5 py-0.5 rounded-full font-bold bg-indigo-600 text-white">Vol.12</span>
+        <span class="px-2.5 py-0.5 rounded-full font-semibold bg-indigo-500/10 text-indigo-700 dark:text-indigo-400">第四辑 · 平面图与户型空间</span>
+        <span class="text-[var(--muted-foreground)]">阅读约 5 分钟 · 含空间骨相切换器</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight leading-snug">空间的骨相：公私分区、动静分离、空间层级与「视廊轴线」</h1>
+      <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
+        为什么有些 130㎡ 住起来挤得像出租屋，有些 110㎡ 却大气得像样板间？秘密不在装修材料贵不贵，而在平面图里的“骨相”——<strong>公私是否分界、动静是否互不打扰、视线能不能一路望到底。</strong>
+      </p>
+    </header>
+
+    <figure class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden">
+      <img src="./plan_spatial_zoning.jpg" alt="公私分区与 LDKB 空间骨相 3D 剖面图" class="zoomable w-full aspect-video object-cover block" />
+      <figcaption class="px-4 py-3 text-xs text-[var(--muted-foreground)] leading-relaxed">
+        <strong>好户型的骨相一眼分明：</strong>一侧是阳光通透、完整相连的 LDKB 公共会客区；另一侧是被缓冲过道温柔包裹的私密睡眠区，互不侵犯。
+      </figcaption>
+    </figure>
+
+    <!-- Interactive Zoning Switcher -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold">互动对比：传统割裂户型 vs 现代 LDKB 空间骨相</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">同样 120㎡ 外框面积，看分区与视廊轴线怎么改写空间感</p>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-2" id="zone-btns">
+        <button type="button" data-mode="old" class="px-3 py-2 rounded-xl border text-xs font-semibold transition-colors">① 传统割裂型（关门变格子间）</button>
+        <button type="button" data-mode="ldkb" class="px-3 py-2 rounded-xl border text-xs font-semibold transition-colors">② 现代 LDKB 骨相（★ 显大 30%）</button>
+      </div>
+
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] plan-grid p-2 sm:p-4 overflow-x-auto">
+        <svg viewBox="0 0 720 360" class="w-full min-w-[540px] h-auto block" role="img" aria-label="传统割裂 vs LDKB 空间分区图">
+          <defs>
+            <marker id="arr-vis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b" />
+            </marker>
+          </defs>
+          <!-- Outer shell -->
+          <rect x="80" y="45" width="560" height="260" fill="var(--card)" stroke="var(--border)" />
+
+          <!-- MODE 1: Old fragmented -->
+          <g id="mode-old">
+            <!-- Zones -->
+            <rect x="86" y="51" width="150" height="105" fill="#ef4444" fill-opacity="0.12" />
+            <rect x="86" y="162" width="150" height="137" fill="#6366f1" fill-opacity="0.12" />
+            <rect x="242" y="51" width="175" height="105" fill="#f59e0b" fill-opacity="0.12" />
+            <rect x="242" y="162" width="175" height="137" fill="#0ea5e9" fill-opacity="0.14" />
+            <rect x="423" y="51" width="211" height="122" fill="#6366f1" fill-opacity="0.12" />
+            <rect x="423" y="179" width="211" height="120" fill="#6366f1" fill-opacity="0.12" />
+            <!-- Heavy interior walls chopping everything -->
+            <g class="cad-wall">
+              <rect x="80" y="45" width="560" height="6" />
+              <rect x="80" y="299" width="560" height="6" />
+              <rect x="80" y="45" width="6" height="260" />
+              <rect x="634" y="45" width="6" height="260" />
+              <!-- Internal dividers -->
+              <rect x="236" y="51" width="6" height="248" />
+              <rect x="417" y="51" width="6" height="248" />
+              <rect x="86" y="156" width="331" height="6" />
+              <rect x="423" y="173" width="211" height="6" />
+            </g>
+            <!-- Blocked sightlines -->
+            <line x1="330" y1="265" x2="330" y2="165" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="6 4" />
+            <text x="330" y="148" font-size="14" font-weight="800" fill="#ef4444" text-anchor="middle">✕ 视线撞墙</text>
+            <!-- Labels -->
+            <g font-size="12" font-weight="700" text-anchor="middle" fill="var(--foreground)">
+              <text x="161" y="106">封闭厨房</text>
+              <text x="161" y="123" font-size="10" fill="var(--muted-foreground)">闷热孤立</text>
+              <text x="161" y="226">次卧</text>
+              <text x="161" y="244" font-size="10" fill="#ef4444">紧贴客卫/喧闹</text>
+              <text x="329" y="96">暗餐厅</text>
+              <text x="329" y="114" font-size="10" fill="var(--muted-foreground)">进门直看厕所/卧室</text>
+              <text x="329" y="228">小客厅</text>
+              <text x="329" y="246" font-size="10" fill="var(--muted-foreground)">独立封闭约 20㎡</text>
+              <text x="528" y="112">书房</text>
+              <text x="528" y="242">主卧</text>
+            </g>
+            <!-- Door markers -->
+            <circle cx="329" cy="51" r="6" fill="#f59e0b" />
+            <text x="329" y="34" font-size="11" font-weight="700" fill="#d97706" text-anchor="middle">入户门</text>
+          </g>
+
+          <!-- MODE 2: Modern LDKB -->
+          <g id="mode-ldkb" class="hidden">
+            <!-- Unified LDKB Public Zone -->
+            <rect x="86" y="51" width="320" height="248" fill="#0ea5e9" fill-opacity="0.13" />
+            <!-- Buffer / Gallery -->
+            <rect x="406" y="51" width="34" height="248" fill="#f59e0b" fill-opacity="0.14" />
+            <!-- Private Wing -->
+            <rect x="440" y="51" width="194" height="248" fill="#10b981" fill-opacity="0.13" />
+            <!-- Balcony strip -->
+            <rect x="86" y="266" width="320" height="33" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-dasharray="4 3" />
+            <!-- Clean minimal walls -->
+            <g class="cad-wall">
+              <rect x="80" y="45" width="560" height="6" />
+              <rect x="80" y="299" width="560" height="6" />
+              <rect x="80" y="45" width="6" height="260" />
+              <rect x="634" y="45" width="6" height="260" />
+              <rect x="438" y="51" width="6" height="104" />
+              <rect x="438" y="196" width="6" height="103" />
+              <rect x="444" y="173" width="190" height="6" />
+            </g>
+            <!-- Glass / Open Balcony line -->
+            <line x1="86" y1="266" x2="406" y2="266" stroke="#0284c7" stroke-width="2" stroke-dasharray="6 4" />
+            <!-- Island -->
+            <rect x="128" y="102" width="102" height="32" rx="4" fill="var(--card)" stroke="#0284c7" stroke-width="1.8" />
+            <text x="179" y="122" font-size="10" font-weight="700" fill="#0284c7" text-anchor="middle">中岛 + 餐桌</text>
+            <!-- Unobstructed 11m sightline axis -->
+            <line x1="295" y1="62" x2="295" y2="290" stroke="#f59e0b" stroke-width="3" marker-start="url(#arr-vis)" marker-end="url(#arr-vis)" />
+            <rect x="218" y="168" width="154" height="24" rx="12" fill="#f59e0b" />
+            <text x="295" y="184" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">贯通视廊轴线（借光显大）</text>
+            <!-- Labels -->
+            <g font-size="12" font-weight="700" text-anchor="middle" fill="var(--foreground)">
+              <text x="179" y="84">开放厨房 K</text>
+              <text x="295" y="114">餐厅 D</text>
+              <text x="295" y="232">客厅 L（敞亮公区 52㎡）</text>
+              <text x="246" y="287" font-size="11" fill="#d97706">景 观 阳 台 B</text>
+              <text x="423" y="176" font-size="10" fill="#d97706" transform="rotate(-90 423 176)">公 私 缓 冲 廊</text>
+              <text x="539" y="110">安静次卧</text>
+              <text x="539" y="128" font-size="10" fill="#10b981">静区·北翼</text>
+              <text x="539" y="236">主卧套房</text>
+              <text x="539" y="254" font-size="10" fill="#10b981">静区·南翼</text>
+            </g>
+            <circle cx="380" cy="51" r="6" fill="#f59e0b" />
+            <text x="380" y="34" font-size="11" font-weight="700" fill="#d97706" text-anchor="middle">入户玄关</text>
+          </g>
+
+          <!-- Legend -->
+          <g font-size="11" fill="var(--muted-foreground)">
+            <rect x="86" y="324" width="14" height="14" rx="3" fill="#0ea5e9" fill-opacity="0.35" />
+            <text x="106" y="335">公共动区（会客/做饭）</text>
+            <rect x="260" y="324" width="14" height="14" rx="3" fill="#f59e0b" fill-opacity="0.35" />
+            <text x="280" y="335">过渡缓冲 / 视廊轴线</text>
+            <rect x="430" y="324" width="14" height="14" rx="3" fill="#10b981" fill-opacity="0.35" />
+            <text x="450" y="335">私密静区（睡眠/套房）</text>
+          </g>
+        </svg>
+      </div>
+      <div id="zone-note" class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 text-sm leading-relaxed"></div>
+    </section>
+
+    <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-6 text-sm sm:text-base leading-relaxed">
+      <section class="space-y-2.5">
+        <h2 class="text-lg sm:text-xl font-bold">一、空间的 3 层隐私递进法则</h2>
+        <p>高明的户型像一首有节奏的诗，绝不会一推开入户门就让你把主卧床和马桶一览无余。优秀的平面都严守<strong>三层递进</strong>：</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm pt-1">
+          <div class="rounded-xl border border-amber-500/30 bg-amber-500/5 p-4 space-y-1.5">
+            <div class="font-bold text-amber-700 dark:text-amber-400">第 1 层 · 缓冲前区</div>
+            <p class="text-[var(--muted-foreground)]">玄关、端景、800 杂物库。拦住鞋包快递和门外视线，给回家一个情绪切换的“停顿”。</p>
+          </div>
+          <div class="rounded-xl border border-sky-500/30 bg-sky-500/5 p-4 space-y-1.5">
+            <div class="font-bold text-sky-700 dark:text-sky-400">第 2 层 · 公共社交区</div>
+            <p class="text-[var(--muted-foreground)]">客厅、餐厅、开放厨房、阳台、客卫。让家人高频互动、朋友聚会毫无拘束。</p>
+          </div>
+          <div class="rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-4 space-y-1.5">
+            <div class="font-bold text-emerald-700 dark:text-emerald-400">第 3 层 · 私密休息区</div>
+            <p class="text-[var(--muted-foreground)]">卧室、衣帽间、主卫、独立书房。被一扇门或一段短过道护在深处，安静且有安全感。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="space-y-2.5">
+        <h2 class="text-lg sm:text-xl font-bold">二、动静分离 ≠ 多砌两堵墙</h2>
+        <p>很多小白误以为“隔音好就得多砌墙”。其实真正的动静分离靠的是<strong>布局位置</strong>：把厨房、客卫、餐厅、阳台这些“会发声、会产生油烟水汽”的<strong>动区</strong>扎堆放到靠入户门一侧；把卧室这些<strong>静区</strong>整体打包推到户型最深处，两区之间刚好由一道墙或一条短短的缓冲过道隔开——这样家里有人在客厅看球喝酒，主卧关上门照样安静如图书馆。</p>
+      </section>
+
+      <section class="space-y-2.5">
+        <h2 class="text-lg sm:text-xl font-bold">三、最便宜的显大魔法：「视廊轴线」与借光</h2>
+        <p>人眼判断一个房子大不大，<strong>靠的不是平方米，而是“站在任意一点，视线能看多远而不撞墙”。</strong></p>
+        <p>就像你家的 <a href="../index.html" class="underline font-semibold text-[var(--primary)]">155㎡ 东边户 AX-G1-HXFD</a>：北侧厨房原本有一堵墙挡着，拆掉做成开放式餐厨一体化后，站在南客厅就能一口气穿过 1.5m 门厅 + 3.3m 河景餐厅 + 开放厨房，直直望到北向 28 楼蒲河阳台——拉出了一条惊人的 <strong>11.05 米南北通透视廊轴线</strong>！房子一平米没变大，高级感和豪宅呼吸感却翻了一倍。</p>
+      </section>
+    </article>
+
+    <section class="rounded-2xl border border-amber-500/35 bg-amber-500/10 p-5 space-y-2 text-xs sm:text-sm">
+      <div class="font-bold text-amber-800 dark:text-amber-300">✓ 本篇带走口诀</div>
+      <ul class="list-disc list-inside space-y-1 leading-relaxed">
+        <li>看平面先用三支荧光笔圈出：<strong>黄（玄关缓冲）· 蓝（公共动区）· 绿（私密静区）</strong>，越不穿插越好住。</li>
+        <li>能合并做成 <strong>LDKB 一体化公区</strong> 的户型，体感面积至少比传统格子间显大 25–30%。</li>
+        <li>找全屋最长的那条<strong>视线通道</strong>——别用高柜、屏风或实墙死死挡住它。</li>
+      </ul>
+    </section>
+
+    <footer class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-semibold">
+      <a href="./vol-11-plan-reading-101.html" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">← 上一篇：Vol.11 平面图扫盲</a>
+      <a href="../design-guide.html#floorplan" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">返回平面图专题目录</a>
+      <a href="./vol-13-circulation-flow.html" class="px-4 py-3 rounded-xl border border-[var(--primary)]/40 bg-[var(--primary)]/10 hover:bg-[var(--primary)]/20 text-[var(--primary)] transition-colors text-center">下一篇：Vol.13 动线与洄游 →</a>
+    </footer>
+  </div>
+
+  <script src="./guide-shared.js"></script>
+  <script>
+    (function () {
+      const NOTES = {
+        old: '<strong>① 传统割裂型痛点：</strong>每一块空间都被死墙切成了 12–20㎡ 的独立“火柴盒”。不仅暗餐厅没光、做饭闷热，次卧还紧挨吵闹区，<strong>站在客厅视线走 3 米就撞墙</strong>，120㎡ 住出 80㎡ 的局促感。',
+        ldkb: '<strong>② 现代 LDKB 骨相优势：</strong>拆掉非承重内墙把<strong>客（L）+ 餐（D）+ 厨（K）+ 阳（B）</strong>合并成 52㎡ 的超级公区，同时拉出一条从南到北的贯通视廊轴线；右侧所有卧室统一收进静区羽翼，吵闹和安睡彻底隔绝。'
+      };
+      const btns = document.querySelectorAll('#zone-btns button');
+      function setMode(m) {
+        document.getElementById('mode-old').classList.toggle('hidden', m !== 'old');
+        document.getElementById('mode-ldkb').classList.toggle('hidden', m !== 'ldkb');
+        btns.forEach((b) => {
+          const act = b.dataset.mode === m;
+          b.className = act
+            ? 'px-3 py-2 rounded-xl border text-xs font-semibold transition-colors border-indigo-600 bg-indigo-600 text-white'
+            : 'px-3 py-2 rounded-xl border text-xs font-semibold transition-colors border-[var(--border)] bg-[var(--background)] hover:border-indigo-500/60 text-[var(--foreground)]';
+        });
+        document.getElementById('zone-note').innerHTML = NOTES[m];
+      }
+      btns.forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));
+      setMode('ldkb');
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vol.11 · 平面图零基础扫盲 | 给小白讲室内设计</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --background:#f8fafc; --card:#ffffff; --border:#e2e8f0; --foreground:#0f172a; --muted-foreground:#64748b; --primary:#0284c7; --primary-foreground:#ffffff; }
+    html.dark { --background:#0b1120; --card:#111827; --border:#1f2937; --foreground:#f1f5f9; --muted-foreground:#94a3b8; --primary:#38bdf8; --primary-foreground:#082f49; }
+    .zoomable { cursor: zoom-in; }
+    .plan-grid {
+      background-image:
+        linear-gradient(to right, color-mix(in srgb, var(--border) 42%, transparent) 1px, transparent 1px),
+        linear-gradient(to bottom, color-mix(in srgb, var(--border) 42%, transparent) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+    .cad-wall-shear { fill: #1e293b; }
+    html.dark .cad-wall-shear { fill: #e2e8f0; }
+    .cad-wall-light { fill: #94a3b8; }
+    html.dark .cad-wall-light { fill: #64748b; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-5 sm:py-8 space-y-6">
+    <!-- Top Nav -->
+    <nav class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+      <a href="../design-guide.html#floorplan" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">← 返回专栏目录（18 篇）</a>
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="../index.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">📐 平面图</a>
+        <a href="../living-room.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🛋️ 客厅方案</a>
+        <button id="theme-toggle" type="button" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🌙 深色模式</button>
+      </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-3">
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="px-2.5 py-0.5 rounded-full font-bold bg-indigo-600 text-white">Vol.11</span>
+        <span class="px-2.5 py-0.5 rounded-full font-semibold bg-indigo-500/10 text-indigo-700 dark:text-indigo-400">第四辑 · 平面图与户型空间</span>
+        <span class="text-[var(--muted-foreground)]">阅读约 5 分钟 · 含 4 图层互动 CAD 解剖器</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight leading-snug">平面图零基础扫盲：3 分钟看懂承重墙、尺寸、朝向、标高与彩平图猫腻</h1>
+      <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
+        看懂一张平面图，就像看懂房子的“X 光片”。别被满屏虚线、圆弧和数字吓到——只要抓住<strong>墙体、管井、采光尺度、家具比例</strong>这 4 个图层，哪怕第一次买房装修，也能在 3 分钟内一眼看穿户型底细。
+      </p>
+    </header>
+
+    <!-- Cover Image -->
+    <figure class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden">
+      <img src="./plan_reading_101.jpg" alt="平面图建筑模型 cutaway 示意图" class="zoomable w-full aspect-video object-cover block" />
+      <figcaption class="px-4 py-3 text-xs text-[var(--muted-foreground)] leading-relaxed">
+        <strong>平面图的本质就是“水平切一刀”：</strong>想象在离地约 1.2m 的高度把房子横切开、从正上方俯视。深色粗实体就是不能碰的承重剪力墙，浅色薄墙则是可以灵活改动的轻质隔墙。
+      </figcaption>
+    </figure>
+
+    <!-- Interactive CAD Layer Anatomy Widget -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold">互动实验室：点击切换 4 大 CAD 核心图层</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">同一张示例两居室平面图，依次掀开结构、管井、采光与彩平图猫腻</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="layer-btns">
+        <button type="button" data-layer="structure" class="px-3 py-2 rounded-xl border text-xs font-semibold transition-colors">① 墙体结构</button>
+        <button type="button" data-layer="mep" class="px-3 py-2 rounded-xl border text-xs font-semibold transition-colors">② 水电管井</button>
+        <button type="button" data-layer="light" class="px-3 py-2 rounded-xl border text-xs font-semibold transition-colors">③ 采光与尺度</button>
+        <button type="button" data-layer="shrink" class="px-3 py-2 rounded-xl border text-xs font-semibold transition-colors">④ 彩平图照妖镜</button>
+      </div>
+
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] plan-grid p-2 sm:p-4 overflow-x-auto">
+        <svg id="plan-svg" viewBox="0 0 720 390" class="w-full min-w-[540px] h-auto block" role="img" aria-label="CAD 图层解剖示例图">
+          <defs>
+            <marker id="arr-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7" />
+            </marker>
+            <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706" />
+            </marker>
+          </defs>
+
+          <!-- Floor slab base -->
+          <rect x="110" y="55" width="480" height="275" rx="4" fill="var(--card)" stroke="var(--border)" stroke-width="1" />
+
+          <!-- Subtle room labels -->
+          <g font-size="12" font-weight="600" fill="var(--muted-foreground)" text-anchor="middle">
+            <text x="195" y="102">厨房</text>
+            <text x="330" y="102">餐厅</text>
+            <text x="485" y="112">次卧 / 书房</text>
+            <text x="275" y="232">客厅</text>
+            <text x="485" y="242">主卧</text>
+            <text x="160" y="182">卫生间</text>
+          </g>
+
+          <!-- Structural shear walls (thick) -->
+          <g id="svg-shear" class="cad-wall-shear">
+            <!-- Top outer shear segments -->
+            <rect x="104" y="49" width="70" height="12" />
+            <rect x="260" y="49" width="150" height="12" />
+            <rect x="520" y="49" width="76" height="12" />
+            <!-- Left outer wall -->
+            <rect x="104" y="49" width="12" height="287" />
+            <!-- Right outer wall -->
+            <rect x="584" y="49" width="12" height="287" />
+            <!-- Bottom outer shear piers -->
+            <rect x="104" y="324" width="60" height="12" />
+            <rect x="370" y="324" width="68" height="12" />
+            <rect x="536" y="324" width="60" height="12" />
+            <!-- Interior shear wall stub -->
+            <rect x="394" y="150" width="12" height="174" />
+          </g>
+
+          <!-- Non-load-bearing light partitions (thin) -->
+          <g id="svg-light" class="cad-wall-light">
+            <!-- Kitchen divider -->
+            <rect x="255" y="61" width="6" height="72" />
+            <rect x="116" y="138" width="110" height="6" />
+            <!-- Bath partitions -->
+            <rect x="116" y="218" width="100" height="6" />
+            <rect x="210" y="144" width="6" height="42" />
+            <!-- Secondary bedroom partition -->
+            <rect x="397" y="61" width="6" height="60" />
+            <rect x="406" y="152" width="178" height="6" />
+          </g>
+
+          <!-- Windows (blue double line) -->
+          <g stroke="#0ea5e9" stroke-width="3">
+            <!-- North kitchen & study windows -->
+            <line x1="174" y1="55" x2="260" y2="55" />
+            <line x1="410" y1="55" x2="520" y2="55" />
+            <!-- South living & master windows -->
+            <line x1="164" y1="330" x2="370" y2="330" />
+            <line x1="438" y1="330" x2="536" y2="330" />
+          </g>
+
+          <!-- Entrance door swing (North dining) -->
+          <g fill="none" stroke="#64748b" stroke-width="1.8">
+            <line x1="335" y1="61" x2="335" y2="95" />
+            <path d="M 335 95 A 34 34 0 0 1 369 61" stroke-dasharray="3 3" />
+          </g>
+
+          <!-- Compass -->
+          <g transform="translate(650,92)">
+            <circle cx="0" cy="0" r="24" fill="var(--card)" stroke="var(--border)" stroke-width="1.5" />
+            <polygon points="0,-16 5,2 0,-2 -5,2" fill="#ef4444" />
+            <polygon points="0,16 5,2 0,6 -5,2" fill="var(--muted-foreground)" />
+            <text x="0" y="-29" font-size="11" font-weight="700" fill="var(--foreground)" text-anchor="middle">N 北</text>
+            <text x="0" y="38" font-size="10" fill="var(--muted-foreground)" text-anchor="middle">S 南</text>
+          </g>
+
+          <!-- LAYER 1: Structure annotations -->
+          <g id="layer-structure">
+            <rect x="104" y="49" width="70" height="12" fill="none" stroke="#ef4444" stroke-width="2" />
+            <rect x="394" y="150" width="12" height="174" fill="none" stroke="#ef4444" stroke-width="2" />
+            <rect x="255" y="61" width="6" height="72" fill="#10b981" />
+            <rect x="406" y="152" width="178" height="6" fill="#10b981" />
+            <g font-size="11" font-weight="700">
+              <rect x="24" y="18" width="160" height="24" rx="6" fill="#ef4444" />
+              <text x="104" y="34" fill="#fff" text-anchor="middle">黑粗剪力墙：绝对禁砸</text>
+              <line x1="128" y1="42" x2="138" y2="50" stroke="#ef4444" stroke-width="2" />
+
+              <rect x="424" y="294" width="136" height="22" rx="6" fill="#ef4444" />
+              <text x="492" y="309" fill="#fff" text-anchor="middle">室内承重墙：禁开洞</text>
+              <line x1="424" y1="305" x2="406" y2="275" stroke="#ef4444" stroke-width="1.8" />
+
+              <rect x="218" y="14" width="150" height="24" rx="6" fill="#10b981" />
+              <text x="293" y="30" fill="#fff" text-anchor="middle">绿细轻质墙：可拆改</text>
+              <line x1="275" y1="38" x2="258" y2="85" stroke="#10b981" stroke-width="1.8" stroke-dasharray="3 2" />
+            </g>
+          </g>
+
+          <!-- LAYER 2: MEP & shafts -->
+          <g id="layer-mep" class="hidden">
+            <!-- Kitchen flue shaft -->
+            <rect x="118" y="63" width="24" height="24" fill="#f59e0b" rx="2" />
+            <line x1="118" y1="63" x2="142" y2="87" stroke="#fff" stroke-width="1.5" />
+            <line x1="142" y1="63" x2="118" y2="87" stroke="#fff" stroke-width="1.5" />
+            <!-- Gas riser -->
+            <circle cx="154" cy="72" r="7" fill="#ef4444" />
+            <!-- Bath drainage risers -->
+            <circle cx="128" cy="154" r="9" fill="#0284c7" />
+            <circle cx="128" cy="202" r="8" fill="#0284c7" />
+            <!-- Recessed slab hatching in bath -->
+            <rect x="116" y="144" width="94" height="74" fill="#0284c7" fill-opacity="0.12" stroke="#0284c7" stroke-dasharray="4 3" />
+            <!-- AC outdoor unit platform -->
+            <rect x="598" y="218" width="28" height="60" fill="#64748b" fill-opacity="0.25" stroke="#64748b" stroke-dasharray="4 2" rx="3" />
+            <!-- Labels -->
+            <g font-size="11" font-weight="700">
+              <rect x="18" y="54" width="76" height="24" rx="6" fill="#f59e0b" />
+              <text x="56" y="70" fill="#fff" text-anchor="middle">公共烟道</text>
+              <line x1="94" y1="66" x2="118" y2="75" stroke="#f59e0b" stroke-width="1.6" />
+
+              <rect x="18" y="102" width="76" height="24" rx="6" fill="#ef4444" />
+              <text x="56" y="118" fill="#fff" text-anchor="middle">燃气立管</text>
+              <line x1="94" y1="114" x2="148" y2="76" stroke="#ef4444" stroke-width="1.6" />
+
+              <rect x="12" y="170" width="84" height="36" rx="6" fill="#0284c7" />
+              <text x="54" y="185" fill="#fff" text-anchor="middle">排污立管</text>
+              <text x="54" y="199" fill="#e0f2fe" text-anchor="middle" font-size="10">降板区</text>
+
+              <rect x="612" y="286" width="96" height="24" rx="6" fill="#475569" />
+              <text x="660" y="302" fill="#fff" text-anchor="middle">空调外机位</text>
+              <line x1="636" y1="286" x2="615" y2="270" stroke="#64748b" stroke-width="1.5" />
+            </g>
+            <!-- Legend bar bottom -->
+            <text x="350" y="365" font-size="11" fill="var(--muted-foreground)" text-anchor="middle">提示：烟道、排污主立管、燃气主立管决定“厨卫能挪多大距离”，绝不能盲目改位</text>
+          </g>
+
+          <!-- LAYER 3: Light & dimensions -->
+          <g id="layer-light" class="hidden">
+            <!-- Sunlight cones from South -->
+            <polygon points="164,330 370,330 340,145 190,145" fill="#f59e0b" fill-opacity="0.16" />
+            <polygon points="438,330 536,330 550,180 420,180" fill="#f59e0b" fill-opacity="0.16" />
+            <!-- Cross ventilation airflow -->
+            <path d="M 218 44 Q 275 180 265 342" fill="none" stroke="#0284c7" stroke-width="3" stroke-dasharray="7 5" marker-start="url(#arr-sky)" marker-end="url(#arr-sky)" />
+            <!-- Dimension lines -->
+            <g stroke="#d97706" stroke-width="1.5" marker-start="url(#arr-amber)" marker-end="url(#arr-amber)">
+              <line x1="116" y1="356" x2="584" y2="356" />
+              <line x1="82" y1="61" x2="82" y2="324" />
+            </g>
+            <g font-size="11" font-weight="700" fill="#d97706">
+              <rect x="276" y="345" width="148" height="22" rx="5" fill="var(--card)" stroke="#d97706" />
+              <text x="350" y="360" text-anchor="middle">总面宽 10.2m（越宽越敞）</text>
+              <rect x="16" y="176" width="60" height="36" rx="5" fill="var(--card)" stroke="#d97706" />
+              <text x="46" y="191" text-anchor="middle">进深</text>
+              <text x="46" y="205" text-anchor="middle">8.8m</text>
+              <text x="275" y="294" fill="#0284c7" text-anchor="middle">↕ 真·南北空气对流</text>
+            </g>
+          </g>
+
+          <!-- LAYER 4: Marketing shrink trap -->
+          <g id="layer-shrink" class="hidden">
+            <!-- Real bed vs shrunk marketing bed in Master -->
+            <rect x="440" y="200" width="90" height="96" rx="4" fill="#ef4444" fill-opacity="0.18" stroke="#ef4444" stroke-width="2" stroke-dasharray="5 3" />
+            <rect x="452" y="206" width="66" height="72" rx="4" fill="#94a3b8" fill-opacity="0.35" stroke="#64748b" stroke-width="1.5" />
+            <text x="485" y="244" font-size="10" font-weight="700" fill="var(--foreground)" text-anchor="middle">彩平图 1.5m 床</text>
+            <text x="485" y="311" font-size="10" font-weight="700" fill="#ef4444" text-anchor="middle">真实 1.8×2.0m 床（过道变窄!）</text>
+
+            <!-- Real sofa vs shrunk marketing sofa in Living -->
+            <rect x="235" y="268" width="122" height="44" rx="4" fill="#ef4444" fill-opacity="0.18" stroke="#ef4444" stroke-width="2" stroke-dasharray="5 3" />
+            <rect x="247" y="274" width="98" height="30" rx="4" fill="#94a3b8" fill-opacity="0.35" stroke="#64748b" stroke-width="1.5" />
+            <text x="296" y="293" font-size="10" font-weight="700" fill="var(--foreground)" text-anchor="middle">缩水 0.7m 沙发</text>
+            <text x="296" y="262" font-size="10" font-weight="700" fill="#ef4444" text-anchor="middle">真实 0.95–1.05m 进深沙发</text>
+
+            <text x="350" y="365" font-size="11" font-weight="600" fill="#ef4444" text-anchor="middle">警惕：开发商彩平图常把床和沙发等比缩小 15%，买房务必用卷尺数字自己算！</text>
+          </g>
+        </svg>
+      </div>
+      <div id="layer-note" class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 text-sm leading-relaxed"></div>
+    </section>
+
+    <!-- Long-Form Body -->
+    <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-6 text-sm sm:text-base leading-relaxed">
+      <section class="space-y-3">
+        <h2 class="text-lg sm:text-xl font-bold">一、小白必备：10 个常见 CAD 符号速查表</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm border-collapse">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-left text-[var(--muted-foreground)]">
+                <th class="py-2 pr-3 font-semibold">图纸符号</th>
+                <th class="py-2 px-3 font-semibold">专业名称</th>
+                <th class="py-2 pl-3 font-semibold">装修人一眼该记住的事</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border)]">
+              <tr><td class="py-2 pr-3 font-semibold">全黑加粗实线 / 涂黑</td><td class="py-2 px-3">剪力墙 / 承重柱</td><td class="py-2 pl-3 text-rose-600 dark:text-rose-400 font-medium">命根子！绝对禁止敲砸、开槽或扩洞</td></tr>
+              <tr><td class="py-2 pr-3 font-semibold">空心双细线</td><td class="py-2 px-3">轻质隔墙（加气砖）</td><td class="py-2 pl-3">一般可拆改，动工前仍需物业结构图纸复核</td></tr>
+              <tr><td class="py-2 pr-3 font-semibold">窗台下方短墙</td><td class="py-2 px-3">配重墙</td><td class="py-2 pl-3">阳台的“秤砣”，拆了阳台会往下坠，严禁敲</td></tr>
+              <tr><td class="py-2 pr-3 font-semibold">90° 弧线 + 直线</td><td class="py-2 px-3">平开门</td><td class="py-2 pl-3">弧线扫过范围别摆家具，避免“门打床 / 门打马桶”</td></tr>
+              <tr><td class="py-2 pr-3 font-semibold">双平行错开短线</td><td class="py-2 px-3">推拉门 / 移门</td><td class="py-2 pl-3">不占开启半径，但隔音弱于平开门</td></tr>
+              <tr><td class="py-2 pr-3 font-semibold">矩形内打 ×</td><td class="py-2 px-3">烟道 / 管道井</td><td class="py-2 pl-3">不可移位，旁边要留检修口（别用瓷砖彻底封死）</td></tr>
+              <tr><td class="py-2 pr-3 font-semibold">蓝色三线 / 凸出框</td><td class="py-2 px-3">普通窗 / 飘窗</td><td class="py-2 pl-3">先问清是“真承重结构飘窗”还是“假砖砌飘窗”</td></tr>
+              <tr><td class="py-2 pr-3 font-semibold">FL-0.100 / FL-0.150</td><td class="py-2 px-3">完成面/结构标高</td><td class="py-2 pl-3">数字越大越低！比如 <code>-0.100</code> 比 <code>-0.150</code> <strong>高出 50mm</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="space-y-2.5">
+        <h2 class="text-lg sm:text-xl font-bold">二、面积之外，最决定居住爽感的 3 个数字</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+            <div class="font-bold text-indigo-600 dark:text-indigo-400">① 面宽进深比</div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">面宽（东西采光边）÷ 进深（南北纵深）。<strong>黄金比例在 1:1.2 ~ 1:1.5 之间</strong>；如果进深超过面宽 2 倍，屋子中间一定发暗。</p>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+            <div class="font-bold text-indigo-600 dark:text-indigo-400">② 真·南北通透</div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">不是“南北都有窗”就算通透！必须是<strong>南北窗户能拉出一条直视贯通的穿堂风走廊</strong>，中间没有实墙死堵。</p>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+            <div class="font-bold text-indigo-600 dark:text-indigo-400">③ 套内得房率</div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">普通高层约 75–82%，洋房约 82–88%。<strong>看房一定拿「套内面积」除总价</strong>，别被建筑面积迷惑。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="rounded-xl border border-indigo-500/30 bg-indigo-500/5 p-5 space-y-2 text-xs sm:text-sm">
+        <div class="font-bold text-indigo-700 dark:text-indigo-400">📐 落地实战：自家 155㎡ 平面图里的“标高陷阱”</div>
+        <p class="leading-relaxed">
+          很多人以为全屋地板“直接铺过去就行”，但看 <a href="../index.html" class="underline font-semibold text-[var(--primary)]">AX-G1-HXFD 155㎡ 结构图</a> 就能发现：门厅与餐厅的楼板标高是 <code>FL-0.100</code>，而客厅与卧室是 <code>FL-0.150</code>——<strong>天然差了 50mm（5 厘米）</strong>！不懂看标高就会被迫装丑丑的台阶或过门石；提前找平对齐，才能做到极简零门槛无结大板全屋通铺。
+        </p>
+      </section>
+    </article>
+
+    <!-- Takeaway -->
+    <section class="rounded-2xl border border-amber-500/35 bg-amber-500/10 p-5 space-y-2 text-xs sm:text-sm">
+      <div class="font-bold text-amber-800 dark:text-amber-300">✓ 拿到一张新平面图，小白必做 3 件事</div>
+      <ul class="list-disc list-inside space-y-1 leading-relaxed">
+        <li><strong>先找指北针和承重墙</strong>：确定哪面朝南晒太阳，哪几堵墙死活不能敲。</li>
+        <li><strong>再圈烟道、燃气、排污管</strong>：提前算清厨卫能不能改、要不要做降板同层排水。</li>
+        <li><strong>自己按真实尺寸复核家具</strong>：双人床 1.8×2.0m、三人沙发深 0.95–1.05m、主过道 ≥ 0.85m。</li>
+      </ul>
+    </section>
+
+    <!-- Footer Prev/Hub/Next -->
+    <footer class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-semibold">
+      <a href="./vol-10-soft-furnishing.html" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">← 上一篇：Vol.10 软装混搭心法</a>
+      <a href="../design-guide.html#floorplan" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">返回平面图专题目录</a>
+      <a href="./vol-12-spatial-zoning.html" class="px-4 py-3 rounded-xl border border-[var(--primary)]/40 bg-[var(--primary)]/10 hover:bg-[var(--primary)]/20 text-[var(--primary)] transition-colors text-center">下一篇：Vol.12 空间的骨相 →</a>
+    </footer>
+  </div>
+
+  <script src="./guide-shared.js"></script>
+  <script>
+    (function () {
+      const NOTES = {
+        structure: '<strong>① 墙体结构图层：</strong>黑色加粗为<strong>剪力墙/承重墙</strong>（红框标注），负责扛住整栋楼的重量，绝对禁砸、禁横开长槽；绿色细线为<strong>轻质隔墙</strong>，打通做开放厨房或调整门洞主要靠它。',
+        mep: '<strong>② 水电管井图层：</strong>橙色打 × 是<strong>公共烟道</strong>，红点是<strong>燃气立管</strong>，蓝点是<strong>排污主立管</strong>（卫生间虚线为降板沉箱区）。这三个点位基本锁死了厨卫核心区，规划改造时第一步先画它们。',
+        light: '<strong>③ 采光与尺度图层：</strong>面宽（南向采光边）越大、进深越短，室内就越通透；虚线箭头表示<strong>空气南北直通对流</strong>——这才是真正的南北通透，而不是靠拐三个弯才吹得进来的假通透。',
+        shrink: '<strong>④ 彩平图照妖镜：</strong>开发商宣传册里的“精致小家”经常把沙发缩到 0.7m 深、把主卧床缩到 1.5m 宽。叠加<strong>红色虚线（真实尺寸）</strong>一对比，原本宽敞的床边过道和茶几走道瞬间原形毕露！'
+      };
+      const btns = document.querySelectorAll('#layer-btns button');
+      const layers = ['structure', 'mep', 'light', 'shrink'];
+      const note = document.getElementById('layer-note');
+
+      function setLayer(active) {
+        layers.forEach((k) => {
+          document.getElementById('layer-' + k).classList.toggle('hidden', k !== active);
+        });
+        btns.forEach((b) => {
+          const isAct = b.dataset.layer === active;
+          b.className = isAct
+            ? 'px-3 py-2 rounded-xl border text-xs font-semibold transition-colors border-indigo-600 bg-indigo-600 text-white'
+            : 'px-3 py-2 rounded-xl border text-xs font-semibold transition-colors border-[var(--border)] bg-[var(--background)] hover:border-indigo-500/60 text-[var(--foreground)]';
+        });
+        note.innerHTML = NOTES[active];
+      }
+      btns.forEach((b) => b.addEventListener('click', () => setLayer(b.dataset.layer)));
+      setLayer('structure');
+    })();
+  </script>
+</body>
+</html>

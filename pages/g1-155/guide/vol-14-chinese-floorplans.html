@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vol.14 · 中国主流户型图谱 | 给小白讲室内设计</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --background:#f8fafc; --card:#ffffff; --border:#e2e8f0; --foreground:#0f172a; --muted-foreground:#64748b; --primary:#0284c7; --primary-foreground:#ffffff; }
+    html.dark { --background:#0b1120; --card:#111827; --border:#1f2937; --foreground:#f1f5f9; --muted-foreground:#94a3b8; --primary:#38bdf8; --primary-foreground:#082f49; }
+    .zoomable { cursor: zoom-in; }
+    .plan-grid {
+      background-image:
+        linear-gradient(to right, color-mix(in srgb, var(--border) 42%, transparent) 1px, transparent 1px),
+        linear-gradient(to bottom, color-mix(in srgb, var(--border) 42%, transparent) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+    .cad-wall { fill: #1e293b; }
+    html.dark .cad-wall { fill: #e2e8f0; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-5 sm:py-8 space-y-6">
+    <nav class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+      <a href="../design-guide.html#floorplan" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">← 返回专栏目录（18 篇）</a>
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="../index.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">📐 平面图</a>
+        <a href="../living-room.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🛋️ 客厅方案</a>
+        <button id="theme-toggle" type="button" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🌙 深色模式</button>
+      </div>
+    </nav>
+
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-3">
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="px-2.5 py-0.5 rounded-full font-bold bg-indigo-600 text-white">Vol.14</span>
+        <span class="px-2.5 py-0.5 rounded-full font-semibold bg-indigo-500/10 text-indigo-700 dark:text-indigo-400">第四辑 · 平面图与户型空间</span>
+        <span class="text-[var(--muted-foreground)]">阅读约 6 分钟 · 含 5 大经典户型矢量图谱</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight leading-snug">中国主流户型图谱：从经典竖厅、眼镜户型到四叶草、大横厅与边户大平层</h1>
+      <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
+        中国的商品房户型，是被<strong>容积率、日照时长、电梯核心筒与“两梯四户/两梯两户”</strong>共同塑形出来的物种。看懂这 5 张经典图谱，买房看盘时你就能秒喊出它的名字、短板和改法。
+      </p>
+    </header>
+
+    <figure class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden">
+      <img src="./plan_chinese_archetypes.jpg" alt="中国四叶草宽厅公寓 3D 剖面图" class="zoomable w-full aspect-video object-cover block" />
+      <figcaption class="px-4 py-3 text-xs text-[var(--muted-foreground)] leading-relaxed">
+        <strong>中国户型的“效率巅峰”——四叶草户型：</strong>四个房间像四片叶子分别收进四个角落，中间是一个毫无浪费的明亮大公区，把过道面积压缩到了极致。
+      </figcaption>
+    </figure>
+
+    <!-- Interactive 5 Chinese Archetypes -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-4">
+      <div>
+        <h2 class="text-base sm:text-lg font-bold">互动图谱：点击切换中国 5 大主流户型原型</h2>
+        <p class="text-xs text-[var(--muted-foreground)]">对比每种户型的过道浪费率、采光面与经典摆放痛点</p>
+      </div>
+      <div class="flex flex-wrap gap-2" id="arch-btns">
+        <button type="button" data-arch="vertical" class="px-3 py-1.5 rounded-xl border text-xs font-semibold transition-colors">① 经典竖厅</button>
+        <button type="button" data-arch="glasses" class="px-3 py-1.5 rounded-xl border text-xs font-semibold transition-colors">② 眼镜户型</button>
+        <button type="button" data-arch="clover" class="px-3 py-1.5 rounded-xl border text-xs font-semibold transition-colors">③ 四叶草/飞机</button>
+        <button type="button" data-arch="wide" class="px-3 py-1.5 rounded-xl border text-xs font-semibold transition-colors">④ LDK 大横厅</button>
+        <button type="button" data-arch="corner" class="px-3 py-1.5 rounded-xl border text-xs font-semibold transition-colors">⑤ 边户双景大平层</button>
+      </div>
+
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] plan-grid p-3 overflow-x-auto">
+        <div id="arch-stage"></div>
+      </div>
+      <div id="arch-meta" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs"></div>
+    </section>
+
+    <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-5 text-sm sm:text-base leading-relaxed">
+      <section class="space-y-2">
+        <h2 class="text-lg sm:text-xl font-bold">一、为什么中国房子这么执着于“南北通透 + 朝南开间”？</h2>
+        <p>和美国地广人稀的独栋不同，中国城市住宅绝大多数是 18–33 层的高密度板楼/塔楼。北方冬季漫长、需要充足南向日照取暖（规范要求冬至日/大寒日至少 1–2 小时日照），于是开发商必须把最好的南面面宽分给客厅和卧室。<strong>这也衍生出中国特有的“两梯四户连廊结构”</strong>——两个边户独占侧窗与通透，两个中间户靠一条悬空北连廊凑出“伪通透”。</p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-lg sm:text-xl font-bold">二、高频痛点：连廊中间户 & 塔楼异形户怎么救？</h2>
+        <ul class="list-disc list-inside space-y-1.5 text-[var(--muted-foreground)]">
+          <li><strong>连廊中间户痛点：</strong>北窗紧挨公共消防连廊，路过能听见说话甚至瞄进室内。<strong>解法：</strong>北卧装单向透视纱帘/百叶窗 + 加强三玻两腔隔音；玄关切忌直对北向厨房门。</li>
+          <li><strong>老塔楼（蝶型/风车楼）痛点：</strong>常有三角形房间、西晒热爆、单面采光没对流。<strong>解法：</strong>用定制柜体把斜角“补直”，重金升级隔热低辐射玻璃 + 新风除湿系统。</li>
+          <li><strong>大横厅痛点：</strong>沙发被迫“不靠墙”摆在房间正中，很多长辈觉得背后空落落。<strong>解法：</strong>在沙发背后紧贴一张<strong>矮书柜 / 长条岛台书桌</strong>，既稳住心理靠山，又多出一个开放式阅读角！</li>
+        </ul>
+      </section>
+    </article>
+
+    <section class="rounded-2xl border border-amber-500/35 bg-amber-500/10 p-5 space-y-2 text-xs sm:text-sm">
+      <div class="font-bold text-amber-800 dark:text-amber-300">✓ 买房选型一句总结</div>
+      <p class="leading-relaxed">
+        预算紧凑选<strong>零浪费四叶草 / 经典竖厅</strong>；喜欢高采光宽敞公区选<strong>大横厅</strong>；追求最高私密性与景观面宽，直接冲<strong>两梯两户 / 一梯一户的边户南北双景大平层</strong>（如 AX-G1-HXFD 155㎡ 东边户）。
+      </p>
+    </section>
+
+    <footer class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-semibold">
+      <a href="./vol-13-circulation-flow.html" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">← 上一篇：Vol.13 动线与洄游</a>
+      <a href="../design-guide.html#floorplan" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">返回平面图专题目录</a>
+      <a href="./vol-15-good-vs-bad-layouts.html" class="px-4 py-3 rounded-xl border border-[var(--primary)]/40 bg-[var(--primary)]/10 hover:bg-[var(--primary)]/20 text-[var(--primary)] transition-colors text-center">下一篇：Vol.15 好坏户型红黑榜 →</a>
+    </footer>
+  </div>
+
+  <script src="./guide-shared.js"></script>
+  <script>
+    (function () {
+      const DATA = {
+        vertical: {
+          waste: '过道浪费：中（约 6–9%）',
+          light: '采光面：南北双向对流',
+          tip: '特点：沙发靠实墙有安全感；短板是若客厅面宽 < 3.6m 会显得瘦长。',
+          svg: `
+            <svg viewBox="0 0 640 280" class="w-full min-w-[460px] h-auto block">
+              <rect x="130" y="30" width="380" height="215" fill="var(--card)" stroke="var(--foreground)" stroke-width="4"/>
+              <rect x="134" y="34" width="120" height="80" fill="#f59e0b" fill-opacity="0.14"/>
+              <rect x="256" y="34" width="110" height="207" fill="#0ea5e9" fill-opacity="0.14"/>
+              <rect x="368" y="34" width="138" height="96" fill="#10b981" fill-opacity="0.14"/>
+              <rect x="368" y="132" width="138" height="109" fill="#10b981" fill-opacity="0.18"/>
+              <rect x="134" y="116" width="120" height="125" fill="#6366f1" fill-opacity="0.12"/>
+              <line x1="255" y1="34" x2="255" y2="241" stroke="var(--foreground)" stroke-width="2"/>
+              <line x1="367" y1="34" x2="367" y2="241" stroke="var(--foreground)" stroke-width="2"/>
+              <line x1="134" y1="115" x2="255" y2="115" stroke="var(--foreground)" stroke-width="2"/>
+              <line x1="367" y1="131" x2="506" y2="131" stroke="var(--foreground)" stroke-width="2"/>
+              <line x1="265" y1="245" x2="357" y2="245" stroke="#0284c7" stroke-width="5"/>
+              <g font-size="12" font-weight="700" fill="var(--foreground)" text-anchor="middle">
+                <text x="194" y="78">厨房</text><text x="194" y="182">次卧</text>
+                <text x="311" y="78">餐厅</text><text x="311" y="188">竖厅客厅</text>
+                <text x="437" y="86">书房</text><text x="437" y="190">主卧</text>
+              </g>
+              <text x="320" y="268" font-size="11" fill="var(--muted-foreground)" text-anchor="middle">↑ 南向（开间偏窄，纵深拉长）</text>
+            </svg>`
+        },
+        glasses: {
+          waste: '过道浪费：极低（约 3–5%）',
+          light: '采光面：双卧朝南+中厅',
+          tip: '特点：2010 年代刚需神户型，两卧分居客厅两侧像一副眼镜，性价比极高。',
+          svg: `
+            <svg viewBox="0 0 640 280" class="w-full min-w-[460px] h-auto block">
+              <rect x="95" y="34" width="450" height="206" fill="var(--card)" stroke="var(--foreground)" stroke-width="4"/>
+              <rect x="99" y="38" width="136" height="198" fill="#10b981" fill-opacity="0.16"/>
+              <rect x="237" y="38" width="166" height="198" fill="#0ea5e9" fill-opacity="0.14"/>
+              <rect x="405" y="38" width="136" height="198" fill="#10b981" fill-opacity="0.16"/>
+              <line x1="236" y1="38" x2="236" y2="236" stroke="var(--foreground)" stroke-width="2"/>
+              <line x1="404" y1="38" x2="404" y2="236" stroke="var(--foreground)" stroke-width="2"/>
+              <line x1="236" y1="112" x2="404" y2="112" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <line x1="115" y1="240" x2="525" y2="240" stroke="#0284c7" stroke-width="5"/>
+              <g font-size="12" font-weight="700" fill="var(--foreground)" text-anchor="middle">
+                <text x="167" y="140">主卧（南）</text><text x="320" y="78">餐厨 / 入户</text>
+                <text x="320" y="182">居中客厅</text><text x="473" y="140">次卧（南）</text>
+              </g>
+              <text x="320" y="268" font-size="11" fill="var(--muted-foreground)" text-anchor="middle">↑ 南向三开间齐平，两镜片护着中间客厅，几乎零过道！</text>
+            </svg>`
+        },
+        clover: {
+          waste: '过道浪费：最低（约 2–4%）',
+          light: '采光面：三/四开间朝南',
+          tip: '特点：四房分居四角，私密性拉满；120–145㎡ 中国刚改最畅销标杆户型。',
+          svg: `
+            <svg viewBox="0 0 640 280" class="w-full min-w-[460px] h-auto block">
+              <rect x="85" y="30" width="470" height="212" fill="var(--card)" stroke="var(--foreground)" stroke-width="4"/>
+              <rect x="89" y="34" width="136" height="96" fill="#10b981" fill-opacity="0.16"/>
+              <rect x="89" y="132" width="136" height="106" fill="#10b981" fill-opacity="0.18"/>
+              <rect x="415" y="34" width="136" height="96" fill="#10b981" fill-opacity="0.16"/>
+              <rect x="415" y="132" width="136" height="106" fill="#10b981" fill-opacity="0.22"/>
+              <rect x="227" y="34" width="186" height="204" fill="#0ea5e9" fill-opacity="0.15"/>
+              <g stroke="var(--foreground)" stroke-width="2">
+                <line x1="226" y1="34" x2="226" y2="238"/><line x1="414" y1="34" x2="414" y2="238"/>
+                <line x1="89" y1="131" x2="226" y2="131"/><line x1="414" y1="131" x2="551" y2="131"/>
+              </g>
+              <line x1="100" y1="242" x2="540" y2="242" stroke="#0284c7" stroke-width="5"/>
+              <g font-size="12" font-weight="700" fill="var(--foreground)" text-anchor="middle">
+                <text x="157" y="86">书房/北卧</text><text x="157" y="188">老人房</text>
+                <text x="320" y="96">餐厅 + 开放厨</text><text x="320" y="186">大宽厅 + 阳台</text>
+                <text x="483" y="86">儿童房</text><text x="483" y="188">主卧套房</text>
+              </g>
+              <text x="320" y="268" font-size="11" fill="var(--muted-foreground)" text-anchor="middle">↑ 四叶草：四个卧室像四片叶子互不贴墙，中央大公区吞下全部交通面积</text>
+            </svg>`
+        },
+        wide: {
+          waste: '过道浪费：极低（约 3–6%）',
+          light: '采光面：超大南向景观窗',
+          tip: '特点：餐客厅并排贴南窗（面宽常 6.5–9m），气势最震撼；需注意沙发背后靠山设计。',
+          svg: `
+            <svg viewBox="0 0 640 280" class="w-full min-w-[460px] h-auto block">
+              <rect x="75" y="34" width="490" height="206" fill="var(--card)" stroke="var(--foreground)" stroke-width="4"/>
+              <rect x="79" y="38" width="146" height="96" fill="#f59e0b" fill-opacity="0.16"/>
+              <rect x="79" y="136" width="318" height="100" fill="#0ea5e9" fill-opacity="0.18"/>
+              <rect x="227" y="38" width="170" height="96" fill="#10b981" fill-opacity="0.14"/>
+              <rect x="399" y="38" width="162" height="96" fill="#10b981" fill-opacity="0.16"/>
+              <rect x="399" y="136" width="162" height="100" fill="#10b981" fill-opacity="0.22"/>
+              <g stroke="var(--foreground)" stroke-width="2">
+                <line x1="226" y1="38" x2="226" y2="136"/><line x1="398" y1="38" x2="398" y2="236"/>
+                <line x1="226" y1="135" x2="561" y2="135"/>
+              </g>
+              <rect x="132" y="176" width="90" height="28" rx="4" fill="var(--card)" stroke="#0284c7" stroke-width="1.5"/>
+              <rect x="292" y="176" width="84" height="24" rx="4" fill="var(--card)" stroke="#0284c7" stroke-width="1.5"/>
+              <line x1="90" y1="240" x2="550" y2="240" stroke="#0284c7" stroke-width="5"/>
+              <g font-size="12" font-weight="700" fill="var(--foreground)" text-anchor="middle">
+                <text x="152" y="90">厨房 + 玄关</text><text x="312" y="90">次卧</text>
+                <text x="480" y="90">儿童房</text><text x="480" y="190">主卧套房</text>
+                <text x="177" y="194" font-size="10">餐厅贴窗</text><text x="334" y="192" font-size="10">宽厅沙发</text>
+              </g>
+              <text x="320" y="268" font-size="11" fill="var(--muted-foreground)" text-anchor="middle">↑ 餐客厅并排享南向落地巨窗，视觉面宽瞬间翻倍，但 sofa 背后常留通道</text>
+            </svg>`
+        },
+        corner: {
+          waste: '过道浪费：可控（约 5–8%）',
+          light: '采光面：南北双景 + 侧翼采光',
+          tip: '特点：典型如 155㎡ AX-G1-HXFD 东边户，北看江河、南享日照，拉出 11m+ 贯通轴线。',
+          svg: `
+            <svg viewBox="0 0 640 280" class="w-full min-w-[460px] h-auto block">
+              <rect x="95" y="26" width="450" height="222" fill="var(--card)" stroke="var(--foreground)" stroke-width="4"/>
+              <rect x="99" y="30" width="136" height="80" fill="#f59e0b" fill-opacity="0.16"/>
+              <rect x="237" y="30" width="144" height="214" fill="#0ea5e9" fill-opacity="0.16"/>
+              <rect x="99" y="112" width="136" height="132" fill="#6366f1" fill-opacity="0.14"/>
+              <rect x="383" y="30" width="158" height="104" fill="#10b981" fill-opacity="0.16"/>
+              <rect x="383" y="136" width="158" height="108" fill="#10b981" fill-opacity="0.22"/>
+              <g stroke="var(--foreground)" stroke-width="2">
+                <line x1="236" y1="30" x2="236" y2="244"/><line x1="382" y1="30" x2="382" y2="244"/>
+                <line x1="99" y1="111" x2="236" y2="111"/><line x1="382" y1="135" x2="541" y2="135"/>
+              </g>
+              <line x1="309" y1="36" x2="309" y2="238" stroke="#f59e0b" stroke-width="3" stroke-dasharray="6 4"/>
+              <line x1="120" y1="26" x2="375" y2="26" stroke="#0284c7" stroke-width="5"/>
+              <line x1="245" y1="248" x2="530" y2="248" stroke="#0284c7" stroke-width="5"/>
+              <line x1="545" y1="45" x2="545" y2="230" stroke="#0284c7" stroke-width="5"/>
+              <g font-size="11" font-weight="700" fill="var(--foreground)" text-anchor="middle">
+                <text x="167" y="72">玄关/800库</text><text x="167" y="182">西翼房间</text>
+                <text x="309" y="64" fill="#0284c7">北向江河阳台</text>
+                <text x="309" y="112">河景餐厅</text><text x="309" y="192">4.8m 宽厅</text>
+                <text x="462" y="84">家政间/次卧</text><text x="462" y="192">东翼主卧套</text>
+              </g>
+              <text x="320" y="268" font-size="11" fill="var(--muted-foreground)" text-anchor="middle">↑ 三面采光 + 南北 11m+ 双景贯通轴线，兼顾视野、隐私与收纳厚度</text>
+            </svg>`
+        }
+      };
+
+      const btns = document.querySelectorAll('#arch-btns button');
+      function setArch(k) {
+        const d = DATA[k];
+        document.getElementById('arch-stage').innerHTML = d.svg;
+        document.getElementById('arch-meta').innerHTML = `
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3 font-semibold">${d.waste}</div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3 font-semibold">${d.light}</div>
+          <div class="rounded-xl border border-indigo-500/30 bg-indigo-500/5 p-3 text-[var(--foreground)]">${d.tip}</div>
+        `;
+        btns.forEach((b) => {
+          const act = b.dataset.arch === k;
+          b.className = act
+            ? 'px-3 py-1.5 rounded-xl border text-xs font-semibold transition-colors border-indigo-600 bg-indigo-600 text-white'
+            : 'px-3 py-1.5 rounded-xl border text-xs font-semibold transition-colors border-[var(--border)] bg-[var(--background)] hover:border-indigo-500/60 text-[var(--foreground)]';
+        });
+      }
+      btns.forEach((b) => b.addEventListener('click', () => setArch(b.dataset.arch)));
+      setArch('clover');
+    })();
+  </script>
+</body>
+</html>

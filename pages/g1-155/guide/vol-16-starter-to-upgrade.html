@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vol.16 · 从刚学到改善：小白进阶与 75–220㎡ 空间跃迁 | 给小白讲室内设计</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --background:#f8fafc; --card:#ffffff; --border:#e2e8f0; --foreground:#0f172a; --muted-foreground:#64748b; --primary:#0284c7; --primary-foreground:#ffffff; }
+    html.dark { --background:#0b1120; --card:#111827; --border:#1f2937; --foreground:#f1f5f9; --muted-foreground:#94a3b8; --primary:#38bdf8; --primary-foreground:#082f49; }
+    .zoomable { cursor: zoom-in; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-5 sm:py-8 space-y-6">
+    <nav class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+      <a href="../design-guide.html#floorplan" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">← 返回专栏目录（18 篇）</a>
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="../index.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">📐 平面图</a>
+        <a href="../living-room.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🛋️ 客厅方案</a>
+        <button id="theme-toggle" type="button" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🌙 深色模式</button>
+      </div>
+    </nav>
+
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-3">
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="px-2.5 py-0.5 rounded-full font-bold bg-indigo-600 text-white">Vol.16</span>
+        <span class="px-2.5 py-0.5 rounded-full font-semibold bg-indigo-500/10 text-indigo-700 dark:text-indigo-400">第四辑 · 平面图与户型空间</span>
+        <span class="text-[var(--muted-foreground)]">阅读约 5 分钟 · 含 4 档面积预算演变图</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight leading-snug">从刚学到改善：小白看图 3 阶进阶 + 75㎡ 到 220㎡ 空间预算跃迁全解</h1>
+      <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
+        “刚学看户型”看的是有几间房；“买改善房”买的是<strong>多出来的那 40㎡ 到底花在了哪</strong>。这篇把看房认知升级和面积段演进一次讲透，帮你把每一平米都花在刀刃上。
+      </p>
+    </header>
+
+    <figure class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden">
+      <img src="./plan_starter_to_upgrade.jpg" alt="从刚需到终极改善三阶段户型比例模型" class="zoomable w-full aspect-video object-cover block" />
+      <figcaption class="px-4 py-3 text-xs text-[var(--muted-foreground)] leading-relaxed">
+        <strong>面积越大，并不是“把卧室越做越多”，而是把空间还给公区、秩序与松弛感：</strong>从左到右：刚需（塞下能睡）→ 刚改（好用有序）→ 改善大平层（岛台 + 套房 + 留白呼吸）。
+      </figcaption>
+    </figure>
+
+    <!-- Interactive Area Stage Evolution -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-4">
+      <div>
+        <h2 class="text-base sm:text-lg font-bold">互动图解：75㎡ → 110㎡ → 155㎡ → 220㎡+ 空间占比演变</h2>
+        <p class="text-xs text-[var(--muted-foreground)]">点击不同面积段，看面积预算如何从“挤卧室”转移到“LDKB + 收纳家政 + 主卧套房”</p>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="stage-btns">
+        <button type="button" data-stage="75" class="px-3 py-2 rounded-xl border text-xs font-semibold transition-colors">75㎡ 刚需上车</button>
+        <button type="button" data-stage="110" class="px-3 py-2 rounded-xl border text-xs font-semibold transition-colors">110㎡ 刚改家庭</button>
+        <button type="button" data-stage="155" class="px-3 py-2 rounded-xl border text-xs font-semibold transition-colors">155㎡ 舒适改善 ★</button>
+        <button type="button" data-stage="220" class="px-3 py-2 rounded-xl border text-xs font-semibold transition-colors">220㎡+ 终极改善</button>
+      </div>
+
+      <!-- Scaled Footprint SVG Schematic -->
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3 overflow-x-auto">
+        <div id="stage-svg"></div>
+      </div>
+
+      <!-- Stacked Bar -->
+      <div class="space-y-2">
+        <div id="stage-bar" class="h-10 rounded-xl overflow-hidden flex border border-[var(--border)] text-[11px] font-bold text-white"></div>
+        <div class="flex flex-wrap gap-3 text-[11px] text-[var(--muted-foreground)]">
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-sky-500"></span>公共 LDKB</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500"></span>卧室睡眠区</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-amber-500"></span>厨卫功能</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-indigo-500"></span>独立收纳 / 800库 / 家政</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-slate-400"></span>过道交通</span>
+        </div>
+      </div>
+
+      <div id="stage-detail" class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 sm:p-5 space-y-2 text-sm leading-relaxed"></div>
+    </section>
+
+    <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-6 text-sm sm:text-base leading-relaxed">
+      <section class="space-y-3">
+        <h2 class="text-lg sm:text-xl font-bold">一、「从刚学到懂行」的 3 阶看图认知跃迁</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+            <div class="font-bold text-indigo-600 dark:text-indigo-400">Lv.1 新手期（看数量）</div>
+            <p class="text-[var(--muted-foreground)]">只盯“是不是三室两厅”、“有没有两卫”，容易被开发商“90㎡ 做假三房”的宣传唬住，忘了量放不放得下床和衣柜。</p>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+            <div class="font-bold text-indigo-600 dark:text-indigo-400">Lv.2 进阶期（看尺度和光）</div>
+            <p class="text-[var(--muted-foreground)]">开始盯面宽进深比、南北对流、过道浪费率、承重墙位置和窗地比，懂得用“套内单价”算真实性价比。</p>
+          </div>
+          <div class="rounded-xl border border-indigo-500/35 bg-indigo-500/5 p-4 space-y-1.5">
+            <div class="font-bold text-indigo-700 dark:text-indigo-300">Lv.3 高手期（看生活方式）</div>
+            <p class="text-[var(--muted-foreground)]">直接把一家人早晚 24 小时的画面投射进图纸：快递藏哪、烘干机在哪转、冬天阳光照到沙发哪个角、客人来会不会尴尬。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="space-y-2.5">
+        <h2 class="text-lg sm:text-xl font-bold">二、刚需 vs 改善最扎心的真相：多出的面积别再用来堆床</h2>
+        <p>很多第一次买 150㎡+ 改善房的家庭，还是用刚需思维装修——“面积这么大，赶紧硬隔出 4 间大卧室再加 2 间小储物房！”结果住进去还是到处堆满杂物、公区平庸。<strong>真正的改善分水岭是这 4 件事：</strong></p>
+        <ul class="list-disc list-inside space-y-1.5 text-[var(--muted-foreground)]">
+          <li><strong>从“阳台晾衣服”升级为“独立洗烘家政间”</strong>——还阳台一片安静的阳光与景观。</li>
+          <li><strong>从“靠床底塞箱子”升级为“玄关 800 库”</strong>——吸尘器、婴儿车、行李箱、成箱水全部隐形。</li>
+          <li><strong>从“小厨房关门炒菜”升级为“LDK 社交餐厨”</strong>——做饭的人也能参与家人聊天。</li>
+          <li><strong>从“客厅放电视凑合坐”升级为“围绕爱好做主角”</strong>——可以是满墙书柜+阅读角（如你家方案 C），也可以是茶台或画廊。</li>
+        </ul>
+      </section>
+    </article>
+
+    <footer class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-semibold">
+      <a href="./vol-15-good-vs-bad-layouts.html" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">← 上一篇：Vol.15 好坏户型红黑榜</a>
+      <a href="../design-guide.html#floorplan" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">返回平面图专题目录</a>
+      <a href="./vol-17-layout-optimization-cases.html" class="px-4 py-3 rounded-xl border border-[var(--primary)]/40 bg-[var(--primary)]/10 hover:bg-[var(--primary)]/20 text-[var(--primary)] transition-colors text-center">下一篇：Vol.17 优化手法与案例 →</a>
+    </footer>
+  </div>
+
+  <script src="./guide-shared.js"></script>
+  <script>
+    (function () {
+      const STAGES = {
+        '75': {
+          title: '75㎡ 刚需上车（目标：极限榨干每 1㎡）',
+          segs: [['LDKB', 28, 'bg-sky-500'], ['卧室', 44, 'bg-emerald-500'], ['厨卫', 18, 'bg-amber-500'], ['收纳', 4, 'bg-indigo-500'], ['过道', 6, 'bg-slate-400']],
+          svg: `<svg viewBox="0 0 680 185" class="w-full min-w-[460px] h-auto block">
+            <rect x="215" y="34" width="250" height="122" rx="4" fill="var(--card)" stroke="var(--foreground)" stroke-width="3.5"/>
+            <rect x="219" y="38" width="90" height="58" fill="#10b981" fill-opacity="0.18"/>
+            <rect x="311" y="38" width="92" height="114" fill="#0ea5e9" fill-opacity="0.16"/>
+            <rect x="405" y="38" width="56" height="58" fill="#f59e0b" fill-opacity="0.22"/>
+            <rect x="219" y="98" width="90" height="54" fill="#10b981" fill-opacity="0.22"/>
+            <rect x="405" y="98" width="56" height="54" fill="#6366f1" fill-opacity="0.2"/>
+            <g font-size="10" font-weight="700" text-anchor="middle" fill="var(--foreground)">
+              <text x="264" y="70">小次卧</text><text x="264" y="128">主卧</text>
+              <text x="357" y="98" fill="#0284c7">紧凑客餐</text>
+              <text x="433" y="70">厨卫</text><text x="433" y="128">薄柜</text>
+            </g>
+            <text x="340" y="176" font-size="11" fill="var(--muted-foreground)" text-anchor="middle">相对占地面积：1.0×（75㎡ 建面 · 以放得下 2 房为第一优先级）</text>
+          </svg>`,
+          body: '<ul class="list-disc list-inside space-y-1 text-xs sm:text-sm"><li><strong>核心矛盾：</strong>既要两房能睡、又要放得下餐桌和冰箱。</li><li><strong>布局黄金律：</strong>坚决不做复杂玄关，用通顶餐边柜兼顾入户收纳；书房/次卧用<strong>榻榻米+升降桌</strong>，卫浴单卫必做<strong>干区外移</strong>提高早高峰效率。</li><li><strong>切忌：</strong>买华而不实的 L 型大转角沙发或 2m 大茶几，小客厅要选轻盈细腿家具。</li></ul>'
+        },
+        '110': {
+          title: '110㎡ 刚改家庭（目标：双卫独立 + 基础秩序）',
+          segs: [['LDKB', 34, 'bg-sky-500'], ['卧室', 38, 'bg-emerald-500'], ['厨卫', 15, 'bg-amber-500'], ['收纳', 7, 'bg-indigo-500'], ['过道', 6, 'bg-slate-400']],
+          svg: `<svg viewBox="0 0 680 185" class="w-full min-w-[460px] h-auto block">
+            <rect x="165" y="24" width="350" height="136" rx="4" fill="var(--card)" stroke="var(--foreground)" stroke-width="3.5"/>
+            <rect x="169" y="28" width="96" height="62" fill="#10b981" fill-opacity="0.16"/>
+            <rect x="169" y="92" width="96" height="64" fill="#10b981" fill-opacity="0.18"/>
+            <rect x="267" y="28" width="132" height="128" fill="#0ea5e9" fill-opacity="0.16"/>
+            <rect x="401" y="28" width="110" height="58" fill="#f59e0b" fill-opacity="0.2"/>
+            <rect x="401" y="88" width="110" height="68" fill="#10b981" fill-opacity="0.24"/>
+            <g font-size="10" font-weight="700" text-anchor="middle" fill="var(--foreground)">
+              <text x="217" y="62">书房/次卧</text><text x="217" y="128">儿童房</text>
+              <text x="333" y="95" fill="#0284c7">一体餐客厅 + 阳台</text>
+              <text x="456" y="60">厨卫 + 1㎡家政角</text><text x="456" y="126">主卧含独卫</text>
+            </g>
+            <text x="340" y="176" font-size="11" fill="var(--muted-foreground)" text-anchor="middle">相对占地面积：1.47×（110㎡ 建面 · 解锁双卫与 3 间完整卧室）</text>
+          </svg>`,
+          body: '<ul class="list-disc list-inside space-y-1 text-xs sm:text-sm"><li><strong>跃迁标志：</strong>终于拥有<strong>主卧独卫 + 客卫</strong>和完整的 3 间房，早高峰不再排队抢厕所。</li><li><strong>布局黄金律：</strong>优先打通阳台进客厅拉长采光；厨房尽量改 U 型或半开放式增加备餐台面；挤出 <strong>1㎡ 薄柜家政角</strong> 藏吸尘器与清洁工具。</li></ul>'
+        },
+        '155': {
+          title: '155㎡ 舒适改善（对标 AX-G1-HXFD · 目标：松弛感与秩序革命）',
+          segs: [['LDKB', 40, 'bg-sky-500'], ['卧室', 31, 'bg-emerald-500'], ['厨卫', 13, 'bg-amber-500'], ['收纳', 11, 'bg-indigo-500'], ['过道', 5, 'bg-slate-400']],
+          svg: `<svg viewBox="0 0 680 185" class="w-full min-w-[460px] h-auto block">
+            <rect x="105" y="18" width="470" height="144" rx="4" fill="var(--card)" stroke="var(--foreground)" stroke-width="3.5"/>
+            <rect x="109" y="22" width="112" height="58" fill="#6366f1" fill-opacity="0.2"/>
+            <rect x="109" y="82" width="112" height="76" fill="#10b981" fill-opacity="0.16"/>
+            <rect x="223" y="22" width="194" height="136" fill="#0ea5e9" fill-opacity="0.18"/>
+            <rect x="419" y="22" width="152" height="54" fill="#f59e0b" fill-opacity="0.22"/>
+            <rect x="419" y="78" width="152" height="80" fill="#10b981" fill-opacity="0.24"/>
+            <line x1="320" y1="26" x2="320" y2="154" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="6 4"/>
+            <g font-size="10" font-weight="700" text-anchor="middle" fill="var(--foreground)">
+              <text x="165" y="54" fill="#6366f1">门厅 800 库</text><text x="165" y="124">西翼卧室</text>
+              <text x="320" y="64" fill="#0284c7">开放餐厨 · 28F 河景</text><text x="320" y="126" fill="#0284c7">4.8m 宽厅 · 大书柜</text>
+              <text x="495" y="52">独立洗烘家政间</text><text x="495" y="122">舒展主卧套房</text>
+            </g>
+            <text x="340" y="178" font-size="11" fill="var(--muted-foreground)" text-anchor="middle">相对占地面积：2.07×（155㎡ 建面 · 公区与后台秩序占比突破 50%！）</text>
+          </svg>`,
+          body: '<ul class="list-disc list-inside space-y-1 text-xs sm:text-sm"><li><strong>质的飞跃：</strong>面积开始明显向<strong>公区（40%）与独立后台功能（11%）</strong>倾斜！</li><li><strong>155㎡ 标配升级：</strong>门厅 <strong>800 库</strong>吞下全屋大件杂物 + 东侧<strong>独立洗烘家政间</strong>解放阳台 + 拆北厨拉出 <strong>11.05m 江河视廊</strong> + 4.8m 宽厅从容摆放完整实木大书柜与三人位/贵妃椅。</li><li><strong>提醒：</strong>千万别退回刚需思维把宽厅再隔出一间小暗房！</li></ul>'
+        },
+        '220': {
+          title: '220㎡+ 终极改善（目标：双动线 + 礼仪序列 + 酒店套房）',
+          segs: [['LDKB', 42, 'bg-sky-500'], ['卧室', 27, 'bg-emerald-500'], ['厨卫', 12, 'bg-amber-500'], ['收纳', 14, 'bg-indigo-500'], ['过道', 5, 'bg-slate-400']],
+          svg: `<svg viewBox="0 0 680 185" class="w-full min-w-[460px] h-auto block">
+            <rect x="40" y="16" width="600" height="148" rx="4" fill="var(--card)" stroke="var(--foreground)" stroke-width="3.5"/>
+            <rect x="44" y="20" width="150" height="140" fill="#10b981" fill-opacity="0.24"/>
+            <rect x="196" y="20" width="276" height="44" fill="#f59e0b" fill-opacity="0.2"/>
+            <rect x="196" y="66" width="276" height="94" fill="#0ea5e9" fill-opacity="0.18"/>
+            <rect x="474" y="20" width="162" height="62" fill="#6366f1" fill-opacity="0.2"/>
+            <rect x="474" y="84" width="162" height="76" fill="#10b981" fill-opacity="0.16"/>
+            <g font-size="10" font-weight="700" text-anchor="middle" fill="var(--foreground)">
+              <text x="119" y="84">Primary Suite Wing</text><text x="119" y="102" fill="#10b981">双衣帽 + Spa 主卫</text>
+              <text x="334" y="46" fill="#d97706">仪式玄关 · 画廊 Gallery · 客用半卫</text>
+              <text x="334" y="118" font-size="12" fill="#0284c7">超级 LDKB 大厅 + 社交中岛</text>
+              <text x="555" y="55" fill="#6366f1">内厨 / Mudroom / 家政</text>
+              <text x="555" y="126">独立客卧/儿童翼</text>
+            </g>
+            <text x="340" y="179" font-size="11" fill="var(--muted-foreground)" text-anchor="middle">相对占地面积：2.93×（220㎡+ 建面 · 双翼隔离 + 中西双厨礼仪序列）</text>
+          </svg>`,
+          body: '<ul class="list-disc list-inside space-y-1 text-xs sm:text-sm"><li><strong>终极格局：</strong>已经高度接轨欧美豪宅逻辑（详见 Vol.18）——<strong>独立仪式玄关 + 画廊走廊</strong>、<strong>中西双厨（社交岛台 + 爆炒内厨）</strong>、客用半卫 Powder Room。</li><li><strong>私密升级：</strong>主卧变成真正的 <strong>Primary Suite Wing</strong>（卧室 + 书房角 + 男女双衣帽间 + 双台盆浴缸 Spa 主卫），长辈房和儿童房分居另一翼。</li></ul>'
+        }
+      };
+      const btns = document.querySelectorAll('#stage-btns button');
+      function setStage(k) {
+        const s = STAGES[k];
+        document.getElementById('stage-svg').innerHTML = s.svg;
+        document.getElementById('stage-bar').innerHTML = s.segs.map(([lbl, pct, cls]) =>
+          `<div class="${cls} flex items-center justify-center whitespace-nowrap overflow-hidden px-1" style="width:${pct}%">${pct >= 9 ? `${lbl} ${pct}%` : pct + '%'}</div>`
+        ).join('');
+        document.getElementById('stage-detail').innerHTML = `<div class="font-bold text-indigo-700 dark:text-indigo-400">${s.title}</div>${s.body}`;
+        btns.forEach((b) => {
+          const act = b.dataset.stage === k;
+          b.className = act
+            ? 'px-3 py-2 rounded-xl border text-xs font-semibold transition-colors border-indigo-600 bg-indigo-600 text-white'
+            : 'px-3 py-2 rounded-xl border text-xs font-semibold transition-colors border-[var(--border)] bg-[var(--background)] hover:border-indigo-500/60 text-[var(--foreground)]';
+        });
+      }
+      btns.forEach((b) => b.addEventListener('click', () => setStage(b.dataset.stage)));
+      setStage('155');
+    })();
+  </script>
+</body>
+</html>
