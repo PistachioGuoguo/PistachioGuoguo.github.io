@@ -91,7 +91,7 @@
           </span>
         </div>
         <h1 class="text-lg sm:text-2xl font-bold tracking-tight">
-          结构图校准版 · 四版本改造方案 & 京东家装预算工作台
+          结构图校准版 · 四版本改造方案 & 沈阳施工预算工作台
         </h1>
         <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
           已按你提供的 CAD 结构图精准还原 <strong>绿=剪力墙(禁拆)</strong>、<strong>黄=轻质墙(可改)</strong> 与 <strong>红点=排水立管/烟道</strong>，所有拆改均零触碰承重墙
@@ -240,7 +240,7 @@
     <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b border-[var(--border)]">
         <div>
-          <h2 class="text-base font-bold">沈阳 / 京东家装 · 动态硬装预算测算器</h2>
+          <h2 class="text-base font-bold">沈阳硬装 · 动态预算测算器</h2>
           <p class="text-xs text-[var(--muted-foreground)]">已联动当前选中方案：<strong id="calc-plan-name" class="text-[var(--foreground)]"></strong>（套内 122㎡ / 建面约 155㎡）</p>
         </div>
         <div class="text-xs text-[var(--muted-foreground)]">
@@ -282,7 +282,7 @@
             </div>
           </div>
           <div class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-            提醒：京东整装套餐通常按<strong>房本建筑面积(155㎡)</strong>计算，询问超出平米单价时务必确认“是否同步包含主材”。
+            参考口径：已同时折算套内面积（122㎡）与房本建筑面积（155㎡）单价，便于按实际增减项核对总账。
           </div>
         </div>
 
@@ -294,7 +294,7 @@
     <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
         <div>
-          <h2 class="text-base font-bold">AX-G1-HXFD 核对清单 & 京东家装避坑表</h2>
+          <h2 class="text-base font-bold">AX-G1-HXFD 施工核对清单 & 沈阳落地验收表</h2>
           <p class="text-xs text-[var(--muted-foreground)]">已替换为本户结构图真实核查项（立管、M0721扩洞、FMZ0921安全房、50mm高差等）</p>
         </div>
         <div class="flex items-center gap-2 text-xs">
@@ -1747,7 +1747,7 @@
           ['方案拆改与工艺增量', demoCost + oldExtra, `${plan.shortTitle.split('·')[0].trim()}${oldExtra ? ' + 老房拆旧' : ''}`],
           ['全屋定制柜体', selectedCab, state.calc.cabinet ? `约 ${plan.cabinetArea}㎡ × ${cabUnit}元` : '未勾选（自行外购）'],
           ['门窗 + 暖通空调', winCost + hvacCost, `系统窗${winCost ? '✓' : '×'} / 空调${hvacCost ? '✓' : '×'}`],
-          ['独立全案设计费', designCost, state.calc.design ? '约 145元/㎡ (套内)' : '走整装套餐默认免收']
+          ['独立全案设计费', designCost, state.calc.design ? '约 145元/㎡ (套内)' : '未单独勾选（按合同约定）']
         ];
 
         document.getElementById('calc-breakdown').innerHTML = cards.map(([title, val, desc]) => {
@@ -1784,15 +1784,15 @@
             items: plan.wallsToVerify
           },
           {
-            id: 'jd',
-            title: '② 京东整装签约防增项 6 必问',
+            id: 'site',
+            title: '② 施工交底与节点验收 6 项核对',
             items: [
-              '沈阳实际落地施工公司是谁？具体指派哪位工长？写入合同',
-              '套餐按房本建面(155㎡)算，超出面积每㎡补差价含不含主材？',
-              '水电改造套餐限多少点位？超出每个点位/延长米多少钱？',
-              'FL-0.100 与 FL-0.150 的 50mm 结板高差找平是否含在套餐内？',
-              '大砖通铺(如 750×1500)铺贴费、拆黄墙及垃圾清运费如何计费？',
-              '确认闭口预算单，明确“非业主主动变更增项不得超 5%”'
+              '水电定位现场放线：核对各房间插座、弱电、零嵌冰箱及洗烘点位',
+              'FL-0.100 与 FL-0.150 的 50mm 结板高差：瓦工拉通水平基准线找平',
+              '隐蔽工程验收：水路打压、强弱电分管间距与全屋管线拍照留存',
+              '木作与定制复尺：地砖铺完后精准复尺，核对东墙 4.5m 一体柜收口',
+              '拆改与大砖铺贴：核对黄墙拆改边界、垃圾清运及大规格砖空鼓率',
+              '竣工整体验收：检查门窗气密性、地漏排水坡度及柜门五金顺滑度'
             ]
           },
           {
