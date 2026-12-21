@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vol.03 · 灯光是免费的精装滤镜 | 给小白讲室内设计</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --background:#f8fafc; --card:#ffffff; --border:#e2e8f0; --foreground:#0f172a; --muted-foreground:#64748b; --primary:#0284c7; --primary-foreground:#ffffff; }
+    html.dark { --background:#0b1120; --card:#111827; --border:#1f2937; --foreground:#f1f5f9; --muted-foreground:#94a3b8; --primary:#38bdf8; --primary-foreground:#082f49; }
+    .zoomable { cursor: zoom-in; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-5 sm:py-8 space-y-6">
+    <nav class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+      <a href="../design-guide.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">← 返回专栏目录（10 篇）</a>
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="../index.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">📐 平面图</a>
+        <a href="../living-room.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🛋️ 客厅方案</a>
+        <button id="theme-toggle" type="button" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🌙 深色模式</button>
+      </div>
+    </nav>
+
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-3">
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="px-2.5 py-0.5 rounded-full font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">Vol.03</span>
+        <span class="px-2.5 py-0.5 rounded-full font-semibold bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">第一辑 · 底层心法</span>
+        <span class="text-[var(--muted-foreground)]">阅读约 4 分钟 · 含震撼“开关灯”对比</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight leading-snug">灯光是免费的精装滤镜：3000K、高显色与「见光不见灯」实战</h1>
+      <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
+        一模一样的房间和家具，到了晚上像“五星级酒店套房”还是“冷清出租屋”，90% 取决于灯光。亲手点下面两个按钮“开关一次灯”，从此再也不会买错 5500K 大白盘吸顶灯。
+      </p>
+    </header>
+
+    <!-- Dramatic A/B -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap gap-2">
+        <button type="button" data-key="cold" data-base="px-4 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition-colors" data-active-class="border-rose-500 bg-rose-600 text-white" class="light-btn">❌ 常见误区：单盏 5500K 冷白吸顶主灯</button>
+        <button type="button" data-key="warm" data-base="px-4 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition-colors" data-active-class="border-emerald-600 bg-emerald-600 text-white" class="light-btn">✅ 高级正解：3000K 分层无主灯（见光不见灯）</button>
+      </div>
+      <div class="relative rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--background)]">
+        <img id="l3-img" src="./lighting_warm.jpg" alt="灯光冷暖 A/B 对比" class="zoomable w-full aspect-video object-cover block" />
+        <span id="l3-badge" class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-900/75 text-white backdrop-blur"></span>
+      </div>
+      <p id="l3-note" class="text-sm text-[var(--muted-foreground)] leading-relaxed"></p>
+    </section>
+
+    <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-6 text-sm sm:text-base leading-relaxed">
+      <section class="space-y-3">
+        <h2 class="text-lg sm:text-xl font-bold">一、一张图秒懂色温（记住家庭黄金区间：2700K–3500K）</h2>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-3">
+          <div class="h-3.5 rounded-full border border-black/10" style="background: linear-gradient(90deg, #ffaa4c 0%, #ffd28a 30%, #fff1d4 58%, #e8f1ff 100%);"></div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs leading-snug">
+            <div><div class="font-bold">2700K · 暖黄</div><div class="text-[var(--muted-foreground)]">床头台灯、餐桌吊灯、夜间微光</div></div>
+            <div><div class="font-bold text-amber-600 dark:text-amber-400">3000K · 柔暖白 ★</div><div class="text-[var(--muted-foreground)]">客厅/卧室/实木家具全场首选</div></div>
+            <div><div class="font-bold">4000K · 中性白</div><div class="text-[var(--muted-foreground)]">厨房切菜区、书桌阅读灯</div></div>
+            <div><div class="font-bold text-sky-600 dark:text-sky-400">5500K+ · 冷白</div><div class="text-[var(--muted-foreground)]">医院/办公室（家用慎选！）</div></div>
+          </div>
+        </div>
+        <p class="text-sm text-[var(--muted-foreground)]">避坑提醒：<strong>不要在同一个开放空间里混用 3000K 和 4000K+ 射灯</strong>，天花板上东一块黄、西一块白会显得非常廉价；想提亮操作台，只在吊柜底下隐藏一条 4000K 灯带即可。</p>
+      </section>
+
+      <section class="space-y-2.5">
+        <h2 class="text-lg sm:text-xl font-bold">二、比色温更隐形的指标：显色指数（Ra ≥ 95 / R9 ≥ 85）</h2>
+        <p>很多便宜 LED 虽然标着 3000K，但打开后红木偏土黄、水果发暗、人的脸像生病一样——问题出在<strong>显色指数（CRI/Ra）太低</strong>。买射灯认准 <strong><code>Ra ≥ 95</code> 且红色还原指标 <code>R9 ≥ 85</code></strong>，贵几十块钱，但你家几十万的实木家具和食物瞬间都会“鲜活起来”。</p>
+      </section>
+
+      <section class="space-y-2.5">
+        <h2 class="text-lg sm:text-xl font-bold">三、照抄就能用的「三层布光公式」+ 分路开关</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+            <div class="font-bold">第 1 路 · 基础环境光</div>
+            <p class="text-[var(--muted-foreground)]">少量深杯防眩无边框小射灯（<code>36°</code> 宽光束），均匀柔亮地面即可，切记别像商场一样打成“满天星”。</p>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+            <div class="font-bold">第 2 路 · 重点洗墙光</div>
+            <p class="text-[var(--muted-foreground)]">离墙 <strong>15–30cm</strong> 布灯（<code>24°</code> 光束角），专门照书柜、挂画与电视旁留白墙。柔和的“小山丘光弧”就是酒店高级感来源！</p>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+            <div class="font-bold">第 3 路 · 氛围点光源</div>
+            <p class="text-[var(--muted-foreground)]">窗帘盒暗藏暖灯带 + 沙发旁 <strong>2700K 亚麻罩台灯/落地灯</strong>。睡前关掉所有顶灯只留这两处，幸福感直接爆表。</p>
+          </div>
+        </div>
+      </section>
+    </article>
+
+    <section class="rounded-2xl border border-amber-500/35 bg-amber-500/10 p-5 space-y-2 text-xs sm:text-sm">
+      <div class="font-bold text-amber-800 dark:text-amber-300">✓ 本篇小白带走清单</div>
+      <ul class="list-disc list-inside space-y-1 leading-relaxed">
+        <li>客厅与卧室主力色温锁死 <strong>3000K</strong>，辅助台灯用 <strong>2700K</strong>。</li>
+        <li>射灯认准 <strong>深杯防眩 + 无边框 + Ra ≥ 95（R9 ≥ 85）</strong>，离墙 15–30cm 洗墙。</li>
+        <li>一定要留好 <strong>窗帘盒灯带电源</strong> 和 <strong>沙发旁插座</strong>，并分 3 路独立开关。</li>
+      </ul>
+    </section>
+
+    <footer class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-semibold">
+      <a href="./vol-02-flooring.html" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">← 上一篇：Vol.02 地板显贵全解析</a>
+      <a href="../design-guide.html" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">专栏目录</a>
+      <a href="./vol-04-color-material.html" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">下一篇：Vol.04 60-30-10 配色 →</a>
+    </footer>
+  </div>
+
+  <script src="./guide-shared.js"></script>
+  <script>
+    window.GuideUI.bindSwitcher({
+      buttonsSelector: '.light-btn',
+      imgId: 'l3-img', badgeId: 'l3-badge', noteId: 'l3-note',
+      defaultKey: 'warm',
+      items: {
+        cold: { src: './lighting_cold.jpg', badge: '❌ 反面教材：单盏 5500K 冷白吸顶主灯', note: '<strong>是不是一秒变出租屋？</strong>单盏冷白顶灯从头顶正中死照下来：木头失去暖意发灰，沙发惨白，墙面平得像纸板——再贵的家具也被毁掉一半。' },
+        warm: { src: './lighting_warm.jpg', badge: '✅ 高级正解：3000K 分层无主灯（见光不见灯）', note: '<strong>这就是“精装滤镜”：</strong>柔和洗墙小山丘光弧 + 窗帘盒柔光 + 一盏 2700K 亚麻台灯，室内琥珀暖意与窗外蓝调夜空冷暖对撞，木头瞬间活了过来！' }
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vol.02 · 地板选对，房子贵一半 | 给小白讲室内设计</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --background:#f8fafc; --card:#ffffff; --border:#e2e8f0; --foreground:#0f172a; --muted-foreground:#64748b; --primary:#0284c7; --primary-foreground:#ffffff; }
+    html.dark { --background:#0b1120; --card:#111827; --border:#1f2937; --foreground:#f1f5f9; --muted-foreground:#94a3b8; --primary:#38bdf8; --primary-foreground:#082f49; }
+    .zoomable { cursor: zoom-in; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-5 sm:py-8 space-y-6">
+    <nav class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+      <a href="../design-guide.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">← 返回专栏目录（10 篇）</a>
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="../index.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">📐 平面图</a>
+        <a href="../living-room.html#oak" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🪵 8 色地板对比</a>
+        <button id="theme-toggle" type="button" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🌙 深色模式</button>
+      </div>
+    </nav>
+
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-3">
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="px-2.5 py-0.5 rounded-full font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">Vol.02</span>
+        <span class="px-2.5 py-0.5 rounded-full font-semibold bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">第一辑 · 底层心法</span>
+        <span class="text-[var(--muted-foreground)]">阅读约 5 分钟 · 含双互动对比</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight leading-snug">地板选对，房子贵一半：无结直纹、超哑光与底层色温全解析</h1>
+      <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
+        平视走进一个家，地板大约占掉眼睛视野的 <strong>35%–40%</strong>。为什么同样标着“欧洲橡木”，有的铺完像廉价公寓，有的铺完像曼哈顿千万豪宅？秘诀就藏在结疤等级、光泽度与底色这三个参数里。
+      </p>
+    </header>
+
+    <!-- Switcher 1: Knotty vs Knot-free -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-base sm:text-lg font-bold">对比 ①：普通带微结山纹 vs 100% 无结直纹（Prime 级）</h2>
+        <div class="inline-flex gap-1.5">
+          <button type="button" data-key="knotty" data-base="px-3 py-1.5 rounded-lg border text-xs font-semibold transition-colors" class="knot-btn">带微结山纹</button>
+          <button type="button" data-key="clean" data-base="px-3 py-1.5 rounded-lg border text-xs font-semibold transition-colors" class="knot-btn">★ 100% 无结直纹</button>
+        </div>
+      </div>
+      <div class="relative rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--background)]">
+        <img id="knot-img" src="../living-room/final_oak_5_cashmere_rift.jpg?v=2" alt="有结与无结地板对比" class="zoomable w-full aspect-video object-cover block" />
+        <span id="knot-badge" class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-900/75 text-white backdrop-blur"></span>
+      </div>
+      <p id="knot-note" class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed"></p>
+    </section>
+
+    <!-- Long-Form Body -->
+    <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-6 text-sm sm:text-base leading-relaxed">
+      <section class="space-y-2.5">
+        <h2 class="text-lg sm:text-xl font-bold">一、决定地板“贵不贵”的 3 个隐形开关</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm pt-1">
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+            <div class="font-bold">① 结疤与切法（等级）</div>
+            <p class="text-[var(--muted-foreground)]">木材分 <strong>Prime/AB（无结/极微结）→ ABC（自然结疤）→ CD（粗狂乡村）</strong>。美国豪宅宁可翻倍加价也要 <strong>Rift/Quarter-Sawn（径切直纹）</strong>——没有乱跳的黑斑和山纹，地面才会像一块安静的雕塑画布。</p>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+            <div class="font-bold">② 光泽度（5° vs 30°）</div>
+            <p class="text-[var(--muted-foreground)]">亮面漆（30°+）反光像办公楼塑胶地，还特显脚印和浮灰。高级地板一定是 <strong>5–10° 超哑光隐形漆或木蜡油</strong>，阳光落在上面是温柔的“柔焦散射”，赤脚摸得到天然木孔。</p>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+            <div class="font-bold">③ 底层色温（去黄避灰）</div>
+            <p class="text-[var(--muted-foreground)]">头号两大显土雷区：<strong>偏橘红猪肝黄</strong> 和 <strong>发青发粉冷水泥灰</strong>。真正穿越周期的是<strong>轻度去黄的浅沙白橡、无橘无冷的香槟灰褐、死哑光氨熏深咖，以及纯心材黑胡桃</strong>。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="text-lg sm:text-xl font-bold">二、美国豪宅最显贵的 4 种无结大板色调</h2>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <button type="button" data-key="o5" data-base="flex items-center gap-2 px-3 py-2 rounded-xl border text-xs font-semibold transition-colors" class="lux-btn">
+            <span class="w-4 h-4 rounded-full border border-black/15 shrink-0" style="background:#dfd2bc"></span><span class="truncate">5 · 羊绒白橡</span>
+          </button>
+          <button type="button" data-key="o6" data-base="flex items-center gap-2 px-3 py-2 rounded-xl border text-xs font-semibold transition-colors" class="lux-btn">
+            <span class="w-4 h-4 rounded-full border border-black/15 shrink-0" style="background:#b8a58e"></span><span class="truncate">6 · 香槟灰褐 ★</span>
+          </button>
+          <button type="button" data-key="o7" data-base="flex items-center gap-2 px-3 py-2 rounded-xl border text-xs font-semibold transition-colors" class="lux-btn">
+            <span class="w-4 h-4 rounded-full border border-black/15 shrink-0" style="background:#574337"></span><span class="truncate">7 · 烟熏深咖</span>
+          </button>
+          <button type="button" data-key="o8" data-base="flex items-center gap-2 px-3 py-2 rounded-xl border text-xs font-semibold transition-colors" class="lux-btn">
+            <span class="w-4 h-4 rounded-full border border-black/15 shrink-0" style="background:#6b4735"></span><span class="truncate">8 · 美国黑胡桃</span>
+          </button>
+        </div>
+        <div class="relative rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--background)]">
+          <img id="lux-img" src="../living-room/final_oak_6_champagne_taupe.jpg?v=2" alt="豪宅无结地板四色" class="zoomable w-full aspect-video object-cover block" />
+          <span id="lux-badge" class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-900/75 text-white backdrop-blur"></span>
+        </div>
+        <p id="lux-note" class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed"></p>
+      </section>
+
+      <section class="space-y-2.5">
+        <h2 class="text-lg sm:text-xl font-bold">三、东北/沈阳地暖户怎么选大板不翻车？</h2>
+        <p><strong>结构优先选「三层/多层实木复合地暖专用大板」</strong>（总厚 15mm 左右，表层实木 ≥2–3mm，宽度 190–220mm），比纯实木抗冬季地暖干燥开裂稳定得多；<strong>铺法坚决要求全屋无扣条通铺</strong>，提前把结板高差（如 155㎡ 客餐厅的 <code>50mm</code> 高差）用垫层/找平拉齐，视觉面积能凭空大一圈。</p>
+      </section>
+    </article>
+
+    <section class="rounded-2xl border border-amber-500/35 bg-amber-500/10 p-5 space-y-2 text-xs sm:text-sm">
+      <div class="font-bold text-amber-800 dark:text-amber-300">✓ 建材城选样“三试法”</div>
+      <ul class="list-disc list-inside space-y-1 leading-relaxed">
+        <li><strong>千万别在展厅射灯下直接付定金！</strong>把 2–3 块候选大样借回家看两天。</li>
+        <li>① <strong>白天阴天自然光</strong>看有没有发青发灰；② <strong>晚上关主灯只开 3000K 射灯</strong>看有没有发橘；③ <strong>贴着自家沙发与门套</strong>看木色打不打架。</li>
+        <li>直接报行话：<strong>“AB/Prime 无结级、≥190mm 宽板、5–10° 超哑光隐形漆/木蜡油”</strong>。</li>
+      </ul>
+    </section>
+
+    <footer class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-semibold">
+      <a href="./vol-01-subtraction.html" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">← 上一篇：Vol.01 减法与视觉预算</a>
+      <a href="../design-guide.html" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">专栏目录</a>
+      <a href="./vol-03-lighting.html" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">下一篇：Vol.03 灯光滤镜法则 →</a>
+    </footer>
+  </div>
+
+  <script src="./guide-shared.js"></script>
+  <script>
+    window.GuideUI.bindSwitcher({
+      buttonsSelector: '.knot-btn',
+      imgId: 'knot-img', badgeId: 'knot-badge', noteId: 'knot-note',
+      defaultKey: 'clean',
+      items: {
+        knotty: { src: '../living-room/flat_c.jpg', badge: '普通带微结山纹（可见零星黑点与弧纹）', note: '单独看一块样板挺“自然”，但铺满 100㎡ 后，零碎小黑斑叠加雕花家具与花纹布艺，就会显得底面不够干净。' },
+        clean: { src: '../living-room/final_oak_5_cashmere_rift.jpg?v=2', badge: '★ 100% 无结直纹（Prime / Rift-Sawn）', note: '放大看地板每一处：零黑斑、零木结、丝滑顺直的平行纹理——地面瞬间退后成极高级的底画，把家具身价抬高一截。' }
+      }
+    });
+    window.GuideUI.bindSwitcher({
+      buttonsSelector: '.lux-btn',
+      imgId: 'lux-img', badgeId: 'lux-badge', noteId: 'lux-note',
+      defaultKey: 'o6',
+      items: {
+        o5: { src: '../living-room/final_oak_5_cashmere_rift.jpg?v=2', badge: '5 · 比弗利无结直纹羊绒白橡', note: '<strong>最显大年轻：</strong>微去黄浅象牙沙色（美国新建现代豪宅 80% 主流），与深色雕花腿形成清爽“上重下轻”反差。' },
+        o6: { src: '../living-room/final_oak_6_champagne_taupe.jpg?v=2', badge: '6 · 静奢香槟灰褐无结橡木（★综合首选）', note: '<strong>最耐看高级：</strong>无橘无冷灰的暖蘑菇灰褐（<em>Hakwood / Legno Bastone</em> 画廊调），同时化解焦糖实木、深咖提花与深红棕窗框。' },
+        o7: { src: '../living-room/final_oak_7_fumed_umber.jpg?v=2', badge: '7 · 上东区烟熏深咖无结橡木', note: '<strong>最压场老钱风：</strong>5° 死哑光深咖黑棕稳稳托住浅栗家具，前提是室内采光充足且配足 3000K 射灯。' },
+        o8: { src: '../living-room/final_oak_8_black_walnut.jpg?v=2', badge: '8 · 精选无结美国黑胡桃大板', note: '<strong>硬木顶奢天花板：</strong>纯心材无白边，油脂光泽温润如丝绸，与深咖提花和深红棕窗框浑然天成。' }
+      }
+    });
+  </script>
+</body>
+</html>

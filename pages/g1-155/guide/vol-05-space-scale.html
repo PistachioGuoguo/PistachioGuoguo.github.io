@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vol.05 · 空间为什么会“显大”？ | 给小白讲室内设计</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --background:#f8fafc; --card:#ffffff; --border:#e2e8f0; --foreground:#0f172a; --muted-foreground:#64748b; --primary:#0284c7; --primary-foreground:#ffffff; }
+    html.dark { --background:#0b1120; --card:#111827; --border:#1f2937; --foreground:#f1f5f9; --muted-foreground:#94a3b8; --primary:#38bdf8; --primary-foreground:#082f49; }
+    .zoomable { cursor: zoom-in; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-5 sm:py-8 space-y-6">
+    <nav class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+      <a href="../design-guide.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">← 返回专栏目录（10 篇）</a>
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="../index.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">📐 平面图</a>
+        <a href="../living-room.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🛋️ 客厅方案</a>
+        <button id="theme-toggle" type="button" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🌙 深色模式</button>
+      </div>
+    </nav>
+
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-3">
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="px-2.5 py-0.5 rounded-full font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">Vol.05</span>
+        <span class="px-2.5 py-0.5 rounded-full font-semibold bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">第一辑 · 底层心法</span>
+        <span class="text-[var(--muted-foreground)]">阅读约 4 分钟 · 含 8 条黄金卷尺尺寸</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight leading-snug">空间为什么会“显大”？——视廊、留白、满墙通高与黄金人体尺度</h1>
+      <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
+        两套同样建面 155㎡ 的房子，凭什么一套像 200㎡，一套像 110㎡？因为人眼判断大小靠的不是房产证数字，而是<strong>“一眼能望多远”和“有没有东西打断墙地顶的连续感”。</strong>
+      </p>
+    </header>
+
+    <figure class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-2.5">
+      <img src="./proportion_sightline.jpg" alt="视廊留白与通高窗帘显大范例" class="zoomable w-full aspect-video object-cover rounded-xl border border-[var(--border)] block" />
+      <figcaption class="text-xs text-[var(--muted-foreground)]">显大四大必杀技同框：① 无遮挡中心视廊直通大窗 ② 顶天立地隐藏式通高窗帘 ③ 零过门石宽板通铺 ④ 大面积墙面与地面留白。</figcaption>
+    </figure>
+
+    <!-- Real Home 11.05m Sightline -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-3">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden">
+        <img src="../living-room/concept_north.jpg" alt="155㎡ 南向北 11.05m 河景视廊" class="zoomable w-full aspect-video object-cover block" loading="lazy" />
+        <div class="p-4 text-xs sm:text-sm leading-relaxed"><strong>155㎡ 实战 ① · 拉通 11.05m 河景视廊：</strong>拆掉厨房 1.6m 吊轨门两侧黄墙门垛后，从客厅南窗一路直望北侧 28F 蒲河，纵深感翻倍。</div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden">
+        <img src="../kitchen_puhe_realview.jpg" alt="28F 真实蒲河河景开放式餐厨" class="zoomable w-full aspect-video object-cover block" loading="lazy" />
+        <div class="p-4 text-xs sm:text-sm leading-relaxed"><strong>155㎡ 实战 ② · 统一立面 + 零门槛：</strong>东墙 4.5m 齐平一体柜把杂物收成一条直线，配合全屋无高差通铺，比切碎 3 个小空间大得多。</div>
+      </div>
+    </section>
+
+    <!-- Breathing Room Switcher -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-base sm:text-lg font-bold">互动对比：墙面填满 vs 30% 留白 vs 环绕动线</h2>
+        <div class="inline-flex flex-wrap gap-1.5">
+          <button type="button" data-key="a" data-base="px-3 py-1.5 rounded-lg border text-xs font-semibold transition-colors" class="br-btn">A · 双墙填满</button>
+          <button type="button" data-key="c" data-base="px-3 py-1.5 rounded-lg border text-xs font-semibold transition-colors" class="br-btn">★ C · 30% 留白对称</button>
+          <button type="button" data-key="d" data-base="px-3 py-1.5 rounded-lg border text-xs font-semibold transition-colors" class="br-btn">★ D · 沙发前移环绕</button>
+        </div>
+      </div>
+      <div class="relative rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--background)]">
+        <img id="l5-img" src="../living-room/flat_c.jpg" alt="留白与动线对比" class="zoomable w-full aspect-video object-cover block" />
+        <span id="l5-badge" class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-900/75 text-white backdrop-blur"></span>
+      </div>
+      <p id="l5-note" class="text-sm text-[var(--muted-foreground)] leading-relaxed"></p>
+    </section>
+
+    <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-4">
+      <h2 class="text-lg sm:text-xl font-bold">📏 拿把卷尺就能直接抄的 8 条“黄金人体尺度”</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm leading-relaxed">
+        <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><strong>1. 主过道 ≥ 80–90cm</strong><br /><span class="text-[var(--muted-foreground)]">沙发后取书、餐椅后过人都能正面轻松通行</span></div>
+        <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><strong>2. 沙发到茶几 40–45cm</strong><br /><span class="text-[var(--muted-foreground)]">伸腿舒展、探手拿水杯不弯腰也不绊脚</span></div>
+        <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><strong>3. 窗帘满墙顶天立地</strong><br /><span class="text-[var(--muted-foreground)]">帘盒贴顶做，视觉层高立刻拉高 15–20cm</span></div>
+        <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><strong>4. 茶几长 = 沙发 1/2–2/3</strong><br /><span class="text-[var(--muted-foreground)]">太长挡路显得笨重，太小像临时搁板</span></div>
+        <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><strong>5. 墙面留白 ≥ 30%</strong><br /><span class="text-[var(--muted-foreground)]">别把每面墙都贴满柜子，眼睛需要休息区</span></div>
+        <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><strong>6. 挂画中心离地 145–155cm</strong><br /><span class="text-[var(--muted-foreground)]">与站立平视一致；沙发上方离靠背 15–25cm</span></div>
+        <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><strong>7. 餐椅拉开需留 75–90cm</strong><br /><span class="text-[var(--muted-foreground)]">靠墙餐桌至少留 75cm 才坐得进、起得来</span></div>
+        <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><strong>8. 低重心家具留出上部天空</strong><br /><span class="text-[var(--muted-foreground)]">客厅少放顶天高隔断，腰线以上越通透越显大</span></div>
+      </div>
+    </article>
+
+    <footer class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-semibold">
+      <a href="./vol-04-color-material.html" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">← 上一篇：Vol.04 60-30-10 配色</a>
+      <a href="../design-guide.html" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">专栏目录</a>
+      <a href="./vol-06-us-luxury-apartment.html" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">下一篇：Vol.06 美国顶豪公寓 →</a>
+    </footer>
+  </div>
+
+  <script src="./guide-shared.js"></script>
+  <script>
+    window.GuideUI.bindSwitcher({
+      buttonsSelector: '.br-btn',
+      imgId: 'l5-img', badgeId: 'l5-badge', noteId: 'l5-note',
+      defaultKey: 'c',
+      items: {
+        a: { src: '../living-room/flat_a.jpg', badge: 'A · 双墙填满（收纳足，但略偏满）', note: '西墙并排大书柜和电视柜，虽然装下了全部 5 件家具，但留白明显变少，电视还被迫偏到南窗一侧。' },
+        c: { src: '../living-room/flat_c.jpg', badge: '★ C · 30% 留白对称（最显大）', note: '西墙只放居中大书柜，两侧留白呼吸感十足，东墙沙发靠墙上方整面安静留白——一眼望进去最敞亮。' },
+        d: { src: '../living-room/flat_d.jpg', badge: '★ D · 沙发前移环绕（4.8m 宽厅绝招）', note: '厅宽超 4.5m 时别把沙发死贴墙！前移 80cm 露出背后书墙与通道，立刻多出一层“前中后景”的电影纵深感。' }
+      }
+    });
+  </script>
+</body>
+</html>

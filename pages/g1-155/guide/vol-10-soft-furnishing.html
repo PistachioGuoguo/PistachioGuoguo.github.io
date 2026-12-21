@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vol.10 · 软装与“去样板间化”混搭心法 | 给小白讲室内设计</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --background:#f8fafc; --card:#ffffff; --border:#e2e8f0; --foreground:#0f172a; --muted-foreground:#64748b; --primary:#0284c7; --primary-foreground:#ffffff; }
+    html.dark { --background:#0b1120; --card:#111827; --border:#1f2937; --foreground:#f1f5f9; --muted-foreground:#94a3b8; --primary:#38bdf8; --primary-foreground:#082f49; }
+    .zoomable { cursor: zoom-in; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-5 sm:py-8 space-y-6">
+    <nav class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+      <a href="../design-guide.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">← 返回专栏目录（10 篇）</a>
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="../index.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">📐 平面图</a>
+        <a href="../living-room.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🛋️ 客厅方案</a>
+        <button id="theme-toggle" type="button" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🌙 深色模式</button>
+      </div>
+    </nav>
+
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-3">
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="px-2.5 py-0.5 rounded-full font-bold bg-emerald-600 text-white">Vol.10 · 收官篇</span>
+        <span class="px-2.5 py-0.5 rounded-full font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">第三辑 · 空间与软装专项</span>
+        <span class="text-[var(--muted-foreground)]">阅读约 5 分钟 · 决定“像不像家”的最后 20%</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight leading-snug">软装与“去样板间化”：窗帘、地毯、挂画、绿植与老家具混搭心法</h1>
+      <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
+        硬装决定房子“有没有下限”，软装决定房子“有没有灵魂”。哪怕花 100 万做硬装，挂错窗帘、买小地毯、钉歪一幅画，瞬间就会跌回普通样板间。掌握这 5 招，把家真正住成你自己的故事。
+      </p>
+    </header>
+
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-3">
+      <figure class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden">
+        <img src="./soft_styling.jpg" alt="80/20 新旧混搭软装示范" class="zoomable w-full aspect-video object-cover block" />
+        <figcaption class="p-3.5 text-xs text-[var(--muted-foreground)] leading-relaxed"><strong>80/20 新旧混搭示范：</strong>深坐亚麻沙发（80% 松弛现代）+ 一把雕花胡桃木老椅子（20% 年代灵魂）+ 大地毯压住前腿 + 一枝橄榄。</figcaption>
+      </figure>
+      <figure class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden">
+        <img src="../living-room/final_oak_6_champagne_taupe.jpg?v=2" alt="155㎡ 客厅实拍家具混搭极简外壳" class="zoomable w-full aspect-video object-cover block" />
+        <figcaption class="p-3.5 text-xs text-[var(--muted-foreground)] leading-relaxed"><strong>你家 155㎡ 实战：</strong>整套老欧式焦糖雕花实木家具，反向放进极简纯大平顶 + 6 号香槟灰褐无结大板外壳里，瞬间去油腻显贵气。</figcaption>
+      </figure>
+    </section>
+
+    <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-5 text-sm sm:text-base leading-relaxed">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+          <div class="font-bold">① 窗帘：2 倍褶皱 + 离地 0.5–1cm</div>
+          <p class="text-[var(--muted-foreground)]">窗帘千万别“正好卡窗宽”买！<strong>一定要满墙做 + 选 2 倍韩褶（定型高温压褶）</strong>，垂感才像瀑布；白纱选透光不透人的<strong>金刚纱 / 幻影纱</strong>，阳光滤进来像柔光箱。</p>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+          <div class="font-bold">② 地毯：宁大勿小（压住前腿）</div>
+          <p class="text-[var(--muted-foreground)]">小白最爱买张“邮票大小”的小地毯孤零零贴在茶几底下——瞬间显寒酸。正确做法：<strong>至少让三人沙发和单人椅的前两条腿都踩在地毯上</strong>，边缘两侧各多出 20–30cm。</p>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+          <div class="font-bold">③ 挂画：大幅单张 > 零碎拼图</div>
+          <p class="text-[var(--muted-foreground)]">与其在沙发背后挂 5 张小画框，不如买<strong>1 幅宽度占沙发 2/3 左右的大幅画</strong>，中心离地 <strong>145–155cm</strong>（离沙发靠背 15–25cm），画框选细实木或哑光黑/古铜。</p>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+          <div class="font-bold">④ 绿植：1 棵高挑树 > 10 盆小多肉</div>
+          <p class="text-[var(--muted-foreground)]">窗口垛或电视柜旁放<strong>1 棵枝干舒展的橄榄树 / 琴叶榕 / 百合竹</strong>（搭配素色陶盆或水泥盆），比在窗台上排满塑料小花盆高级十倍。</p>
+        </div>
+      </div>
+
+      <section class="rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-5 space-y-2 text-xs sm:text-sm">
+        <div class="font-bold text-emerald-700 dark:text-emerald-400">⑤ 最高级的秘诀：把家留出“慢慢长出来”的余地</div>
+        <p class="leading-relaxed">真正有审美品味的家，从来不是交房当天一次性买齐所有摆件的“电商样板间”。<strong>入住时完成 80%（好地板、好灯光、好窗帘、大件主角家具）就够了</strong>；剩下的 20%——那只旅行带回来的粗陶罐、朋友送的一幅画、随季节剪来的两枝花——会用几年时间把家悄悄填满温度。</p>
+      </section>
+    </article>
+
+    <footer class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-semibold">
+      <a href="./vol-09-spa-bathroom.html" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">← 上一篇：Vol.09 主卫五星级 Spa</a>
+      <a href="../design-guide.html" class="px-4 py-3 rounded-xl border border-[var(--primary)]/40 bg-[var(--primary)]/10 hover:bg-[var(--primary)]/20 text-[var(--primary)] transition-colors text-center">✓ 回到目录 & 随身 10 条自检清单</a>
+      <a href="../living-room.html" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">前往 155㎡ 客厅实景对比（36 图）→</a>
+    </footer>
+  </div>
+  <script src="./guide-shared.js"></script>
+</body>
+</html>

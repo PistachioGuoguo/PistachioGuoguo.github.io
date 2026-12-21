@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vol.01 · 为什么“做减法”反而最显贵？ | 给小白讲室内设计</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --background:#f8fafc; --card:#ffffff; --border:#e2e8f0; --foreground:#0f172a; --muted-foreground:#64748b; --primary:#0284c7; --primary-foreground:#ffffff; }
+    html.dark { --background:#0b1120; --card:#111827; --border:#1f2937; --foreground:#f1f5f9; --muted-foreground:#94a3b8; --primary:#38bdf8; --primary-foreground:#082f49; }
+    .zoomable { cursor: zoom-in; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-5 sm:py-8 space-y-6">
+    <!-- Top Nav -->
+    <nav class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+      <a href="../design-guide.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">← 返回专栏目录（10 篇）</a>
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="../index.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">📐 平面图</a>
+        <a href="../living-room.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🛋️ 客厅方案</a>
+        <button id="theme-toggle" type="button" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🌙 深色模式</button>
+      </div>
+    </nav>
+
+    <!-- Article Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-3">
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="px-2.5 py-0.5 rounded-full font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">Vol.01</span>
+        <span class="px-2.5 py-0.5 rounded-full font-semibold bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">第一辑 · 底层心法</span>
+        <span class="text-[var(--muted-foreground)]">阅读约 4 分钟 · 含 3 阶互动对比</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight leading-snug">为什么“做减法”反而最显贵？——看懂「100 分视觉预算」与硬装做背景</h1>
+      <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
+        很多第一次装修的人都有同一个心理误区：“花了几十万装修，墙和天花板空荡荡的岂不是亏了？”——于是石膏线、岩板格栅、叠级吊顶、壁灯、水晶灯一拥而上。今天我们用你最熟悉的一套真实家具，一次性看懂“越简单为什么反而越贵”。
+      </p>
+    </header>
+
+    <!-- Interactive 3-Stage Comparison -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-base sm:text-lg font-bold">亲眼切换看：同一套实拍家具，硬装做减法前后差多少？</h2>
+        <span class="text-xs text-[var(--muted-foreground)]">点击图片可全屏放大</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+        <button type="button" data-key="classic" data-base="px-3 py-2 rounded-xl border text-xs font-semibold transition-colors text-left sm:text-center" class="l1-btn">① 堆满造型（容易显重）</button>
+        <button type="button" data-key="track" data-base="px-3 py-2 rounded-xl border text-xs font-semibold transition-colors text-left sm:text-center" class="l1-btn">② 工业黑线（风格打架）</button>
+        <button type="button" data-key="flat" data-base="px-3 py-2 rounded-xl border text-xs font-semibold transition-colors text-left sm:text-center" class="l1-btn">③ 减法定稿（★ 最显贵）</button>
+      </div>
+      <div class="relative rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--background)]">
+        <img id="l1-img" src="../living-room/flat_c.jpg" alt="减法三阶对比" class="zoomable w-full aspect-video object-cover block" />
+        <span id="l1-badge" class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-900/75 text-white backdrop-blur"></span>
+      </div>
+      <div id="l1-note" class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 text-sm leading-relaxed"></div>
+    </section>
+
+    <!-- Long-Form Body -->
+    <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-6 text-sm sm:text-base leading-relaxed">
+      <section class="space-y-2.5">
+        <h2 class="text-lg sm:text-xl font-bold">一、什么是「100 分视觉预算」法则？</h2>
+        <p>想象一下，一个房间里让人眼感到“舒服、喘得过气、显高级”的视觉信息量总和只有 <strong>100 分</strong>。墙面、天花板、地板、门窗、沙发、书柜、灯具、挂画，全都在抢这 100 分的预算。</p>
+        <p>如果你已经拥有一套<strong>很有存在感的主角家具</strong>（比如雕花焦糖实木大书柜、带提花纹样的欧式沙发），它们自己就已经花掉了 <strong>70 分</strong>。这个时候，硬装只剩下 <strong>30 分</strong> 预算——它最好的使命就是乖乖做一块安静、干净、比例克制的画布，而不是冲上来再抢 60 分的戏。</p>
+        <p>反过来也成立：如果你的家具是纯色极简的“豆腐块”沙发和无拉手平板柜（只花了 30 分），那你就可以把剩下的 70 分给微水泥墙面肌理、一座雕塑感壁炉，或者一幅大幅艺术画。</p>
+      </section>
+
+      <section class="space-y-2.5">
+        <h2 class="text-lg sm:text-xl font-bold">二、真正显贵的“硬装做背景”，靠的不是省钱，而是精准花钱</h2>
+        <p>很多设计师嘴上说“极简”，业主一听以为是“啥也不做、刷个大白墙就行”。其实“廉价毛坯感”和“高级静奢极简”之间差着 3 个隐形工艺：<strong>平整度（顺平/冲筋找平）、收口线（踢脚线、门套、窗帘盒藏平）、材质真实感（哑光漆与无结原木）</strong>。</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm pt-2">
+          <div class="rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-4 space-y-2">
+            <div class="font-bold text-emerald-700 dark:text-emerald-400">💰 钱该花在这里（一眼显贵）</div>
+            <ul class="list-disc list-inside space-y-1.5 leading-relaxed">
+              <li><strong>墙顶面冲筋找平 + 好乳胶漆</strong>：无主灯射灯一打，平整墙面就是质感</li>
+              <li><strong>好地板（无结宽板 + 超哑光）</strong>：每天赤脚踩、平视占画面 40%</li>
+              <li><strong>高显色防眩灯光（Ra ≥ 95）</strong>：把木纹与布艺的贵气完整还原</li>
+              <li><strong>极简收口</strong>：隐藏窗帘盒、极窄踢脚线、零过门石通铺</li>
+            </ul>
+          </div>
+          <div class="rounded-xl border border-rose-500/30 bg-rose-500/5 p-4 space-y-2">
+            <div class="font-bold text-rose-700 dark:text-rose-400">🚫 哪里一分钱别多花（极易过时）</div>
+            <ul class="list-disc list-inside space-y-1.5 leading-relaxed">
+              <li><strong>满墙石膏线雕花框 + 电视岩板格栅</strong>：住两年积灰又腻味</li>
+              <li><strong>双层/三层叠级大吊顶</strong>：白白吃掉 20cm 层高还压抑</li>
+              <li><strong>繁复水晶吊灯与彩色灯槽</strong>：拍照显土，打理崩溃</li>
+              <li><strong>跟家具气质打架的粗黑磁吸轨道</strong>：冷峻工业线割裂温润大平顶</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="space-y-2.5">
+        <h2 class="text-lg sm:text-xl font-bold">三、小白 3 秒自查法：眯眼法则</h2>
+        <p>下次看一张装修效果图或站在自家样板间里，试试<strong>把眼睛微微眯起来看 3 秒</strong>：如果你第一眼就能舒服地落到 1 个明确主角（比如那组雕花书柜、或者窗外蒲河景观）上，说明减法做得非常成功；如果满屏幕都是亮晶晶的线、框、灯、缝在互相打架，那一定还有至少 3 样东西可以毫不留情地删掉。</p>
+      </section>
+    </article>
+
+    <!-- Takeaway -->
+    <section class="rounded-2xl border border-amber-500/35 bg-amber-500/10 p-5 space-y-2 text-xs sm:text-sm">
+      <div class="font-bold text-amber-800 dark:text-amber-300">✓ 本篇小白带走清单</div>
+      <ul class="list-disc list-inside space-y-1 leading-relaxed">
+        <li>记住「100 分视觉预算」：<strong>家具精致 → 硬装安静；家具极简 → 硬装才能加肌理。</strong></li>
+        <li>能做纯大平顶就不做叠级吊顶；能用哑光平墙就不做繁复电视背景墙。</li>
+        <li>把省下来的造型钱，转移到<strong>冲筋找平、好地板、高显色灯光与极简收口</strong>上。</li>
+      </ul>
+    </section>
+
+    <!-- Prev / Hub / Next -->
+    <footer class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-semibold">
+      <a href="../design-guide.html" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">← 回到专栏目录</a>
+      <a href="../living-room.html#flat-c" class="px-4 py-3 rounded-xl border border-[var(--primary)]/40 bg-[var(--primary)]/10 hover:bg-[var(--primary)]/20 text-[var(--primary)] transition-colors text-center">查看 155㎡ 客厅定稿实景</a>
+      <a href="./vol-02-flooring.html" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">下一篇：Vol.02 地板显贵全解析 →</a>
+    </footer>
+  </div>
+
+  <script src="./guide-shared.js"></script>
+  <script>
+    window.GuideUI.bindSwitcher({
+      buttonsSelector: '.l1-btn',
+      imgId: 'l1-img',
+      badgeId: 'l1-badge',
+      noteId: 'l1-note',
+      defaultKey: 'flat',
+      items: {
+        classic: {
+          src: '../living-room/classic_c.jpg',
+          badge: '① 堆满造型（视觉预算 140 分 · 超支）',
+          note: '<strong>问题在哪？</strong>雕花家具（70 分）+ 满墙石膏线框（25 分）+ 水晶吊灯与叠级顶（30 分）+ 壁灯挂画（15 分）= <strong>140 分</strong>。视线没有呼吸空间，而且层高明显显得矮了 15cm。'
+        },
+        track: {
+          src: '../living-room/track_c.jpg',
+          badge: '② 工业黑线（视觉预算 105 分 · 略打架）',
+          note: '<strong>进步很大，但差一口气：</strong>墙面干净了，但天花板两道醒目的黑线磁吸轨道属于冷峻极简风，压在温润的雕花实木家具头上显得有些“割裂抢戏”。'
+        },
+        flat: {
+          src: '../living-room/flat_c.jpg',
+          badge: '③ 减法定稿（视觉预算 90 分 · ★ 最显贵）',
+          note: '<strong>满分答案：</strong>纯平哑光暖白墙 + 纯大平顶无边框防眩小射灯（只花 20 分）。所有焦点 100% 让位给你的实木书柜、提花沙发与自然采光——<strong>同一套家具，高级感直接贵出三倍。</strong>'
+        }
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vol.08 · 家具化开放厨房与餐厨一体化 | 给小白讲室内设计</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --background:#f8fafc; --card:#ffffff; --border:#e2e8f0; --foreground:#0f172a; --muted-foreground:#64748b; --primary:#0284c7; --primary-foreground:#ffffff; }
+    html.dark { --background:#0b1120; --card:#111827; --border:#1f2937; --foreground:#f1f5f9; --muted-foreground:#94a3b8; --primary:#38bdf8; --primary-foreground:#082f49; }
+    .zoomable { cursor: zoom-in; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-5 sm:py-8 space-y-6">
+    <nav class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+      <a href="../design-guide.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">← 返回专栏目录（10 篇）</a>
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="../index.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">📐 平面图</a>
+        <a href="../living-room.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🛋️ 客厅方案</a>
+        <button id="theme-toggle" type="button" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🌙 深色模式</button>
+      </div>
+    </nav>
+
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-3">
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="px-2.5 py-0.5 rounded-full font-bold bg-emerald-600 text-white">Vol.08</span>
+        <span class="px-2.5 py-0.5 rounded-full font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">第三辑 · 空间与软装专项</span>
+        <span class="text-[var(--muted-foreground)]">阅读约 4 分钟 · 含顶豪范例与 155㎡ 实景对照</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight leading-snug">家具化开放厨房与餐厨一体化：如何让做饭的地方像艺术雕塑？</h1>
+      <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
+        现代大平层最显大的改造，永远是“拆掉厨房墙和玻璃推拉门”。但很多人最担心两件事：<strong>“会不会很乱很像灶间？”</strong>和<strong>“中餐爆炒油烟怎么办？”</strong>这篇一次给你讲透。
+      </p>
+    </header>
+
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap gap-2">
+        <button type="button" data-key="editorial" data-base="px-4 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition-colors" class="k-btn">顶豪示范 · 家具化洞石岛台厨房</button>
+        <button type="button" data-key="home155" data-base="px-4 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition-colors" class="k-btn">★ 你家 155㎡ · 28F 蒲河开放式餐厨</button>
+      </div>
+      <div class="relative rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--background)]">
+        <img id="k-img" src="./kitchen_sculpture.jpg" alt="家具化开放厨房对比" class="zoomable w-full aspect-video object-cover block" />
+        <span id="k-badge" class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-900/75 text-white backdrop-blur"></span>
+      </div>
+      <p id="k-note" class="text-sm text-[var(--muted-foreground)] leading-relaxed"></p>
+    </section>
+
+    <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-6 text-sm sm:text-base leading-relaxed">
+      <section class="space-y-2.5">
+        <h2 class="text-lg sm:text-xl font-bold">一、把“灶间”变成“艺术家具”的 4 个动作</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1">
+            <div class="font-bold">① 电器 100% 隐藏零嵌</div>
+            <p class="text-[var(--muted-foreground)]">冰箱、洗碗机、蒸烤箱全部嵌进齐平通顶柜，门缝控制在 3–4mm，关上门根本看不出家电痕迹。</p>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1">
+            <div class="font-bold">② 同一块石头从台面“长”到墙面</div>
+            <p class="text-[var(--muted-foreground)]">岛台/台面与防溅板用同色哑光岩板/石英石一体延伸，少切砖缝，视觉整体感强到像整块雕塑。</p>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1">
+            <div class="font-bold">③ 挖一格木色「咖啡水吧龛位」</div>
+            <p class="text-[var(--muted-foreground)]">在整面冷峻高柜里掏出一块木色开放格，配 3000K 隐藏灯带放咖啡机与杯子，既有仪式感又不显死板。</p>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1">
+            <div class="font-bold">④ 无拉手 / 极简暗抠 + 台面清空</div>
+            <p class="text-[var(--muted-foreground)]">刀架、调料、抹布全部下抽屉收纳（善用拉篮），台面只留 1 件好看的水果盘或陶瓷瓶，永远保持随时能拍照的状态。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="space-y-2.5">
+        <h2 class="text-lg sm:text-xl font-bold">二、中餐开放式厨房：沈阳 28F 高层实操 4 条铁律</h2>
+        <ul class="list-disc list-inside space-y-1.5 text-sm leading-relaxed">
+          <li><strong>烟机参数别省钱：</strong>高层公共烟道压力大，必选 <strong>静压 ≥ 1000Pa、风量 ≥ 24m³/min</strong> 的顶侧双吸油烟机 + <strong>全金属止逆阀</strong>（防止楼下串味）。</li>
+          <li><strong>燃气验收提前问：</strong>各地燃气公司尺度不同，建议先打电话确认开放式能否通气，必要时预留可拆临时隔断方案；并标配<strong>燃气报警器 + 电磁切断阀</strong>。</li>
+          <li><strong>动线顺手比颜值更重要：</strong>按 <strong>「冰箱拿菜 → 水槽洗切 → 灶台烹饪」</strong> 顺时针/一字排开，台面高度按做饭主力身高定制（<code>身高/2 + 5cm</code>）。</li>
+          <li><strong>照明分区：</strong>顶面保持 3000K 与客厅一致，只在吊柜底部藏一条 <strong>4000K 防潮线性手扫灯带</strong>，切菜不挡光还干净利落。</li>
+        </ul>
+      </section>
+    </article>
+
+    <footer class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-semibold">
+      <a href="./vol-07-us-luxury-estate.html" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">← 上一篇：Vol.07 美国独栋豪宅</a>
+      <a href="../design-guide.html" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">专栏目录</a>
+      <a href="./vol-09-spa-bathroom.html" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">下一篇：Vol.09 主卫五星级 Spa →</a>
+    </footer>
+  </div>
+
+  <script src="./guide-shared.js"></script>
+  <script>
+    window.GuideUI.bindSwitcher({
+      buttonsSelector: '.k-btn',
+      imgId: 'k-img', badgeId: 'k-badge', noteId: 'k-note',
+      defaultKey: 'editorial',
+      items: {
+        editorial: { src: './kitchen_sculpture.jpg', badge: '顶豪示范 · 家具化洞石岛台厨房', note: '整墙无拉手齐平木柜隐藏所有家电，中段挖出 3000K 木色咖啡水吧龛位，前面一座哑光洞石瀑布岛台——看着像展厅家具，其实功能满配。' },
+        home155: { src: '../kitchen_puhe_realview.jpg', badge: '★ 你家 155㎡ · 28F 蒲河开放式餐厨', note: '拆掉两侧黄墙门垛拉通 11.05m 南北视廊，东墙 4.5m 一体柜（咖啡水吧 → 蒸烤高柜 → 零嵌冰箱 → 水槽）直接抄中美国顶豪标准作业！' }
+      }
+    });
+  </script>
+</body>
+</html>

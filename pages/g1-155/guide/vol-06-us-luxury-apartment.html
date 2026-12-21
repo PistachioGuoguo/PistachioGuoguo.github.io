@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vol.06 · 拆解美国千万级 Luxury Apartment | 给小白讲室内设计</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --background:#f8fafc; --card:#ffffff; --border:#e2e8f0; --foreground:#0f172a; --muted-foreground:#64748b; --primary:#0284c7; --primary-foreground:#ffffff; }
+    html.dark { --background:#0b1120; --card:#111827; --border:#1f2937; --foreground:#f1f5f9; --muted-foreground:#94a3b8; --primary:#38bdf8; --primary-foreground:#082f49; }
+    .zoomable { cursor: zoom-in; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-5 sm:py-8 space-y-6">
+    <nav class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+      <a href="../design-guide.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">← 返回专栏目录（10 篇）</a>
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="../index.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">📐 平面图</a>
+        <a href="../living-room.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🛋️ 客厅方案</a>
+        <button id="theme-toggle" type="button" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🌙 深色模式</button>
+      </div>
+    </nav>
+
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-3">
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="px-2.5 py-0.5 rounded-full font-bold bg-amber-600 text-white">Vol.06</span>
+        <span class="px-2.5 py-0.5 rounded-full font-semibold bg-amber-500/10 text-amber-700 dark:text-amber-400">第二辑 · 美国顶豪视野</span>
+        <span class="text-[var(--muted-foreground)]">阅读约 5 分钟 · 含纽约两大派系切换</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight leading-snug">拆解美国千万级 Luxury Apartment：6 大显贵密码与高层公寓抄作业指南</h1>
+      <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
+        国内很多人以为“美式豪宅”就是满墙深红木罗马柱——其实真正的纽约曼哈顿、比弗利、迈阿密千万美元级顶豪 Condo（<em>220 Central Park South</em>、<em>The Cortland</em>、<em>Aman New York</em>），早就进化得极其克制而精密。
+      </p>
+    </header>
+
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap gap-2">
+        <button type="button" data-key="prewar" data-base="px-4 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition-colors" data-active-class="border-amber-600 bg-amber-600 text-white" class="l6-btn">纽约新古典老钱派（Pre-War Classic）</button>
+        <button type="button" data-key="modern" data-base="px-4 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition-colors" data-active-class="border-amber-600 bg-amber-600 text-white" class="l6-btn">★ 曼哈顿现代静奢派（Quiet Luxury Condo）</button>
+      </div>
+      <div class="relative rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--background)]">
+        <img id="l6-img" src="./us_apt_modern.jpg" alt="美国顶豪公寓两大派系对比" class="zoomable w-full aspect-video object-cover block" />
+        <span id="l6-badge" class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-900/75 text-white backdrop-blur"></span>
+      </div>
+      <p id="l6-note" class="text-sm text-[var(--muted-foreground)] leading-relaxed"></p>
+    </section>
+
+    <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-6 text-sm sm:text-base leading-relaxed">
+      <section class="space-y-3">
+        <h2 class="text-lg sm:text-xl font-bold">高层顶豪公寓最核心的 6 个“显贵密码”</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+            <div class="font-bold">① 窗景是全屋最贵的画（View First）</div>
+            <p class="text-[var(--muted-foreground)]">窗边绝不做花哨窗幔或堆杂物，全部使用<strong>天花板预埋隐藏式电动窗帘槽（Motorized Pocket）</strong>。白天把纱帘收进墙垛，让城市河景与天际线 100% 成为墙上最昂贵的画作。</p>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+            <div class="font-bold">② 家具化开放厨房（Furniture-Grade）</div>
+            <p class="text-[var(--muted-foreground)]">90% 顶豪公寓采用开放式厨房：冰箱、洗碗机、酒柜 <strong>100% 全嵌入隐形</strong>，台面与防溅板用整块天然洞石/大理石一体延伸，做完饭一收就像一件雕塑大木柜。</p>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+            <div class="font-bold">③ 顶地零视觉噪音（Pure Planes）</div>
+            <p class="text-[var(--muted-foreground)]">天花板清一色 <strong>纯大平顶 + 喷漆与顶面同色的极窄线性空调风口（Linear Slot Diffuser）+ 无边框深杯防眩小射灯</strong>；地面标配 <strong>7–10 英寸无结直纹白橡或纯心材黑胡桃</strong>。</p>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+            <div class="font-bold">④ 重金砸在“主卫”和“门厅”</div>
+            <p class="text-[var(--muted-foreground)]">最能拉开身价的地方往往不是电视墙，而是<strong>主卫 Spa</strong>（整板天然石材、双台盆、拉丝镍/做旧黄铜）与<strong>入户画廊门厅（Foyer/Gallery）</strong>——绝不让人一开门就望穿沙发和卫生间。</p>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+            <div class="font-bold">⑤ 公私彻底分离（Split-Bedroom）</div>
+            <p class="text-[var(--muted-foreground)]">公区（客餐厨）尽量彻底敞开做聚会大尺度；<strong>主卧独立成套房（Primary Suite）</strong>，配步入式衣帽间与独立明卫，和其他次卧分开布局互不干扰。</p>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+            <div class="font-bold">⑥ 极简外壳 × 年代感实木单品</div>
+            <p class="text-[var(--muted-foreground)]">顶级设计师最忌讳“样板间一整套买齐”。最高级正是用极安静、极现代的硬装外壳，去稳稳托住有雕花、有故事的老实木家具，再用亚麻、陶瓷与 2700K 台灯柔和衔接。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-5 space-y-2 text-xs sm:text-sm">
+        <div class="font-bold text-emerald-700 dark:text-emerald-400">对照你家 155㎡：哪些已经踩中？还能低成本加分什么？</div>
+        <p>你已经踩中了 <strong>11.05m 河景开放式餐厨、东墙 4.5m 齐平一体柜、纯大平顶无主灯、无结宽板通铺</strong> 四大精髓！想再往纽约顶豪靠近一步，只需 3 个高性价比细节：</p>
+        <ul class="list-disc list-inside space-y-1">
+          <li>中央空调出风口换成 <strong>喷与顶面同色哑光漆的极窄线性加长风口</strong>；</li>
+          <li>厨卫龙头与门把手统一 <strong>拉丝镍（Brushed Nickel）或低调哑光古铜</strong>，避开亮面镀铬；</li>
+          <li>客厅预留插座，常备 1–2 盏 <strong>2700K 亚麻灯罩台灯/落地灯</strong>，夜间关顶灯一秒进酒店模式。</li>
+        </ul>
+      </section>
+    </article>
+
+    <footer class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-semibold">
+      <a href="./vol-05-space-scale.html" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">← 上一篇：Vol.05 视廊与显大尺度</a>
+      <a href="../design-guide.html" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">专栏目录</a>
+      <a href="./vol-07-us-luxury-estate.html" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">下一篇：Vol.07 美国独栋豪宅 →</a>
+    </footer>
+  </div>
+
+  <script src="./guide-shared.js"></script>
+  <script>
+    window.GuideUI.bindSwitcher({
+      buttonsSelector: '.l6-btn',
+      imgId: 'l6-img', badgeId: 'l6-badge', noteId: 'l6-note',
+      defaultKey: 'modern',
+      items: {
+        prewar: { src: './us_apt_prewar.jpg', badge: '纽约新古典老钱派（Pre-War Classic）', note: '<strong>核心气场：</strong>常见于上东区与中央公园西侧。它从不堆金箔雕花，而是靠<strong>高挑层高、纤细克制的石膏线比例、欧洲白橡人字拼、天然石灰岩壁炉</strong>，去安静托住深胡桃木古董边柜与真画作。' },
+        modern: { src: './us_apt_modern.jpg', badge: '★ 曼哈顿现代静奢派（Quiet Luxury Condo）', note: '<strong>核心气场：</strong>几乎“看不出装修痕迹”——整面河景落地窗、<strong>纯大平顶 + 极窄线性空调风口</strong>、无结香槟白橡宽板通铺、全嵌入家具化开放厨房 + 洞石瀑布岛台。' }
+      }
+    });
+  </script>
+</body>
+</html>

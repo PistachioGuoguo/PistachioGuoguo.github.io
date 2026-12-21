@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vol.07 · 美国顶级独栋豪宅设计哲学 | 给小白讲室内设计</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --background:#f8fafc; --card:#ffffff; --border:#e2e8f0; --foreground:#0f172a; --muted-foreground:#64748b; --primary:#0284c7; --primary-foreground:#ffffff; }
+    html.dark { --background:#0b1120; --card:#111827; --border:#1f2937; --foreground:#f1f5f9; --muted-foreground:#94a3b8; --primary:#38bdf8; --primary-foreground:#082f49; }
+    .zoomable { cursor: zoom-in; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-5 sm:py-8 space-y-6">
+    <nav class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+      <a href="../design-guide.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">← 返回专栏目录（10 篇）</a>
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="../index.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">📐 平面图</a>
+        <a href="../living-room.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🛋️ 客厅方案</a>
+        <button id="theme-toggle" type="button" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🌙 深色模式</button>
+      </div>
+    </nav>
+
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-3">
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="px-2.5 py-0.5 rounded-full font-bold bg-amber-600 text-white">Vol.07</span>
+        <span class="px-2.5 py-0.5 rounded-full font-semibold bg-amber-500/10 text-amber-700 dark:text-amber-400">第二辑 · 美国顶豪视野</span>
+        <span class="text-[var(--muted-foreground)]">阅读约 5 分钟 · 含东西海岸双流派切换</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight leading-snug">美国顶级独栋豪宅（Luxury Estate）设计哲学：加州有机极简 vs 东海岸庄园</h1>
+      <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
+        当面积从 200㎡ 公寓跃升到 600–1500㎡ 独栋庄园时，<strong>土豪堆大理石和水晶灯，真正顶级的豪宅靠的是自然、时间留下的包浆，以及一套“看不见的后台秩序”。</strong>
+      </p>
+    </header>
+
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap gap-2">
+        <button type="button" data-key="california" data-base="px-4 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition-colors" data-active-class="border-amber-600 bg-amber-600 text-white" class="l7-btn">★ 加州现代有机豪宅（Beverly Hills / Malibu）</button>
+        <button type="button" data-key="eastcoast" data-base="px-4 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition-colors" data-active-class="border-amber-600 bg-amber-600 text-white" class="l7-btn">东海岸静奢庄园（Hamptons / Greenwich）</button>
+      </div>
+      <div class="relative rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--background)]">
+        <img id="l7-img" src="./us_estate_california.jpg" alt="美国独栋豪宅东西海岸风格对比" class="zoomable w-full aspect-video object-cover block" />
+        <span id="l7-badge" class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-900/75 text-white backdrop-blur"></span>
+      </div>
+      <p id="l7-note" class="text-sm text-[var(--muted-foreground)] leading-relaxed"></p>
+    </section>
+
+    <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-6 text-sm sm:text-base leading-relaxed">
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+          <div class="font-bold">① 室内外无界消融（Indoor-Outdoor Blur）</div>
+          <p class="text-[var(--muted-foreground)]">加州顶豪标志性的<strong>口袋推拉玻璃门（Pocket Doors）</strong>可以完全藏进墙体，推开后室内石灰石地砖无缝延伸到橄榄树露台和无边泳池——客厅只是“有屋顶的花园”。</p>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+          <div class="font-bold">② 会“变老变润”的真材质（Living Materials）</div>
+          <p class="text-[var(--muted-foreground)]">真正懂行的人追求<strong>时间留下的包浆（Patina）</strong>：手工莱姆洗墙面（Limewash）、哑光洞石/石灰岩、<strong>未封釉做旧黄铜（Unlacquered Brass）</strong>与超哑光无结原木。</p>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+          <div class="font-bold">③ 大尺度的“单一视觉锚点”</div>
+          <p class="text-[var(--muted-foreground)]">越大的厅越忌讳填满！整面空间往往只留<strong>一座极简巨型石材壁炉</strong>或<strong>一面挑高老木书墙</strong>当主角，其余墙面大胆留白，家具之间拉开充裕间距，气场反而摄人心魄。</p>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+          <div class="font-bold">④ 隐形后台系统（Scullery + Mudroom）</div>
+          <p class="text-[var(--muted-foreground)]">美国豪宅之所以永远一尘不染，是因为重油烟小家电藏进<strong>第二备餐间（Scullery）</strong>，外套雨靴快递藏进<strong>入户家政间（Mudroom）</strong>——正如你家 155㎡ 改出的 <strong>「800 库」+ 独立家政间</strong>，就是大宅同款底层逻辑！</p>
+        </div>
+      </section>
+
+      <section class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 text-xs sm:text-sm leading-relaxed">
+        <strong>⑤ 去样板间化的「80 / 20 收藏家公式」：</strong>顶级独栋绝不让家里像酒店样板间——用 <strong>80% 当代松弛大件</strong>（深坐亚麻沙发、宽阔原木长桌、纯色羊毛地毯）保证呼吸感和舒适度，再用 <strong>20% 有故事的老件与艺术品</strong>（古董雕花实木书柜、中古皮椅、手工陶罐、真画作）注入灵魂。
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-lg sm:text-xl font-bold">一张表总结：高层公寓 vs 独栋庄园 vs 普通家庭抄作业</h2>
+        <div class="overflow-x-auto rounded-xl border border-[var(--border)]">
+          <table class="w-full text-xs sm:text-sm min-w-[600px]">
+            <thead class="bg-[var(--background)] text-[var(--muted-foreground)] text-xs">
+              <tr>
+                <th class="text-left py-2.5 px-3 font-semibold">维度</th>
+                <th class="text-left py-2.5 px-3 font-semibold">高层顶豪公寓（Condo）</th>
+                <th class="text-left py-2.5 px-3 font-semibold">顶级独栋庄园（Estate）</th>
+                <th class="text-left py-2.5 px-3 font-semibold">普通家庭抄作业</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border)]">
+              <tr><td class="py-2.5 px-3 font-semibold">空间核心</td><td class="py-2.5 px-3 text-[var(--muted-foreground)]">高空河景 / 天际线</td><td class="py-2.5 px-3 text-[var(--muted-foreground)]">庭院、泳池、穿堂光</td><td class="py-2.5 px-3"><strong>最好采光面留给公区</strong>，窗帘藏顶槽</td></tr>
+              <tr><td class="py-2.5 px-3 font-semibold">收纳哲学</td><td class="py-2.5 px-3 text-[var(--muted-foreground)]">齐平隐形柜 + 零嵌白电</td><td class="py-2.5 px-3 text-[var(--muted-foreground)]">Scullery 备餐间 + Mudroom</td><td class="py-2.5 px-3"><strong>展示 20% 精品，隐藏 80% 杂物</strong></td></tr>
+              <tr><td class="py-2.5 px-3 font-semibold">材质态度</td><td class="py-2.5 px-3 text-[var(--muted-foreground)]">精密收口、无结宽板</td><td class="py-2.5 px-3 text-[var(--muted-foreground)]">莱姆洗墙、洞石、旧黄铜</td><td class="py-2.5 px-3"><strong>少用仿纹亮面</strong>，重在真实哑光触感</td></tr>
+              <tr><td class="py-2.5 px-3 font-semibold">家具比例</td><td class="py-2.5 px-3 text-[var(--muted-foreground)]">低矮克制 + 单一雕塑主角</td><td class="py-2.5 px-3 text-[var(--muted-foreground)]">80% 当代松弛 + 20% 老件</td><td class="py-2.5 px-3"><strong>拒绝同店一套买齐</strong>，新旧混搭更有灵魂</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </article>
+
+    <footer class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-semibold">
+      <a href="./vol-06-us-luxury-apartment.html" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">← 上一篇：Vol.06 美国顶豪公寓</a>
+      <a href="../design-guide.html" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">专栏目录</a>
+      <a href="./vol-08-furniture-kitchen.html" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">下一篇：Vol.08 家具化开放厨房 →</a>
+    </footer>
+  </div>
+
+  <script src="./guide-shared.js"></script>
+  <script>
+    window.GuideUI.bindSwitcher({
+      buttonsSelector: '.l7-btn',
+      imgId: 'l7-img', badgeId: 'l7-badge', noteId: 'l7-note',
+      defaultKey: 'california',
+      items: {
+        california: { src: './us_estate_california.jpg', badge: '★ 加州现代有机豪宅（Organic Modern Estate）', note: '<strong>代表特征：</strong>全开式口袋玻璃门把客厅直接融进橄榄树露台与无边泳池；莱姆洗手工墙面、浅橡木梁、巨型洞石壁炉做单一锚点，松弛到极致。' },
+        eastcoast: { src: './us_estate_eastcoast.jpg', badge: '东海岸静奢庄园（Hamptons / Greenwich Estate）', note: '<strong>代表特征：</strong>哑光暖白灰泥墙、烟熏自然橡木宽板、法式玻璃门直通花园草坪。最值得抄的正是<strong>古董实木大书柜 + 深坐亚麻沙发 + 做旧黄铜落地灯</strong>的混搭气场。' }
+      }
+    });
+  </script>
+</body>
+</html>

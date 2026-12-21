@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vol.04 · 60-30-10 黄金配色与材质对冲 | 给小白讲室内设计</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --background:#f8fafc; --card:#ffffff; --border:#e2e8f0; --foreground:#0f172a; --muted-foreground:#64748b; --primary:#0284c7; --primary-foreground:#ffffff; }
+    html.dark { --background:#0b1120; --card:#111827; --border:#1f2937; --foreground:#f1f5f9; --muted-foreground:#94a3b8; --primary:#38bdf8; --primary-foreground:#082f49; }
+    .zoomable { cursor: zoom-in; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-5 sm:py-8 space-y-6">
+    <nav class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+      <a href="../design-guide.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">← 返回专栏目录（10 篇）</a>
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="../index.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">📐 平面图</a>
+        <a href="../living-room.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🛋️ 客厅方案</a>
+        <button id="theme-toggle" type="button" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🌙 深色模式</button>
+      </div>
+    </nav>
+
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-3">
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="px-2.5 py-0.5 rounded-full font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">Vol.04</span>
+        <span class="px-2.5 py-0.5 rounded-full font-semibold bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">第一辑 · 底层心法</span>
+        <span class="text-[var(--muted-foreground)]">阅读约 4 分钟 · 含互动色比拆解</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight leading-snug">高级感的配色密码：60-30-10 黄金比例与「材质对冲」法则</h1>
+      <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
+        不会配色？色盲也能 3 分钟学会设计师压箱底的万能比例。更重要的是，学会怎么把开发商留下的“丑窗框 / 旧家具”巧妙收进 10% 的设计亮点里！
+      </p>
+    </header>
+
+    <figure class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-2.5">
+      <img src="./color_60_30_10.jpg" alt="60-30-10 黄金配色与材质对冲杂志范例" class="zoomable w-full aspect-video object-cover rounded-xl border border-[var(--border)] block" />
+      <figcaption class="text-xs text-[var(--muted-foreground)]">典型静奢 60-30-10 示范：大面积暖白灰泥与纱帘（60%）+ 香槟橡木、胡桃木柜与燕麦羊羔绒（30%）+ 深古铜、黑陶罐、焦糖毯与橄榄枝（10%）。</figcaption>
+    </figure>
+
+    <!-- Interactive Palette Breakdown -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-base sm:text-lg font-bold">拆解看看：同一套公式怎么用在“杂志范例”和“你家 155㎡”？</h2>
+        <div class="inline-flex p-1 rounded-xl border border-[var(--border)] bg-[var(--background)]">
+          <button type="button" data-pal="editorial" class="pal-btn px-3 py-1 rounded-lg text-xs font-semibold transition-colors">上图杂志范例</button>
+          <button type="button" data-pal="home155" class="pal-btn px-3 py-1 rounded-lg text-xs font-semibold transition-colors">★ 你家 155㎡ 实战</button>
+        </div>
+      </div>
+      <div id="l4-bar" class="h-9 rounded-xl overflow-hidden flex border border-black/10 text-xs font-bold"></div>
+      <div id="l4-cards" class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm"></div>
+    </section>
+
+    <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-6 text-sm sm:text-base leading-relaxed">
+      <section class="space-y-2.5">
+        <h2 class="text-lg sm:text-xl font-bold">一、拯救“开发商深红棕窗框”的神操作：别拆，让它成为 10%</h2>
+        <p>很多业主交房第一件事就是纠结要不要花两三万把原装深色窗框全砸了重换。其实完全没必要——只要你把全屋墙顶做成干净的 <strong>60% 暖奶白</strong>，地板选去黄的 <strong>30% 浅白橡或香槟灰褐</strong>，再让深红棕窗框与焦糖/深咖家具、暗古铜五金形成 <strong>10% 的跨空间颜色呼应</strong>，原本刺眼的深色窗框立刻会从“扣分项”变成“有建筑感的画框”。</p>
+      </section>
+
+      <section class="space-y-2.5">
+        <h2 class="text-lg sm:text-xl font-bold">二、刷墙避坑：选“暖白”别选“冷白”</h2>
+        <p>乳胶漆色卡上几十种白，放在<strong>沈阳冬季低角度日照 + 3000K 暖射灯</strong>下差得十万八千里：带蓝绿底的“珍珠白/太空漫步”容易显冷发青；带极轻微黄灰米调的<strong>可可蛋奶 / 杏子灰 / 菱花白</strong>才是百搭实木的温柔画布。</p>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="text-lg sm:text-xl font-bold">三、为什么同色系不单调？秘密在「材质对冲」</h2>
+        <div class="overflow-x-auto rounded-xl border border-[var(--border)]">
+          <table class="w-full text-xs sm:text-sm min-w-[520px]">
+            <thead class="bg-[var(--background)] text-[var(--muted-foreground)] text-xs">
+              <tr>
+                <th class="text-left py-2.5 px-3 font-semibold">硬朗 / 理性材质</th>
+                <th class="text-center py-2.5 px-2 font-semibold">×</th>
+                <th class="text-left py-2.5 px-3 font-semibold">柔软 / 温度材质</th>
+                <th class="text-left py-2.5 px-3 font-semibold">化学反应</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border)]">
+              <tr><td class="py-2.5 px-3 font-semibold">雕花实木书柜 / 茶几</td><td class="text-center">×</td><td class="py-2.5 px-3 font-semibold">亚麻白纱 / 棉麻窗帘</td><td class="py-2.5 px-3 text-[var(--muted-foreground)]">轻盈织物化解木头厚重感</td></tr>
+              <tr><td class="py-2.5 px-3 font-semibold">哑光平墙乳胶漆</td><td class="text-center">×</td><td class="py-2.5 px-3 font-semibold">微光实木 / 洞石</td><td class="py-2.5 px-3 text-[var(--muted-foreground)]">粗哑底衬细腻纹路，质感翻倍</td></tr>
+              <tr><td class="py-2.5 px-3 font-semibold">深色金属窗框 / 拉手</td><td class="text-center">×</td><td class="py-2.5 px-3 font-semibold">手工陶罐 / 绿植枝条</td><td class="py-2.5 px-3 text-[var(--muted-foreground)]">克制秩序 + 自然呼吸感</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </article>
+
+    <section class="rounded-2xl border border-amber-500/35 bg-amber-500/10 p-5 space-y-2 text-xs sm:text-sm">
+      <div class="font-bold text-amber-800 dark:text-amber-300">✓ 本篇小白带走清单</div>
+      <ul class="list-disc list-inside space-y-1 leading-relaxed">
+        <li>全屋主色别超过 <strong>3 种色相</strong>，严格按 60% 底色 / 30% 支撑 / 10% 点睛分配。</li>
+        <li>原装深色窗框不一定非换不可，用 10% 同色系软装呼应反而很高级。</li>
+        <li>哪怕全屋都是米白和木色，只要做到<strong>哑光 × 温润 × 柔软 × 金属</strong>对冲就绝不会腻。</li>
+      </ul>
+    </section>
+
+    <footer class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-semibold">
+      <a href="./vol-03-lighting.html" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">← 上一篇：Vol.03 灯光滤镜法则</a>
+      <a href="../design-guide.html" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">专栏目录</a>
+      <a href="./vol-05-space-scale.html" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">下一篇：Vol.05 视廊与显大尺度 →</a>
+    </footer>
+  </div>
+
+  <script src="./guide-shared.js"></script>
+  <script>
+    const PAL_DATA = {
+      editorial: [
+        { pct: 60, bg: '#ece7df', fg: '#334155', title: '60% 主底色', items: '暖白微水泥墙、纯大平顶、奶油白棉麻纱帘' },
+        { pct: 30, bg: '#b8a58e', fg: '#ffffff', title: '30% 支撑色', items: '无结香槟橡木大板、胡桃木边柜、燕麦羊羔绒沙发' },
+        { pct: 10, bg: '#4a3a2f', fg: '#ffffff', title: '10% 点睛色', items: '深古铜细窗框/落地灯、黑陶罐、焦糖毯、橄榄枝' }
+      ],
+      home155: [
+        { pct: 60, bg: '#f1ede6', fg: '#334155', title: '60% 主底色', items: '极简暖白平墙、纯大平顶、通高白纱与浅灰米棉麻帘' },
+        { pct: 30, bg: '#a87d56', fg: '#ffffff', title: '30% 支撑色', items: '无结香槟灰褐/羊绒白橡大板、焦糖实木书柜与茶几' },
+        { pct: 10, bg: '#5a3228', fg: '#ffffff', title: '10% 点睛色', items: '原装深红棕窗框变成主动呼应色，配深咖提花与橄榄绿植' }
+      ]
+    };
+    let palKey = 'home155';
+    function renderPal() {
+      document.querySelectorAll('.pal-btn').forEach((btn) => {
+        const active = btn.dataset.pal === palKey;
+        btn.className = 'pal-btn px-3 py-1 rounded-lg text-xs font-semibold transition-colors ' + (
+          active ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
+        );
+      });
+      const segs = PAL_DATA[palKey];
+      document.getElementById('l4-bar').innerHTML = segs.map((s) => `<div style="width:${s.pct}%;background:${s.bg};color:${s.fg}" class="flex items-center justify-center whitespace-nowrap px-1">${s.pct}%</div>`).join('');
+      document.getElementById('l4-cards').innerHTML = segs.map((s) => `
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-1">
+          <div class="flex items-center gap-2 font-bold"><span class="w-3.5 h-3.5 rounded-sm border border-black/15 shrink-0" style="background:${s.bg}"></span><span>${s.title}</span></div>
+          <div class="text-[var(--muted-foreground)] leading-relaxed">${s.items}</div>
+        </div>
+      `).join('');
+    }
+    document.querySelectorAll('.pal-btn').forEach((b) => b.addEventListener('click', () => { palKey = b.dataset.pal; renderPal(); }));
+    renderPal();
+  </script>
+</body>
+</html>
