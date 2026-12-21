@@ -1,0 +1,1879 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AX-G1-HXFD · 已核对结构图 · 四版本结构改造与预算方案</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #64748b;
+      --primary: #0284c7;
+      --primary-foreground: #ffffff;
+      --warning: #d97706;
+      --chart-2: #0ea5e9;
+      --chart-3: #f59e0b;
+    }
+    html.dark {
+      --background: #0b1120;
+      --card: #111827;
+      --border: #1f2937;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --primary: #38bdf8;
+      --primary-foreground: #082f49;
+      --warning: #f59e0b;
+      --chart-2: #38bdf8;
+      --chart-3: #fbbf24;
+    }
+    .svg-label {
+      font-weight: 600;
+      text-anchor: middle;
+      dominant-baseline: middle;
+      pointer-events: none;
+    }
+    .svg-sub {
+      text-anchor: middle;
+      dominant-baseline: middle;
+      pointer-events: none;
+    }
+    .svg-dim {
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      text-anchor: middle;
+      dominant-baseline: middle;
+      pointer-events: none;
+    }
+    .hotspot-btn {
+      cursor: pointer;
+      transition: transform 0.16s ease, opacity 0.16s ease;
+    }
+    .hotspot-btn:hover {
+      opacity: 0.92;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    input[type="checkbox"] {
+      accent-color: var(--primary);
+    }
+    .plan-svg-wrap {
+      background-image:
+        linear-gradient(to right, color-mix(in srgb, var(--border) 38%, transparent) 1px, transparent 1px),
+        linear-gradient(to bottom, color-mix(in srgb, var(--border) 38%, transparent) 1px, transparent 1px);
+      background-size: 26px 26px;
+    }
+    .toggle-pill {
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-full">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5">
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div class="space-y-1 min-w-0">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-600 text-white">
+            已核对结构图 AX-G1-HXFD
+          </span>
+          <span class="text-xs font-medium text-[var(--muted-foreground)]">
+            东边户 · 建面约 155㎡ / 套内 122㎡ · 沈阳 · 100% 避开承重绿墙
+          </span>
+        </div>
+        <h1 class="text-lg sm:text-2xl font-bold tracking-tight">
+          结构图校准版 · 四版本改造方案 & 京东家装预算工作台
+        </h1>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+          已按你提供的 CAD 结构图精准还原 <strong>绿=剪力墙(禁拆)</strong>、<strong>黄=轻质墙(可改)</strong> 与 <strong>红点=排水立管/烟道</strong>，所有拆改均零触碰承重墙
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2 shrink-0">
+        <div class="px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-xs">
+          <div class="text-[var(--muted-foreground)]">绿墙承重</div>
+          <div class="font-bold text-sm text-emerald-500">100% 保留</div>
+        </div>
+        <div class="px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-xs">
+          <div class="text-[var(--muted-foreground)]">厨房预留门</div>
+          <div class="font-bold text-sm tabular-nums">TLM1621</div>
+        </div>
+        <div class="px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-xs">
+          <div class="text-[var(--muted-foreground)]">客餐厅结板高差</div>
+          <div class="font-bold text-sm tabular-nums text-amber-500">50 mm</div>
+        </div>
+        <button id="theme-toggle" type="button" class="px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-semibold transition-colors">
+          🌙 深色模式
+        </button>
+      </div>
+    </header>
+
+    <!-- Verified Structural Banner -->
+    <div class="rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-4 py-3 text-xs sm:text-sm space-y-1.5">
+      <div class="flex flex-wrap items-center gap-2 font-bold text-emerald-600 dark:text-emerald-400">
+        <span>结构图核验结论（AX-G1-HXFD 东边户）</span>
+      </div>
+      <p class="text-[var(--foreground)] leading-relaxed">
+        <strong>电视墙、沙发墙、主卧/中次卧隔墙、公卫西墙、北书房/主卫隔墙均为绿色剪力墙，严禁开洞或拆除！</strong>
+        可灵活拆改的黄色轻质墙为：<strong>西南暗卫东/南墙、家政间北/东/南墙、公卫南/东墙、北书房南墙、主卫南墙、主卧门垛</strong>。
+        关键发现：① 厨房 <strong>TLM1621</strong> 两侧门垛为<strong>黄色轻质墙（可拆）</strong>，改<strong>全开放式厨房（无吊轨门）</strong>拉通 <strong>11.05m 南北蒲河视廊</strong>；右侧东墙做 <strong>4.5m 齐平一体柜（水槽→零嵌冰箱→餐边水吧）</strong>，北窗下非承重墙打通成 <strong>28F 蒲河观景阳台</strong>（保留两侧绿角墙）；② 家政间北门 <strong>M0721</strong> 已存在但仅 <strong>700mm 宽</strong>，建议扩至 800mm；③ 中次卧标为<strong>安全房（防火门 FMZ0921）</strong>；④ 玄关/餐厅 <code>FL-0.100(结)</code> 比客卧 <code>FL-0.150(结)</code> 高 <strong>50mm</strong>，通铺地砖前需提前找平。
+      </p>
+    </div>
+
+    <!-- Plan Tabs -->
+    <nav class="overflow-x-auto no-scrollbar -mx-1 px-1">
+      <div id="plan-tabs" class="inline-flex sm:flex gap-2 min-w-max sm:min-w-0"></div>
+    </nav>
+
+    <!-- Main Viewer: SVG + Inspector -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
+      <!-- Left: Interactive Floor Plan Canvas -->
+      <div class="lg:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden min-w-0">
+        <!-- Toolbar -->
+        <div class="px-3 sm:px-4 py-2.5 border-b border-[var(--border)] space-y-2">
+          <div class="flex flex-wrap items-center gap-1.5" id="layer-toggles"></div>
+          <div class="flex flex-wrap items-center gap-x-3.5 gap-y-1 text-xs text-[var(--muted-foreground)]">
+            <span class="inline-flex items-center gap-1">
+              <span class="w-3 h-2.5 rounded-sm bg-emerald-600 inline-block"></span>
+              绿=剪力墙(禁拆)
+            </span>
+            <span class="inline-flex items-center gap-1">
+              <span class="w-3 h-2.5 rounded-sm bg-yellow-400 border border-yellow-600 inline-block"></span>
+              黄=轻质墙(可改)
+            </span>
+            <span class="inline-flex items-center gap-1">
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span>
+              红点=立管/烟道
+            </span>
+            <span class="inline-flex items-center gap-1">
+              <span class="w-3 h-2.5 rounded-sm border-2 border-dashed border-red-500 bg-red-500/20 inline-block"></span>
+              拆改(红)
+            </span>
+            <span class="inline-flex items-center gap-1">
+              <span class="w-3 h-2.5 rounded-sm border-2 border-sky-500 bg-sky-500/20 inline-block"></span>
+              新建(蓝)
+            </span>
+            <span class="inline-flex items-center gap-1">
+              <span class="w-3 h-2.5 rounded-sm border border-amber-500 bg-amber-500/25 inline-block"></span>
+              定制柜
+            </span>
+          </div>
+        </div>
+
+        <!-- SVG Scroll Container -->
+        <div class="plan-svg-wrap p-2 sm:p-3 overflow-x-auto">
+          <div class="min-w-[680px]">
+            <svg id="floorplan-svg" viewBox="0 0 1005 785" class="w-full h-auto block select-none" role="img" aria-label="AX-G1-HXFD 核对结构图后的户型改造平面图"></svg>
+          </div>
+        </div>
+
+        <!-- Plan Summary Strip -->
+        <div id="plan-tags" class="px-4 py-3 border-t border-[var(--border)] bg-[var(--background)]/50 grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-xs"></div>
+      </div>
+
+      <!-- Right: Detail Inspector -->
+      <aside class="lg:col-span-4 space-y-3 min-w-0">
+        <!-- Active Hotspot Card -->
+        <div id="hotspot-detail" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3"></div>
+
+        <!-- Hotspot List -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden">
+          <div class="px-4 py-2.5 border-b border-[var(--border)] flex items-center justify-between">
+            <h2 class="text-sm font-bold" id="hotspot-list-title">改造点位清单</h2>
+            <span class="text-xs text-[var(--muted-foreground)]" id="hotspot-count"></span>
+          </div>
+          <div id="hotspot-list" class="divide-y divide-[var(--border)] max-h-[380px] overflow-y-auto"></div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- 28F Puhe Kitchen Render Showcase -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base font-bold">28F 真实蒲河河景 · 全开放式餐厨效果图</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">奶油原木极简风 · 左灶紧贴烟道 · 右侧东墙 4.5m 一体柜（咖啡水吧 → 蒸烤高柜 → 零嵌冰箱 → 水槽）· 28F 蒲河湾实景</p>
+        </div>
+        <a href="./kitchen_puhe_realview.jpg" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg border border-[var(--border)] hover:border-[var(--primary)] text-xs font-medium text-[var(--primary)] transition-colors">
+          查看高清原图 ↗
+        </a>
+      </div>
+      <img src="./kitchen_puhe_realview.jpg" alt="28F 蒲河河景开放式餐厨效果图" class="w-full h-auto rounded-xl border border-[var(--border)] block" loading="lazy" />
+    </section>
+
+    <!-- Comparison Matrix -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden">
+      <div class="px-4 sm:px-5 py-3.5 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base font-bold">四版本横向对比矩阵（均已避开全部绿色剪力墙）</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">点击任意一行可直接切换上方平面图与下方预算参数</p>
+        </div>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs sm:text-sm min-w-[700px]">
+          <thead class="bg-[var(--background)] text-[var(--muted-foreground)] text-xs">
+            <tr>
+              <th class="text-left py-2.5 px-4 font-semibold">方案版本</th>
+              <th class="text-left py-2.5 px-3 font-semibold">格局与卫浴</th>
+              <th class="text-left py-2.5 px-3 font-semibold">适合家庭</th>
+              <th class="text-left py-2.5 px-3 font-semibold">玄关与冬衣收纳</th>
+              <th class="text-left py-2.5 px-3 font-semibold">主卧体验</th>
+              <th class="text-right py-2.5 px-3 font-semibold">拆改增量</th>
+              <th class="text-center py-2.5 px-4 font-semibold">综合推荐</th>
+            </tr>
+          </thead>
+          <tbody id="comparison-body" class="divide-y divide-[var(--border)]"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Dynamic Budget Calculator -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b border-[var(--border)]">
+        <div>
+          <h2 class="text-base font-bold">沈阳 / 京东家装 · 动态硬装预算测算器</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">已联动当前选中方案：<strong id="calc-plan-name" class="text-[var(--foreground)]"></strong>（套内 122㎡ / 建面约 155㎡）</p>
+        </div>
+        <div class="text-xs text-[var(--muted-foreground)]">
+          已按零动剪力墙与设备平台不外扩回调拆改增量（不含软装家电）
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="space-y-2">
+          <div class="text-xs font-semibold text-[var(--muted-foreground)]">房屋原始状态</div>
+          <div class="grid grid-cols-2 gap-2" id="calc-house-type"></div>
+        </div>
+        <div class="space-y-2">
+          <div class="text-xs font-semibold text-[var(--muted-foreground)]">硬装配置档次</div>
+          <div class="grid grid-cols-3 gap-2" id="calc-tier"></div>
+        </div>
+        <div class="space-y-2">
+          <div class="text-xs font-semibold text-[var(--muted-foreground)]">沈阳常见选配项</div>
+          <div class="grid grid-cols-2 gap-x-3 gap-y-2 text-xs" id="calc-extras"></div>
+        </div>
+      </div>
+
+      <!-- Result KPI + Breakdown -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 pt-2">
+        <div class="lg:col-span-4 rounded-xl border border-[var(--primary)]/30 bg-[var(--primary)]/5 p-4 flex flex-col justify-between gap-3">
+          <div>
+            <div class="text-xs text-[var(--muted-foreground)]">预估硬装总预算区间</div>
+            <div id="calc-total" class="text-2xl sm:text-3xl font-extrabold tracking-tight tabular-nums mt-1 text-[var(--foreground)]"></div>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-3 border-t border-[var(--border)] text-xs">
+            <div>
+              <div class="text-[var(--muted-foreground)]">折合套内 (122㎡)</div>
+              <div id="calc-unit-inner" class="font-bold text-sm tabular-nums mt-0.5"></div>
+            </div>
+            <div>
+              <div class="text-[var(--muted-foreground)]">折合建面 (155㎡)</div>
+              <div id="calc-unit-gross" class="font-bold text-sm tabular-nums mt-0.5"></div>
+            </div>
+          </div>
+          <div class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            提醒：京东整装套餐通常按<strong>房本建筑面积(155㎡)</strong>计算，询问超出平米单价时务必确认“是否同步包含主材”。
+          </div>
+        </div>
+
+        <div class="lg:col-span-8 grid grid-cols-2 sm:grid-cols-3 gap-2.5" id="calc-breakdown"></div>
+      </div>
+    </section>
+
+    <!-- Checklist -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
+        <div>
+          <h2 class="text-base font-bold">AX-G1-HXFD 核对清单 & 京东家装避坑表</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">已替换为本户结构图真实核查项（立管、M0721扩洞、FMZ0921安全房、50mm高差等）</p>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span id="checklist-progress" class="font-bold tabular-nums px-2.5 py-1 rounded-full bg-[var(--background)] border border-[var(--border)]">0 / 0</span>
+          <button id="reset-checklist" type="button" class="px-2.5 py-1 rounded-full border border-[var(--border)] hover:border-[var(--primary)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors">
+            重置勾选
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4" id="checklist-groups"></div>
+    </section>
+
+    <footer class="text-center text-xs text-[var(--muted-foreground)] pb-4">
+      尺寸与墙体性质已对照 AX-G1-HXFD（东边户）结构图校准；实际拆改前仍须向物业提交施工报备并核对现场标高与管位。
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =====================================================
+      // 1. COORDINATE SYSTEM (1:1 mm -> crisp SVG pixels)
+      // =====================================================
+      const S = 0.052;
+      const OX = 92;
+      const OY = 128;
+      const tx = (mm) => Math.round((mm * S + OX) * 10) / 10;
+      const ty = (mm) => Math.round((mm * S + OY) * 10) / 10;
+      const tw = (mm) => Math.round((mm * S) * 10) / 10;
+
+      const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+      function rect(x, y, w, h, fill, stroke = 'none', sw = 1, extra = '') {
+        return `<rect x="${tx(x)}" y="${ty(y)}" width="${tw(w)}" height="${tw(h)}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" ${extra} />`;
+      }
+
+      function line(x1, y1, x2, y2, stroke, sw = 2, extra = '') {
+        return `<line x1="${tx(x1)}" y1="${ty(y1)}" x2="${tx(x2)}" y2="${ty(y2)}" stroke="${stroke}" stroke-width="${sw}" ${extra} />`;
+      }
+
+      function polyLine(pts, stroke, sw = 2, extra = '') {
+        const p = pts.map(([x, y]) => `${tx(x)},${ty(y)}`).join(' ');
+        return `<polyline points="${p}" fill="none" stroke="${stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" ${extra} />`;
+      }
+
+      // Color helpers tied to structural overlay toggle
+      function shearWall(x1, y1, x2, y2, showStruct, sw = 7.2) {
+        if (showStruct) {
+          return `<line x1="${tx(x1)}" y1="${ty(y1)}" x2="${tx(x2)}" y2="${ty(y2)}" stroke="#16a34a" stroke-width="${sw}" stroke-linecap="square" />`;
+        }
+        return `<line x1="${tx(x1)}" y1="${ty(y1)}" x2="${tx(x2)}" y2="${ty(y2)}" stroke="var(--foreground)" stroke-opacity="0.86" stroke-width="${sw - 0.7}" stroke-linecap="square" />`;
+      }
+
+      function lightWall(x1, y1, x2, y2, showStruct, sw = 4.4) {
+        if (showStruct) {
+          return `
+            <line x1="${tx(x1)}" y1="${ty(y1)}" x2="${tx(x2)}" y2="${ty(y2)}" stroke="#ca8a04" stroke-width="${sw + 0.8}" stroke-linecap="square" />
+            <line x1="${tx(x1)}" y1="${ty(y1)}" x2="${tx(x2)}" y2="${ty(y2)}" stroke="#fde047" stroke-width="${sw - 1.2}" stroke-linecap="square" />
+          `;
+        }
+        return `<line x1="${tx(x1)}" y1="${ty(y1)}" x2="${tx(x2)}" y2="${ty(y2)}" stroke="var(--foreground)" stroke-opacity="0.65" stroke-width="${sw - 0.5}" stroke-linecap="square" />`;
+      }
+
+      function windowSeg(x1, y1, x2, y2) {
+        const isH = Math.abs(y1 - y2) < 5;
+        const dx = isH ? 0 : 2.2;
+        const dy = isH ? 2.2 : 0;
+        const x1p = tx(x1), y1p = ty(y1), x2p = tx(x2), y2p = ty(y2);
+        return `
+          <line x1="${x1p}" y1="${y1p}" x2="${x2p}" y2="${y2p}" stroke="var(--card)" stroke-width="8" />
+          <line x1="${x1p - dx}" y1="${y1p - dy}" x2="${x2p - dx}" y2="${y2p - dy}" stroke="#38bdf8" stroke-width="1.8" />
+          <line x1="${x1p + dx}" y1="${y1p + dy}" x2="${x2p + dx}" y2="${y2p + dy}" stroke="#38bdf8" stroke-width="1.8" />
+          <line x1="${x1p}" y1="${y1p}" x2="${x2p}" y2="${y2p}" stroke="#0ea5e9" stroke-opacity="0.35" stroke-width="1" />
+        `;
+      }
+
+      function doorArc(hx, hy, r, startDeg, endDeg, stroke = 'var(--muted-foreground)', dash = '') {
+        const rad1 = (startDeg * Math.PI) / 180;
+        const rad2 = (endDeg * Math.PI) / 180;
+        const x1 = tx(hx + r * Math.cos(rad1));
+        const y1 = ty(hy + r * Math.sin(rad1));
+        const x2 = tx(hx + r * Math.cos(rad2));
+        const y2 = ty(hy + r * Math.sin(rad2));
+        let sweep = endDeg - startDeg;
+        if (sweep > 180) sweep -= 360;
+        if (sweep < -180) sweep += 360;
+        const sweepFlag = sweep >= 0 ? 1 : 0;
+        return `
+          <line x1="${tx(hx)}" y1="${ty(hy)}" x2="${x1}" y2="${y1}" stroke="var(--card)" stroke-width="7.8" />
+          <line x1="${tx(hx)}" y1="${ty(hy)}" x2="${x2}" y2="${y2}" stroke="${stroke}" stroke-width="2" ${dash ? `stroke-dasharray="${dash}"` : ''} />
+          <path d="M ${x1} ${y1} A ${tw(r)} ${tw(r)} 0 0 ${sweepFlag} ${x2} ${y2}" fill="none" stroke="${stroke}" stroke-opacity="0.72" stroke-width="1.15" stroke-dasharray="3 2" />
+        `;
+      }
+
+      function slidingGlassDoor(x1, y1, x2, y2, panels = 3, color = '#0284c7') {
+        const isH = Math.abs(y1 - y2) < 5;
+        let out = `<line x1="${tx(x1)}" y1="${ty(y1)}" x2="${tx(x2)}" y2="${ty(y2)}" stroke="var(--card)" stroke-width="7.8" />`;
+        for (let i = 0; i < panels; i++) {
+          if (isH) {
+            const px1 = x1 + ((x2 - x1) * i) / panels;
+            const px2 = x1 + ((x2 - x1) * (i + 1)) / panels;
+            const off = (i - 1) * 1.6;
+            out += `<line x1="${tx(px1)}" y1="${ty(y1) + off}" x2="${tx(px2)}" y2="${ty(y2) + off}" stroke="${color}" stroke-width="2.2" />`;
+          } else {
+            const py1 = y1 + ((y2 - y1) * i) / panels;
+            const py2 = y1 + ((y2 - y1) * (i + 1)) / panels;
+            const off = (i - 1) * 1.6;
+            out += `<line x1="${tx(x1) + off}" y1="${ty(py1)}" x2="${tx(x2) + off}" y2="${ty(py2)}" stroke="${color}" stroke-width="2.2" />`;
+          }
+        }
+        return out;
+      }
+
+      function roomLabel(x, y, title, sub = '', color = 'var(--foreground)') {
+        return `
+          <text x="${tx(x)}" y="${ty(y) - (sub ? 7 : 0)}" class="svg-label" font-size="12.5" fill="${color}">${esc(title)}</text>
+          ${sub ? `<text x="${tx(x)}" y="${ty(y) + 9}" class="svg-sub" font-size="11.5" fill="var(--muted-foreground)">${esc(sub)}</text>` : ''}
+        `;
+      }
+
+      function riserDot(x, y) {
+        return `<circle cx="${tx(x)}" cy="${ty(y)}" r="4.2" fill="#e11d48" stroke="var(--card)" stroke-width="1.3" />`;
+      }
+
+      function bed(x, y, w, h, headSide = 'left') {
+        const pillowFill = 'var(--card)';
+        const bedFill = 'color-mix(in srgb, var(--chart-3) 14%, var(--card))';
+        const stroke = 'color-mix(in srgb, var(--foreground) 32%, transparent)';
+        let pillows = '';
+        let blanket = '';
+        if (headSide === 'left') {
+          pillows = rect(x + 120, y + 140, 360, h / 2 - 210, pillowFill, stroke, 1, 'rx="3"')
+            + rect(x + 120, y + h / 2 + 70, 360, h / 2 - 210, pillowFill, stroke, 1, 'rx="3"');
+          blanket = rect(x + 620, y + 40, w - 660, h - 80, 'color-mix(in srgb, var(--chart-3) 20%, var(--card))', 'none', 0, 'rx="3"');
+        } else if (headSide === 'right') {
+          pillows = rect(x + w - 480, y + 140, 360, h / 2 - 210, pillowFill, stroke, 1, 'rx="3"')
+            + rect(x + w - 480, y + h / 2 + 70, 360, h / 2 - 210, pillowFill, stroke, 1, 'rx="3"');
+          blanket = rect(x + 40, y + 40, w - 660, h - 80, 'color-mix(in srgb, var(--chart-3) 20%, var(--card))', 'none', 0, 'rx="3"');
+        }
+        return rect(x, y, w, h, bedFill, stroke, 1.2, 'rx="4"') + blanket + pillows;
+      }
+
+      function cabinet(x, y, w, h, label = '') {
+        const fill = 'color-mix(in srgb, #f59e0b 20%, var(--card))';
+        const stroke = '#d97706';
+        let out = rect(x, y, w, h, fill, stroke, 1.2, 'rx="2"');
+        if (w > h) {
+          out += line(x, y + h / 2, x + w, y + h / 2, '#d97706', 0.6, 'stroke-opacity="0.45" stroke-dasharray="3 2"');
+        } else {
+          out += line(x + w / 2, y, x + w / 2, y + h, '#d97706', 0.6, 'stroke-opacity="0.45" stroke-dasharray="3 2"');
+        }
+        if (label) {
+          out += `<text x="${tx(x + w / 2)}" y="${ty(y + h / 2)}" class="svg-sub" font-size="12" fill="#b45309">${esc(label)}</text>`;
+        }
+        return out;
+      }
+
+      function toilet(x, y, w, h) {
+        const st = 'color-mix(in srgb, var(--foreground) 35%, transparent)';
+        return rect(x, y, w, h, 'var(--card)', st, 1.1, 'rx="6"');
+      }
+
+      function basin(x, y, w, h) {
+        const st = 'color-mix(in srgb, var(--foreground) 35%, transparent)';
+        return rect(x, y, w, h, 'var(--card)', st, 1.1, 'rx="2"')
+          + `<circle cx="${tx(x + w / 2)}" cy="${ty(y + h / 2)}" r="${Math.min(tw(w), tw(h)) * 0.25}" fill="none" stroke="${st}" stroke-width="1" />`;
+      }
+
+      function demoLine(x1, y1, x2, y2) {
+        return `<line x1="${tx(x1)}" y1="${ty(y1)}" x2="${tx(x2)}" y2="${ty(y2)}" stroke="#ef4444" stroke-width="6.5" stroke-dasharray="7 4" stroke-linecap="butt" />`;
+      }
+
+      function demoBox(x, y, w, h) {
+        return `<rect x="${tx(x)}" y="${ty(y)}" width="${tw(w)}" height="${tw(h)}" fill="rgba(239,68,68,0.14)" stroke="#ef4444" stroke-width="2" stroke-dasharray="5 3" />`;
+      }
+
+      function newWall(x1, y1, x2, y2) {
+        return `<line x1="${tx(x1)}" y1="${ty(y1)}" x2="${tx(x2)}" y2="${ty(y2)}" stroke="#0ea5e9" stroke-width="5.5" stroke-linecap="square" />`;
+      }
+
+      function newZone(x, y, w, h) {
+        return `<rect x="${tx(x)}" y="${ty(y)}" width="${tw(w)}" height="${tw(h)}" fill="rgba(14,165,233,0.11)" stroke="#0ea5e9" stroke-width="1.5" stroke-dasharray="4 2" rx="2" />`;
+      }
+
+      // =====================================================
+      // 2. TRUE STRUCTURAL SHELL (AX-G1-HXFD EAST-END UNIT)
+      // =====================================================
+      function baseFloorAndShell(layers) {
+        const st = layers.struct;
+        const tileFill = 'color-mix(in srgb, var(--background) 55%, var(--card))';
+        const foyerElevated = 'color-mix(in srgb, #f59e0b 6%, var(--card))';
+        const woodFill = 'color-mix(in srgb, #d97706 7%, var(--card))';
+        const wetFill = 'color-mix(in srgb, #0ea5e9 7%, var(--card))';
+
+        let s = '';
+        // Exterior platform box (labeled per-plan: 室外设备平台 in orig, 28F 蒲河观景阳台 in A/B/C)
+        s += rect(5800, -1050, 2200, 1050, 'color-mix(in srgb, var(--border) 28%, transparent)', '#f59e0b', 1.4, 'stroke-dasharray="4 3"');
+        s += line(5800, -1050, 8000, 0, 'var(--muted-foreground)', 0.75, 'stroke-opacity="0.32"');
+        s += line(8000, -1050, 5800, 0, 'var(--muted-foreground)', 0.75, 'stroke-opacity="0.32"');
+
+        s += rect(8550, 200, 850, 1400, 'color-mix(in srgb, var(--border) 28%, transparent)', 'var(--border)', 1.2, 'stroke-dasharray="4 3"');
+        s += line(8550, 200, 9400, 1600, 'var(--muted-foreground)', 0.7, 'stroke-opacity="0.3"');
+        s += line(9400, 200, 8550, 1600, 'var(--muted-foreground)', 0.7, 'stroke-opacity="0.3"');
+
+        s += rect(11750, 9900, 800, 1150, 'color-mix(in srgb, var(--border) 28%, transparent)', 'var(--border)', 1.2, 'stroke-dasharray="4 3"');
+        s += line(11750, 9900, 12550, 11050, 'var(--muted-foreground)', 0.7, 'stroke-opacity="0.3"');
+        s += line(12550, 9900, 11750, 11050, 'var(--muted-foreground)', 0.7, 'stroke-opacity="0.3"');
+
+        // Interior room fills
+        s += rect(5250, 0, 3300, 2050, tileFill);        // kitchen
+        s += rect(5250, 2050, 3300, 2450, foyerElevated); // dining FL-0.100
+        s += rect(3750, 4500, 4800, 1500, foyerElevated); // foyer FL-0.100
+        s += rect(8550, 4500, 3200, 1500, tileFill);      // east hallway FL-0.150
+        s += rect(3750, 6000, 4800, 5050, tileFill);      // living room FL-0.150
+        s += rect(0, 6000, 3750, 5050, woodFill);         // SW bedroom
+        s += rect(8550, 6000, 3200, 5050, woodFill);      // mid-south safe room
+        s += rect(10500, 1600, 2750, 2900, woodFill);     // north study
+        s += rect(11750, 4500, 3800, 5400, woodFill);     // master bedroom
+        s += rect(8550, 1600, 1950, 2900, wetFill);       // public bath
+        s += rect(13250, 1600, 2300, 2900, wetFill);      // master bath
+
+        // Slab elevation step line (FL-0.100 vs FL-0.150)
+        if (st) {
+          s += line(3750, 6000, 8550, 6000, '#f59e0b', 1.4, 'stroke-dasharray="4 3"');
+          s += line(8550, 4500, 8550, 6000, '#f59e0b', 1.4, 'stroke-dasharray="4 3"');
+          s += `<text x="${tx(5620)}" y="${ty(5620)}" class="svg-sub" font-size="11.5" fill="#d97706">FL-0.100 (高50mm)</text>`;
+          s += `<text x="${tx(9880)}" y="${ty(5220)}" class="svg-sub" font-size="11.5" fill="var(--muted-foreground)">FL-0.150</text>`;
+        }
+
+        // ====== GREEN SHEAR WALLS (承重剪力墙 — 禁拆) ======
+        const greenWalls = [
+          [5250, 0, 8550, 0],         // kitchen north exterior
+          [5250, 0, 5250, 4500],      // kitchen/dining west exterior
+          [8550, 0, 8550, 4500],      // kitchen/public bath shear wall
+          [3750, 4500, 5250, 4500],   // foyer north shear wall (elevator lobby)
+          [8550, 1600, 15550, 1600],  // east wing north exterior
+          [13250, 1600, 13250, 4500], // north study / master bath shear wall
+          [15550, 1600, 15550, 9900], // east outer shear wall
+          [11750, 9900, 12550, 9900], // master south west pier
+          [11750, 9900, 11750, 11050],// recess step
+          [11750, 6000, 11750, 9900], // mid-bed / master shear wall
+          [8550, 6000, 8550, 11050],  // sofa wall / laundry west shear wall
+          [3750, 6950, 3750, 11050],  // TV WALL = GREEN SHEAR WALL!
+          [2550, 6000, 3750, 6000],   // SW north-east pier
+          [0, 6000, 2550, 6000],      // SW north exterior
+          [0, 6000, 0, 11050],        // SW west party wall
+          [0, 11050, 11750, 11050]    // south exterior
+        ];
+        greenWalls.forEach(([x1, y1, x2, y2]) => { s += shearWall(x1, y1, x2, y2, st); });
+
+        // Kitchen TLM1621 doorway piers are YELLOW lightweight walls (可拆), rendered per-plan in renderOverlay
+
+        // Windows (including master SE corner window ZJC3717!)
+        s += windowSeg(6000, 0, 7800, 0);
+        s += windowSeg(8850, 1600, 9750, 1600);
+        s += windowSeg(11100, 1600, 12650, 1600);
+        s += windowSeg(13850, 1600, 14950, 1600);
+        s += windowSeg(600, 11050, 3100, 11050);
+        s += windowSeg(4500, 11050, 7900, 11050);
+        s += windowSeg(9100, 11050, 11100, 11050);
+        // Corner window ZJC3717 on Master SE corner
+        s += windowSeg(12650, 9900, 15550, 9900);
+        s += windowSeg(15550, 9150, 15550, 9900);
+
+        // Entry door wall (FMZ1023)
+        s += lightWall(3750, 4500, 3750, 6000, st);
+        s += doorArc(3750, 5500, 900, -90, -180, 'var(--foreground)');
+
+        // Public bath east lightweight wall + tiny corner pipe stub
+        s += lightWall(10500, 1600, 10500, 4500, st);
+        s += rect(10380, 4340, 230, 240, '#334155', 'none', 0);
+
+        // Structural Red-dot risers & Kitchen NW flue shaft
+        if (st) {
+          // Kitchen NW flue
+          s += rect(5320, 70, 460, 540, 'rgba(225,29,72,0.22)', '#e11d48', 1.4);
+          s += line(5320, 70, 5780, 610, '#e11d48', 1);
+          s += `<text x="${tx(5550)}" y="${ty(340)}" class="svg-sub" font-size="10.5" fill="#be123c">烟</text>`;
+          // SW dark bath risers (against x=0 party wall)
+          s += rect(55, 6500, 350, 360, 'rgba(225,29,72,0.22)', '#e11d48', 1.2);
+          s += riserDot(235, 6320);
+          s += riserDot(235, 7070);
+          // Public bath NW risers
+          s += riserDot(8740, 1880);
+          s += riserDot(8740, 2670);
+          // Master bath east risers
+          s += riserDot(15320, 2280);
+          s += riserDot(15320, 2900);
+          // Laundry room SE riser
+          s += riserDot(10320, 7060);
+        }
+
+        return s;
+      }
+
+      function dimensionChains() {
+        const c = 'var(--muted-foreground)';
+        let s = '';
+        const hTick = (x, y) => line(x, y - 140, x, y + 140, c, 0.9);
+        const vTick = (x, y) => line(x - 140, y, x + 140, y, c, 0.9);
+
+        const tyPos = -1520;
+        const topStops = [
+          [5250, 8550, '3300'],
+          [8550, 10500, '1950'],
+          [10500, 13250, '2750'],
+          [13250, 15550, '2300']
+        ];
+        s += line(5250, tyPos, 15550, tyPos, c, 0.9);
+        [5250, 8550, 10500, 13250, 15550].forEach(x => { s += hTick(x, tyPos); });
+        topStops.forEach(([a, b, lbl]) => {
+          s += `<text x="${tx((a + b) / 2)}" y="${ty(tyPos) - 10}" class="svg-dim" fill="${c}">${lbl}</text>`;
+        });
+
+        const byPos = 11780;
+        const botStops = [
+          [0, 3750, '3750'],
+          [3750, 8550, '4800'],
+          [8550, 11750, '3200'],
+          [11750, 15550, '3800']
+        ];
+        s += line(0, byPos, 15550, byPos, c, 0.9);
+        [0, 3750, 8550, 11750, 15550].forEach(x => { s += hTick(x, byPos); });
+        botStops.forEach(([a, b, lbl]) => {
+          s += `<text x="${tx((a + b) / 2)}" y="${ty(byPos) + 12}" class="svg-dim" fill="${c}">${lbl}</text>`;
+        });
+
+        const lxPos = -860;
+        const leftStops = [
+          [-1050, 0, '1050'],
+          [0, 2050, '2050'],
+          [2050, 4500, '2450'],
+          [4500, 6000, '1500'],
+          [6000, 7850, '1850'],
+          [7850, 11050, '3200']
+        ];
+        s += line(lxPos, -1050, lxPos, 11050, c, 0.9);
+        [-1050, 0, 2050, 4500, 6000, 7850, 11050].forEach(y => { s += vTick(lxPos, y); });
+        leftStops.forEach(([a, b, lbl]) => {
+          s += `<text x="${tx(lxPos) - 24}" y="${ty((a + b) / 2)}" class="svg-dim" fill="${c}">${lbl}</text>`;
+        });
+
+        const rxPos = 16380;
+        const rightStops = [
+          [0, 1600, '1600'],
+          [1600, 4500, '2900'],
+          [4500, 9900, '5400'],
+          [9900, 11050, '1150']
+        ];
+        s += line(rxPos, 0, rxPos, 11050, c, 0.9);
+        [0, 1600, 4500, 9900, 11050].forEach(y => { s += vTick(rxPos, y); });
+        rightStops.forEach(([a, b, lbl]) => {
+          s += `<text x="${tx(rxPos) + 25}" y="${ty((a + b) / 2)}" class="svg-dim" fill="${c}">${lbl}</text>`;
+        });
+
+        s += `
+          <g transform="translate(52, 42)">
+            <circle cx="0" cy="0" r="16" fill="var(--card)" stroke="var(--border)" stroke-width="1.2" />
+            <polygon points="0,-11 4.2,4 0,1 -4.2,4" fill="var(--primary)" />
+            <text x="0" y="25" class="svg-dim" fill="var(--muted-foreground)">北</text>
+          </g>
+        `;
+        return s;
+      }
+
+      // Reusable sub-assemblies
+      function kitchenOriginalOrTLM(withGlassDoor) {
+        let s = '';
+        // U-kitchen inside 5250..8550, 0..2050 (keeping NW flue clear)
+        s += cabinet(5280, 660, 580, 1340);
+        s += cabinet(5820, 40, 2700, 540);
+        s += cabinet(7940, 600, 580, 1380);
+        s += rect(5380, 960, 380, 600, 'var(--card)', 'var(--muted-foreground)', 1.1, 'rx="2"');
+        s += basin(6620, 100, 640, 380);
+        if (withGlassDoor) {
+          s += slidingGlassDoor(5290, 2050, 8510, 2050, 3, '#0284c7');
+        }
+        return s;
+      }
+
+      function kitchenPuheBalcony(layers) {
+        let s = '';
+        // Open center north window sill ONLY (x=6000..7800, keeping green shear corners 5250..6000 & 7800..8550 intact!)
+        if (layers.changes) {
+          s += demoLine(6000, 0, 7800, 0);
+          s += newZone(5800, -1020, 2200, 1000);
+        } else {
+          s += rect(5800, -1020, 2200, 1000, 'rgba(14,165,233,0.10)', '#0ea5e9', 1.2, 'rx="2"');
+        }
+        // Upgraded 28F safety railing along north edge + 3-pane airtight balcony door
+        s += line(5800, -1050, 8000, -1050, '#0284c7', 4.2);
+        s += line(5800, -1050, 5800, 0, '#0284c7', 3.0);
+        s += line(8000, -1050, 8000, 0, '#0284c7', 3.0);
+        s += slidingGlassDoor(6020, 0, 7780, 0, 2, '#0284c7');
+        s += `<text x="${tx(6900)}" y="${ty(-560)}" class="svg-label" font-size="12" fill="#0369a1">28F 蒲河观景阳台</text>`;
+        s += `<text x="${tx(6900)}" y="${ty(-260)}" class="svg-sub" font-size="10.5" fill="var(--muted-foreground)">1.1m+安全护栏 · 三玻门</text>`;
+
+        // South mouth: FULL OPEN KITCHEN (no sliding glass door! Straight 11.05m Puhe River vista!)
+
+        // II-shaped open kitchen:
+        // LEFT (west wall, right beside NW public flue): 600mm deep cooktop + hood
+        s += cabinet(5280, 640, 600, 1360);
+        s += rect(5380, 960, 400, 660, 'var(--card)', 'var(--muted-foreground)', 1.15, 'rx="2"');
+        s += `<circle cx="${tx(5580)}" cy="${ty(1140)}" r="4.2" fill="none" stroke="var(--foreground)" stroke-width="1.1" />`;
+        s += `<circle cx="${tx(5580)}" cy="${ty(1440)}" r="4.2" fill="none" stroke="var(--foreground)" stroke-width="1.1" />`;
+
+        // RIGHT (east wall): continuous 4.4m+ flush 600mm-deep cabinet run from kitchen into dining!
+        // 1) Kitchen sink + dishwasher/prep cabinet (y=50..2150)
+        s += cabinet(7920, 50, 600, 2100);
+        s += basin(8010, 240, 420, 660);
+        // 2) Zero-gap built-in fridge (y=2180..3080)
+        s += rect(7920, 2180, 600, 900, 'color-mix(in srgb, #0ea5e9 18%, var(--card))', '#0284c7', 1.3, 'rx="2"');
+        s += `<text x="${tx(8220)}" y="${ty(2630)}" class="svg-sub" font-size="11.5" fill="#0369a1" transform="rotate(-90 ${tx(8220)} ${ty(2630)})">零嵌冰箱</text>`;
+        // 3) Dining sideboard / oven tall cabinet / water bar (y=3100..4420)
+        s += cabinet(7920, 3100, 600, 1320);
+        s += `<text x="${tx(8220)}" y="${ty(3760)}" class="svg-sub" font-size="11.5" fill="#b45309" transform="rotate(-90 ${tx(8220)} ${ty(3760)})">一体餐边水吧</text>`;
+
+        return s;
+      }
+
+      function diningOpenRiverView() {
+        let s = '';
+        // West dining wall stays completely open & clean -> 2700mm clear width!
+        // Vertical 6-seater dining table (900×1700mm) aligned with Puhe River view
+        s += rect(6120, 2520, 900, 1700, 'color-mix(in srgb, var(--foreground) 7%, var(--card))', 'var(--muted-foreground)', 1.2, 'rx="4"');
+        [2820, 3370, 3920].forEach(cy => {
+          s += rect(5880, cy - 160, 200, 320, 'var(--card)', 'var(--muted-foreground)', 0.9, 'rx="2"');
+          s += rect(7060, cy - 160, 200, 320, 'var(--card)', 'var(--muted-foreground)', 0.9, 'rx="2"');
+        });
+        return s;
+      }
+
+      function bathPublicStandard(st) {
+        let s = '';
+        s += lightWall(8550, 4500, 9120, 4500, st);
+        s += lightWall(9980, 4500, 10500, 4500, st);
+        s += doorArc(9120, 4500, 820, 0, -90, 'var(--muted-foreground)');
+        s += rect(8580, 1620, 1890, 920, 'rgba(14,165,233,0.1)', '#0ea5e9', 1, 'stroke-dasharray="4 2"');
+        s += toilet(8680, 2850, 640, 420);
+        s += basin(8680, 3650, 560, 640);
+        return s;
+      }
+
+      function bathMasterStandard(st) {
+        let s = '';
+        s += lightWall(13250, 4500, 13450, 4500, st);
+        s += lightWall(14250, 4500, 15550, 4500, st);
+        s += doorArc(14220, 4500, 780, 180, 270, 'var(--muted-foreground)');
+        s += rect(13450, 1800, 1850, 780, 'rgba(14,165,233,0.1)', '#0ea5e9', 1.1, 'rx="8"');
+        s += toilet(14760, 2900, 640, 420);
+        s += basin(14760, 3650, 620, 660);
+        return s;
+      }
+
+      function livingShiftedWithBookshelf() {
+        let s = '';
+        s += cabinet(8130, 6250, 390, 4550, '');
+        s += `<text x="${tx(8325)}" y="${ty(8500)}" class="svg-sub" font-size="11.5" fill="#b45309" transform="rotate(-90 ${tx(8325)} ${ty(8500)})">满墙书柜 4.5m</text>`;
+        s += rect(6760, 6800, 880, 3250, 'color-mix(in srgb, var(--chart-2) 18%, var(--card))', 'color-mix(in srgb, var(--foreground) 32%, transparent)', 1.2, 'rx="6"');
+        s += rect(6150, 9320, 640, 730, 'color-mix(in srgb, var(--chart-2) 18%, var(--card))', 'color-mix(in srgb, var(--foreground) 32%, transparent)', 1.2, 'rx="5"');
+        s += rect(5280, 7820, 760, 1280, 'var(--card)', 'var(--muted-foreground)', 1, 'rx="5"');
+        // TV sits strictly on GREEN shear wall (x=3750, y=6950..11050) — zero cuts!
+        s += rect(3800, 7250, 360, 2750, 'color-mix(in srgb, var(--foreground) 10%, var(--card))', 'var(--muted-foreground)', 1, 'rx="2"');
+        s += rect(3750, 7650, 90, 1950, 'var(--foreground)', 'none', 0, 'rx="1"');
+        return s;
+      }
+
+      // 100% Zero-Green-Wall SW dark bath -> Entry vestibule + 800库 + SW wardrobe
+      function swBathTo800ZeroGreen(layers) {
+        let s = '';
+        if (layers.changes) {
+          s += demoLine(2550, 6000, 2550, 7850);
+          s += demoLine(0, 7850, 2550, 7850);
+          // New blue divider preserving west risers (x=0..460)
+          s += newZone(1320, 6040, 1220, 1780); // east walk-in 800库
+          s += newZone(450, 6040, 840, 1780);   // west SW bedroom wardrobe
+          s += newZone(2550, 6040, 1170, 1780); // entry vestibule (removed M0921 leaf)
+        }
+        // New light partitions (zero green wall touched!)
+        s += newWall(1300, 6000, 1300, 7850);
+        s += newWall(2550, 7850, 3750, 7850);
+        // SW bedroom door retreated south to yellow line y=7850
+        s += doorArc(2650, 7850, 840, 0, 90, '#0284c7');
+        // 800库 door opening east into vestibule
+        s += newWall(2550, 6000, 2550, 6220);
+        s += newWall(2550, 7080, 2550, 7850);
+        s += doorArc(2550, 6250, 760, 90, 180, '#0284c7');
+        // Vestibule portal trim where M0921 was (TV green wall untouched below y=6950!)
+        s += line(3750, 6020, 3750, 6920, '#0ea5e9', 2.5, 'stroke-dasharray="4 3"');
+        // Wrapped west risers box (acoustic + removable hatch)
+        s += rect(40, 6080, 410, 1260, 'rgba(225,29,72,0.12)', '#e11d48', 1.2, 'stroke-dasharray="3 2"');
+        if (layers.furniture) {
+          // 800库 deep shelving
+          s += cabinet(1340, 6040, 1160, 400, '');
+          s += cabinet(1340, 7420, 1160, 400, '');
+          // SW bedroom closet facing south into SW bedroom
+          s += cabinet(470, 6080, 800, 1700, '');
+          // Shoe bench in vestibule
+          s += cabinet(2590, 6040, 1100, 340, '');
+        }
+        return s;
+      }
+
+      function renderHotspots(plan, activeId) {
+        return plan.hotspots.map((h) => {
+          const isActive = h.id === activeId;
+          const cx = tx(h.x);
+          const cy = ty(h.y);
+          const baseColor = h.tone === 'warn' ? '#ef4444' : h.tone === 'blue' ? '#0ea5e9' : '#10b981';
+          return `
+            <g class="hotspot-btn" data-hotspot-id="${h.id}" role="button" tabindex="0" aria-label="${esc(h.title)}">
+              ${isActive ? `<circle cx="${cx}" cy="${cy}" r="18" fill="${baseColor}" fill-opacity="0.22" stroke="${baseColor}" stroke-width="1.5" />` : ''}
+              <circle cx="${cx}" cy="${cy}" r="${isActive ? 12.5 : 11}" fill="${isActive ? baseColor : 'var(--card)'}" stroke="${baseColor}" stroke-width="2.2" />
+              <text x="${cx}" y="${cy + 0.5}" class="svg-label" font-size="12" fill="${isActive ? '#ffffff' : baseColor}">${h.id}</text>
+            </g>
+          `;
+        }).join('');
+      }
+
+      function arrowDef() {
+        return `
+          <defs>
+            <marker id="arr-green" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 8 5 L 0 9 z" fill="#10b981" />
+            </marker>
+            <marker id="arr-amber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 8 5 L 0 9 z" fill="#f59e0b" />
+            </marker>
+          </defs>
+        `;
+      }
+
+      // =====================================================
+      // 3. FOUR VERIFIED PLANS (ZERO GREEN WALL DEMOLITION)
+      // =====================================================
+      const PLANS = {
+        orig: {
+          key: 'orig',
+          shortTitle: '原结构图体检',
+          title: '原结构图（AX-G1-HXFD 东边户现状）',
+          subtitle: '已还原绿=承重剪力墙、黄=轻质墙、红点=立管/烟道及 5 个关键工程发现',
+          layoutLabel: '3+1 房 · 3 卫 · 1 家政(M0721)',
+          audience: '结构基准核查',
+          storageLabel: '★★☆☆☆ 偏散',
+          masterLabel: '★★★☆☆ 衣柜碎',
+          demolitionDelta: 0,
+          demoLabel: '无拆改（基准）',
+          cabinetArea: 42,
+          rating: '结构原图',
+          wallsToVerify: [
+            '绿色剪力墙禁拆清单：电视墙、沙发墙、主卧/次卧隔墙、公卫西墙、北书房/主卫隔墙',
+            '确认家政间北门 M0721（洞口700mm）与拟购洗烘机宽度是否冲突',
+            '现场实测玄关/餐厅 FL-0.100 与客厅/卧室 FL-0.150 的 50mm 结板高差',
+            '向物业确认中次卧“安全房”防火门 FMZ0921 的验收与改造规定',
+            '确认厨房北侧室外“设备平台”不可违规拆改外墙并入室内'
+          ],
+          hotspots: [
+            {
+              id: 1, x: 3750, y: 8400, tone: 'warn',
+              title: '电视墙/沙发墙/主次卧隔墙均为绿墙',
+              area: '承重剪力墙 · 严禁开洞',
+              summary: '核对 AX-G1-HXFD 后确认：电视墙（x=3750）、沙发墙（x=8550）、主卧与中次卧隔墙（x=11750）、厨房与公卫隔墙、北书房与主卫隔墙均为绿色剪力墙，绝对不可敲墙或新开洞。',
+              tip: '原 SW 卧室仅保留既有 M0921 门洞（y=6000..6920），下方方案 A/C 已修正为门洞内退，100% 避开绿墙。'
+            },
+            {
+              id: 2, x: 6900, y: 1950, tone: 'green',
+              title: '厨房 TLM1621 两侧门垛为黄墙（可拆！）',
+              area: '可拓至 3300mm 满宽 · 北侧设备平台不盲拆',
+              summary: '好消息：厨房南口 TLM1621 两侧的短门垛并非绿色承重墙，而是黄色轻质填充墙（可拆改）！拆掉后厨房口直接从 1600mm 拓宽至满开间 3300mm；注意西北角仍为公共烟道，北侧 1050 为室外“设备平台（FL-0.100）”。',
+              tip: '拆掉两侧垛口装 3300mm 满宽极窄三联动/四联动吊轨玻璃门，视觉通透感翻倍，双开门大冰箱也可顺势沿餐厅西墙齐平嵌入。'
+            },
+            {
+              id: 3, x: 9600, y: 6020, tone: 'warn',
+              title: '家政间北门 M0721 已存在，但偏窄！',
+              area: '洞口仅 700mm 宽 + 东南角有立管',
+              summary: '结构图显示家政间北墙已经是朝北过道开门（M0721），不用重新封门开洞！但 700mm 洞口扣掉门框净宽仅 ~620mm，常规 600 宽/650 深滚筒洗烘机几乎塞不进去。',
+              tip: '强烈建议将这段黄色轻质墙上的门洞往西扩宽 100mm 至 800mm（M0821），同时避开东南角排水立管红点。'
+            },
+            {
+              id: 4, x: 11100, y: 6420, tone: 'warn',
+              title: '中次卧标注“安全房”+ 防火门 FMZ0921',
+              area: '高层住宅消防合规要点',
+              summary: 'AX-G1-HXFD 明确将南向中次卧标为“次卧（安全房）”，入户门为防火门 FMZ0921。',
+              tip: '收房与装修报备期间切勿擅自拆除或替换为普通木门；若需后期优化外观，务必先咨询沈阳当地物业规定。'
+            },
+            {
+              id: 5, x: 5650, y: 5220, tone: 'warn',
+              title: '结板高差 50mm（FL-0.100 vs FL-0.150）',
+              area: '全屋通铺地砖必须提前算标高',
+              summary: '玄关与餐厅结构板标高为 FL-0.100，而客厅、卧室与卫生间为 FL-0.150，存在 50mm 结构高差（刚好留给地暖回填和垫层）。',
+              tip: '给瓦工交底时务必先拉通全屋水平基准线，防止客厅与餐厅接口处做出难看的高低门槛或过门石。'
+            },
+            {
+              id: 6, x: 1280, y: 6950, tone: 'warn',
+              title: '西南暗卫双立管 + 黄色轻质隔墙',
+              area: '靠西户分户墙 x=0..450',
+              summary: '暗卫的东、南墙均为黄色轻质隔墙（可拆改），但靠西分户墙一侧有 2 根排水立管 + 排风竖井（红点）。',
+              tip: '方案 A/C 拆黄墙改“玄关800库 + 次卧衣柜”时，必须用隔音棉+阻尼片包裹西侧立管并预留可拆卸检修口。'
+            }
+          ],
+          renderOverlay(layers) {
+            const st = layers.struct;
+            let s = '';
+            // Original yellow TLM1621 doorway piers (可拆)
+            s += lightWall(5250, 2050, 5700, 2050, st);
+            s += lightWall(8100, 2050, 8550, 2050, st);
+            // Original yellow partitions
+            s += lightWall(2550, 6000, 2550, 7850, st);
+            s += lightWall(0, 7850, 2550, 7850, st);
+            s += doorArc(1720, 7850, 680, 0, -90, 'var(--muted-foreground)');
+            // Original M0921 SW bedroom door
+            s += doorArc(3750, 6080, 820, 90, 180, 'var(--muted-foreground)');
+            // Original laundry yellow walls + ALREADY NORTH-OPENING M0721!
+            s += lightWall(8550, 6000, 10550, 6000, st);
+            s += lightWall(10550, 6000, 10550, 7850, st);
+            s += lightWall(8550, 7250, 10550, 7250, st);
+            s += doorArc(9000, 6000, 680, 0, 90, '#e11d48');
+            // Safe room FMZ0921 door
+            s += doorArc(11620, 6000, 820, 180, 270, '#f59e0b');
+            // North study yellow south wall M0921
+            s += lightWall(10500, 4500, 13250, 4500, st);
+            s += doorArc(11720, 4500, 820, 180, 90, 'var(--muted-foreground)');
+            // Master entry jamb M0923
+            s += lightWall(11750, 4500, 11750, 5950, st);
+            s += doorArc(11750, 4560, 840, 90, 0, 'var(--muted-foreground)');
+
+            s += bathPublicStandard(st);
+            s += bathMasterStandard(st);
+
+            if (layers.furniture) {
+              s += kitchenOriginalOrTLM(false);
+              // Dining table
+              s += rect(6400, 2860, 1560, 920, 'color-mix(in srgb, var(--foreground) 7%, var(--card))', 'var(--muted-foreground)', 1.2, 'rx="4"');
+              [6620, 7180, 7740].forEach(cx => {
+                s += rect(cx - 170, 2610, 340, 210, 'var(--card)', 'var(--muted-foreground)', 0.9, 'rx="2"');
+                s += rect(cx - 170, 3820, 340, 210, 'var(--card)', 'var(--muted-foreground)', 0.9, 'rx="2"');
+              });
+              // SW bath fixtures
+              s += rect(460, 6050, 1150, 780, 'rgba(14,165,233,0.1)', '#0ea5e9', 1);
+              s += basin(1720, 6060, 780, 560);
+              s += toilet(490, 7060, 620, 420);
+              s += bed(60, 8250, 2000, 1800, 'left');
+              // Living original
+              s += rect(7620, 6900, 880, 3200, 'color-mix(in srgb, var(--chart-2) 16%, var(--card))', 'color-mix(in srgb, var(--foreground) 32%, transparent)', 1.2, 'rx="6"');
+              s += rect(6920, 9380, 720, 720, 'color-mix(in srgb, var(--chart-2) 16%, var(--card))', 'color-mix(in srgb, var(--foreground) 32%, transparent)', 1.2, 'rx="5"');
+              s += rect(5950, 7850, 740, 1260, 'var(--card)', 'var(--muted-foreground)', 1, 'rx="5"');
+              s += rect(3800, 7250, 360, 2400, 'color-mix(in srgb, var(--foreground) 10%, var(--card))', 'var(--muted-foreground)', 1, 'rx="2"');
+              // Laundry sinks + wardrobe + safe room bed
+              s += basin(8700, 6320, 720, 640);
+              s += basin(9500, 6320, 680, 640);
+              s += cabinet(8580, 7280, 1940, 540, '');
+              s += bed(8610, 8280, 2000, 1800, 'left');
+              // North study desk + wardrobe
+              s += rect(11720, 2400, 560, 1450, 'var(--card)', 'var(--muted-foreground)', 1.1, 'rx="2"');
+              s += cabinet(10560, 4050, 1100, 420, '');
+              // Master bed + wardrobe
+              s += cabinet(12650, 5620, 2320, 580, '');
+              s += cabinet(14970, 4560, 540, 1640, '');
+              s += bed(13480, 7280, 2000, 1900, 'right');
+            }
+
+            if (layers.flows) {
+              s += polyLine([[3750, 5250], [11650, 5250]], '#ef4444', 2.4, 'stroke-dasharray="7 4" marker-end="url(#arr-amber)"');
+            }
+
+            s += `<text x="${tx(6900)}" y="${ty(-530)}" class="svg-sub" font-size="12" fill="#d97706">室外设备平台</text>`;
+            s += roomLabel(6900, 1150, '厨房', '垛口黄墙可拆');
+            s += roomLabel(6900, 4260, '餐厅', 'FL-0.100');
+            s += roomLabel(9525, 2980, '公卫', '1950×2900');
+            s += roomLabel(11880, 3150, '北书房', '黄墙分隔');
+            s += roomLabel(14400, 2980, '主卫', '2300×2900');
+            s += roomLabel(1420, 6950, '暗卫', '双立管');
+            s += roomLabel(1850, 10450, '西南卧室', 'M0921');
+            s += roomLabel(6050, 10450, '客厅', 'TV墙=绿墙');
+            s += roomLabel(9550, 6650, '家政间', 'M0721窄');
+            s += roomLabel(10150, 10450, '次卧(安全房)', 'FMZ0921');
+            s += roomLabel(13650, 9450, '主卧', '角窗ZJC3717');
+            return s;
+          }
+        },
+
+        planA: {
+          key: 'planA',
+          shortTitle: '方案A · 大套房品质版',
+          title: '方案 A：零动绿墙 · 大套房品质版',
+          subtitle: '修正版：保留全部绿墙，门洞内退得 800 库，拆北书房黄墙并入主卧成总统套房',
+          layoutLabel: '3 房 · 2 明卫 · 1 独立家政',
+          audience: '2～3 口品质改善',
+          storageLabel: '★★★★★ 极强',
+          masterLabel: '★★★★★ 总统套',
+          demolitionDelta: 19000,
+          demoLabel: '+1.5～2.3 万',
+          cabinetArea: 54,
+          rating: '显大首选',
+          wallsToVerify: [
+            '确认厨房北窗下墙为非承重墙且获物业外立面报备，两侧绿色角墙(5250..6000/7800..8550)严禁触碰',
+            '28楼观景阳台升级 1.1m+ 抗风压夹胶安全护栏（设备板禁堆重物），装高气密三玻两腔带挡水门槛阳台门',
+            '电视墙(x=3750)绿墙 100% 不动！仅拆既有 M0921 门扇形成过渡玄关，SW 门内退至黄线 y=7850',
+            '家政间北墙 M0721 轻质墙扩洞至 800mm，确认避开东南角排水立管',
+            '拆北书房南侧黄色轻质墙并入主卧，主卫西侧绿墙保留不动',
+            'SW 暗卫西侧 2 根立管+风井必须做静音棉包管与可拆卸检修口',
+            '客餐厅 FL-0.100 与 FL-0.150 高差 50mm 提前放线找平'
+          ],
+          hotspots: [
+            {
+              id: 1, x: 2450, y: 6950, tone: 'blue',
+              title: '零动绿墙改造：过渡玄关 + 800库 + 次卧衣帽',
+              area: 'SW 电视绿墙 100% 保留',
+              summary: '因为电视墙是绿色剪力墙，修正做法：拆除既有 M0921 门扇作为入户过渡前厅，把西南卧室门内退到南侧黄线（y=7850）。原暗卫拆黄墙后一分为二：东侧做步入式 800 库，西侧（避开红点立管）做次卧衣柜。',
+              tip: '西侧两根立管+排风井务必加阻尼片+隔音棉双层包管，并留检修口；地漏做好密封防返味。'
+            },
+            {
+              id: 2, x: 6880, y: 120, tone: 'blue',
+              title: '全开放式厨房 + 东墙 4.5m 一体柜',
+              area: '11.05m 蒲河视廊 · 竖摆6人桌',
+              summary: '拆掉 TLM1621 黄垛后彻底取消吊轨门（省 5–9k 且少卫生死角），南北视野直接拉通 11.05m 望向 28F 蒲河！右侧东墙从厨房水槽→600mm 零嵌大冰箱→蒸烤水吧餐边柜连成 4.5m 齐平一体柜；西墙留白，中间 2.7m 净宽竖摆 900×1700 餐桌，两侧过道均达 ~900mm。',
+              tip: '沈阳开放式厨房 2 个关键：① 提前确认本小区燃气验收尺度（必要时留可拆临时隔断过验）并标配燃气报警器+电磁切断阀；② 28F 高层必选静压 ≥1000Pa、风量 ≥24m³/min 顶侧双吸油烟机+全金属止逆阀。'
+            },
+            {
+              id: 3, x: 8325, y: 8480, tone: 'blue',
+              title: '电视绿墙原位装饰 + 沙发前移配满墙书柜',
+              area: '观影距离优化至 ~3.8m',
+              summary: '电视墙保持原绿墙完整，将上方既有 M0921 门洞做齐平门套/木饰面过渡拉长视觉；沙发前移 700mm，背后贴东侧绿墙定制 4.5m 满墙书柜/收纳墙。',
+              tip: '满墙书柜建议做“藏八露二”设计，中段开放格嵌线性灯带，质感拉满。'
+            },
+            {
+              id: 4, x: 9420, y: 6050, tone: 'blue',
+              title: '家政间北门 M0721 扩宽至 800mm',
+              area: '轻质墙仅扩 100mm · 保留东南立管',
+              summary: '原图北门已经是朝过道开门！只需把黄色轻质墙门洞从 700mm 扩宽到 800mm，常规 600 宽/650 深滚筒洗烘套装就能轻松进出，东南角红点排水立管原位包覆。',
+              tip: '中次卧仍标为“安全房”，保留 FMZ0921 防火门合规通过物业与消防验收。'
+            },
+            {
+              id: 5, x: 11880, y: 3180, tone: 'blue',
+              title: '拆北书房黄墙并入主卧 → 总统大套房',
+              area: '2750×2900mm 专享衣帽+书房',
+              summary: '核实为黄色轻质墙，拆改完全合规！将北书房南墙拆除，主卧套房门外移至过道东端（配端景隔断防直冲），北书房变 U 型步入式衣帽间 + 安静办公桌；主卫西侧绿墙保留。',
+              tip: '这是 G1 户型最出彩的一刀：零动承重墙，却直接换来 35㎡+ 豪宅级套房体验。'
+            },
+            {
+              id: 6, x: 13650, y: 7400, tone: 'blue',
+              title: '主卧睡眠区彻底清空 + 借角窗采光',
+              area: '3800×5400mm + 东南角窗 ZJC3717',
+              summary: '衣柜全部移入北书房后，睡眠区仅留 2m 大床、单椅与梳妆台，完整释放东南角转角落地窗 ZJC3717 的通透视野。',
+              tip: '沈阳冬季室内干燥，转角窗务必选三玻两腔低辐射 Low-E 玻璃防结露。'
+            }
+          ],
+          renderOverlay(layers) {
+            const st = layers.struct;
+            let s = '';
+            s += bathPublicStandard(st);
+            s += bathMasterStandard(st);
+            // Kept laundry yellow walls, widened M0721
+            s += lightWall(8550, 6000, 10550, 6000, st);
+            s += lightWall(10550, 6000, 10550, 7850, st);
+            s += lightWall(8550, 7250, 10550, 7250, st);
+            s += doorArc(11620, 6000, 820, 180, 270, '#f59e0b'); // keep FMZ0921
+
+            // SW dark bath -> zero-green-wall 800库 + vestibule
+            s += swBathTo800ZeroGreen(layers);
+
+            if (layers.changes) {
+              // Demolish yellow TLM1621 kitchen doorway piers -> full 3300mm opening
+              s += demoLine(5250, 2050, 5700, 2050);
+              s += demoLine(8100, 2050, 8550, 2050);
+              // Widen M0721 from 700 -> 800
+              s += demoLine(8900, 6000, 9820, 6000);
+              s += doorArc(8960, 6000, 800, 0, 90, '#0284c7');
+              // Demolish north study yellow south wall & master jamb M0923
+              s += demoLine(10500, 4500, 13250, 4500);
+              s += demoLine(11750, 4500, 11750, 5950);
+              // New suite entry door at corridor end + end-view screen
+              s += newZone(10540, 1640, 2670, 2820);
+              s += newWall(10500, 4500, 10680, 4500);
+              s += newWall(10620, 4500, 10620, 4950);
+              s += newZone(10620, 4520, 190, 440);
+              s += doorArc(10620, 5950, 840, -90, 0, '#0284c7');
+            } else {
+              s += doorArc(8960, 6000, 800, 0, 90, 'var(--muted-foreground)');
+              s += doorArc(10620, 5950, 840, -90, 0, 'var(--muted-foreground)');
+            }
+
+            if (layers.furniture) {
+              s += kitchenPuheBalcony(layers);
+              s += diningOpenRiverView();
+              s += livingShiftedWithBookshelf();
+              s += bed(60, 8250, 2000, 1800, 'left');
+              s += rect(8720, 6220, 660, 660, 'color-mix(in srgb, #0ea5e9 18%, var(--card))', '#0284c7', 1.2, 'rx="3"');
+              s += `<text x="${tx(9050)}" y="${ty(6550)}" class="svg-sub" font-size="11.5" fill="#0369a1">洗烘</text>`;
+              s += cabinet(8580, 7280, 1960, 560, '');
+              s += bed(8610, 8280, 2000, 1800, 'left');
+              // North study merged -> closet + desk
+              s += cabinet(10560, 1680, 540, 2720, '');
+              s += cabinet(12650, 2600, 540, 1800, '');
+              s += rect(11480, 2020, 1100, 560, 'var(--card)', 'var(--muted-foreground)', 1.1, 'rx="2"');
+              // Clean master bedroom
+              s += bed(13460, 6950, 2000, 1900, 'right');
+              s += rect(12050, 8550, 680, 680, 'color-mix(in srgb, var(--chart-2) 18%, var(--card))', 'var(--muted-foreground)', 1, 'rx="10"');
+              s += rect(12050, 5980, 1150, 480, 'var(--card)', 'var(--muted-foreground)', 1, 'rx="2"');
+            }
+
+            if (layers.flows) {
+              s += polyLine([[6900, 3400], [6900, -450]], '#0ea5e9', 2.2, 'stroke-dasharray="6 4" marker-end="url(#arr-green)"');
+              s += polyLine([[3750, 5250], [4950, 5250], [4950, 3600], [6500, 3600]], '#10b981', 2.2, 'stroke-dasharray="6 4" marker-end="url(#arr-green)"');
+              s += polyLine([[3750, 5550], [9350, 5550], [9350, 6100]], '#10b981', 2.2, 'stroke-dasharray="6 4" marker-end="url(#arr-green)"');
+              s += polyLine([[10650, 5250], [11850, 4150]], '#f59e0b', 2.2, 'stroke-dasharray="5 3" marker-end="url(#arr-amber)"');
+            }
+
+            s += roomLabel(6880, 1180, '开放式厨房', '左灶 · 右4.5m一体柜');
+            s += roomLabel(6570, 4340, '河景餐厅', '竖摆6人桌');
+            s += roomLabel(9525, 2980, '公卫', '明卫');
+            s += roomLabel(11880, 3150, '衣帽+书房', '并入主卧');
+            s += roomLabel(14400, 2980, '主卫', '明卫');
+            s += roomLabel(1920, 6920, '800库', '东开');
+            s += roomLabel(880, 7420, '衣帽', '次卧');
+            s += roomLabel(1850, 10450, '西南次卧', '内退开门');
+            s += roomLabel(5850, 10450, '大宽厅', '前移沙发');
+            s += roomLabel(9600, 6920, '家政间', '扩M0821');
+            s += roomLabel(10150, 10450, '中次卧', '安全房');
+            s += roomLabel(13650, 9450, '总统主卧', '零衣柜显大');
+            return s;
+          }
+        },
+
+        planB: {
+          key: 'planB',
+          shortTitle: '方案B · 全功能三代版',
+          title: '方案 B：零动绿墙 · 全功能三代版',
+          subtitle: '最小拆改最稳妥：保留 3+1 房 3 卫与安全房 FMZ0921，重点升级公卫干湿分离与 M0721 扩洞',
+          layoutLabel: '3+1 房 · 3 卫 · 1 家政',
+          audience: '三代同堂 / 二胎家庭',
+          storageLabel: '★★★★☆ 均衡强',
+          masterLabel: '★★★★☆ 双排衣帽',
+          demolitionDelta: 11000,
+          demoLabel: '+0.9～1.4 万',
+          cabinetArea: 48,
+          rating: '稳妥实用',
+          wallsToVerify: [
+            '确认厨房北窗下墙非承重与物业报备，保留两侧绿色角墙；28F 阳台升级 1.1m+ 安全护栏+三玻两腔气密门',
+            '所有绿色剪力墙 100% 保留，全屋仅局部改动黄色轻质墙',
+            '家政间北门 M0721（轻质墙）扩宽至 800mm 保障洗烘机进出',
+            '公卫南侧黄色轻质墙外移洗手台做干湿分离，避开西北两根排水立管',
+            '保留中次卧安全房防火门 FMZ0921',
+            '客餐厅 FL-0.100 与 FL-0.150 高差 50mm 提前放线找平'
+          ],
+          hotspots: [
+            {
+              id: 1, x: 4520, y: 4720, tone: 'blue',
+              title: '入户北绿墙外贴 L 型薄玄关柜',
+              area: '利用 1500mm 凹位 · 零砸墙',
+              summary: '在入户北侧绿色剪力墙表面贴做 350–380mm 深通顶玄关柜 + 换鞋凳 + 感应灯带（不动墙体，不碰电梯前室与强电箱），三代同堂鞋帽收纳足够顺手。',
+              tip: '配换鞋凳与挂常穿外套的洞洞板，底部悬空 18cm 塞拖鞋。'
+            },
+            {
+              id: 2, x: 1280, y: 6950, tone: 'green',
+              title: '保留西南老人套房（暗卫排风强化）',
+              area: '动静彻底分离 · 既有 M0921 改隐形门',
+              summary: '老人住最西侧与主卧隔开 4.8m 大厅，起夜互不干扰；重点给无窗暗卫配大风量静音强排风 + 烟道级止逆阀 + 深水封地漏。',
+              tip: '门洞保留原 M0921 位置，做成与电视墙同色齐平隐形门即可显大气。'
+            },
+            {
+              id: 3, x: 6880, y: 120, tone: 'blue',
+              title: '全开放式厨房 + 东墙 4.5m 一体柜',
+              area: '无吊轨门 · 左灶右柜直连餐厅',
+              summary: '拆 TLM1621 黄垛并去掉推拉门，餐厨客彻底融为一体直望 28F 蒲河！右侧东墙从水槽柜、600mm 零嵌大冰箱到餐边水吧做整面齐平一体柜；西墙留白，竖摆 900×1700 餐桌，两侧过道均 ~900mm 非常宽敞。',
+              tip: '沈阳燃气验收请提前确认尺度（必要时备临时隔断）+ 燃气报警切断阀；28F 高层必选静压 ≥1000Pa、风量 ≥24m³/min 顶侧双吸油烟机+全金属止逆阀。'
+            },
+            {
+              id: 4, x: 9520, y: 4180, tone: 'blue',
+              title: '公卫南侧黄墙外移洗手台 → 干湿分离',
+              area: '避开西北红点立管 · 早高峰不打架',
+              summary: '拆改公卫南侧黄色轻质墙，把洗手台外移做成半墙+长虹玻璃干湿分离，早上洗漱与如厕互不干扰。',
+              tip: '干区美缝务必用耐黄变环氧彩砂，门口做好止水收口。'
+            },
+            {
+              id: 5, x: 9420, y: 6050, tone: 'blue',
+              title: '家政间 M0721 扩至 800mm（安全房保留）',
+              area: '只动 100mm 轻质门垛',
+              summary: '保留中次卧安全房与 FMZ0921 防火门，将北墙 M0721 扩宽到 800mm 方便摆洗烘叠放套装，避开东南红点立管。',
+              tip: '全屋拆改量全方案最小，工期最快、预算增项最少。'
+            },
+            {
+              id: 6, x: 14080, y: 5460, tone: 'blue',
+              title: '主卧北侧轻质隔出 1.85m 衣帽间',
+              area: '北侧儿童房避坑死榻榻米',
+              summary: '主卧北侧切出 1.85m 深双排步入式衣帽间，进门先过衣帽间再进主卫；北侧小房（2750×2900）放 1.35m 排骨架成品床+悬空桌。',
+              tip: '沈阳地暖切忌做全封闭箱体死榻榻米，挡散热且冬季极干容易变形。'
+            }
+          ],
+          renderOverlay(layers) {
+            const st = layers.struct;
+            let s = '';
+            // Kept SW bath, laundry, study, master bath
+            s += lightWall(2550, 6000, 2550, 7850, st);
+            s += lightWall(0, 7850, 2550, 7850, st);
+            s += doorArc(1720, 7850, 680, 0, -90, 'var(--muted-foreground)');
+            s += doorArc(3750, 6080, 820, 90, 180, '#0284c7'); // flush hidden door
+            s += lightWall(8550, 6000, 10550, 6000, st);
+            s += lightWall(10550, 6000, 10550, 7850, st);
+            s += lightWall(8550, 7250, 10550, 7250, st);
+            s += doorArc(11620, 6000, 820, 180, 270, '#f59e0b'); // FMZ0921
+            s += lightWall(10500, 4500, 13250, 4500, st);
+            s += doorArc(11720, 4500, 820, 180, 90, 'var(--muted-foreground)');
+            s += lightWall(11750, 4500, 11750, 5950, st);
+            s += doorArc(11750, 4560, 840, 90, 0, 'var(--muted-foreground)');
+            s += bathMasterStandard(st);
+
+            if (layers.changes) {
+              // Demolish yellow TLM1621 kitchen doorway piers -> full 3300mm opening
+              s += demoLine(5250, 2050, 5700, 2050);
+              s += demoLine(8100, 2050, 8550, 2050);
+              // Public bath dry/wet split (yellow wall only)
+              s += demoLine(8550, 4500, 9120, 4500);
+              s += newZone(8580, 3550, 1890, 930);
+              s += newWall(8550, 3520, 9650, 3520);
+              // Widen M0721
+              s += demoLine(8900, 6000, 9820, 6000);
+              s += doorArc(8960, 6000, 800, 0, 90, '#0284c7');
+              // Entry shoe cab zone
+              s += newZone(3780, 4540, 1420, 380);
+              // Master closet partition
+              s += newZone(11780, 4540, 3720, 1850);
+              s += newWall(12450, 6390, 15550, 6390);
+            } else {
+              s += newWall(8550, 3520, 9650, 3520);
+              s += doorArc(8960, 6000, 800, 0, 90, 'var(--muted-foreground)');
+              s += newWall(12450, 6390, 15550, 6390);
+            }
+
+            s += rect(8580, 1620, 1890, 920, 'rgba(14,165,233,0.1)', '#0ea5e9', 1, 'stroke-dasharray="4 2"');
+            s += toilet(8680, 2780, 640, 420);
+            s += basin(8760, 3720, 780, 560);
+            s += doorArc(9720, 3520, 700, 0, -90, '#0284c7');
+
+            if (layers.furniture) {
+              s += kitchenPuheBalcony(layers);
+              s += diningOpenRiverView();
+              s += livingShiftedWithBookshelf();
+              s += cabinet(3790, 4540, 1410, 360, '玄关柜');
+              s += rect(460, 6050, 1150, 780, 'rgba(14,165,233,0.1)', '#0ea5e9', 1);
+              s += basin(1720, 6060, 780, 560);
+              s += toilet(490, 7060, 620, 420);
+              s += bed(60, 8250, 2000, 1800, 'left');
+              s += rect(8720, 6220, 660, 660, 'color-mix(in srgb, #0ea5e9 18%, var(--card))', '#0284c7', 1.2, 'rx="3"');
+              s += `<text x="${tx(9050)}" y="${ty(6550)}" class="svg-sub" font-size="11.5" fill="#0369a1">洗烘</text>`;
+              s += cabinet(8580, 7280, 1960, 560, '');
+              s += bed(8610, 8280, 2000, 1800, 'left');
+              s += rect(10560, 1680, 1350, 1950, 'color-mix(in srgb, var(--chart-3) 14%, var(--card))', 'color-mix(in srgb, var(--foreground) 32%, transparent)', 1.1, 'rx="3"');
+              s += rect(12100, 1680, 1100, 560, 'var(--card)', 'var(--muted-foreground)', 1, 'rx="2"');
+              s += cabinet(10560, 3980, 1100, 480, '');
+              s += cabinet(12650, 4560, 2820, 540, '');
+              s += cabinet(12650, 5820, 2820, 540, '');
+              s += bed(13480, 7450, 2000, 1900, 'right');
+            }
+
+            if (layers.flows) {
+              s += polyLine([[6900, 3400], [6900, -450]], '#0ea5e9', 2.2, 'stroke-dasharray="6 4" marker-end="url(#arr-green)"');
+              s += polyLine([[3750, 5250], [9550, 5250], [9550, 4250]], '#10b981', 2.2, 'stroke-dasharray="6 4" marker-end="url(#arr-green)"');
+              s += polyLine([[3750, 5550], [9350, 5550], [9350, 6100]], '#10b981', 2.2, 'stroke-dasharray="6 4" marker-end="url(#arr-green)"');
+            }
+
+            s += roomLabel(6880, 1180, '开放式厨房', '左灶 · 右4.5m一体柜');
+            s += roomLabel(6570, 4340, '河景餐厅', '竖摆6人桌');
+            s += roomLabel(9525, 2500, '公卫湿区', '干湿分离');
+            s += roomLabel(11880, 3250, '儿童/客卧', '排骨架床');
+            s += roomLabel(14400, 2980, '主卫', '四件套');
+            s += roomLabel(1420, 6950, '老人暗卫', '强排风');
+            s += roomLabel(1850, 10450, '老人套房', '隐形门');
+            s += roomLabel(5850, 10450, '大宽厅', '前移沙发');
+            s += roomLabel(9600, 6920, '家政间', '扩M0821');
+            s += roomLabel(10150, 10450, '中次卧', '安全房');
+            s += roomLabel(14080, 5460, '衣帽间', '1.85m深');
+            s += roomLabel(13650, 9500, '主卧', '角窗采光');
+            return s;
+          }
+        },
+
+        planC: {
+          key: 'planC',
+          shortTitle: '方案C · 均衡改善版',
+          title: '方案 C：零动绿墙 · 均衡改善版',
+          subtitle: '修正版：800库 + 16㎡大次卧(立管包进衣柜) + 洗烘进公卫干区防冻 + 独立玻璃门书房',
+          layoutLabel: '3+1 房 · 2 明卫 · 大 800 库',
+          audience: '改善三口 / 居家办公',
+          storageLabel: '★★★★★ 均衡满分',
+          masterLabel: '★★★★☆ 双排衣帽',
+          demolitionDelta: 21000,
+          demoLabel: '+1.7～2.5 万',
+          cabinetArea: 52,
+          rating: '推荐均衡',
+          wallsToVerify: [
+            '确认厨房北窗下墙非承重与物业报备，保留两侧绿色角墙；28F 阳台升级 1.1m+ 安全护栏+三玻两腔气密门',
+            '电视墙(x=3750)绿墙 100% 不动，SW 门内退至黄线 y=7850 得 800库+次卧衣帽',
+            '家政间东/南/北墙均为黄色轻质墙可拆，但必须保留东南角排水立管并包进衣柜',
+            '洗烘套装改移至室内公卫干区（避开沈阳冬季不供暖的室外北设备平台防冻裂）',
+            '中次卧标为“安全房”，保留防火门 FMZ0921 合规验收',
+            '客餐厅 FL-0.100 与 FL-0.150 高差 50mm 提前放线找平'
+          ],
+          hotspots: [
+            {
+              id: 1, x: 2450, y: 6950, tone: 'blue',
+              title: '零动绿墙：过渡玄关 + 800库 + 次卧衣帽',
+              area: 'SW 暗卫西侧立管保留包音',
+              summary: '与方案 A 相同的零绿墙方案：TV 绿墙完全不动，原 M0921 拆门扇成过渡玄关，SW 门内退至黄线 y=7850。暗卫拆黄墙变东侧 800 库 + 西侧次卧衣柜。',
+              tip: '换季羽绒服、被褥、行李箱与露营装备全部有专属位置。'
+            },
+            {
+              id: 2, x: 10150, y: 6880, tone: 'blue',
+              title: '拆家政间黄墙 → 释放 16㎡ 大次卧',
+              area: '立管包进衣柜 · 保留 FMZ0921',
+              summary: '家政间东、南、北三面均为黄色轻质墙，拆改封死 M0721 后次卧瞬间方正！放下 1.8m 大床 + 3.2m 长衣柜 + 临窗长书桌；原东南角红点排水立管顺势包进衣柜角部做静音处理。',
+              tip: '如中次卧作为安全房验收，务必保留原 FMZ0921 防火门扇。'
+            },
+            {
+              id: 3, x: 9520, y: 4100, tone: 'blue',
+              title: '洗烘套装迁至公卫干区（沈阳冬季防冻！）',
+              area: '修正：放弃室外北设备平台放洗衣机',
+              summary: '核对结构图后发现北侧 1050 为室外不供暖“设备平台”，沈阳冬天极冷容易冻裂进排水管！改为整合进室内公卫干湿分离区（紧邻原有上下水），洗烘更安全静音。',
+              tip: '公卫西北已有两根排水立管，给洗烘排污与进水接管距离极短。'
+            },
+            {
+              id: 4, x: 6880, y: 120, tone: 'blue',
+              title: '全开放式厨房 + 东墙 4.5m 一体柜',
+              area: '11.05m 河景视廊 · 零嵌冰箱齐平',
+              summary: '拆 TLM1621 黄垛改全开放式厨房（省去吊轨门与轨道死角），东墙水槽+零嵌大冰箱+蒸烤水吧一气呵成连成 4.5m 一体柜；竖摆 6 人餐桌两侧均留 ~900mm 宽敞动线，洗烘套装放室内公卫干区防冻不遮景。',
+              tip: '28F 沈阳必做：开放式厨房提前备燃气验收预案+报警切断阀；选静压 ≥1000Pa 高风量烟机+全金属止逆阀；北阳台装三玻两腔气密门与 1.1m+ 夹胶护栏。'
+            },
+            {
+              id: 5, x: 11880, y: 3150, tone: 'blue',
+              title: '保留独立北书房（黄墙改玻璃折叠门）',
+              area: '2750×2900mm 采光引流过道',
+              summary: '北书房南侧为黄色轻质墙，局部替换为极窄黑框玻璃推拉/折叠门，把北窗自然光引入东侧走廊，办公/客卧两相宜。',
+              tip: '配遮光蜂巢帘，亲友留宿时一拉就是独立客卧。'
+            },
+            {
+              id: 6, x: 14080, y: 5460, tone: 'blue',
+              title: '主卧 1.85m 双排衣帽间 + 满墙书柜客厅',
+              area: '兼顾私密收纳与公共颜值',
+              summary: '主卧北侧切出双排步入式衣帽间，保留东南角窗 ZJC3717 通透感；客厅同样做沙发前移 700mm + 东墙 4.5m 满墙书柜。',
+              tip: '四口以内想兼顾“大次卧 + 独立书房 + 800库”选方案 C 最平衡。'
+            }
+          ],
+          renderOverlay(layers) {
+            const st = layers.struct;
+            let s = '';
+            s += bathMasterStandard(st);
+            // Public bath dry/wet zone + stacked W/D inside heated interior!
+            s += lightWall(8550, 4500, 9050, 4500, st);
+            s += rect(8580, 1620, 1890, 920, 'rgba(14,165,233,0.1)', '#0ea5e9', 1, 'stroke-dasharray="4 2"');
+            s += toilet(8680, 2680, 640, 420);
+            s += basin(8700, 3720, 740, 560);
+            s += rect(9660, 3680, 680, 680, 'color-mix(in srgb, #0ea5e9 22%, var(--card))', '#0284c7', 1.2, 'rx="3"');
+            s += `<text x="${tx(10000)}" y="${ty(4020)}" class="svg-sub" font-size="11.5" fill="#0369a1">洗烘</text>`;
+            s += newWall(8550, 3440, 9650, 3440);
+            s += doorArc(9720, 3440, 700, 0, -90, '#0284c7');
+
+            // North study yellow south wall replaced with glass sliding door
+            s += lightWall(10500, 4500, 11450, 4500, st);
+            s += slidingGlassDoor(11450, 4500, 12950, 4500, 2, '#0284c7');
+            s += lightWall(11750, 4500, 11750, 5950, st);
+            s += doorArc(11750, 4560, 840, 90, 0, 'var(--muted-foreground)');
+
+            // SW dark bath -> zero-green-wall 800库
+            s += swBathTo800ZeroGreen(layers);
+            // Safe room FMZ0921 kept
+            s += doorArc(11620, 6000, 820, 180, 270, '#f59e0b');
+
+            if (layers.changes) {
+              // Demolish yellow TLM1621 kitchen doorway piers -> full 3300mm opening
+              s += demoLine(5250, 2050, 5700, 2050);
+              s += demoLine(8100, 2050, 8550, 2050);
+              // Demo yellow laundry walls & seal M0721
+              s += demoLine(8550, 6000, 10550, 6000);
+              s += demoLine(10550, 6000, 10550, 7850);
+              s += demoLine(8550, 7250, 10550, 7250);
+              s += demoBox(8550, 6000, 2000, 1250);
+              s += newWall(8550, 6000, 10550, 6000); // sealed north wall
+              s += newZone(8590, 6040, 2200, 1650);
+              // Master closet
+              s += newZone(11780, 4540, 3720, 1850);
+              s += newWall(12450, 6390, 15550, 6390);
+            } else {
+              s += newWall(8550, 6000, 10550, 6000);
+              s += newWall(12450, 6390, 15550, 6390);
+            }
+
+            if (layers.furniture) {
+              s += kitchenPuheBalcony(layers);
+              s += diningOpenRiverView();
+              s += livingShiftedWithBookshelf();
+              s += bed(60, 8250, 2000, 1800, 'left');
+              // Large 16㎡ mid bedroom: wardrobe along west green wall wrapping SE riser neatly at corner
+              s += cabinet(8590, 6080, 560, 3150, '');
+              s += rect(10140, 6880, 360, 360, 'rgba(225,29,72,0.14)', '#e11d48', 1.2, 'stroke-dasharray="3 2"');
+              s += bed(9550, 7880, 2150, 1850, 'right');
+              s += rect(9280, 10280, 1580, 560, 'var(--card)', 'var(--muted-foreground)', 1, 'rx="2"');
+              // North independent study
+              s += rect(11220, 1850, 1550, 620, 'var(--card)', 'var(--muted-foreground)', 1.1, 'rx="2"');
+              s += cabinet(10560, 2950, 480, 1480, '');
+              // Master walk-in closet + bed
+              s += cabinet(12650, 4560, 2820, 540, '');
+              s += cabinet(12650, 5820, 2820, 540, '');
+              s += bed(13480, 7450, 2000, 1900, 'right');
+            }
+
+            if (layers.flows) {
+              s += polyLine([[6900, 3400], [6900, -450]], '#0ea5e9', 2.2, 'stroke-dasharray="6 4" marker-end="url(#arr-green)"');
+              s += polyLine([[3750, 5250], [4950, 5250], [4950, 3600], [6500, 3600]], '#10b981', 2.2, 'stroke-dasharray="6 4" marker-end="url(#arr-green)"');
+              s += polyLine([[3750, 5550], [9850, 5550], [9850, 4250]], '#f59e0b', 2.2, 'stroke-dasharray="5 3" marker-end="url(#arr-amber)"');
+            }
+
+            s += roomLabel(6880, 1180, '开放式厨房', '左灶 · 右4.5m一体柜');
+            s += roomLabel(6570, 4340, '河景餐厅', '竖摆6人桌');
+            s += roomLabel(9525, 2450, '公卫', '洗烘干区');
+            s += roomLabel(11880, 3250, '独立书房', '玻璃门采光');
+            s += roomLabel(14400, 2980, '主卫', '明卫');
+            s += roomLabel(1920, 6920, '800库', '东开');
+            s += roomLabel(880, 7420, '衣帽', '次卧');
+            s += roomLabel(1850, 10450, '西南次卧', '内退开门');
+            s += roomLabel(5850, 10450, '大宽厅', '前移沙发');
+            s += roomLabel(10150, 6500, '释放大次卧', '16㎡ 安全房');
+            s += roomLabel(14080, 5460, '衣帽间', '1.85m深');
+            s += roomLabel(13650, 9500, '主卧', '角窗采光');
+            return s;
+          }
+        }
+      };
+
+      const PLAN_ORDER = ['orig', 'planA', 'planB', 'planC'];
+
+      // =====================================================
+      // 4. STATE
+      // =====================================================
+      let state = {
+        planKey: 'planA',
+        hotspotId: 1,
+        layers: {
+          struct: true,
+          changes: true,
+          furniture: true,
+          dims: true,
+          flows: false
+        },
+        calc: {
+          houseType: 'new',
+          tier: 'mid',
+          cabinet: true,
+          windows: true,
+          hvac: false,
+          design: false
+        },
+        checked: {}
+      };
+
+      // =====================================================
+      // 5. RENDER FUNCTIONS
+      // =====================================================
+      function renderTabs() {
+        const el = document.getElementById('plan-tabs');
+        el.innerHTML = PLAN_ORDER.map((k) => {
+          const p = PLANS[k];
+          const active = state.planKey === k;
+          return `
+            <button type="button" data-plan="${k}"
+              class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border whitespace-nowrap transition-all ${
+                active
+                  ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] shadow-sm'
+                  : 'bg-[var(--card)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]/60'
+              }">
+              ${esc(p.shortTitle)}
+            </button>
+          `;
+        }).join('');
+        el.querySelectorAll('button').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.planKey = btn.dataset.plan;
+            state.hotspotId = 1;
+            renderAll();
+          });
+        });
+      }
+
+      function renderLayerToggles() {
+        const items = [
+          ['struct', '承重/轻墙(绿/黄)'],
+          ['changes', '拆改图层(红/蓝)'],
+          ['furniture', '家具与定制柜'],
+          ['dims', '尺寸标注'],
+          ['flows', '动线箭头']
+        ];
+        const el = document.getElementById('layer-toggles');
+        el.innerHTML = items.map(([key, label]) => {
+          const on = state.layers[key];
+          return `
+            <button type="button" data-layer="${key}"
+              class="toggle-pill px-2.5 py-1 rounded-lg text-xs font-medium border ${
+                on
+                  ? 'bg-[var(--primary)]/12 text-[var(--primary)] border-[var(--primary)]/40'
+                  : 'bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)]'
+              }">
+              ${on ? '✓ ' : ''}${esc(label)}
+            </button>
+          `;
+        }).join('');
+        el.querySelectorAll('button').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const k = btn.dataset.layer;
+            state.layers[k] = !state.layers[k];
+            renderLayerToggles();
+            renderSVG();
+          });
+        });
+      }
+
+      function renderSVG() {
+        const plan = PLANS[state.planKey];
+        const svg = document.getElementById('floorplan-svg');
+        let inner = arrowDef();
+        inner += baseFloorAndShell(state.layers);
+        inner += plan.renderOverlay(state.layers);
+        if (state.layers.dims) {
+          inner += dimensionChains();
+        }
+        inner += renderHotspots(plan, state.hotspotId);
+        svg.innerHTML = inner;
+
+        svg.querySelectorAll('[data-hotspot-id]').forEach((node) => {
+          const handler = () => {
+            state.hotspotId = Number(node.dataset.hotspotId);
+            renderSVG();
+            renderInspector();
+          };
+          node.addEventListener('click', handler);
+          node.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handler(); }
+          });
+        });
+      }
+
+      function renderPlanTags() {
+        const p = PLANS[state.planKey];
+        const cells = [
+          ['格局配置', p.layoutLabel],
+          ['适合家庭', p.audience],
+          ['玄关/冬衣收纳', p.storageLabel],
+          ['主卧体验', p.masterLabel],
+          ['拆改预算增量', p.demoLabel]
+        ];
+        document.getElementById('plan-tags').innerHTML = cells.map(([k, v]) => `
+          <div>
+            <div class="text-[var(--muted-foreground)]">${esc(k)}</div>
+            <div class="font-bold text-[var(--foreground)] mt-0.5">${esc(v)}</div>
+          </div>
+        `).join('');
+      }
+
+      function renderInspector() {
+        const p = PLANS[state.planKey];
+        const active = p.hotspots.find((h) => h.id === state.hotspotId) || p.hotspots[0];
+        const toneBadge = active.tone === 'warn'
+          ? 'bg-red-500/12 text-red-500 border-red-500/30'
+          : active.tone === 'green'
+            ? 'bg-emerald-500/12 text-emerald-500 border-emerald-500/30'
+            : 'bg-sky-500/12 text-sky-500 border-sky-500/30';
+
+        document.getElementById('hotspot-detail').innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 mb-1">
+                <span class="px-2 py-0.5 rounded-full text-xs font-bold border ${toneBadge}">
+                  点位 ${active.id}
+                </span>
+                <span class="text-xs text-[var(--muted-foreground)]">${esc(active.area)}</span>
+              </div>
+              <h3 class="text-sm sm:text-base font-bold leading-snug">${esc(active.title)}</h3>
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm text-[var(--foreground)] leading-relaxed">${esc(active.summary)}</p>
+          <div class="rounded-xl bg-[var(--background)] border border-[var(--border)] p-3 text-xs leading-relaxed">
+            <span class="font-bold text-[var(--primary)]">沈阳施工 / 验收提示：</span>
+            <span class="text-[var(--muted-foreground)]">${esc(active.tip)}</span>
+          </div>
+        `;
+
+        document.getElementById('hotspot-list-title').textContent = p.key === 'orig' ? '结构图 6 大核验发现' : `${p.shortTitle.split('·')[0].trim()} 改造点位`;
+        document.getElementById('hotspot-count').textContent = `共 ${p.hotspots.length} 处`;
+
+        const list = document.getElementById('hotspot-list');
+        list.innerHTML = p.hotspots.map((h) => {
+          const isAct = h.id === active.id;
+          const dotColor = h.tone === 'warn' ? 'bg-red-500' : h.tone === 'green' ? 'bg-emerald-500' : 'bg-sky-500';
+          return `
+            <button type="button" data-hlist="${h.id}"
+              class="w-full text-left px-4 py-2.5 flex items-start gap-2.5 transition-colors ${
+                isAct ? 'bg-[var(--primary)]/8' : 'hover:bg-[var(--background)]/70'
+              }">
+              <span class="shrink-0 w-5 h-5 rounded-full ${dotColor} text-white text-xs font-bold flex items-center justify-center mt-0.5">
+                ${h.id}
+              </span>
+              <div class="min-w-0 flex-1">
+                <div class="text-xs sm:text-sm font-semibold ${isAct ? 'text-[var(--primary)]' : 'text-[var(--foreground)]'} leading-snug">
+                  ${esc(h.title)}
+                </div>
+                <div class="text-xs text-[var(--muted-foreground)] truncate mt-0.5">${esc(h.area)}</div>
+              </div>
+            </button>
+          `;
+        }).join('');
+        list.querySelectorAll('button').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.hotspotId = Number(btn.dataset.hlist);
+            renderSVG();
+            renderInspector();
+          });
+        });
+      }
+
+      function renderComparison() {
+        const tbody = document.getElementById('comparison-body');
+        tbody.innerHTML = PLAN_ORDER.map((k) => {
+          const p = PLANS[k];
+          const active = state.planKey === k;
+          return `
+            <tr data-cmp="${k}" class="cursor-pointer transition-colors ${
+              active ? 'bg-[var(--primary)]/8' : 'hover:bg-[var(--background)]/60'
+            }">
+              <td class="py-3 px-4 font-bold whitespace-nowrap">
+                ${active ? '<span class="inline-block w-1.5 h-1.5 rounded-full bg-[var(--primary)] mr-1.5 align-middle"></span>' : ''}
+                ${esc(p.shortTitle)}
+              </td>
+              <td class="py-3 px-3 whitespace-nowrap">${esc(p.layoutLabel)}</td>
+              <td class="py-3 px-3">${esc(p.audience)}</td>
+              <td class="py-3 px-3 whitespace-nowrap">${esc(p.storageLabel)}</td>
+              <td class="py-3 px-3 whitespace-nowrap">${esc(p.masterLabel)}</td>
+              <td class="py-3 px-3 text-right tabular-nums whitespace-nowrap font-medium">${esc(p.demoLabel)}</td>
+              <td class="py-3 px-4 text-center whitespace-nowrap">
+                <span class="px-2 py-0.5 rounded-full text-xs font-semibold ${
+                  k === 'planC' || k === 'planA'
+                    ? 'bg-[var(--primary)]/15 text-[var(--primary)]'
+                    : 'bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]'
+                }">${esc(p.rating)}</span>
+              </td>
+            </tr>
+          `;
+        }).join('');
+        tbody.querySelectorAll('tr').forEach((tr) => {
+          tr.addEventListener('click', () => {
+            state.planKey = tr.dataset.cmp;
+            state.hotspotId = 1;
+            renderAll();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        });
+      }
+
+      // =====================================================
+      // 6. BUDGET CALCULATOR
+      // =====================================================
+      function renderCalculator() {
+        const plan = PLANS[state.planKey];
+        document.getElementById('calc-plan-name').textContent = plan.shortTitle;
+
+        const htEl = document.getElementById('calc-house-type');
+        htEl.innerHTML = [
+          ['new', '毛坯新房', '基准'],
+          ['old', '二手老房', '+3 万']
+        ].map(([k, lbl, sub]) => {
+          const on = state.calc.houseType === k;
+          return `
+            <button type="button" data-ht="${k}"
+              class="px-2.5 py-2 rounded-xl border text-xs text-left transition-colors ${
+                on ? 'border-[var(--primary)] bg-[var(--primary)]/10 text-[var(--foreground)] font-bold' : 'border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]'
+              }">
+              <div>${lbl}</div>
+              <div class="text-xs opacity-80 mt-0.5">${sub}</div>
+            </button>
+          `;
+        }).join('');
+        htEl.querySelectorAll('button').forEach((b) => {
+          b.addEventListener('click', () => { state.calc.houseType = b.dataset.ht; renderCalculator(); });
+        });
+
+        const tEl = document.getElementById('calc-tier');
+        tEl.innerHTML = [
+          ['basic', '基础实用'],
+          ['mid', '主流品质'],
+          ['premium', '精致全案']
+        ].map(([k, lbl]) => {
+          const on = state.calc.tier === k;
+          return `
+            <button type="button" data-tier="${k}"
+              class="px-2 py-2 rounded-xl border text-xs font-semibold transition-colors ${
+                on ? 'border-[var(--primary)] bg-[var(--primary)]/10 text-[var(--primary)]' : 'border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]'
+              }">
+              ${lbl}
+            </button>
+          `;
+        }).join('');
+        tEl.querySelectorAll('button').forEach((b) => {
+          b.addEventListener('click', () => { state.calc.tier = b.dataset.tier; renderCalculator(); });
+        });
+
+        const cabUnit = state.calc.tier === 'basic' ? 1050 : state.calc.tier === 'mid' ? 1350 : 1750;
+        const cabCost = plan.cabinetArea * cabUnit;
+        const extrasMeta = [
+          ['cabinet', `全屋定制 (${plan.cabinetArea}㎡投影)`],
+          ['windows', '三玻两腔系统窗 (+2.5万)'],
+          ['hvac', '风管机/中央空调 (+3.2万)'],
+          ['design', '独立全案设计 (+1.8万)']
+        ];
+        const exEl = document.getElementById('calc-extras');
+        exEl.innerHTML = extrasMeta.map(([k, lbl]) => `
+          <label class="flex items-center gap-1.5 cursor-pointer select-none">
+            <input type="checkbox" data-ex="${k}" ${state.calc[k] ? 'checked' : ''} class="w-4 h-4 rounded" />
+            <span class="leading-tight">${esc(lbl)}</span>
+          </label>
+        `).join('');
+        exEl.querySelectorAll('input').forEach((inp) => {
+          inp.addEventListener('change', () => { state.calc[inp.dataset.ex] = inp.checked; renderCalculator(); });
+        });
+
+        const baseMap = {
+          basic:   { labor: 68000, mainMat: 70000 },
+          mid:     { labor: 82000, mainMat: 92000 },
+          premium: { labor: 105000, mainMat: 128000 }
+        };
+        const tierBase = baseMap[state.calc.tier];
+        const oldExtra = state.calc.houseType === 'old' ? 30000 : 0;
+        const demoCost = plan.demolitionDelta;
+        const selectedCab = state.calc.cabinet ? cabCost : 0;
+        const winCost = state.calc.windows ? 25000 : 0;
+        const hvacCost = state.calc.hvac ? 32000 : 0;
+        const designCost = state.calc.design ? 18000 : 0;
+
+        const sumMid = tierBase.labor + tierBase.mainMat + oldExtra + demoCost + selectedCab + winCost + hvacCost + designCost;
+        const low = Math.round((sumMid * 0.93) / 1000) / 10;
+        const high = Math.round((sumMid * 1.09) / 1000) / 10;
+        const unitInner = Math.round(sumMid / 122);
+        const unitGross = Math.round(sumMid / 155);
+
+        document.getElementById('calc-total').textContent = `${low.toFixed(1)}万 ～ ${high.toFixed(1)}万`;
+        document.getElementById('calc-unit-inner').textContent = `约 ${unitInner.toLocaleString()} 元/㎡`;
+        document.getElementById('calc-unit-gross').textContent = `约 ${unitGross.toLocaleString()} 元/㎡`;
+
+        const cards = [
+          ['基础施工+水电辅材', tierBase.labor, '含基装、防水、瓦木油'],
+          ['硬装主材', tierBase.mainMat, '地砖/地板、木门、卫浴、吊顶'],
+          ['方案拆改与工艺增量', demoCost + oldExtra, `${plan.shortTitle.split('·')[0].trim()}${oldExtra ? ' + 老房拆旧' : ''}`],
+          ['全屋定制柜体', selectedCab, state.calc.cabinet ? `约 ${plan.cabinetArea}㎡ × ${cabUnit}元` : '未勾选（自行外购）'],
+          ['门窗 + 暖通空调', winCost + hvacCost, `系统窗${winCost ? '✓' : '×'} / 空调${hvacCost ? '✓' : '×'}`],
+          ['独立全案设计费', designCost, state.calc.design ? '约 145元/㎡ (套内)' : '走整装套餐默认免收']
+        ];
+
+        document.getElementById('calc-breakdown').innerHTML = cards.map(([title, val, desc]) => {
+          const pct = sumMid > 0 ? Math.round((val / sumMid) * 100) : 0;
+          return `
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3 flex flex-col justify-between gap-2">
+              <div class="space-y-0.5">
+                <div class="text-xs text-[var(--muted-foreground)]">${esc(title)}</div>
+                <div class="text-base font-bold tabular-nums">${val === 0 ? '0 元' : `${(val / 10000).toFixed(2)} 万`}</div>
+              </div>
+              <div class="space-y-1">
+                <div class="h-1.5 rounded-full bg-[var(--border)]/60 overflow-hidden">
+                  <div class="h-full rounded-full bg-[var(--primary)]" style="width:${pct}%"></div>
+                </div>
+                <div class="flex justify-between text-xs text-[var(--muted-foreground)] gap-1">
+                  <span class="truncate">${esc(desc)}</span>
+                  <span class="tabular-nums shrink-0">${pct}%</span>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // =====================================================
+      // 7. CHECKLIST (VERIFIED TO AX-G1-HXFD)
+      // =====================================================
+      function renderChecklist() {
+        const plan = PLANS[state.planKey];
+        const groups = [
+          {
+            id: 'verify',
+            title: `① 结构图硬核对项（${plan.shortTitle.split('·')[0].trim()}）`,
+            items: plan.wallsToVerify
+          },
+          {
+            id: 'jd',
+            title: '② 京东整装签约防增项 6 必问',
+            items: [
+              '沈阳实际落地施工公司是谁？具体指派哪位工长？写入合同',
+              '套餐按房本建面(155㎡)算，超出面积每㎡补差价含不含主材？',
+              '水电改造套餐限多少点位？超出每个点位/延长米多少钱？',
+              'FL-0.100 与 FL-0.150 的 50mm 结板高差找平是否含在套餐内？',
+              '大砖通铺(如 750×1500)铺贴费、拆黄墙及垃圾清运费如何计费？',
+              '确认闭口预算单，明确“非业主主动变更增项不得超 5%”'
+            ]
+          },
+          {
+            id: 'sy',
+            title: '③ 沈阳气候与管线专属工艺',
+            items: [
+              '北侧 28F 蒲河阳台仅拆窗下非承重墙（不碰绿角墙），升级 1.1m+ 护栏及三玻两腔带挡水门槛门',
+              '洗衣机切勿放室外北阳台（零下 20℃ 易冻裂），建议留家政间或室内公卫干区',
+              '主卧东南转角窗 ZJC3717 选三玻两腔 Low-E 防冬季结露',
+              '地暖区域切勿做全封闭箱体死榻榻米，优先排骨架床+悬空桌',
+              '淋浴区防水做到 1.8m 以上，必做 48 小时闭水试验',
+              '全开放式厨房：提前确认燃气验收尺度（必要时备临时隔断）+ 标配燃气报警器与电磁切断阀',
+              '28F 高层排烟：必选静压 ≥1000Pa、风量 ≥24m³/min 顶侧双吸油烟机 + 全金属止逆阀',
+              'SW 暗卫及家政间立管须做双层静音包管并预留可拆卸检修口'
+            ]
+          }
+        ];
+
+        let total = 0;
+        let done = 0;
+
+        document.getElementById('checklist-groups').innerHTML = groups.map((g) => {
+          const rows = g.items.map((text, idx) => {
+            const key = `${g.id}-${idx}`;
+            total += 1;
+            const isChecked = !!state.checked[key];
+            if (isChecked) done += 1;
+            return `
+              <label class="flex items-start gap-2.5 p-2.5 rounded-xl border cursor-pointer transition-colors ${
+                isChecked
+                  ? 'border-[var(--primary)]/30 bg-[var(--primary)]/5 text-[var(--muted-foreground)]'
+                  : 'border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)]/40'
+              }">
+                <input type="checkbox" data-chk="${key}" ${isChecked ? 'checked' : ''} class="w-4 h-4 mt-0.5 shrink-0" />
+                <span class="text-xs leading-relaxed ${isChecked ? 'line-through' : ''}">${esc(text)}</span>
+              </label>
+            `;
+          }).join('');
+          return `
+            <div class="space-y-2.5">
+              <h3 class="text-xs sm:text-sm font-bold text-[var(--foreground)]">${esc(g.title)}</h3>
+              <div class="space-y-2">${rows}</div>
+            </div>
+          `;
+        }).join('');
+
+        document.getElementById('checklist-progress').textContent = `${done} / ${total}`;
+        document.querySelectorAll('[data-chk]').forEach((inp) => {
+          inp.addEventListener('change', () => {
+            state.checked[inp.dataset.chk] = inp.checked;
+            renderChecklist();
+          });
+        });
+      }
+
+      document.getElementById('reset-checklist').addEventListener('click', () => {
+        state.checked = {};
+        renderChecklist();
+      });
+
+      function renderAll() {
+        renderTabs();
+        renderLayerToggles();
+        renderSVG();
+        renderPlanTags();
+        renderInspector();
+        renderComparison();
+        renderCalculator();
+        renderChecklist();
+      }
+
+      const themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn) {
+        themeBtn.addEventListener('click', () => {
+          const isDark = document.documentElement.classList.toggle('dark');
+          themeBtn.textContent = isDark ? '☀️ 浅色模式' : '🌙 深色模式';
+        });
+      }
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
