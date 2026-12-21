@@ -59,7 +59,7 @@
             AX-G1-HXFD · 155㎡ 大宽厅效果图系列
           </span>
           <span class="text-xs font-medium text-[var(--muted-foreground)]">
-            共 32 张实景与对比图 · 沈阳 28F · 厅宽 4.8m × 深 5.05m
+            共 36 张实景与对比图 · 沈阳 28F · 厅宽 4.8m × 深 5.05m
           </span>
         </div>
         <h1 class="text-lg sm:text-2xl font-bold tracking-tight">
@@ -84,7 +84,7 @@
       <div class="inline-flex sm:flex items-center gap-1.5 min-w-max sm:min-w-0 text-xs font-semibold">
         <a href="#final" class="px-3 py-1.5 rounded-lg bg-[var(--primary)]/10 text-[var(--primary)] hover:bg-[var(--primary)]/20 transition-colors">★ 最终定稿（纯大平顶）</a>
         <a href="#site" class="px-3 py-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--background)] transition-colors">毛坯实景改造</a>
-        <a href="#oak" class="px-3 py-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--background)] transition-colors">橡木大板选色（4 色）</a>
+        <a href="#oak" class="px-3 py-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--background)] transition-colors">橡木大板选色（8 色）</a>
         <a href="#archive" class="px-3 py-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--background)] transition-colors">设计演进档案</a>
         <a href="#refs" class="px-3 py-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--background)] transition-colors">实拍素材库</a>
       </div>
@@ -177,8 +177,8 @@
     <section id="oak" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
         <div>
-          <h2 class="text-base sm:text-lg font-bold">全屋通铺橡木大板 · 4 组原木色同机位控变量对比</h2>
-          <p class="text-xs text-[var(--muted-foreground)]">同一机位、同一光线、同一套家具（无地毯遮挡），仅切换橡木大板色阶；默认展示<strong>纯大平顶 + 原装窗户 + 实拍家具定稿版</strong></p>
+          <h2 class="text-base sm:text-lg font-bold">全屋通铺地板 · 8 组颜色同机位对比（含 4 组美国豪宅无结显贵精选）</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">同一机位、同一光线、同一套家具（无地毯遮挡），默认展示<strong>纯大平顶 + 原装窗户 + 实拍家具定稿版</strong></p>
         </div>
         <div class="flex flex-wrap items-center gap-2 shrink-0">
           <div class="inline-flex p-1 rounded-xl border border-[var(--border)] bg-[var(--background)]" role="group" aria-label="地板对比版本切换">
@@ -195,7 +195,7 @@
         </div>
       </div>
 
-      <div id="oak-swatches" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+      <div id="oak-swatches" class="space-y-3"></div>
 
       <div class="relative rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--background)]">
         <img id="oak-main-img" src="./living-room/flat_c.jpg" alt="橡木大板地板颜色对比" class="zoomable w-full aspect-video object-cover block" />
@@ -216,6 +216,9 @@
           </thead>
           <tbody id="oak-table-body" class="divide-y divide-[var(--border)]"></tbody>
         </table>
+      </div>
+      <div class="rounded-xl border border-emerald-500/30 bg-emerald-500/5 px-4 py-3 text-xs leading-relaxed">
+        <strong>为什么无结直纹（Prime / Rift-Sawn）最显贵 & 沈阳选购避坑：</strong>相比带黑疤山纹的 ABC 级，美国千万级豪宅普遍加价选 <strong>无结直纹 / 径切（Prime / Select）欧洲白橡或无白边美国黑胡桃</strong>——木面越安静，大面积通铺越像整块雕塑画布，越衬托焦糖雕花家具。沈阳选购时可直接向品牌索要 <strong>“AB/Prime 无结级、≥190mm 宽板、超哑光（5–10°）木蜡油/隐形漆”</strong> 样板，并避开冷灰漂白与亮面漆。
       </div>
       <div class="rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs leading-relaxed">
         <strong>沈阳地暖大板实操提示：</strong>全屋通铺橡木大板优先选 <strong>三层/多层实木复合地暖专用大板</strong>（厚约 15mm、表层橡木 ≥2–3mm、宽 190–220mm），比纯实木抗干燥变形更稳；客餐厅结板高差 <code>FL-0.100 / FL-0.150</code>（50mm）务必提前拉通基准线找平，确保整屋无扣条通铺。
@@ -390,6 +393,7 @@
       const OAK_ITEMS = [
         {
           key: 'oak1',
+          group: 'classic',
           label: '方案 1 · 美式去黄浅白橡 / 轻奶橡',
           swatch: '#decbb0',
           finalSrc: './living-room/final_oak_1_raw_white.jpg',
@@ -401,7 +405,8 @@
         },
         {
           key: 'oak2',
-          label: '方案 2 · 经典自然原木色 ★均衡百搭',
+          group: 'classic',
+          label: '方案 2 · 经典自然原木色',
           swatch: '#c8a87e',
           finalSrc: './living-room/flat_c.jpg',
           earlySrc: './living-room/oak_2_natural.jpg',
@@ -412,6 +417,7 @@
         },
         {
           key: 'oak3',
+          group: 'classic',
           label: '方案 3 · 暖蜜糖 / 浅琥珀橡木',
           swatch: '#ba8c53',
           finalSrc: './living-room/final_oak_3_honey.jpg',
@@ -423,14 +429,63 @@
         },
         {
           key: 'oak4',
-          label: '方案 4 · 轻烟熏中浅胡桃橡木 ★老钱质感',
+          group: 'classic',
+          label: '方案 4 · 轻烟熏中浅胡桃橡木',
           swatch: '#8f7255',
           finalSrc: './living-room/final_oak_4_smoked.jpg',
           earlySrc: './living-room/oak_4_smoked.jpg',
           brightness: '★★★☆☆ 沉稳端庄、锚定感强',
-          harmony: '与深咖提花布艺及原装深红棕窗框呼应最妙，比焦糖实木略带灰棕沉稳感，最显东海岸老钱韵味',
+          harmony: '与深咖提花布艺及原装深红棕窗框呼应最妙，比焦糖实木略带灰棕沉稳感',
           maintenance: '★★★★★ 最耐脏、抗划痕隐形',
           advice: '沈阳冬季日照角低，务必拿大样在阴天与晚间灯下同时确认明度'
+        },
+        {
+          key: 'oak5',
+          group: 'luxury',
+          label: '5 · 比弗利无结直纹羊绒白橡',
+          swatch: '#dfd2bc',
+          finalSrc: './living-room/final_oak_5_cashmere_rift.jpg',
+          earlySrc: null,
+          brightness: '★★★★★ 极净通透、显大第一',
+          harmony: '无结浅羊绒沙色把焦糖雕花家具衬得像美术馆展品，年轻轻盈不厚重',
+          maintenance: '★★★☆☆ 哑光隐形漆耐浮灰，需勤清深色毛发',
+          advice: '比弗利山庄现代豪宅标配：指定 Prime/Rift-Sawn 径切无结级'
+        },
+        {
+          key: 'oak6',
+          group: 'luxury',
+          label: '6 · 静奢香槟灰褐无结橡木 ★首选',
+          swatch: '#b8a58e',
+          finalSrc: './living-room/final_oak_6_champagne_taupe.jpg',
+          earlySrc: null,
+          brightness: '★★★★☆ 通透克制、零俗气',
+          harmony: '无橘无冷灰的暖蘑菇灰褐，同时托住焦糖实木、深咖提花和深红棕窗框，高级感天花板',
+          maintenance: '★★★★☆ 极耐脏、脚印划痕隐形',
+          advice: '曼哈顿画廊/Hakwood 静奢顶配，最不挑四季光线（强烈推荐）'
+        },
+        {
+          key: 'oak7',
+          group: 'luxury',
+          label: '7 · 上东区烟熏深咖无结橡木 ★压场',
+          swatch: '#574337',
+          finalSrc: './living-room/final_oak_7_fumed_umber.jpg',
+          earlySrc: null,
+          brightness: '★★☆☆☆ 深邃天鹅绒感、老钱气场',
+          harmony: '死哑光氨熏深咖棕稳稳托住整套浅栗雕花家具，反差高级、庄园气势极强',
+          maintenance: '★★★★☆ 不显划痕，深色略显浅色浮灰',
+          advice: '务必选 5° 超哑光并配足 3000K 射灯，避免高光显得老气'
+        },
+        {
+          key: 'oak8',
+          group: 'luxury',
+          label: '8 · 精选无结美国黑胡桃大板 ★顶奢',
+          swatch: '#6b4735',
+          finalSrc: './living-room/final_oak_8_black_walnut.jpg',
+          earlySrc: null,
+          brightness: '★★★☆☆ 温润油润、贵气扑面',
+          harmony: '美国顶豪公认硬木天花板，无白边巧克力摩卡心材与深咖提花/深红棕窗框浑然天成',
+          maintenance: '★★★★☆ 油脂温润，细微划痕打油可修复',
+          advice: '预算允许必选 Prime 纯心材无白边；地暖用三层/多层复合黑胡桃'
         }
       ];
 
@@ -462,7 +517,7 @@
         layoutKey: 'c',
         ceilingMode: 'flat',
         siteKey: 'orig',
-        oakKey: 'oak2',
+        oakKey: 'oak6',
         oakVersion: 'final',
         archiveTab: 'classic'
       };
@@ -625,7 +680,13 @@
 
       // Render Section 3: Oak Floor Swatches & Table
       function renderOak() {
-        const cur = OAK_ITEMS.find((x) => x.key === state.oakKey) || OAK_ITEMS[1];
+        const visibleItems = state.oakVersion === 'final'
+          ? OAK_ITEMS
+          : OAK_ITEMS.filter((x) => !!x.earlySrc);
+        if (!visibleItems.some((x) => x.key === state.oakKey)) {
+          state.oakKey = visibleItems[1] ? visibleItems[1].key : visibleItems[0].key;
+        }
+        const cur = visibleItems.find((x) => x.key === state.oakKey) || visibleItems[0];
         const verLabel = state.oakVersion === 'final' ? '定稿实拍版' : '早期概念版';
         const curSrc = state.oakVersion === 'final' ? cur.finalSrc : cur.earlySrc;
 
@@ -638,7 +699,7 @@
           );
         });
 
-        document.getElementById('oak-swatches').innerHTML = OAK_ITEMS.map((item) => {
+        const swatchBtn = (item) => {
           const active = item.key === state.oakKey;
           return `
             <button type="button" data-oak="${item.key}" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl border text-left transition-all ${
@@ -650,7 +711,25 @@
               <span class="text-xs font-semibold leading-tight">${item.label}</span>
             </button>
           `;
-        }).join('');
+        };
+
+        const swatchWrap = document.getElementById('oak-swatches');
+        if (state.oakVersion === 'final') {
+          const luxuryItems = visibleItems.filter((x) => x.group === 'luxury');
+          const classicItems = visibleItems.filter((x) => x.group === 'classic');
+          swatchWrap.innerHTML = `
+            <div class="space-y-1.5">
+              <div class="text-xs font-bold text-amber-600 dark:text-amber-400">★ 美国豪宅无结显贵精选（5–8 · 无结直纹/纯心材大板）</div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">${luxuryItems.map(swatchBtn).join('')}</div>
+            </div>
+            <div class="space-y-1.5">
+              <div class="text-xs font-semibold text-[var(--muted-foreground)]">经典自然橡木基础色（1–4）</div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">${classicItems.map(swatchBtn).join('')}</div>
+            </div>
+          `;
+        } else {
+          swatchWrap.innerHTML = `<div class="grid grid-cols-2 sm:grid-cols-4 gap-2">${visibleItems.map(swatchBtn).join('')}</div>`;
+        }
         document.querySelectorAll('[data-oak]').forEach((b) => {
           b.addEventListener('click', () => { state.oakKey = b.dataset.oak; renderOak(); });
         });
@@ -662,7 +741,10 @@
         document.getElementById('oak-badge').textContent = `${verLabel} · ${cur.label}`;
         document.getElementById('oak-open-raw').href = curSrc;
 
-        document.getElementById('oak-table-body').innerHTML = OAK_ITEMS.map((item) => {
+        const orderedTable = state.oakVersion === 'final'
+          ? [...visibleItems.filter((x) => x.group === 'luxury'), ...visibleItems.filter((x) => x.group === 'classic')]
+          : visibleItems;
+        document.getElementById('oak-table-body').innerHTML = orderedTable.map((item) => {
           const active = item.key === state.oakKey;
           return `
             <tr data-oakrow="${item.key}" class="cursor-pointer transition-colors ${active ? 'bg-[var(--primary)]/10' : 'hover:bg-[var(--background)]'}">
