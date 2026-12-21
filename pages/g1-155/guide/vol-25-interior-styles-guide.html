@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vol.25 · 全球 6 大主流设计风格图鉴 | 给小白讲室内设计</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --background:#f8fafc; --card:#ffffff; --border:#e2e8f0; --foreground:#0f172a; --muted-foreground:#64748b; --primary:#0284c7; --primary-foreground:#ffffff; }
+    html.dark { --background:#0b1120; --card:#111827; --border:#1f2937; --foreground:#f1f5f9; --muted-foreground:#94a3b8; --primary:#38bdf8; --primary-foreground:#082f49; }
+    .zoomable { cursor: zoom-in; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-5 sm:py-8 space-y-6">
+    <nav class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+      <a href="../design-guide.html#advanced" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">← 返回专栏目录（30 篇）</a>
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="../index.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">📐 平面图</a>
+        <a href="../living-room.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🛋️ 客厅方案</a>
+        <button id="theme-toggle" type="button" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🌙 深色模式</button>
+      </div>
+    </nav>
+
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-3">
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="px-2.5 py-0.5 rounded-full font-bold bg-teal-600 text-white">Vol.25</span>
+        <span class="px-2.5 py-0.5 rounded-full font-semibold bg-teal-500/10 text-teal-700 dark:text-teal-400">第六辑 · 风格鉴赏与高阶专题</span>
+        <span class="text-[var(--muted-foreground)]">阅读约 5 分钟 · 含 6 大风格基因解码器</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight leading-snug">全球 6 大主流设计风格图鉴：静奢、中古、轻法式、日式、加州有机与老钱混搭</h1>
+      <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
+        很多小白一开口说“我想要点奶油风、带点法式、再来个中古边柜和日式原木床”，结果装出来变成了灾难“四不像”。<strong>真正的高手永远先定 1 套主骨相，再配 20% 点缀。</strong>
+      </p>
+    </header>
+
+    <figure class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden">
+      <img src="./adv_interior_styles.jpg" alt="Transitional 老钱新旧混搭与静奢客厅示范" class="zoomable w-full aspect-video object-cover block" />
+      <figcaption class="px-4 py-3 text-xs text-[var(--muted-foreground)] leading-relaxed">
+        <strong>最高级的风格，往往很难用单一标签概括：</strong>暖珍珠白纯平墙面（静奢底子）+ 雕塑洞石壁炉（加州有机）+ 胡桃木中古边柜（年代灵魂），三种克制的基因在同一色温下和谐共处。
+      </figcaption>
+    </figure>
+
+    <!-- Interactive 6-Style DNA Decoder -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-4">
+      <div>
+        <h2 class="text-base sm:text-lg font-bold">互动解码器：点击查看 6 大主流风格色盘、配方与雷区</h2>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2" id="sty-btns">
+        <button type="button" data-sty="quiet" class="px-3 py-2 rounded-xl border text-xs font-semibold transition-colors">① 静奢现代 Quiet Luxury</button>
+        <button type="button" data-sty="mcm" class="px-3 py-2 rounded-xl border text-xs font-semibold transition-colors">② 中古风 MCM</button>
+        <button type="button" data-sty="french" class="px-3 py-2 rounded-xl border text-xs font-semibold transition-colors">③ 现代轻法式</button>
+        <button type="button" data-sty="japandi" class="px-3 py-2 rounded-xl border text-xs font-semibold transition-colors">④ 日式原木 Japandi</button>
+        <button type="button" data-sty="cali" class="px-3 py-2 rounded-xl border text-xs font-semibold transition-colors">⑤ 加州有机现代</button>
+        <button type="button" data-sty="trans" class="px-3 py-2 rounded-xl border text-xs font-semibold transition-colors">⑥ 老钱混搭 Transitional ★</button>
+      </div>
+
+      <div id="sty-card" class="rounded-2xl border border-[var(--border)] bg-[var(--background)] p-4 sm:p-5 space-y-4"></div>
+    </section>
+
+    <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-4 text-sm sm:text-base leading-relaxed">
+      <section class="rounded-xl border border-teal-500/30 bg-teal-500/5 p-5 space-y-2 text-xs sm:text-sm">
+        <div class="font-bold text-teal-700 dark:text-teal-400">🎯 为什么自家 155㎡ 客厅是教科书级的 Transitional（老钱新旧混搭）？</div>
+        <p class="leading-relaxed">
+          你手上那 5 件<strong>真实雕花焦糖实木欧式家具</strong>自带浓厚古典气场；如果硬配满墙石膏线水晶灯就是老式土豪风，而我们反过来把它放进<strong>极简纯大平顶 + 暖珍珠白平墙 + 无结香槟灰褐大板</strong>的当代静奢壳子里——立刻去除了油腻与厚重，只留下温润贵气。这就是纽约、波士顿顶级设计师最拿手的 <strong>Transitional 跨时代平衡术</strong>。
+        </p>
+      </section>
+      <p class="text-xs sm:text-sm text-[var(--muted-foreground)]"><strong>防翻车 3 秒法则：</strong>无论选哪种风格，<strong>全屋木地板、房门、定制主色、墙漆这 4 大底色一定要统一在同一套色盘里</strong>，个性只留在沙发、单椅、灯具和挂画上！</p>
+    </article>
+
+    <footer class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-semibold">
+      <a href="./vol-24-renovation-roadmap-budget.html" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">← 上一篇：Vol.24 装修流程与预算</a>
+      <a href="../design-guide.html#advanced" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">返回高阶鉴赏目录</a>
+      <a href="./vol-26-stone-tile-materials.html" class="px-4 py-3 rounded-xl border border-[var(--primary)]/40 bg-[var(--primary)]/10 hover:bg-[var(--primary)]/20 text-[var(--primary)] transition-colors text-center">下一篇：Vol.26 石材岩板微水泥 →</a>
+    </footer>
+  </div>
+
+  <script src="./guide-shared.js"></script>
+  <script>
+    (function () {
+      const STYLES = {
+        quiet: {
+          name: 'Quiet Luxury · 静奢现代风',
+          swatches: ['#F3EFE8', '#C6B9A6', '#8C7B6B', '#2F2A26'],
+          recipe: '低饱和暖羊绒色系 + 无结直纹橡木/烟熏胡桃 + 哑光洞石 + 拉丝古铜',
+          pitfall: '翻车雷区：买反光亮面岩板或大白光吸顶灯，一秒退回普通现代风。',
+          tip: '靠“材质肌理差”（羊羔绒 vs 洞石 vs 哑光木）制造层次，而不是堆砌鲜艳颜色。'
+        },
+        mcm: {
+          name: 'Mid-Century Modern · 中古风',
+          swatches: ['#F2EDE4', '#6E4730', '#4A6351', '#B56B45'],
+          recipe: '深胡桃木/樱桃木细斜腿 + 焦糖皮沙发 + 鼠尾草绿/陶土橘跳色 + 百叶/灯芯绒',
+          pitfall: '翻车雷区：全屋都刷深棕猪肝红，没有留够浅白墙面积，显得闷老黑。',
+          tip: '墙和顶保持大面积暖白留白，把 30% 深胡桃木家具衬成优雅复古主角。'
+        },
+        french: {
+          name: 'Modern French · 现代轻法式',
+          swatches: ['#F6F3EC', '#D9CDBA', '#9E9384', '#262422'],
+          recipe: '克制的极细 PU 石膏角线 + 人字拼/鱼骨拼橡木 + 拱形门洞 + 黄铜小吊灯',
+          pitfall: '翻车雷区：小客厅贴满厚重欧式浮雕罗马柱和繁复大花壁纸，显土显拥挤。',
+          tip: '线框只走天花边缘一圈或 1 面主墙即可，“三分法式、七分极简”最耐看。'
+        },
+        japandi: {
+          name: 'Japandi · 日式北欧原木风',
+          swatches: ['#F5F2EA', '#DECBA9', '#A89F91', '#4A4640'],
+          recipe: '浅原木色直纹地板 + 亚麻棉麻 + 低矮家具 + 和纸灯/藤编/微水泥素陶',
+          pitfall: '翻车雷区：把浅黄地板、黄墙、黄木家具全堆一起，发黄发廉价且没立体感。',
+          tip: '必须加入 10% 深炭灰或黑色细线条（比如铁艺灯架、画框）压住画面重心。'
+        },
+        cali: {
+          name: 'California Organic · 加州有机现代',
+          swatches: ['#EFEAE1', '#C8BCA8', '#8B7963', '#5E6856'],
+          recipe: '手工艺术灰泥墙 + 粗粝米洞石 + 超大亚麻模块沙发 + 橄榄树与天然藤麻',
+          pitfall: '翻车雷区：缺乏充足自然采光时做大面积暗灰泥墙，室内会像水泥毛坯房。',
+          tip: '最适合采光极好、拥有宽幅窗户或阳台的南向大横厅与独栋住宅。'
+        },
+        trans: {
+          name: 'Transitional · 老钱新旧混搭（★ 最适合你家 155㎡）',
+          swatches: ['#F4F0E8', '#B8A692', '#6C4A33', '#3E2D24'],
+          recipe: '极简纯大平顶暖珍珠白外壳 + 无结去黄木地板 + 有年代感的老实木雕花主角家具',
+          pitfall: '翻车雷区：硬装和家具“都做满复杂造型”，或者硬装误加工业黑磁吸轨道打架。',
+          tip: '用最干净克制的现代建筑外壳托住经典好家具——住 20 年都不会过时！'
+        }
+      };
+      const btns = document.querySelectorAll('#sty-btns button');
+      function setSty(k) {
+        const s = STYLES[k];
+        document.getElementById('sty-card').innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-base sm:text-lg font-bold">${s.name}</h3>
+            <span class="text-xs text-[var(--muted-foreground)]">推荐核心色盘（60-30-10 比例）</span>
+          </div>
+          <div class="grid grid-cols-4 gap-2 h-16">
+            ${s.swatches.map((hex, i) => `
+              <div class="rounded-xl border border-black/10 flex items-end p-2 text-[10px] font-mono font-bold ${i < 2 ? 'text-slate-800' : 'text-white'}" style="background:${hex}">
+                ${hex}
+              </div>
+            `).join('')}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5">
+              <div class="font-bold text-teal-700 dark:text-teal-400 mb-1">🧱 材质黄金配方</div>
+              <p class="leading-relaxed">${s.recipe}</p>
+            </div>
+            <div class="rounded-xl border border-rose-500/30 bg-rose-500/5 p-3.5">
+              <div class="font-bold text-rose-700 dark:text-rose-400 mb-1">⚠️ ${s.pitfall}</div>
+              <p class="leading-relaxed text-[var(--muted-foreground)]">${s.tip}</p>
+            </div>
+          </div>
+        `;
+        btns.forEach((b) => {
+          const act = b.dataset.sty === k;
+          b.className = act
+            ? 'px-3 py-2 rounded-xl border text-xs font-semibold transition-colors border-teal-600 bg-teal-600 text-white'
+            : 'px-3 py-2 rounded-xl border text-xs font-semibold transition-colors border-[var(--border)] bg-[var(--background)] hover:border-teal-500/60 text-[var(--foreground)]';
+        });
+      }
+      btns.forEach((b) => b.addEventListener('click', () => setSty(b.dataset.sty)));
+      setSty('trans');
+    })();
+  </script>
+</body>
+</html>

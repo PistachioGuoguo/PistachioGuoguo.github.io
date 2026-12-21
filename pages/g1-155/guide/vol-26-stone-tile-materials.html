@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vol.26 · 石材、岩板、瓷砖与微水泥鉴赏课 | 给小白讲室内设计</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --background:#f8fafc; --card:#ffffff; --border:#e2e8f0; --foreground:#0f172a; --muted-foreground:#64748b; --primary:#0284c7; --primary-foreground:#ffffff; }
+    html.dark { --background:#0b1120; --card:#111827; --border:#1f2937; --foreground:#f1f5f9; --muted-foreground:#94a3b8; --primary:#38bdf8; --primary-foreground:#082f49; }
+    .zoomable { cursor: zoom-in; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-5 sm:py-8 space-y-6">
+    <nav class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+      <a href="../design-guide.html#advanced" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">← 返回专栏目录（30 篇）</a>
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="../index.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">📐 平面图</a>
+        <a href="../living-room.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🛋️ 客厅方案</a>
+        <button id="theme-toggle" type="button" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🌙 深色模式</button>
+      </div>
+    </nav>
+
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-3">
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="px-2.5 py-0.5 rounded-full font-bold bg-teal-600 text-white">Vol.26</span>
+        <span class="px-2.5 py-0.5 rounded-full font-semibold bg-teal-500/10 text-teal-700 dark:text-teal-400">第六辑 · 风格鉴赏与高阶专题</span>
+        <span class="text-[var(--muted-foreground)]">阅读约 4 分钟 · 含 4 大饰面评分对比台</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight leading-snug">石材、岩板、瓷砖与微水泥鉴赏课：一眼分辨“真高级”与“塑料假石纹”</h1>
+      <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
+        为什么同样花大几千买“大理石纹瓷砖”，别人家像罗马美术馆，自己家却像澡堂大厅？答案就藏在<strong>光泽度、连纹版面数和美缝配色</strong>这三个细节里。
+      </p>
+    </header>
+
+    <figure class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden">
+      <img src="./adv_stone_materials.jpg" alt="洞石、莱姆石、微水泥与石英石质感特写" class="zoomable w-full aspect-video object-cover block" />
+      <figcaption class="px-4 py-3 text-xs text-[var(--muted-foreground)] leading-relaxed">
+        <strong>高级石材感的第一铁律是「哑光」：</strong>真正迷人的是罗马洞石的微孔、莱姆石的温润雾面与手工石灰基的柔光肌理，而不是亮得能当镜子照的廉价釉面。
+      </figcaption>
+    </figure>
+
+    <!-- Interactive Material Rating Workbench -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-4">
+      <h2 class="text-base sm:text-lg font-bold">互动决策台：4 大热门饰面 4 维打分与适用场景</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="mat-btns">
+        <button type="button" data-mat="travertine" class="px-3 py-2 rounded-xl border text-xs font-semibold transition-colors">① 天然洞石/大理石</button>
+        <button type="button" data-mat="tile" class="px-3 py-2 rounded-xl border text-xs font-semibold transition-colors">② 大规格哑光瓷砖</button>
+        <button type="button" data-mat="sintered" class="px-3 py-2 rounded-xl border text-xs font-semibold transition-colors">③ 岩板 vs 石英石</button>
+        <button type="button" data-mat="micro" class="px-3 py-2 rounded-xl border text-xs font-semibold transition-colors">④ 微水泥 / 艺术漆</button>
+      </div>
+      <div id="mat-panel" class="rounded-2xl border border-[var(--border)] bg-[var(--background)] p-4 sm:p-5 space-y-4"></div>
+    </section>
+
+    <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-4 text-sm sm:text-base leading-relaxed">
+      <h2 class="text-lg sm:text-xl font-bold">一、小白逛建材城防坑：买瓷砖只背这 4 条铁律</h2>
+      <ul class="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+        <li><strong>看光泽度：</strong>坚决绕开 90° 亮光抛釉砖（刺眼反射吊灯像商场），选 <strong>≤ 15° 哑光 / 蛋壳柔光面</strong>，高级感翻倍还不显水垢。</li>
+        <li><strong>看版面数：</strong>好瓷砖必须 <strong>≥ 6–8 个不重复纹理版面</strong>！只拿 1–2 个版面满铺，一眼假、像电脑复制粘贴。</li>
+        <li><strong>看规格：</strong>卫生间墙面别再贴 300×600 小砖了，上 <strong>600×1200 / 750×1500 大板</strong>，缝少一半空间显大一圈。</li>
+        <li><strong>看美缝：</strong>千万别买“土豪金 / 银亮闪美缝”！选<strong>比瓷砖浅/深半度的同色哑光环氧彩砂</strong>，整面墙像一整块切出来的石头。</li>
+      </ul>
+    </article>
+
+    <footer class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-semibold">
+      <a href="./vol-25-interior-styles-guide.html" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">← 上一篇：Vol.25 全球 6 大风格图鉴</a>
+      <a href="../design-guide.html#advanced" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">返回高阶鉴赏目录</a>
+      <a href="./vol-27-iconic-furniture-lighting.html" class="px-4 py-3 rounded-xl border border-[var(--primary)]/40 bg-[var(--primary)]/10 hover:bg-[var(--primary)]/20 text-[var(--primary)] transition-colors text-center">下一篇：Vol.27 百年经典家具与灯 →</a>
+    </footer>
+  </div>
+
+  <script src="./guide-shared.js"></script>
+  <script>
+    (function () {
+      const MATS = {
+        travertine: {
+          title: '天然罗马洞石 / 奢石大理石',
+          bars: [['视觉高级感', 100], ['耐造好打理', 45], ['性价比', 35], ['施工容错率', 40]],
+          use: '最佳位置：<strong>玄关落物台面、壁炉包边、餐厅装饰桌、干燥区墙面点缀</strong>。',
+          warn: '避坑真相：天然石材是多孔呼吸体，<strong>遇到咖啡/红酒/醋立刻渗透</strong>！厨房台面慎用，每年需做 1–2 次渗透防护剂。'
+        },
+        tile: {
+          title: '大规格哑光莱姆石 / 洞石瓷砖（★ 普通家庭首选）',
+          bars: [['视觉高级感', 88], ['耐造好打理', 96], ['性价比', 88], ['施工容错率', 82]],
+          use: '最佳位置：<strong>厨卫全屋通铺（600×1200 或 750×1500）、家政间、玄关落尘区</strong>。',
+          warn: '避坑真相：记得要求瓦工<strong>“墙压地”+ 双面涂瓷砖背胶/大板瓷砖胶薄贴</strong>，配同色哑光环氧彩砂，轻松做出 90% 天然石材效果！'
+        },
+        sintered: {
+          title: '台面选择：2cm 石英石 vs 哑光岩板',
+          bars: [['视觉高级感', 90], ['耐造好打理', 85], ['性价比', 72], ['施工容错率', 70]],
+          use: '最佳位置：<strong>厨房操作台强烈推荐 2cm 厚纯色/细纹石英石（不怕剁骨崩边）</strong>；中岛侧包立面与餐桌可用哑光进口岩板。',
+          warn: '避坑真相：岩板虽然耐高温不渗色，但<strong>边缘极脆怕重物直砸</strong>，厨房台下盆安装务必加做垫板加固！'
+        },
+        micro: {
+          title: '微水泥 / 无机石灰基艺术漆',
+          bars: [['视觉高级感', 92], ['耐造好打理', 55], ['性价比', 50], ['施工容错率', 38]],
+          use: '最佳位置：<strong>玄关/客厅单面主墙、无明水走廊、楼梯立面</strong>。',
+          warn: '避坑真相：真微水泥全套贵且非常吃师傅手艺，<strong>地暖区/潮湿淋浴地面容易开裂起皮</strong>；普通家庭刷“微水泥质感艺术漆”上墙性价比最高！'
+        }
+      };
+      const btns = document.querySelectorAll('#mat-btns button');
+      function setMat(k) {
+        const m = MATS[k];
+        document.getElementById('mat-panel').innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-base font-bold">${m.title}</h3>
+            <span class="text-[11px] font-semibold text-teal-600 dark:text-teal-400">满分 100 维度评估</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            ${m.bars.map(([lbl, pct]) => `
+              <div class="space-y-1">
+                <div class="flex justify-between font-semibold"><span>${lbl}</span><span class="tabular-nums">${pct}</span></div>
+                <div class="h-2.5 rounded-full bg-[var(--border)] overflow-hidden">
+                  <div class="h-full rounded-full ${pct >= 80 ? 'bg-teal-600' : pct >= 55 ? 'bg-amber-500' : 'bg-rose-500'}" style="width:${pct}%"></div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs leading-relaxed">
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3">${m.use}</div>
+            <div class="rounded-xl border border-amber-500/30 bg-amber-500/5 p-3">${m.warn}</div>
+          </div>
+        `;
+        btns.forEach((b) => {
+          const act = b.dataset.mat === k;
+          b.className = act
+            ? 'px-3 py-2 rounded-xl border text-xs font-semibold transition-colors border-teal-600 bg-teal-600 text-white'
+            : 'px-3 py-2 rounded-xl border text-xs font-semibold transition-colors border-[var(--border)] bg-[var(--background)] hover:border-teal-500/60 text-[var(--foreground)]';
+        });
+      }
+      btns.forEach((b) => b.addEventListener('click', () => setMat(b.dataset.mat)));
+      setMat('tile');
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vol.27 · 百年经典家具与灯具鉴赏 | 给小白讲室内设计</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --background:#f8fafc; --card:#ffffff; --border:#e2e8f0; --foreground:#0f172a; --muted-foreground:#64748b; --primary:#0284c7; --primary-foreground:#ffffff; }
+    html.dark { --background:#0b1120; --card:#111827; --border:#1f2937; --foreground:#f1f5f9; --muted-foreground:#94a3b8; --primary:#38bdf8; --primary-foreground:#082f49; }
+    .zoomable { cursor: zoom-in; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-5 sm:py-8 space-y-6">
+    <nav class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+      <a href="../design-guide.html#advanced" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">← 返回专栏目录（30 篇）</a>
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="../index.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">📐 平面图</a>
+        <a href="../living-room.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🛋️ 客厅方案</a>
+        <button id="theme-toggle" type="button" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🌙 深色模式</button>
+      </div>
+    </nav>
+
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-3">
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="px-2.5 py-0.5 rounded-full font-bold bg-teal-600 text-white">Vol.27</span>
+        <span class="px-2.5 py-0.5 rounded-full font-semibold bg-teal-500/10 text-teal-700 dark:text-teal-400">第六辑 · 风格鉴赏与高阶专题</span>
+        <span class="text-[var(--muted-foreground)]">阅读约 4 分钟 · 含 8 件设计史名作图鉴</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight leading-snug">百年经典家具与灯具鉴赏：看懂 8 件永不过时的设计史名作与「一真带十平」</h1>
+      <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
+        审美提升最快的方法，不是刷短视频看网红爆款，而是认识那几件<strong>卖了 60–100 年依然被博物馆收藏的椅子和灯</strong>。懂得“经典”，你才不会被一阵风刮来的装修趋势割韭菜。
+      </p>
+    </header>
+
+    <figure class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden">
+      <img src="./adv_iconic_furniture.jpg" alt="胡桃木焦糖皮躺椅与和纸灯博物馆级角落" class="zoomable w-full aspect-video object-cover block" />
+      <figcaption class="px-4 py-3 text-xs text-[var(--muted-foreground)] leading-relaxed">
+        <strong>一真带十平的力量：</strong>哪怕是一面空空如也的暖白墙，只要摆上 1 把雕塑感十足的胡桃木皮躺椅 + 1 盏透出柔和云光的和纸落地灯，这个角落就瞬间拥有了美术馆气场。
+      </figcaption>
+    </figure>
+
+    <!-- Interactive 8 Icons Gallery -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-4">
+      <h2 class="text-base sm:text-lg font-bold">互动图鉴：点选 8 件百年设计史经典名作（4 椅 + 4 灯）</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="ico-btns"></div>
+      <div id="ico-panel" class="rounded-2xl border border-[var(--border)] bg-[var(--background)] p-5 grid grid-cols-1 md:grid-cols-[200px_1fr] gap-5 items-center"></div>
+    </section>
+
+    <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-3 text-sm sm:text-base leading-relaxed">
+      <h2 class="text-lg sm:text-xl font-bold">普通人最聪明的消费哲学：「一真带十平」</h2>
+      <p>不需要把全屋塞满几十万的进口名牌家具！真正显品味的家，通常是<strong>「90% 克制耐用的平价基础款 + 10%（1–2 件）舍得投资的真经典或真传家实木主角」</strong>。那 1 把质感惊人的阅读单椅或那 1 盏光影绝美的餐桌主灯，会悄悄把周围平价的白墙、亚麻窗帘和橡木桌全部“抬高两个档次”。</p>
+    </article>
+
+    <footer class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-semibold">
+      <a href="./vol-26-stone-tile-materials.html" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">← 上一篇：Vol.26 石材岩板微水泥</a>
+      <a href="../design-guide.html#advanced" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">返回高阶鉴赏目录</a>
+      <a href="./vol-28-study-flex-kids-room.html" class="px-4 py-3 rounded-xl border border-[var(--primary)]/40 bg-[var(--primary)]/10 hover:bg-[var(--primary)]/20 text-[var(--primary)] transition-colors text-center">下一篇：Vol.28 书房与可成长儿童房 →</a>
+    </footer>
+  </div>
+
+  <script src="./guide-shared.js"></script>
+  <script>
+    (function () {
+      const ICONS = [
+        { k: 'eames', btn: 'Eames Lounge 椅', year: '1956 · Charles & Ray Eames', kind: '经典休闲椅', why: '灵感源自“温润的旧棒球手套”，弯曲胡桃木壳配真皮软垫，坐进去就舍不得起身。', pair: '绝配客厅落地窗阅读角 + 一盏纤细黄铜落地灯。', svg: `<svg viewBox="0 0 160 120" class="w-40 h-28 mx-auto"><path d="M40 24 L62 24 L76 62 L114 66 L108 82 L66 78 Z" fill="#6E4730"/><path d="M46 28 L60 28 L72 60 L108 64 L106 72 L68 68 Z" fill="#A0623A"/><line x1="80" y1="80" x2="80" y2="104" stroke="var(--foreground)" stroke-width="5"/><line x1="56" y1="104" x2="104" y2="104" stroke="var(--foreground)" stroke-width="4" stroke-linecap="round"/></svg>` },
+        { k: 'cesca', btn: 'Cesca 藤编椅', year: '1928 · Marcel Breuer', kind: '包豪斯经典餐椅', why: '全球第一批无缝弯曲钢管悬臂椅，轻盈的“空气感”让餐桌旁完全不显拥挤。', pair: '绝配极简橡木/洞石餐桌，混搭两把即可点亮餐厅。', svg: `<svg viewBox="0 0 160 120" class="w-40 h-28 mx-auto"><path d="M52 24 L108 24 L108 46 L52 46 Z" fill="#C9B08A" stroke="var(--foreground)" stroke-width="3"/><path d="M48 64 L112 64 L112 72 L48 72 Z" fill="#C9B08A" stroke="var(--foreground)" stroke-width="3"/><path d="M52 46 L52 102 L112 102 M108 46 L108 64" fill="none" stroke="var(--foreground)" stroke-width="4" stroke-linecap="round"/></svg>` },
+        { k: 'togo', btn: 'Togo 毛毛虫沙发', year: '1973 · Michel Ducaroy', kind: '法式慵懒单椅', why: '零木框架、全密度海绵雕塑褶皱，松弛感满分的客厅氛围神器。', pair: '低矮设计绝不挡窗景，最适合大横厅角落点缀一抹橄榄绿或米白。', svg: `<svg viewBox="0 0 160 120" class="w-40 h-28 mx-auto"><path d="M26 86 Q28 40 60 40 L94 40 Q124 40 132 70 Q138 92 118 96 L38 96 Q24 96 26 86 Z" fill="#7D8C75"/><path d="M36 62 Q78 58 122 66 M34 78 Q80 74 126 82" fill="none" stroke="#4D5A47" stroke-width="3"/></svg>` },
+        { k: 'wishbone', btn: 'Wishbone Y 椅', year: '1949 · Hans J. Wegner', kind: '丹麦北欧之魂', why: '灵感竟来自中国明代圈椅！蒸弯实木靠背 + 120 米手工纸绳编织坐面。', pair: '原木风、侘寂、现代静奢通吃，越用木色越温润。', svg: `<svg viewBox="0 0 160 120" class="w-40 h-28 mx-auto"><path d="M40 42 Q80 18 120 42" fill="none" stroke="#9B7B56" stroke-width="6" stroke-linecap="round"/><path d="M80 34 L80 56 M80 56 L58 68 M80 56 L102 68" stroke="#9B7B56" stroke-width="4"/><rect x="44" y="68" width="72" height="8" rx="2" fill="#D4C2A5"/><line x1="48" y1="76" x2="44" y2="104" stroke="#9B7B56" stroke-width="4"/><line x1="112" y1="76" x2="116" y2="104" stroke="#9B7B56" stroke-width="4"/></svg>` },
+        { k: 'ph5', btn: 'PH5 飞碟吊灯', year: '1958 · Poul Henningsen', kind: '防眩光学神话', why: '三层精密数学曲率灯罩，站在任何角度都完全看不见刺眼灯泡，只洒下奶油般光晕。', pair: '餐桌主灯天花板（挂在桌面正上方 65–75cm），照得饭菜色香味翻倍！', svg: `<svg viewBox="0 0 160 120" class="w-40 h-28 mx-auto"><line x1="80" y1="10" x2="80" y2="42" stroke="var(--foreground)" stroke-width="2"/><ellipse cx="80" cy="48" rx="20" ry="6" fill="#e2e8f0" stroke="var(--foreground)" stroke-width="2"/><ellipse cx="80" cy="60" rx="52" ry="12" fill="#f8fafc" stroke="var(--foreground)" stroke-width="2.5"/><ellipse cx="80" cy="70" rx="34" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><ellipse cx="80" cy="78" rx="18" ry="5" fill="#fde68a"/></svg>` },
+        { k: 'akari', btn: 'Akari 和纸灯', year: '1951 · Isamu Noguchi', kind: '温柔雕塑夜灯', why: '手工桑皮和纸 + 竹骨，把冷硬的白炽电光滤成一团云朵般的月亮微光。', pair: '沙发旁或主卧角落一放，瞬间治愈下班后的所有焦虑。', svg: `<svg viewBox="0 0 160 120" class="w-40 h-28 mx-auto"><ellipse cx="80" cy="52" rx="36" ry="30" fill="#fef9c3" stroke="#a8a29e" stroke-width="2"/><path d="M46 42 Q80 50 114 42 M46 60 Q80 68 114 60" fill="none" stroke="#d6d3d1" stroke-width="1.5"/><line x1="68" y1="80" x2="58" y2="106" stroke="var(--foreground)" stroke-width="2.5"/><line x1="92" y1="80" x2="102" y2="106" stroke="var(--foreground)" stroke-width="2.5"/><line x1="80" y1="82" x2="80" y2="106" stroke="var(--foreground)" stroke-width="2.5"/></svg>` },
+        { k: 'arco', btn: 'Arco 钓鱼灯', year: '1962 · Castiglioni', kind: '空间雕塑落地灯', why: '65 公斤白色卡拉拉大理石底座 + 超大跨度抛物线不锈钢臂，免吊顶也能拥有“头顶餐灯”。', pair: '层高宽敞的大客厅或沙发旁，一条优雅银弧划破寂静留白。', svg: `<svg viewBox="0 0 160 120" class="w-40 h-28 mx-auto"><rect x="26" y="72" width="22" height="34" fill="#e7e5e4" stroke="#78716c" stroke-width="1.5"/><path d="M37 72 Q46 14 118 38" fill="none" stroke="#94a3b8" stroke-width="3.5"/><path d="M104 42 A14 14 0 0 1 132 42 Z" fill="#cbd5e1" stroke="var(--foreground)" stroke-width="1.5"/><circle cx="118" cy="48" r="6" fill="#fde68a"/></svg>` },
+        { k: 'flos', btn: 'Flos IC 球灯', year: '2014 · Michael Anastassiou', kind: '极简平衡之光', why: '灵感来自杂技演员指尖旋转的球——一根纤细黄铜斜杆稳稳顶住磨砂玻璃白球。', pair: '床头壁灯、玄关吊灯或客厅角落落地灯，克制又摩登。', svg: `<svg viewBox="0 0 160 120" class="w-40 h-28 mx-auto"><line x1="48" y1="104" x2="112" y2="104" stroke="#b45309" stroke-width="3"/><line x1="80" y1="104" x2="80" y2="34" stroke="#b45309" stroke-width="3"/><line x1="56" y1="48" x2="104" y2="32" stroke="#b45309" stroke-width="2.5"/><circle cx="96" cy="50" r="14" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/></svg>` }
+      ];
+      const btnsEl = document.getElementById('ico-btns');
+      const panelEl = document.getElementById('ico-panel');
+      let cur = 'eames';
+      function render() {
+        btnsEl.innerHTML = ICONS.map(ic => `
+          <button type="button" data-ic="${ic.k}" class="px-2.5 py-2 rounded-xl border text-xs font-semibold transition-colors ${ic.k === cur ? 'border-teal-600 bg-teal-600 text-white' : 'border-[var(--border)] bg-[var(--background)] hover:border-teal-500/60'}">${ic.btn}</button>
+        `).join('');
+        const ic = ICONS.find(x => x.k === cur);
+        panelEl.innerHTML = `
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 flex items-center justify-center">${ic.svg}</div>
+          <div class="space-y-2 text-xs sm:text-sm">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-base sm:text-lg font-bold">${ic.btn}</span>
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-teal-500/15 text-teal-700 dark:text-teal-400">${ic.kind}</span>
+            </div>
+            <div class="text-xs text-[var(--muted-foreground)] font-medium">${ic.year}</div>
+            <p class="leading-relaxed"><strong>为什么永不过时：</strong>${ic.why}</p>
+            <p class="leading-relaxed text-teal-700 dark:text-teal-400"><strong>搭配建议：</strong>${ic.pair}</p>
+          </div>
+        `;
+        document.querySelectorAll('[data-ic]').forEach(b => b.addEventListener('click', () => { cur = b.dataset.ic; render(); }));
+      }
+      render();
+    })();
+  </script>
+</body>
+</html>

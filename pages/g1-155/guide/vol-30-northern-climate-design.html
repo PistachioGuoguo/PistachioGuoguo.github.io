@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vol.30 · 北方高层与南北气候家装实战 | 给小白讲室内设计</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --background:#f8fafc; --card:#ffffff; --border:#e2e8f0; --foreground:#0f172a; --muted-foreground:#64748b; --primary:#0284c7; --primary-foreground:#ffffff; }
+    html.dark { --background:#0b1120; --card:#111827; --border:#1f2937; --foreground:#f1f5f9; --muted-foreground:#94a3b8; --primary:#38bdf8; --primary-foreground:#082f49; }
+    .zoomable { cursor: zoom-in; }
+    .plan-grid {
+      background-image:
+        linear-gradient(to right, color-mix(in srgb, var(--border) 42%, transparent) 1px, transparent 1px),
+        linear-gradient(to bottom, color-mix(in srgb, var(--border) 42%, transparent) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-5 sm:py-8 space-y-6">
+    <nav class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+      <a href="../design-guide.html#advanced" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">← 返回专栏目录（30 篇）</a>
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="../index.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">📐 平面图</a>
+        <a href="../living-room.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🛋️ 客厅方案</a>
+        <button id="theme-toggle" type="button" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🌙 深色模式</button>
+      </div>
+    </nav>
+
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-3">
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="px-2.5 py-0.5 rounded-full font-bold bg-teal-600 text-white">Vol.30 · 30 篇全百科收官</span>
+        <span class="px-2.5 py-0.5 rounded-full font-semibold bg-teal-500/10 text-teal-700 dark:text-teal-400">第六辑 · 风格鉴赏与高阶专题</span>
+        <span class="text-[var(--muted-foreground)]">阅读约 5 分钟 · 含南北气候对照剖面</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight leading-snug">北方高层与南北气候家装专篇：沈阳 28F 采暖、防干裂、三玻封窗与防串味实战</h1>
+      <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
+        照抄南方博主的装修作业，搬到沈阳 28 楼准翻车！<strong>窗玻璃结霜、实木家具干裂、烟道倒灌串味</strong>——每一条气候细节都在默默决定你冬天住得像天堂还是受罪。
+      </p>
+    </header>
+
+    <figure class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden">
+      <img src="./adv_northern_climate.jpg" alt="沈阳冬日高层温暖阳光客厅" class="zoomable w-full aspect-video object-cover block" />
+      <figcaption class="px-4 py-3 text-xs text-[var(--muted-foreground)] leading-relaxed">
+        <strong>北方冬季最高级的幸福感：</strong>窗外零下二十度银装素裹，窗内三玻系统窗纹丝不结雾、脚下地暖温润、3000K 暖光和暖珍珠白墙把冬天过成温柔的春天。
+      </figcaption>
+    </figure>
+
+    <!-- Interactive North vs South Climate SVG -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-base sm:text-lg font-bold">互动对照台：北方供暖高寒 vs 南方梅雨回南天</h2>
+        <div class="inline-flex rounded-xl border border-[var(--border)] p-0.5 bg-[var(--background)]">
+          <button type="button" id="cl-north" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-colors">❄️ 北方高层（如沈阳 28F）</button>
+          <button type="button" id="cl-south" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-colors">🌧️ 南方梅雨潮湿</button>
+        </div>
+      </div>
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] plan-grid p-3 overflow-x-auto">
+        <div id="cl-stage"></div>
+      </div>
+      <div id="cl-note" class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 text-sm leading-relaxed"></div>
+    </section>
+
+    <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-4 text-sm sm:text-base leading-relaxed">
+      <h2 class="text-lg sm:text-xl font-bold">一、专为沈阳 28F 高层准备的 4 条保命实战清单</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+          <div class="font-bold text-teal-600 dark:text-teal-400">① 三玻两腔 Low-E + 暖边间隔条</div>
+          <p class="text-[var(--muted-foreground)]">28 楼风压大、冬季温差高达 45℃。封窗或换窗认准<strong>三玻两腔（含 Low-E 镀膜）+ 暖边条 + 断桥铝系统窗</strong>，彻底杜绝清晨玻璃四角流冷凝水泡坏木地板。</p>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+          <div class="font-bold text-teal-600 dark:text-teal-400">② 护住你家的实木家具：湿度锁在 40–50%</div>
+          <p class="text-[var(--muted-foreground)]">沈阳供暖季室内湿度常跌破 <strong>20% RH</strong>，名贵实木雕花家具与木门极易开裂！建议配<strong>无雾蒸发型大容量加湿器</strong>（别买喷白粉的超声波款），让木头平稳过冬。</p>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+          <div class="font-bold text-teal-600 dark:text-teal-400">③ 28F 烟道防倒灌：金属止逆阀 + ≥1000Pa</div>
+          <p class="text-[var(--muted-foreground)]">高层做饭高峰期楼下油烟容易逆流进家里！厨房必装<strong>全金属密封止逆阀（打耐候胶密封）+ 高静压油烟机（最大静压 ≥ 1000Pa）</strong>；卫生间排气扇也必须加止逆阀。</p>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+          <div class="font-bold text-teal-600 dark:text-teal-400">④ 高纬度暖光补偿</div>
+          <p class="text-[var(--muted-foreground)]">东北冬季下午 4 点天就黑了——坚决弃用冷白灯和死冷纯白墙，全屋锁死<strong>暖珍珠白墙 + 3000K 高显色（Ra≥95）分层照明</strong>，情绪幸福感翻倍。</p>
+        </div>
+      </div>
+    </article>
+
+    <footer class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-semibold">
+      <a href="./vol-29-smart-home-scenes.html" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">← 上一篇：Vol.29 智能灯光与场景</a>
+      <a href="../design-guide.html" class="px-4 py-3 rounded-xl border border-[var(--primary)]/40 bg-[var(--primary)]/10 hover:bg-[var(--primary)]/20 text-[var(--primary)] transition-colors text-center">🎉 回到 30 篇总目录 & 28 条自检清单</a>
+      <a href="../living-room.html" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">前往 155㎡ 客厅实景定稿 →</a>
+    </footer>
+  </div>
+
+  <script src="./guide-shared.js"></script>
+  <script>
+    (function () {
+      const DATA = {
+        north: {
+          note: '<strong>❄️ 北方高层核心防线：保温、防干裂、防风压倒灌。</strong>优先三玻两腔系统窗、地暖专用多层无结复合大板、无雾加湿器把冬季湿度拉回 <strong>40–50% RH</strong>，保护实木家具不开裂。',
+          svg: `<svg viewBox="0 0 680 185" class="w-full min-w-[460px] h-auto block">
+            <rect x="40" y="20" width="600" height="145" rx="10" fill="var(--card)" stroke="#0284c7" stroke-width="2.5"/>
+            <g font-size="11" font-weight="700" text-anchor="middle">
+              <rect x="64" y="42" width="128" height="100" rx="8" fill="#0284c7" fill-opacity="0.14"/>
+              <text x="128" y="80" fill="#0284c7">三玻两腔 Low-E</text><text x="128" y="102" font-size="10" fill="var(--muted-foreground)">+ 暖边条防结露</text>
+              <rect x="208" y="42" width="128" height="100" rx="8" fill="#10b981" fill-opacity="0.14"/>
+              <text x="272" y="80" fill="#10b981">地暖多层复合</text><text x="272" y="102" font-size="10" fill="var(--muted-foreground)">禁铺厚纯实木</text>
+              <rect x="352" y="42" width="128" height="100" rx="8" fill="#f59e0b" fill-opacity="0.14"/>
+              <text x="416" y="80" fill="#d97706">目标 40–50% RH</text><text x="416" y="102" font-size="10" fill="var(--muted-foreground)">无雾加湿护木头</text>
+              <rect x="496" y="42" width="120" height="100" rx="8" fill="#e11d48" fill-opacity="0.14"/>
+              <text x="556" y="80" fill="#e11d48">金属止逆阀</text><text x="556" y="102" font-size="10" fill="var(--muted-foreground)">烟机 ≥1000Pa</text>
+            </g>
+          </svg>`
+        },
+        south: {
+          note: '<strong>🌧️ 南方梅雨核心防线：防潮、防霉、隔热通风。</strong>重金投入除湿机 / 新风除湿一体机、耐潮多层实木浴室柜、瓷砖薄贴防空鼓、外墙隔热膜与硅藻/防霉乳胶漆。',
+          svg: `<svg viewBox="0 0 680 185" class="w-full min-w-[460px] h-auto block">
+            <rect x="40" y="20" width="600" height="145" rx="10" fill="var(--card)" stroke="#0d9488" stroke-width="2.5"/>
+            <g font-size="11" font-weight="700" text-anchor="middle">
+              <rect x="64" y="42" width="128" height="100" rx="8" fill="#0d9488" fill-opacity="0.14"/>
+              <text x="128" y="80" fill="#0d9488">双玻隔热 Low-E</text><text x="128" y="102" font-size="10" fill="var(--muted-foreground)">抵御西晒制冷</text>
+              <rect x="208" y="42" width="128" height="100" rx="8" fill="#6366f1" fill-opacity="0.14"/>
+              <text x="272" y="80" fill="#6366f1">新风除湿 / 除湿机</text><text x="272" y="102" font-size="10" fill="var(--muted-foreground)">锁住 50–60% RH</text>
+              <rect x="352" y="42" width="128" height="100" rx="8" fill="#f59e0b" fill-opacity="0.14"/>
+              <text x="416" y="80" fill="#d97706">全屋瓷砖/耐潮板</text><text x="416" y="102" font-size="10" fill="var(--muted-foreground)">防鼓包发霉</text>
+              <rect x="496" y="42" width="120" height="100" rx="8" fill="#10b981" fill-opacity="0.14"/>
+              <text x="556" y="80" fill="#10b981">防霉乳胶漆</text><text x="556" y="102" font-size="10" fill="var(--muted-foreground)">厨卫加强排风</text>
+            </g>
+          </svg>`
+        }
+      };
+      const nBtn = document.getElementById('cl-north'), sBtn = document.getElementById('cl-south');
+      function setCl(k) {
+        document.getElementById('cl-stage').innerHTML = DATA[k].svg;
+        document.getElementById('cl-note').innerHTML = DATA[k].note;
+        nBtn.className = k === 'north' ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-600 text-white' : 'px-3 py-1.5 rounded-lg text-xs font-bold text-[var(--muted-foreground)]';
+        sBtn.className = k === 'south' ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-600 text-white' : 'px-3 py-1.5 rounded-lg text-xs font-bold text-[var(--muted-foreground)]';
+      }
+      nBtn.addEventListener('click', () => setCl('north'));
+      sBtn.addEventListener('click', () => setCl('south'));
+      setCl('north');
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b132b"/>
+      <stop offset="65%" stop-color="#1c2541"/>
+      <stop offset="100%" stop-color="#3a506b"/>
+    </linearGradient>
+    <radialGradient id="coveGlow" cx="50%" cy="0%" r="75%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.58"/>
+      <stop offset="50%" stop-color="#f59e0b" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lampGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fde68a" stop-opacity="0.72"/>
+      <stop offset="45%" stop-color="#f59e0b" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="floorGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4a392c"/>
+      <stop offset="100%" stop-color="#2c2119"/>
+    </linearGradient>
+    <linearGradient id="kickGlow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <!-- Room background -->
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <!-- Tall twilight window -->
+  <rect x="740" y="90" width="440" height="440" fill="url(#sky)"/>
+  <!-- Minimalist distant cityscape -->
+  <g fill="#0f172a" opacity="0.65">
+    <rect x="770" y="340" width="54" height="190"/>
+    <rect x="838" y="290" width="68" height="240"/>
+    <rect x="920" y="325" width="46" height="205"/>
+    <rect x="980" y="255" width="84" height="275"/>
+    <rect x="1078" y="360" width="76" height="170"/>
+  </g>
+  <!-- Subtle distant city lights -->
+  <g fill="#fde68a" opacity="0.45">
+    <rect x="852" y="318" width="6" height="4"/><rect x="876" y="344" width="6" height="4"/>
+    <rect x="852" y="380" width="6" height="4"/><rect x="996" y="296" width="8" height="4"/>
+    <rect x="1026" y="324" width="8" height="4"/><rect x="1012" y="368" width="8" height="4"/>
+    <rect x="1096" y="396" width="6" height="4"/><rect x="786" y="384" width="6" height="4"/>
+  </g>
+  <!-- Curtain mullions -->
+  <g stroke="#334155" stroke-width="6">
+    <line x1="886" y1="90" x2="886" y2="530"/>
+    <line x1="1034" y1="90" x2="1034" y2="530"/>
+  </g>
+  <!-- Concealed curtain-box cove lighting -->
+  <rect x="700" y="64" width="520" height="320" fill="url(#coveGlow)"/>
+  <rect x="700" y="60" width="520" height="10" rx="5" fill="#fde68a" opacity="0.85"/>
+  <!-- Draped sheer linen curtains -->
+  <g opacity="0.34">
+    <rect x="706" y="72" width="66" height="460" fill="#f5e6cf"/>
+    <rect x="1142" y="72" width="68" height="460" fill="#f5e6cf"/>
+  </g>
+  <!-- Champagne-oak floor plane -->
+  <polygon points="0,530 1280,530 1280,720 0,720" fill="url(#floorGrad)"/>
+  <g stroke="#5c4838" stroke-width="1.5" opacity="0.45">
+    <line x1="0" y1="575" x2="1280" y2="575"/>
+    <line x1="0" y1="628" x2="1280" y2="628"/>
+    <line x1="0" y1="684" x2="1280" y2="684"/>
+  </g>
+  <!-- Soft concealed wall keypad -->
+  <rect x="96" y="302" width="44" height="68" rx="6" fill="#2c3545" stroke="#475569" stroke-width="2"/>
+  <circle cx="118" cy="322" r="4" fill="#fbbf24"/>
+  <circle cx="118" cy="336" r="3" fill="#64748b"/>
+  <circle cx="118" cy="350" r="3" fill="#64748b"/>
+  <!-- Floor lamp sculptural warm globe -->
+  <circle cx="290" cy="340" r="190" fill="url(#lampGlow)"/>
+  <line x1="290" y1="358" x2="290" y2="554" stroke="#94a3b8" stroke-width="5"/>
+  <ellipse cx="290" cy="554" rx="34" ry="8" fill="#475569"/>
+  <ellipse cx="290" cy="334" rx="54" ry="44" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5" opacity="0.92"/>
+  <!-- Low minimalist lounge sofa & toe-kick path glow -->
+  <rect x="370" y="546" width="380" height="58" fill="url(#kickGlow)"/>
+  <rect x="392" y="458" width="336" height="88" rx="14" fill="#3b3530" stroke="#574e46" stroke-width="2"/>
+  <rect x="412" y="418" width="296" height="46" rx="12" fill="#463f39"/>
+  <rect x="404" y="538" width="312" height="8" rx="4" fill="#fbbf24" opacity="0.72"/>
+  <!-- Low travertine coffee table -->
+  <rect x="468" y="566" width="186" height="24" rx="5" fill="#7c6e5f"/>
+  <rect x="500" y="590" width="22" height="28" fill="#5e5246"/>
+  <rect x="600" y="590" width="22" height="28" fill="#5e5246"/>
+  <!-- Ceiling trimless recessed downlights dimmed gently -->
+  <ellipse cx="320" cy="44" rx="10" ry="3.5" fill="#fde68a" opacity="0.32"/>
+  <ellipse cx="560" cy="44" rx="10" ry="3.5" fill="#fde68a" opacity="0.32"/>
+</svg>

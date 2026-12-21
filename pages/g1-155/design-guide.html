@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>给小白讲室内设计 · 审美、户型与家装落地专栏（共 24 篇独立专题）| AX-G1-HXFD</title>
+  <title>给小白讲室内设计 · 30 篇完整审美、户型与家装百科 | AX-G1-HXFD</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
@@ -41,14 +41,14 @@
               给小白讲室内设计 · 独立杂志专栏
             </span>
             <span class="text-xs font-medium text-[var(--muted-foreground)]">
-              共 5 辑 · 24 篇独立图文专题 · 新增家装落地实战专辑
+              共 6 辑 · 30 篇完整独立图文专题 · 含 28 条自检清单
             </span>
           </div>
           <h1 class="text-xl sm:text-3xl font-bold tracking-tight leading-snug">
-            普通人也能看懂的室内设计、户型与家装实战 24 篇：从“看图”到“入住”
+            普通人也能看懂的室内设计与家装全百科（30 篇）：从审美、户型到落地入住
           </h1>
           <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed max-w-2xl">
-            每篇独立成章、留白舒展。覆盖审美底层心法、美国顶豪公寓与庄园、厨卫软装、平面图与户型空间，以及最新上线的<strong>玄关收纳与 800 库、酒店级主卧、全屋定制柜避坑、白墙选色与极简收口、隐蔽工程与预算全流程</strong>。
+            六大独立专辑、留白舒展，从底层审美心法、美国顶豪公寓与庄园、厨卫软装、平面图与户型空间、家装落地实战，一直收官到<strong>全球 6 大风格图鉴、石材岩板鉴赏、百年经典家具灯具、可成长书房、全屋智能灯光与北方高层实战</strong>。
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2 shrink-0">
@@ -70,18 +70,18 @@
       </div>
     </header>
 
-    <!-- 24 Issue Cards Grid -->
+    <!-- 30 Issue Cards Grid -->
     <main id="issues-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></main>
 
     <!-- Bonus: 10-Point Pocket Checklist -->
     <section id="checklist" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-7 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 class="text-base sm:text-xl font-bold">✓ 小白装修审美、户型与施工 22 条随身自检清单</h2>
+          <h2 class="text-base sm:text-xl font-bold">✓ 小白装修审美、户型与落地 28 条终极自检清单</h2>
           <p class="text-xs text-[var(--muted-foreground)]">看房看图纸、逛建材城或与施工交底前逐条打钩（进度自动保存在本机浏览器）</p>
         </div>
         <div class="flex items-center gap-2">
-          <span id="chk-progress" class="px-2.5 py-1 rounded-full text-xs font-bold bg-[var(--primary)]/10 text-[var(--primary)] tabular-nums">0 / 22</span>
+          <span id="chk-progress" class="px-2.5 py-1 rounded-full text-xs font-bold bg-[var(--primary)]/10 text-[var(--primary)] tabular-nums">0 / 28</span>
           <button id="chk-reset" type="button" class="px-3 py-1.5 rounded-lg border border-[var(--border)] hover:border-[var(--primary)] text-xs font-medium transition-colors">重置</button>
         </div>
       </div>
@@ -119,8 +119,9 @@
       });
 
       const FILTERS = [
-        { key: 'all', label: '全部 24 篇' },
-        { key: 'renovation', label: '第五辑 · 家装落地实战（19–24）★ 新' },
+        { key: 'all', label: '全部 30 篇' },
+        { key: 'advanced', label: '第六辑 · 风格鉴赏与高阶专题（25–30）★ 新' },
+        { key: 'renovation', label: '第五辑 · 家装落地实战（19–24）' },
         { key: 'floorplan', label: '第四辑 · 平面图与户型空间（11–18）' },
         { key: 'core', label: '第一辑 · 底层心法（01–05）' },
         { key: 'us-luxury', label: '第二辑 · 美国顶豪视野（06–07）' },
@@ -290,11 +291,53 @@
           desc: '空调/新风藏入纯大平顶、北方地暖×无结大板结构、四级全屋净水与水电交底救命电位。'
         },
         {
-          vol: 'Vol.24', series: 'renovation', seriesLabel: '家装落地实战', time: '6 分钟', tag: '收官 · 预算计算器',
+          vol: 'Vol.24', series: 'renovation', seriesLabel: '家装落地实战', time: '6 分钟', tag: '预算计算器',
           href: './guide/vol-24-renovation-roadmap-budget.html',
           cover: './guide/reno_roadmap_budget.jpg',
           title: '家装全流程时间线与预算分配避坑指南',
           desc: '交互式 35/35/25/5 预算分配器、8 步施工黄金顺序与 6 大闭口合同防增项要点。'
+        },
+        {
+          vol: 'Vol.25', series: 'advanced', seriesLabel: '风格鉴赏与高阶专题', time: '5 分钟', tag: '6 大风格解码器',
+          href: './guide/vol-25-interior-styles-guide.html',
+          cover: './guide/adv_interior_styles.jpg',
+          title: '全球 6 大主流设计风格图鉴与老钱混搭',
+          desc: '静奢、中古、轻法式、日式、加州有机与 Transitional 色盘配方与防“四不像”指南。'
+        },
+        {
+          vol: 'Vol.26', series: 'advanced', seriesLabel: '风格鉴赏与高阶专题', time: '4 分钟', tag: '4 维评分对比',
+          href: './guide/vol-26-stone-tile-materials.html',
+          cover: './guide/adv_stone_materials.jpg',
+          title: '石材、岩板、瓷砖与微水泥鉴赏课',
+          desc: '一眼分辨真高级哑光石材与塑料假石纹，附逛建材城买瓷砖 4 铁律与台面防崩真相。'
+        },
+        {
+          vol: 'Vol.27', series: 'advanced', seriesLabel: '风格鉴赏与高阶专题', time: '4 分钟', tag: '8 件经典名作',
+          href: './guide/vol-27-iconic-furniture-lighting.html',
+          cover: './guide/adv_iconic_furniture.jpg',
+          title: '百年经典家具与灯具鉴赏：一真带十平',
+          desc: '认识 Eames、Cesca、Togo、Y 椅、PH5、Akari 和纸灯等 8 件永不过时的设计史名作。'
+        },
+        {
+          vol: 'Vol.28', series: 'advanced', seriesLabel: '风格鉴赏与高阶专题', time: '4 分钟', tag: '15 年演进平面图',
+          href: './guide/vol-28-study-flex-kids-room.html',
+          cover: './guide/adv_study_flex_room.jpg',
+          title: '居家书房、去榻榻米与可成长儿童房',
+          desc: '同一间 10㎡ 次卧零拆改“一房三变”，避开榻榻米后悔坑与居家办公黄金尺寸。'
+        },
+        {
+          vol: 'Vol.29', series: 'advanced', seriesLabel: '风格鉴赏与高阶专题', time: '4 分钟', tag: '4 大场景模拟',
+          href: './guide/vol-29-smart-home-scenes.html',
+          cover: './guide/adv_smart_lighting.svg',
+          title: '全屋智能家居与灯光场景设计',
+          desc: '预留零线 + 本地协议断网秒控，一键切换归家/会客/观影/起夜 4 大温柔场景。'
+        },
+        {
+          vol: 'Vol.30', series: 'advanced', seriesLabel: '风格鉴赏与高阶专题', time: '5 分钟', tag: '全百科收官 · 南北对照',
+          href: './guide/vol-30-northern-climate-design.html',
+          cover: './guide/adv_northern_climate.jpg',
+          title: '北方高层与南北气候家装实战专篇',
+          desc: '沈阳 28F 三玻两腔封窗防结露、供暖季防实木干裂、金属止逆阀与高纬度暖光补偿。'
         }
       ];
 
@@ -327,15 +370,17 @@
 
         const visible = activeFilter === 'all' ? ISSUES : ISSUES.filter((x) => x.series === activeFilter);
         document.getElementById('issues-grid').innerHTML = visible.map((item) => {
-          const badgeCls = item.series === 'renovation'
-            ? 'bg-rose-600 text-white'
-            : item.series === 'floorplan'
-              ? 'bg-indigo-600 text-white'
-              : item.series === 'us-luxury'
-                ? 'bg-amber-600 text-white'
-                : item.series === 'spaces'
-                  ? 'bg-emerald-600 text-white'
-                  : 'bg-[var(--primary)] text-[var(--primary-foreground)]';
+          const badgeCls = item.series === 'advanced'
+            ? 'bg-teal-600 text-white'
+            : item.series === 'renovation'
+              ? 'bg-rose-600 text-white'
+              : item.series === 'floorplan'
+                ? 'bg-indigo-600 text-white'
+                : item.series === 'us-luxury'
+                  ? 'bg-amber-600 text-white'
+                  : item.series === 'spaces'
+                    ? 'bg-emerald-600 text-white'
+                    : 'bg-[var(--primary)] text-[var(--primary-foreground)]';
           return `
             <a href="${item.href}" class="group bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] rounded-2xl overflow-hidden flex flex-col transition-all hover:shadow-md">
               <div class="relative overflow-hidden bg-[var(--background)]">
@@ -381,7 +426,13 @@
         '【实战】全屋定制认准 ENF + PUR/激光封边、同色见光板与 ≤2cm 极窄收口，必二次复尺',
         '【实战】白墙优先暖珍珠白哑光，门拉高 2.3–2.4m 配 3–4cm 极窄踢脚线',
         '【实战】水电封槽前必留扫地机上下水、电动窗帘、800库/镜柜充电位并全屋拍照留档',
-        '【实战】预算严守 35/35/25/5 比例，合同约定闭口增项上限与 5% 尾款质保'
+        '【实战】预算严守 35/35/25/5 比例，合同约定闭口增项上限与 5% 尾款质保',
+        '【高阶】全屋先定 1 套主骨相（地板/门/墙漆统一色盘），个性留给家具软装',
+        '【高阶】厨卫瓷砖认准 ≤15° 哑光大板、≥6 连纹版面 + 同色环氧彩砂美缝',
+        '【高阶】学会「一真带十平」：把预算砸向 1–2 件百年经典或传家实木主角',
+        '【高阶】小次卧慎打榻榻米，保持干净外壳 + 活动家具住满 15 年不重装',
+        '【高阶】每个开关底盒务必预留零线，优先本地协议与 4 个一键灯光场景',
+        '【高阶】北方高层认准三玻两腔暖边窗、无雾加湿 40–50% RH 与金属止逆阀'
       ];
       let chkState = {};
       try { chkState = JSON.parse(localStorage.getItem(CHK_KEY) || '{}') || {}; } catch (_) { chkState = {}; }
