@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AX-G1-HXFD · 已核对结构图 · 四版本结构改造方案</title>
+  <title>AX-G1-HXFD · 已核对结构图 · 五版本结构改造方案</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
@@ -91,7 +91,7 @@
           </span>
         </div>
         <h1 class="text-lg sm:text-2xl font-bold tracking-tight">
-          结构图校准版 · 四版本结构改造方案
+          结构图校准版 · 五版本结构改造方案
         </h1>
         <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
           已按你提供的 CAD 结构图精准还原 <strong>绿=剪力墙(禁拆)</strong>、<strong>黄=轻质墙(可改)</strong> 与 <strong>红点=排水立管/烟道</strong>，所有拆改均零触碰承重墙
@@ -174,6 +174,10 @@
             <span class="inline-flex items-center gap-1">
               <span class="w-3 h-2.5 rounded-sm border border-amber-500 bg-amber-500/25 inline-block"></span>
               定制柜
+            </span>
+            <span class="inline-flex items-center gap-1">
+              <span class="w-3 h-2.5 rounded-sm border border-teal-600 bg-teal-500/25 inline-block"></span>
+              金属衣帽架
             </span>
           </div>
         </div>
@@ -266,7 +270,7 @@
     <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden">
       <div class="px-4 sm:px-5 py-3.5 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 class="text-base font-bold">四版本横向对比矩阵（均已避开全部绿色剪力墙）</h2>
+          <h2 class="text-base font-bold">五版本横向对比矩阵（均已避开全部绿色剪力墙）</h2>
           <p class="text-xs text-[var(--muted-foreground)]">点击任意一行可直接切换上方平面图与施工核对项</p>
         </div>
       </div>
@@ -448,6 +452,46 @@
         }
         if (label) {
           out += `<text x="${tx(x + w / 2)}" y="${ty(y + h / 2)}" class="svg-sub" font-size="12" fill="#b45309">${esc(label)}</text>`;
+        }
+        return out;
+      }
+
+      function foldingDoor(x1, y1, x2, y2, panels = 4, color = '#0284c7') {
+        const isH = Math.abs(y1 - y2) < 5;
+        let out = `<line x1="${tx(x1)}" y1="${ty(y1)}" x2="${tx(x2)}" y2="${ty(y2)}" stroke="var(--card)" stroke-width="7.4" />`;
+        const pts = [];
+        for (let i = 0; i <= panels; i++) {
+          const t = i / panels;
+          const x = x1 + (x2 - x1) * t;
+          const y = y1 + (y2 - y1) * t;
+          const zig = (i % 2 === 1) ? 140 : -30;
+          pts.push(isH ? [x, y + zig] : [x + zig, y]);
+        }
+        out += polyLine(pts, color, 2.0);
+        return out;
+      }
+
+      function metalRack(x, y, w, h, label = '') {
+        const fill = 'color-mix(in srgb, #0d9488 18%, var(--card))';
+        const stroke = '#0f766e';
+        let out = rect(x, y, w, h, fill, stroke, 1.2, 'rx="2"');
+        if (w >= h) {
+          out += line(x + 40, y + h / 2, x + w - 40, y + h / 2, stroke, 1.3);
+          const steps = Math.max(2, Math.floor(w / 260));
+          for (let i = 1; i < steps; i++) {
+            const rx = x + (w * i) / steps;
+            out += line(rx, y + 65, rx, y + h - 65, stroke, 0.85, 'stroke-opacity="0.6"');
+          }
+        } else {
+          out += line(x + w / 2, y + 40, x + w / 2, y + h - 40, stroke, 1.3);
+          const steps = Math.max(2, Math.floor(h / 260));
+          for (let i = 1; i < steps; i++) {
+            const ry = y + (h * i) / steps;
+            out += line(x + 65, ry, x + w - 65, ry, stroke, 0.85, 'stroke-opacity="0.6"');
+          }
+        }
+        if (label) {
+          out += `<text x="${tx(x + w / 2)}" y="${ty(y + h / 2)}" class="svg-sub" font-size="11.5" fill="#0f766e">${esc(label)}</text>`;
         }
         return out;
       }
@@ -1420,16 +1464,201 @@
             s += roomLabel(13650, 9500, '主卧', '角窗采光');
             return s;
           }
+        },
+
+        planD: {
+          key: 'planD',
+          shortTitle: '方案D · 美式隐藏衣帽间',
+          title: '方案 D：美式隐藏嵌入式衣帽间版（5 处全隐形收纳）',
+          subtitle: '100% 避开绿墙：全屋植入 5 处美式 Reach-in 壁橱 / 步入式衣帽间，金属架+全开折叠门，零甲醛省一半',
+          layoutLabel: '3+1 房 · 2 明卫 · 5 隐藏衣帽间',
+          audience: '爱极简/重环保/收纳控',
+          storageLabel: '★★★★★ ~14m挂架',
+          masterLabel: '★★★★★ 5.5㎡隐形',
+          demolitionDelta: 19000,
+          demoLabel: '+1.5～2.3 万',
+          cabinetArea: 32,
+          rating: '美式隐藏',
+          wallsToVerify: [
+            '全屋绿色剪力墙 100% 保留：电视墙、沙发墙、主次卧隔墙、公卫西墙、北书房/主卫隔墙均不动',
+            '新增薄隔墙统一用 80~100mm 轻钢龙骨 + 12mm欧松板吃钉基层 + 石膏板（严禁砖砌 120mm 厚墙）',
+            'SW 暗卫西侧立管与风井做双层静音包管 + 检修口；北次卧门 M0921 东移避开北窗(x=11100)',
+            '家政间北门 M0721 扩洞至 800mm；中次卧保留安全房防火门 FMZ0921',
+            '所有嵌入式衣帽间顶装人体感应灯带/筒灯；靠卫生间侧墙防水刷到顶 + 防霉漆'
+          ],
+          hotspots: [
+            {
+              id: 1, x: 1520, y: 6580, tone: 'blue',
+              title: '#1 玄关 800库（2.4㎡）+ #2 SW 美式壁橱',
+              area: '暗卫横向一分为二 · 零动绿墙',
+              summary: '保留 TV 绿墙不动，拆 M0921 门扇成过渡玄关，SW 卧室门内退至黄线 y=7850。原暗卫横向切成两间：北侧 #1（2.1×1.15m）做入户步入式 800库，隐形门朝东开，专吞厚冬衣/行李箱/吸尘器；南侧 #2（2.1×0.70m）就是教科书级美式 Reach-in 嵌入式壁橱，朝西南次卧装 4 扇全开折叠门！',
+              tip: '西侧双立管保留并做静音棉包管+检修口；两间中间隔墙用 90mm 轻钢龙骨+欧松板，承重挂满金属架不掉钉。'
+            },
+            {
+              id: 2, x: 9550, y: 7560, tone: 'green',
+              title: '#3 中次卧（安全房）零拆改壁橱',
+              area: '2.0×0.65m · 全开折叠门 + 金属架',
+              summary: '保留家政间（北门 M0721 扩至 800mm）和安全房防火门 FMZ0921，零拆墙直接把南侧既有凹位改成美式嵌入式壁橱：配 4 扇全开折叠门（打开率 90% 角落拿衣无死角）+ 内部金属挂衣架。',
+              tip: '省掉两米多传统通顶木柜的板材胶水和预算，卧室视觉瞬间清爽一倍。'
+            },
+            {
+              id: 3, x: 10840, y: 3100, tone: 'blue',
+              title: '#4 北次卧/书房 2.8m 超长壁橱',
+              area: '净宽 580~600mm · 完美避开北窗',
+              summary: '把北房南侧黄墙门 M0921 东移到 x=12150，西侧整面墙（x=10520..11120，刚好停在北窗边缘不挡一丝采光）砌出 2.8m 长美式嵌入式壁橱，配全开折叠门 + 2.7m 金属挂架；东侧依然放得下 1.2m 排骨架床 + 书桌。',
+              tip: '以后当儿童房或客卧，挂架高度可以随孩子长大 5 分钟自己重调，完爆焊死木格子。'
+            },
+            {
+              id: 4, x: 14120, y: 5580, tone: 'blue',
+              title: '#5 主卧 5.5㎡ 隐藏步入式衣帽间',
+              area: '2.9×1.9m · 5.2m 金属挂架 + 隐形门',
+              summary: '利用主卧 5.4m 超长进深，在主卫南侧用 90mm 轻钢龙骨+欧松板隔出独立步入式衣帽间，入口做与墙同色的隐形门。内部避开主卫门 M0821 做 L+一字金属架（总长约 5.2m）+ 成品抽屉斗柜，南侧主卧睡眠区彻底清空衣柜！',
+              tip: '金属衣架透气不闷味、几乎零甲醛，主卧靠东南角窗 ZJC3717 呈现美国大平层松弛感。'
+            },
+            {
+              id: 5, x: 6880, y: 120, tone: 'blue',
+              title: '保留全开放式厨房 + 4.5m 一体柜',
+              area: '28F 蒲河观景阳台 · 竖摆6人桌',
+              summary: '公区完全沿用你满意的黄金方案：拆 TLM1621 黄垛做全开放式厨房，左灶紧贴烟道、右东墙 4.5m 齐平一体柜（水槽→零嵌冰箱→餐边水吧），直望 28F 蒲河湾；客厅沙发前移配 4.5m 书柜。',
+              tip: '美式卧室“藏”起全部杂物，公区保持极简克制和通透视野，反差高级感拉满。'
+            },
+            {
+              id: 6, x: 12650, y: 5000, tone: 'green',
+              title: '沈阳落地美式壁橱 4 大工艺要点',
+              area: '轻钢龙骨 + 防尘折叠门 + 感应灯',
+              summary: '① 隔墙必做「轻钢龙骨 + 欧松板基层 + 石膏板」牢牢吃钉不脱落；② 沈阳春秋风沙大，用平板全开折叠门/隐形门替代镂空百叶门和布帘（省得擦灰崩溃）；③ 靠卫生间墙面防水刷到顶 + 防霉漆；④ 门框顶预留人体感应灯带/筒灯。',
+              tip: '全屋 5 处合计约 14m 等效挂衣/储物长度，但全屋定制木柜面积从 52㎡ 直降到 ~32㎡，省钱又极度环保！'
+            }
+          ],
+          renderOverlay(layers) {
+            const st = layers.struct;
+            let s = '';
+            // Public bath dry/wet separation (yellow south wall)
+            s += lightWall(8550, 4500, 9050, 4500, st);
+            s += rect(8580, 1620, 1890, 920, 'rgba(14,165,233,0.1)', '#0ea5e9', 1, 'stroke-dasharray="4 2"');
+            s += toilet(8680, 2780, 640, 420);
+            s += basin(8760, 3720, 780, 560);
+            s += newWall(8550, 3520, 9650, 3520);
+            s += doorArc(9720, 3520, 700, 0, -90, '#0284c7');
+            s += bathMasterStandard(st);
+
+            // Laundry room kept, north door widened M0721 -> 800mm, safe room FMZ0921 kept
+            s += lightWall(8550, 6000, 10550, 6000, st);
+            s += lightWall(10550, 6000, 10550, 7850, st);
+            s += lightWall(8550, 7250, 10550, 7250, st);
+            s += doorArc(11620, 6000, 820, 180, 270, '#f59e0b'); // FMZ0921
+
+            // North room south yellow wall with door shifted east to x=12150..12970
+            s += lightWall(10500, 4500, 12150, 4500, st);
+            s += lightWall(12970, 4500, 13250, 4500, st);
+            s += doorArc(12150, 4500, 820, 0, -90, '#0284c7');
+            // Master entry jamb M0923
+            s += lightWall(11750, 4500, 11750, 5950, st);
+            s += doorArc(11750, 4560, 840, 90, 0, 'var(--muted-foreground)');
+
+            // Demolition layer (yellow walls only!)
+            if (layers.changes) {
+              // TLM1621 yellow kitchen piers
+              s += demoLine(5250, 2050, 5700, 2050);
+              s += demoLine(8100, 2050, 8550, 2050);
+              // SW dark bath yellow walls
+              s += demoLine(2550, 6000, 2550, 7850);
+              s += demoLine(0, 7850, 2550, 7850);
+              // Widen M0721
+              s += demoLine(8900, 6000, 9820, 6000);
+              // Public bath south yellow wall
+              s += demoLine(8550, 4500, 9120, 4500);
+              // Blue zones for all 5 hidden built-in closets
+              s += newZone(460, 6030, 2070, 1100);   // #1 800库
+              s += newZone(460, 7170, 2070, 660);    // #2 SW Reach-in
+              s += newZone(8580, 7280, 1940, 560);   // #3 Safe room Reach-in
+              s += newZone(10530, 1650, 580, 2790);  // #4 North room Reach-in
+              s += newZone(12670, 4540, 2830, 1840); // #5 Master walk-in closet
+            }
+
+            // #1 & #2 horizontal split (90mm thin light wall + west risers acoustically boxed)
+            s += rect(40, 6080, 410, 1260, 'rgba(225,29,72,0.12)', '#e11d48', 1.2, 'stroke-dasharray="3 2"');
+            s += newWall(460, 7150, 2550, 7150);
+            s += newWall(2550, 6000, 2550, 6220);
+            s += newWall(2550, 6980, 2550, 7150);
+            s += newWall(2550, 7850, 3750, 7850);
+            s += doorArc(2550, 6220, 740, 90, 180, '#0284c7'); // #1 entry 800库 hidden door
+            s += foldingDoor(500, 7850, 2500, 7850, 4, '#0284c7'); // #2 SW Reach-in bi-fold
+            s += doorArc(2650, 7850, 820, 0, 90, '#0284c7'); // SW bedroom retreated door
+            s += line(3750, 6020, 3750, 6920, '#0ea5e9', 2.5, 'stroke-dasharray="4 3"');
+
+            // #3 Safe room Reach-in bi-fold door (zero demo!)
+            s += foldingDoor(8600, 7860, 10500, 7860, 4, '#0284c7');
+            s += doorArc(8960, 6000, 800, 0, 90, '#0284c7');
+
+            // #4 North room Reach-in thin framing + bi-fold door
+            s += newWall(11120, 1600, 11120, 1740);
+            s += newWall(11120, 4380, 11120, 4500);
+            s += foldingDoor(11120, 1740, 11120, 4380, 4, '#0284c7');
+
+            // #5 Master hidden walk-in closet 90mm partition + flush hidden door
+            s += newWall(12650, 6400, 15550, 6400);
+            s += newWall(12650, 5340, 12650, 6400);
+            s += doorArc(12650, 4560, 780, 90, 0, '#0284c7');
+
+            if (layers.furniture) {
+              s += kitchenPuheBalcony(layers);
+              s += diningOpenRiverView();
+              s += livingShiftedWithBookshelf();
+              // #1 800库 metal rack + #2 SW Reach-in metal rack
+              s += metalRack(490, 6060, 1980, 440, '');
+              s += metalRack(520, 7190, 1960, 460, '');
+              // SW bed
+              s += bed(60, 8380, 2000, 1800, 'left');
+              // #3 Laundry W/D + Safe room Reach-in metal rack + bed
+              s += rect(8720, 6220, 660, 660, 'color-mix(in srgb, #0ea5e9 18%, var(--card))', '#0284c7', 1.2, 'rx="3"');
+              s += `<text x="${tx(9050)}" y="${ty(6550)}" class="svg-sub" font-size="11.5" fill="#0369a1">洗烘</text>`;
+              s += metalRack(8610, 7290, 1880, 480, '');
+              s += bed(8610, 8380, 2000, 1800, 'left');
+              // #4 North room 2.7m metal rack + 1.2m slat bed + compact desk
+              s += metalRack(10560, 1740, 480, 2600, '');
+              s += rect(11980, 1680, 1200, 1920, 'color-mix(in srgb, var(--chart-3) 14%, var(--card))', 'color-mix(in srgb, var(--foreground) 32%, transparent)', 1.1, 'rx="3"');
+              s += rect(11260, 1680, 600, 560, 'var(--card)', 'var(--muted-foreground)', 1, 'rx="2"');
+              // #5 Master L+U metal rack (total ~5.2m, clear of M0821!)
+              s += metalRack(14320, 4560, 1160, 460, '');
+              s += metalRack(15020, 5040, 460, 820, '');
+              s += metalRack(12730, 5880, 2750, 460, '');
+              // Clean wardrobe-free master bedroom
+              s += bed(13460, 7420, 2000, 1900, 'right');
+              s += rect(12050, 8620, 640, 640, 'color-mix(in srgb, var(--chart-2) 18%, var(--card))', 'var(--muted-foreground)', 1, 'rx="10"');
+            }
+
+            if (layers.flows) {
+              s += polyLine([[6900, 3400], [6900, -450]], '#0ea5e9', 2.2, 'stroke-dasharray="6 4" marker-end="url(#arr-green)"');
+              s += polyLine([[3750, 5250], [3120, 5250], [3120, 6580], [2620, 6580]], '#10b981', 2.1, 'stroke-dasharray="5 3" marker-end="url(#arr-green)"');
+              s += polyLine([[3750, 5550], [9350, 5550], [9350, 6100]], '#10b981', 2.1, 'stroke-dasharray="5 3" marker-end="url(#arr-green)"');
+            }
+
+            s += roomLabel(6880, 1180, '开放式厨房', '左灶 · 右4.5m一体柜');
+            s += roomLabel(6570, 4340, '河景餐厅', '竖摆6人桌');
+            s += roomLabel(9525, 2480, '公卫湿区', '干湿分离');
+            s += roomLabel(12250, 3150, '北次卧/书房', '#4壁橱2.8m');
+            s += roomLabel(14400, 2980, '主卫', '明卫');
+            s += roomLabel(1520, 6820, '#1 800库', '2.4㎡');
+            s += roomLabel(1520, 7560, '#2 美式壁橱', '折叠门');
+            s += roomLabel(1850, 10520, '西南次卧', '内退开门');
+            s += roomLabel(5850, 10450, '大宽厅', '前移沙发');
+            s += roomLabel(9600, 6900, '家政间', '扩M0821');
+            s += roomLabel(10150, 10520, '中次卧', '#3壁橱');
+            s += roomLabel(14080, 5450, '#5 步入衣帽', '5.5㎡金属架');
+            s += roomLabel(13650, 9550, '主卧', '零木柜显大');
+            return s;
+          }
         }
       };
 
-      const PLAN_ORDER = ['orig', 'planA', 'planB', 'planC'];
+      const PLAN_ORDER = ['orig', 'planA', 'planB', 'planC', 'planD'];
 
       // =====================================================
       // 4. STATE
       // =====================================================
       let state = {
-        planKey: 'planA',
+        planKey: 'planD',
         hotspotId: 1,
         layers: {
           struct: true,
@@ -1624,7 +1853,7 @@
               <td class="py-3 px-3 text-right tabular-nums whitespace-nowrap font-medium">${esc(p.demoLabel)}</td>
               <td class="py-3 px-4 text-center whitespace-nowrap">
                 <span class="px-2 py-0.5 rounded-full text-xs font-semibold ${
-                  k === 'planC' || k === 'planA'
+                  k === 'planD' || k === 'planC' || k === 'planA'
                     ? 'bg-[var(--primary)]/15 text-[var(--primary)]'
                     : 'bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]'
                 }">${esc(p.rating)}</span>
