@@ -1469,8 +1469,8 @@
         planD: {
           key: 'planD',
           shortTitle: '方案D · 美式隐藏衣帽间',
-          title: '方案 D：美式隐藏嵌入式衣帽间版（每卧 1 处・西南 16.3㎡ 大次卧）',
-          subtitle: '100% 避开绿墙：取消 800库把西南暗卫全还给次卧，每间卧室各配 1 处美式壁橱/步入式衣帽间，零甲醛省一半',
+          title: '方案 D：美式隐藏嵌入式衣帽间版（双步入式 + 双壁橱・西南 14.1㎡ 方正大卧）',
+          subtitle: '100% 避开绿墙：西南按立管深度(1.3m)齐平做 3.4㎡ 步入式衣帽间，零凸角释放 14.1㎡ 方正大卧，全屋 4 处隐藏收纳',
           layoutLabel: '3+1 房 · 2 明卫 · 4 隐藏衣帽间',
           audience: '爱极简/大次卧/重环保',
           storageLabel: '★★★★★ 每卧1壁橱',
@@ -1488,11 +1488,11 @@
           ],
           hotspots: [
             {
-              id: 1, x: 1560, y: 6360, tone: 'blue',
-              title: '#1 西南大次卧（16.3㎡）+ 北侧美式壁橱',
-              area: '取消 800库 · 往北扩 1.15m · 仅留 0.7m 壁橱',
-              summary: '拆掉西南暗卫两面黄墙，保留原 M0921 门口（改齐平隐形门）。北墙只切出 2.2m×0.70m 美式 Reach-in 嵌入式壁橱（配 4 扇全开折叠门 + 2.1m 金属架，完全避开门扇开启半径），其余 4.35×3.75m（约 16.3㎡）全部还给西南次卧，轻松放 1.8m 大床 + 书桌/休闲角！',
-              tip: '西侧两根排水立管保留并静音包管：6700~7260mm 下段凸出可顺势做成床头置物壁龛/窄柜；入户鞋帽收纳改为北凹墙贴做 1.4m 薄玄关柜。'
+              id: 1, x: 1560, y: 6680, tone: 'blue',
+              title: '#1 西南 3.4㎡ 步入式衣帽间（齐平吞立管）',
+              area: '2.65×1.30m 齐平 · 西南卧 14.1㎡ 零凸角',
+              summary: '按西侧排水立管外沿深度（1.30m）拉直齐平做一道 90mm 薄隔墙，把两根立管和排风井完整吞进衣帽间内，卧室北墙一点凸角都没有！内部净 2.14m 长深挂衣架 + 750mm 舒适走道 + 东侧口袋/隐藏移门（不挡 M0921 门扇，且整面 2.65m 南墙留实可放书桌/梳妆台）；南侧释放出 3.75×3.75m（14.1㎡）超方正大次卧！',
+              tip: '比原暗卫位置往北多推了 55cm，既彻底消除立管凸角，又多出能囤大件冬衣/行李箱/被褥的真步入式衣帽间；立管处留好静音棉包管和检修口。'
             },
             {
               id: 2, x: 9550, y: 7560, tone: 'green',
@@ -1561,18 +1561,19 @@
               s += demoLine(0, 7850, 2550, 7850);
               // Widen M0721
               s += demoLine(8900, 6000, 9820, 6000);
-              // Blue zones for all 4 hidden built-in closets + gained SW bedroom space
-              s += newZone(460, 6030, 2170, 650);    // #1 SW Reach-in (2.2×0.70m)
+              // Blue zones for all 4 hidden built-in closets
+              s += newZone(460, 6030, 2170, 1240);   // #1 SW Walk-in (2.65×1.30m flush with risers)
               s += newZone(3780, 4540, 1420, 360);   // Foyer thin shoe cabinet
               s += newZone(8580, 7280, 1940, 560);   // #2 Safe room Reach-in
               s += newZone(10530, 1650, 580, 2790);  // #3 North room Reach-in
               s += newZone(12670, 4540, 2830, 1840); // #4 Master walk-in closet
             }
 
-            // #1 Expanded SW Bedroom: only 700mm north closet, rest returned to bedroom (16.3㎡)!
-            s += rect(40, 6080, 410, 1260, 'rgba(225,29,72,0.12)', '#e11d48', 1.2, 'stroke-dasharray="3 2"');
-            s += newWall(2650, 6000, 2650, 6700);
-            s += foldingDoor(480, 6700, 2620, 6700, 4, '#0284c7'); // #1 SW Reach-in bi-fold
+            // #1 SW Walk-in Closet aligned dead-flush with west risers (y=7300, ZERO bedroom bump!)
+            s += rect(40, 6080, 410, 1180, 'rgba(225,29,72,0.12)', '#e11d48', 1.2, 'stroke-dasharray="3 2"');
+            s += newWall(0, 7300, 2650, 7300);
+            s += newWall(2650, 6000, 2650, 6540);
+            s += slidingGlassDoor(2650, 6540, 2650, 7260, 1, '#0284c7'); // east pocket/sliding door
             s += doorArc(3750, 6080, 820, 90, 180, '#0284c7'); // SW original M0921 flush hidden door
 
             // #2 Safe room Reach-in bi-fold door (zero demo!)
@@ -1595,10 +1596,10 @@
               s += livingShiftedWithBookshelf();
               // Foyer thin shoe cabinet along north concave green wall
               s += cabinet(3790, 4540, 1410, 360, '玄关柜');
-              // #1 SW north wall Reach-in metal rack (2.1m) + desk in gained space + bed
-              s += metalRack(490, 6050, 2110, 460, '');
-              s += rect(2450, 7450, 1180, 560, 'var(--card)', 'var(--muted-foreground)', 1, 'rx="2"');
-              s += bed(60, 8250, 2000, 1800, 'left');
+              // #1 SW flush walk-in metal rack (2.12m deep hanging) + 750mm walk-in aisle + square bedroom desk & bed
+              s += metalRack(480, 6050, 2120, 520, '');
+              s += rect(2450, 7650, 1180, 560, 'var(--card)', 'var(--muted-foreground)', 1, 'rx="2"');
+              s += bed(60, 8350, 2000, 1800, 'left');
               // #2 Laundry W/D + Safe room Reach-in metal rack + bed
               s += rect(8720, 6220, 660, 660, 'color-mix(in srgb, #0ea5e9 18%, var(--card))', '#0284c7', 1.2, 'rx="3"');
               s += `<text x="${tx(9050)}" y="${ty(6550)}" class="svg-sub" font-size="11.5" fill="#0369a1">洗烘</text>`;
@@ -1628,8 +1629,8 @@
             s += roomLabel(9525, 2980, '公卫', '美式全封闭');
             s += roomLabel(12250, 3150, '北次卧/书房', '#3壁橱2.8m');
             s += roomLabel(14400, 2980, '主卫', '明卫');
-            s += roomLabel(1560, 6340, '#1 美式壁橱', '2.2×0.7m');
-            s += roomLabel(1850, 10520, '西南大次卧', '16.3㎡ 敞亮');
+            s += roomLabel(1560, 6780, '#1 步入衣帽', '2.65×1.3m齐平');
+            s += roomLabel(1850, 10520, '西南大次卧', '14.1㎡ 零凸角');
             s += roomLabel(5850, 10450, '大宽厅', '前移沙发');
             s += roomLabel(9600, 6900, '家政间', '扩M0821');
             s += roomLabel(10150, 10520, '中次卧', '#2壁橱');
