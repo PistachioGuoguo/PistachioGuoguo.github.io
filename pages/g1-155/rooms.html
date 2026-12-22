@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AX-G1-HXFD · 155㎡ 全屋各房间效果图总览（2.69m 纯平原顶）</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #64748b;
+      --primary: #0284c7;
+      --primary-foreground: #ffffff;
+    }
+    html.dark {
+      --background: #0b1120;
+      --card: #111827;
+      --border: #1f2937;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --primary: #38bdf8;
+      --primary-foreground: #082f49;
+    }
+    html { scroll-behavior: smooth; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .zoomable { cursor: zoom-in; }
+    .thumb-active {
+      border-color: var(--primary) !important;
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 28%, transparent);
+    }
+    section[id] { scroll-margin-top: 4.5rem; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5">
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+      <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
+        <div class="space-y-1.5 min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-600 text-white">
+              AX-G1-HXFD · 155㎡ 全屋各房间效果图
+            </span>
+            <span class="text-xs font-medium text-[var(--muted-foreground)]">
+              本页 11 张全屋空间效果图 + 客厅独立页 40 张 = 全屋 51 张实景图
+            </span>
+          </div>
+          <h1 class="text-lg sm:text-2xl font-bold tracking-tight">
+            全屋各房间效果图总览（2.69m 纯平原顶 · 奶油原木极简系）
+          </h1>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+            按 AX-G1-HXFD 东边户核验结构尺寸定制：覆盖 <strong>开放式蒲河餐厨、东南角窗主卧、玄关 800 库、北书房衣帽间、明卫 Spa 与南向次卧</strong>，点击任意大图支持全屏左右翻页。
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <a href="./index.html" class="px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-semibold transition-colors inline-flex items-center gap-1 whitespace-nowrap">
+            📐 平面结构设计图
+          </a>
+          <div data-renders-menu data-active="rooms"></div>
+          <a href="./design-guide.html" class="px-3 py-2 rounded-xl border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 text-xs font-semibold text-amber-700 dark:text-amber-400 transition-colors inline-flex items-center gap-1 whitespace-nowrap">
+            📖 7 大理想视觉画册（95 图）→
+          </a>
+          <button id="theme-toggle" type="button" class="px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-semibold transition-colors whitespace-nowrap">
+            🌙 深色模式
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sticky Room Jump Bar -->
+    <nav class="sticky top-2 z-30 bg-[var(--card)]/95 backdrop-blur border border-[var(--border)] rounded-2xl px-3 py-2 overflow-x-auto no-scrollbar shadow-sm">
+      <div class="inline-flex sm:flex items-center gap-1.5 min-w-max sm:min-w-0 text-xs font-semibold">
+        <a href="#kitchen" class="px-3 py-1.5 rounded-lg bg-[var(--primary)]/10 text-[var(--primary)] hover:bg-[var(--primary)]/20 transition-colors">🍽️ 开放式餐厨 (5)</a>
+        <a href="#master" class="px-3 py-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--background)] transition-colors">🛏️ 东南角窗主卧 (2)</a>
+        <a href="#entry" class="px-3 py-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--background)] transition-colors">🚪 玄关与 800 库</a>
+        <a href="#study" class="px-3 py-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--background)] transition-colors">📚 北书房/衣帽间</a>
+        <a href="#bath" class="px-3 py-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--background)] transition-colors">🛁 明卫 Spa</a>
+        <a href="#bedrooms" class="px-3 py-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--background)] transition-colors">🛏️ 南向次卧</a>
+        <a href="./living-room.html" class="px-3 py-1.5 rounded-lg border border-[var(--primary)]/35 text-[var(--primary)] hover:bg-[var(--primary)]/10 transition-colors ml-auto">🛋️ 客厅（40 图独立页 ↗）</a>
+      </div>
+    </nav>
+
+    <!-- Section 1: Kitchen (5 Interactive Options) -->
+    <section id="kitchen" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-6 space-y-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-teal-500/15 text-teal-700 dark:text-teal-300">28F 蒲河河景</span>
+            <h2 class="text-base sm:text-lg font-bold">开放式餐厨 · 5 套地面实装同机位对比</h2>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">拆掉 TLM1621 黄墙门垛拉通 11.05m 视廊 · 左灶紧贴烟道 · 右侧东墙 4.5m 一体柜（咖啡水吧 → 蒸烤高柜 → 零嵌冰箱 → 水槽）</p>
+        </div>
+        <a id="kr-raw" href="./kitchen_puhe_realview.jpg?v=3" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg border border-[var(--border)] hover:border-[var(--primary)] text-xs font-medium text-[var(--primary)] transition-colors shrink-0 text-center">
+          查看高清原图 ↗
+        </a>
+      </div>
+
+      <div class="overflow-x-auto no-scrollbar -mx-1 px-1">
+        <div id="kr-tabs" class="inline-flex sm:flex flex-wrap gap-2 min-w-max sm:min-w-0"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <div class="lg:col-span-8 space-y-3 min-w-0">
+          <div class="relative rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--background)]">
+            <img id="kr-main-img" src="./kitchen_puhe_realview.jpg?v=3" alt="28F 蒲河河景开放式餐厨效果图" class="zoomable w-full aspect-video object-cover block" />
+            <span id="kr-badge" class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-900/75 text-white backdrop-blur"></span>
+          </div>
+          <div id="kr-thumbs" class="grid grid-cols-2 sm:grid-cols-5 gap-2"></div>
+        </div>
+        <aside class="lg:col-span-4 space-y-3">
+          <div id="kr-detail" class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-2.5 text-xs leading-relaxed"></div>
+          <div class="rounded-xl border border-amber-500/30 bg-amber-500/5 p-3.5 text-xs leading-relaxed">
+            <strong class="text-amber-700 dark:text-amber-300">28F 高层关键项：</strong>油烟机锁定静压 <strong>≥1000Pa</strong>、风量 <strong>≥24m³/min</strong> 配全金属止逆阀；开放厨房燃气验收需提前向物业核实。
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Section 2: Master Bedroom (2 images) -->
+    <section id="master" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-sky-500/15 text-sky-700 dark:text-sky-300">东南角窗 ZJC3717</span>
+            <h2 class="text-base sm:text-lg font-bold">主卧套房 · 双视角实景（2 图）</h2>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">衣柜全部外移至北书房衣帽间后，睡眠区仅留大床、悬浮梳妆台与阅读单椅，完整释放 270° 转角落地窗视野。</p>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <figure class="rounded-xl border border-[var(--border)] bg-[var(--background)] overflow-hidden">
+          <img src="./guide/flat_ceiling_master.jpg" alt="主卧主视角：2.69m 纯平原顶 + 隐形通高门 + 东南角窗" class="zoomable w-full aspect-video object-cover block" loading="lazy" />
+          <figcaption class="p-3 text-xs leading-relaxed">
+            <strong>视角 ① 床头与通高隐形门：</strong>2.69m 纯平原顶避开枕头正上方射灯，床头吊灯锁定 2700K 暖光；三玻两腔 Low-E 角窗防沈阳冬季结露。
+          </figcaption>
+        </figure>
+        <figure class="rounded-xl border border-[var(--border)] bg-[var(--background)] overflow-hidden">
+          <img src="./rooms/master_corner_window.jpg" alt="主卧转角窗视角：悬浮橡木梳妆台与阅读单椅" class="zoomable w-full aspect-video object-cover block" loading="lazy" />
+          <figcaption class="p-3 text-xs leading-relaxed">
+            <strong>视角 ② 转角窗梳妆与阅读角：</strong>窗边留出悬浮原木梳妆台 + 奶油软包凳与胡桃木单椅，早晚自然光通透柔和。
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Section 3 & 4: Entry + Study (2-column grid on desktop) -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <!-- Entry & 800 Pantry -->
+      <section id="entry" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-amber-500/15 text-amber-700 dark:text-amber-300">二八藏露</span>
+            <h2 class="text-base font-bold">入户玄关 & 800 步入杂物库</h2>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">SW 暗卫拆黄墙一分为二：东侧做 800mm 深步入杂物库，西侧避开立管做次卧衣柜。</p>
+        </div>
+        <figure class="rounded-xl border border-[var(--border)] bg-[var(--background)] overflow-hidden">
+          <img src="./rooms/entry_800_pantry.jpg" alt="入户玄关满墙无拉手鞋柜与 800mm 步入式杂物库" class="zoomable w-full aspect-video object-cover block" loading="lazy" />
+          <figcaption class="p-3 text-xs leading-relaxed">
+            鞋柜净深 <strong>35cm</strong>、底部悬空 <strong>18cm</strong> 暗藏 3000K 感应灯带；右侧无框隐形推拉门内藏 <strong>80cm 深杂物库</strong>（收纳吸尘器、行李箱与囤货）。
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- Study & Walk-in Closet -->
+      <section id="study" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">2.75 × 2.9m</span>
+            <h2 class="text-base font-bold">北书房 & 主卧步入衣帽间</h2>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">方案 A 拆北书房南侧黄墙并入主卧，形成总统套房级衣帽 + 静音办公空间。</p>
+        </div>
+        <figure class="rounded-xl border border-[var(--border)] bg-[var(--background)] overflow-hidden">
+          <img src="./rooms/study_walkin_closet.jpg" alt="北书房合并主卧步入式衣帽间与窗边悬浮书桌" class="zoomable w-full aspect-video object-cover block" loading="lazy" />
+          <figcaption class="p-3 text-xs leading-relaxed">
+            左侧通顶奶油长虹玻璃/橡木衣柜（净深 <strong>60cm</strong>）配 2700K 感应灯条；北窗下做悬浮白橡木书桌（进深 <strong>70cm</strong>），兼顾阅读与居家办公。
+          </figcaption>
+        </figure>
+      </section>
+    </div>
+
+    <!-- Section 5 & 6: Bath + Secondary Bedroom (2-column grid on desktop) -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <!-- Master Bath Spa -->
+      <section id="bath" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-cyan-500/15 text-cyan-700 dark:text-cyan-300">2.3 × 2.9m 明卫</span>
+            <h2 class="text-base font-bold">主卫 Spa & 干湿分离公卫参考</h2>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">750×1500 超哑光暖米灰莱姆石大砖通铺 + 同色环氧彩砂，淋浴区防水 ≥1.8m。</p>
+        </div>
+        <figure class="rounded-xl border border-[var(--border)] bg-[var(--background)] overflow-hidden">
+          <img src="./rooms/master_bath_spa.jpg" alt="主卫明窗莱姆石 Spa 与悬空橡木浴室柜" class="zoomable w-full aspect-video object-cover block" loading="lazy" />
+          <figcaption class="p-3 text-xs leading-relaxed">
+            悬浮白橡浴室柜底部留灯、镜柜内藏充电位、拉丝香槟五金与超白玻步入式花洒；公卫建议把洗手台外移实现早高峰干湿分离。
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- Secondary Bedroom -->
+      <section id="bedrooms" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">南向采光</span>
+            <h2 class="text-base font-bold">南向次卧（安全房）/ 西南次卧</h2>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">保留干净纯平外壳与活动家具，不打封闭死榻榻米，兼顾地暖散热与未来 15 年可变性。</p>
+        </div>
+        <figure class="rounded-xl border border-[var(--border)] bg-[var(--background)] overflow-hidden">
+          <img src="./rooms/secondary_bedroom.jpg" alt="南向极简原木次卧与满墙奶油衣柜" class="zoomable w-full aspect-video object-cover block" loading="lazy" />
+          <figcaption class="p-3 text-xs leading-relaxed">
+            中次卧保留 <strong>FMZ0921 防火门</strong> 合规验收；满墙哑光无拉手衣柜 + 低矮橡木排骨架床 + 2700K 柔和床头灯，清爽温暖耐看。
+          </figcaption>
+        </figure>
+      </section>
+    </div>
+
+    <!-- Living Room Portal Card -->
+    <section class="bg-[var(--card)] border border-[var(--primary)]/35 rounded-2xl p-4 sm:p-6 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-[var(--primary)]/15 text-[var(--primary)]">独立交互工作台</span>
+            <h2 class="text-base sm:text-lg font-bold">🛋️ 客厅（4.8×5.05m 大宽厅）· 40 张实景与对比图</h2>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">含 A/B/C/D 四布局切换、5 种灯具对比、8 色无结橡木选色墙与毛坯原图 1:1 改造对比。</p>
+        </div>
+        <a href="./living-room.html" class="px-4 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold hover:opacity-90 transition-opacity shrink-0 text-center">
+          打开客厅完整 40 图对比工作台 →
+        </a>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <a href="./living-room.html#flat-c" class="group rounded-xl border border-[var(--border)] bg-[var(--background)] overflow-hidden hover:border-[var(--primary)] transition-colors">
+          <img src="./living-room/flat_c.jpg?v=4" alt="方案 C · 西墙纯书柜" class="w-full aspect-video object-cover block group-hover:scale-[1.02] transition-transform" loading="lazy" />
+          <div class="px-3 py-2 flex items-center justify-between text-xs">
+            <span class="font-bold">方案 C · 西墙纯书柜（2.69m 纯平原顶）</span>
+            <span class="text-emerald-600 dark:text-emerald-400 font-semibold">无电视首选 →</span>
+          </div>
+        </a>
+        <a href="./living-room.html#flat-d" class="group rounded-xl border border-[var(--border)] bg-[var(--background)] overflow-hidden hover:border-[var(--primary)] transition-colors">
+          <img src="./living-room/flat_d.jpg?v=4" alt="方案 D · 东墙书墙+沙发前移" class="w-full aspect-video object-cover block group-hover:scale-[1.02] transition-transform" loading="lazy" />
+          <div class="px-3 py-2 flex items-center justify-between text-xs">
+            <span class="font-bold">方案 D · 东墙书墙 + 沙发前移</span>
+            <span class="text-sky-600 dark:text-sky-400 font-semibold">有电视首选 →</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <footer class="text-xs text-[var(--muted-foreground)] flex flex-wrap items-center justify-between gap-2 px-1 pb-4">
+      <span>AX-G1-HXFD · 155㎡ 全屋效果图总览 · 2.69m 纯平原顶系列</span>
+      <div class="flex flex-wrap gap-3">
+        <a href="./index.html" class="hover:text-[var(--primary)] font-semibold">← 返回平面图</a>
+        <a href="./living-room.html" class="hover:text-[var(--primary)] font-semibold">客厅 40 图 →</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Fullscreen Gallery Lightbox -->
+  <div id="lb-modal" class="hidden fixed inset-0 z-[100] bg-slate-950/92 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true">
+    <button id="lb-close" type="button" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white text-lg font-bold transition-colors" aria-label="关闭大图">✕</button>
+    <button id="lb-prev" type="button" class="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white text-lg font-bold transition-colors" aria-label="上一张">←</button>
+    <button id="lb-next" type="button" class="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white text-lg font-bold transition-colors" aria-label="下一张">→</button>
+    <div class="max-w-5xl w-full flex flex-col items-center gap-3">
+      <img id="lb-img" src="" alt="" class="max-h-[78vh] w-auto max-w-full rounded-xl shadow-2xl object-contain" />
+      <div class="text-center text-white/90 text-xs sm:text-sm space-y-1">
+        <div id="lb-caption" class="font-medium"></div>
+        <div id="lb-counter" class="text-[11px] text-white/60 tabular-nums"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./rooms-nav.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      // Theme sync
+      const THEME_KEY = 'g1-155-theme';
+      const themeBtn = document.getElementById('theme-toggle');
+      function applyTheme(dark) {
+        document.documentElement.classList.toggle('dark', dark);
+        themeBtn.textContent = dark ? '☀️ 浅色模式' : '🌙 深色模式';
+      }
+      applyTheme(localStorage.getItem(THEME_KEY) === 'dark');
+      themeBtn.addEventListener('click', () => {
+        const nextDark = !document.documentElement.classList.contains('dark');
+        localStorage.setItem(THEME_KEY, nextDark ? 'dark' : 'light');
+        applyTheme(nextDark);
+      });
+
+      // Kitchen 5-option switcher
+      const KR_ITEMS = [
+        {
+          key: 'tile-all',
+          tab: '定稿 · 全区暖砖通铺',
+          badge: '当前定稿 · 极简耐造一体感',
+          src: './kitchen_puhe_realview.jpg?v=3',
+          mat: '全区超哑光暖米灰大板砖 + 同色美缝',
+          joint: '无过门石，全区零高低差一体延展',
+          pros: '中餐爆炒、湿拖、油烟全部零压力，奶油柜体与窗外 28F 蒲河湾完美呼应。',
+          cons: '冬日不开地暖时赤脚脚感偏凉，需配室内拖鞋或地暖全开。'
+        },
+        {
+          key: 'limestone',
+          tab: '方案 B · 莱姆石拼橡木 ★',
+          badge: '换砖首选 · 餐区木 / 厨区石',
+          src: './guide/kitchen_floor_limestone_warm.jpg',
+          mat: '餐厅无结橡木 + 厨房 900×900 哑光莱姆石',
+          joint: '3mm 极窄拉丝黄铜条平接（木区提前抬高 8–10mm）',
+          pros: '兼顾餐厅温润木脚感与厨房防油防水，顺色暖米灰几乎零割裂感。',
+          cons: '瓦工需严控木砖标高找平基准线。'
+        },
+        {
+          key: 'wood',
+          tab: '方案 A · 无结橡木通铺',
+          badge: '北美顶豪主流 · 极致显大',
+          src: './guide/kitchen_floor_wood_seamless.jpg',
+          mat: '三层实木复合无结香槟橡木宽板通铺',
+          joint: '无任何接缝直通 28F 蒲河河景窗',
+          pros: '11.05m 视廊极致连贯显大，脚感最温润高级。',
+          cons: '水槽下务必装漏水报警器，灶台前铺可机洗防油窄地毯。'
+        },
+        {
+          key: 'checker',
+          tab: '方案 C · 哑光法式棋盘格',
+          badge: '巴黎老钱复古 · 故事感强',
+          src: './guide/kitchen_floor_checkerboard.jpg',
+          mat: '暖奶白 × 暖灰褐哑光大理石纹砖 45° 斜铺',
+          joint: '3mm 极窄拉丝黄铜条零高低差收口',
+          pros: '低对比柔和配色不刺眼，耐脏且给奶油极简厨增添电影感。',
+          cons: '斜铺损耗多出 12–15%，对放样工艺要求高。'
+        },
+        {
+          key: 'slate',
+          tab: '方案 D · 深炭灰比利时青石',
+          badge: '比利时极简 · 沉稳对比',
+          src: './guide/kitchen_floor_dark_slate.jpg',
+          mat: '600×1200 深炭褐灰微糙哑光岩板/青石',
+          joint: '极窄平接或哑光黑/香槟铝收边条',
+          pros: '呼应黑色一字吊灯与黑蒸烤箱，压得住奶油橱柜极具雕塑感。',
+          cons: '深色地面略显白色水垢或面粉，需要随手擦拭。'
+        }
+      ];
+
+      let curKr = 'tile-all';
+
+      function renderKitchen() {
+        const cur = KR_ITEMS.find((x) => x.key === curKr) || KR_ITEMS[0];
+        document.getElementById('kr-tabs').innerHTML = KR_ITEMS.map((item) => `
+          <button type="button" data-kr="${item.key}" class="px-3 py-1.5 rounded-xl border text-xs font-semibold transition-colors ${
+            item.key === curKr
+              ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]'
+              : 'border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)]/60'
+          }">${item.tab}</button>
+        `).join('');
+        document.querySelectorAll('[data-kr]').forEach((btn) => {
+          btn.addEventListener('click', () => { curKr = btn.dataset.kr; renderKitchen(); });
+        });
+
+        const img = document.getElementById('kr-main-img');
+        img.src = cur.src;
+        img.alt = cur.tab + ' — 28F 蒲河河景开放式餐厨';
+        document.getElementById('kr-badge').textContent = cur.badge;
+        document.getElementById('kr-raw').href = cur.src;
+
+        document.getElementById('kr-thumbs').innerHTML = KR_ITEMS.map((item) => `
+          <button type="button" data-krthumb="${item.key}" class="text-left rounded-xl border border-[var(--border)] overflow-hidden bg-[var(--background)] transition-all ${item.key === curKr ? 'thumb-active' : 'hover:border-[var(--primary)]/50'}">
+            <img src="${item.src}" alt="${item.tab}" class="w-full aspect-video object-cover block" loading="lazy" />
+            <div class="px-2 py-1.5 text-[11px] font-semibold truncate">${item.tab.replace(/ ★$/, '')}</div>
+          </button>
+        `).join('');
+        document.querySelectorAll('[data-krthumb]').forEach((btn) => {
+          btn.addEventListener('click', () => { curKr = btn.dataset.krthumb; renderKitchen(); });
+        });
+
+        document.getElementById('kr-detail').innerHTML = `
+          <h3 class="text-sm font-bold leading-snug">${cur.tab}</h3>
+          <div><span class="font-semibold">地面材质：</span>${cur.mat}</div>
+          <div><span class="font-semibold">收口方式：</span>${cur.joint}</div>
+          <div><span class="font-semibold text-emerald-600 dark:text-emerald-400">亮点：</span>${cur.pros}</div>
+          <div><span class="font-semibold text-amber-600 dark:text-amber-400">留意：</span>${cur.cons}</div>
+        `;
+      }
+
+      renderKitchen();
+
+      // Lightbox gallery
+      const lb = document.getElementById('lb-modal');
+      const lbImg = document.getElementById('lb-img');
+      const lbCap = document.getElementById('lb-caption');
+      const lbCnt = document.getElementById('lb-counter');
+      let lbList = [];
+      let lbIdx = 0;
+
+      function openLb(clickedImg) {
+        lbList = Array.from(document.querySelectorAll('img.zoomable'));
+        lbIdx = Math.max(0, lbList.indexOf(clickedImg));
+        showLb(lbIdx);
+        lb.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function showLb(i) {
+        if (!lbList.length) return;
+        lbIdx = (i + lbList.length) % lbList.length;
+        const el = lbList[lbIdx];
+        lbImg.src = el.currentSrc || el.src;
+        lbImg.alt = el.alt || '';
+        lbCap.textContent = el.alt || '';
+        lbCnt.textContent = `${lbIdx + 1} / ${lbList.length}（支持 ← / → 方向键与 Esc 关闭）`;
+      }
+
+      function closeLb() {
+        lb.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+
+      document.addEventListener('click', (e) => {
+        if (e.target && e.target.matches && e.target.matches('img.zoomable')) {
+          openLb(e.target);
+        }
+      });
+      document.getElementById('lb-close').addEventListener('click', closeLb);
+      document.getElementById('lb-prev').addEventListener('click', () => showLb(lbIdx - 1));
+      document.getElementById('lb-next').addEventListener('click', () => showLb(lbIdx + 1));
+      lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
+      document.addEventListener('keydown', (e) => {
+        if (lb.classList.contains('hidden')) return;
+        if (e.key === 'Escape') closeLb();
+        else if (e.key === 'ArrowLeft') showLb(lbIdx - 1);
+        else if (e.key === 'ArrowRight') showLb(lbIdx + 1);
+      });
+    })();
+  </script>
+</body>
+</html>
