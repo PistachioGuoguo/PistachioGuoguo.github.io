@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>给小白讲室内设计 · 40 篇完整审美、户型、落地与大师百科 | AX-G1-HXFD</title>
+  <title>室内设计与家居美学 · 6 大高密度视觉画册专题（100 张图）| AX-G1-HXFD</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
@@ -24,31 +24,33 @@
       --primary: #38bdf8;
       --primary-foreground: #082f49;
     }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    html { scroll-behavior: smooth; }
     input[type="checkbox"] { accent-color: var(--primary); }
+    .chapter-card:hover .mosaic-img { transform: scale(1.04); }
+    .mosaic-img { transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+    .hash-ring { box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 45%, transparent); border-color: var(--primary) !important; }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
-  <div class="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-7 space-y-6">
+  <div class="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-8 space-y-6">
 
     <!-- Editorial Cover Header -->
-    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-7 space-y-4">
-      <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-8 space-y-4">
+      <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
         <div class="space-y-2 min-w-0">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-500 text-white">
-              给小白讲室内设计 · 独立杂志专栏
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="px-2.5 py-0.5 rounded-full font-bold bg-amber-500 text-white">
+              给小白讲室内设计 · 浓缩画册版
             </span>
-            <span class="text-xs font-medium text-[var(--muted-foreground)]">
-              共 7 辑 · 40 篇独立图文专题 · 含 34 条终极自检清单
+            <span class="px-2.5 py-0.5 rounded-full font-bold bg-[var(--primary)]/10 text-[var(--primary)]">
+              6 大专题 · 共 100 张高清图（含 16 张大师真图）
             </span>
           </div>
           <h1 class="text-xl sm:text-3xl font-bold tracking-tight leading-snug">
-            普通人也能看懂的室内设计与家居美学全百科（40 篇）：从原理、大师到落地入住
+            大幅浓缩，看图说话：6 辑装下审美、地板、户型、全屋空间与大师真作
           </h1>
           <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed max-w-2xl">
-            七大独立专辑、留白舒展。新增第七辑深度聚焦<strong>家居美学原理、光学灯光、地板锯切与分级、诚实材质与包浆、全球建筑/室内大师图鉴、6 大美学理念与 30 天审美训练法</strong>。
+            把原本零散的 40 篇短文精炼重组成 <strong>6 辑高密度视觉画册</strong>——每辑集中呈现 <strong>10–26 张高清实景、剖面模型与对比墙</strong>，点开任意一张即可全屏左右翻页细看。
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2 shrink-0">
@@ -66,40 +68,41 @@
           </button>
         </div>
       </div>
-
-      <!-- Series Filter Pills -->
-      <div class="overflow-x-auto no-scrollbar -mx-1 px-1 pt-1">
-        <div id="filter-bar" class="inline-flex sm:flex flex-wrap items-center gap-2 min-w-max sm:min-w-0"></div>
-      </div>
     </header>
 
-    <!-- 38 Issue Cards Grid -->
-    <main id="issues-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></main>
+    <!-- 6 Flagship Visual Lookbook Cards (2x3 Grid with 3-Photo Mosaics) -->
+    <main id="chapters-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></main>
 
-    <!-- Bonus: 10-Point Pocket Checklist -->
-    <section id="checklist" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-7 space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-3">
+    <!-- Collapsible 34-Point Pocket Checklist (preserves g1-155-guide-chk localStorage indices) -->
+    <details id="checklist" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 group">
+      <summary class="flex flex-wrap items-center justify-between gap-3 cursor-pointer list-none">
         <div>
-          <h2 class="text-base sm:text-xl font-bold">✓ 小白装修审美、户型与大师心法 34 条终极自检清单</h2>
-          <p class="text-xs text-[var(--muted-foreground)]">看房看图纸、逛建材城或与施工交底前逐条打钩（进度自动保存在本机浏览器）</p>
+          <h2 class="text-base sm:text-lg font-bold">✓ 小白装修审美、户型与大师心法 34 条随身自检清单</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">点击展开/收起 · 看房看图纸或交底前逐条打钩（本机进度自动保留）</p>
         </div>
         <div class="flex items-center gap-2">
           <span id="chk-progress" class="px-2.5 py-1 rounded-full text-xs font-bold bg-[var(--primary)]/10 text-[var(--primary)] tabular-nums">0 / 34</span>
-          <button id="chk-reset" type="button" class="px-3 py-1.5 rounded-lg border border-[var(--border)] hover:border-[var(--primary)] text-xs font-medium transition-colors">重置</button>
+          <span class="px-3 py-1 rounded-lg border border-[var(--border)] text-xs font-semibold group-open:hidden">展开清单 ↓</span>
+          <span class="px-3 py-1 rounded-lg border border-[var(--border)] text-xs font-semibold hidden group-open:inline-block">收起清单 ↑</span>
         </div>
+      </summary>
+      <div class="pt-4 space-y-3">
+        <div class="flex justify-end">
+          <button id="chk-reset" type="button" class="px-3 py-1.5 rounded-lg border border-[var(--border)] hover:border-[var(--primary)] text-xs font-medium transition-colors">重置全部勾选</button>
+        </div>
+        <div id="chk-list" class="grid grid-cols-1 md:grid-cols-2 gap-2"></div>
       </div>
-      <div id="chk-list" class="grid grid-cols-1 md:grid-cols-2 gap-2"></div>
-    </section>
+    </details>
 
     <!-- Footer -->
     <footer class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-[var(--muted-foreground)]">
-      <div>AX-G1-HXFD · 给小白讲室内设计专栏 · 理论 × 实景 × 图纸闭环</div>
+      <div>AX-G1-HXFD · 浓缩视觉画册版 · 100 张高清图 × 6 大专题 × 原有 40 篇深链依然保留可访问</div>
       <div class="flex flex-wrap gap-2">
         <a href="./living-room.html" class="px-3.5 py-2 rounded-xl border border-[var(--primary)]/40 bg-[var(--primary)]/10 hover:bg-[var(--primary)]/20 text-xs font-semibold text-[var(--primary)] transition-colors">
-          🛋️ 客厅实景对比（40 张图）
+          🛋️ 客厅实景对比（36 图）
         </a>
-        <a href="./index.html" class="px-3.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-semibold transition-colors">
-          📐 平面结构设计图
+        <a href="../minimalist-masters/index.html" class="px-3.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-semibold transition-colors">
+          🏛️ 极简大师真实作品集（20 图）
         </a>
       </div>
     </footer>
@@ -107,7 +110,6 @@
 
   <script>
     (function () {
-      // Theme sync
       const THEME_KEY = 'g1-155-theme';
       const themeBtn = document.getElementById('theme-toggle');
       function applyTheme(dark) {
@@ -121,364 +123,124 @@
         applyTheme(nextDark);
       });
 
-      const FILTERS = [
-        { key: 'all', label: '全部 40 篇' },
-        { key: 'aesthetics', label: '第七辑 · 美学原理与大师思想（31–38）' },
-        { key: 'advanced', label: '第六辑 · 风格鉴赏与高阶专题（25–30）' },
-        { key: 'renovation', label: '第五辑 · 家装落地实战（19–24, 39–40）★ 新' },
-        { key: 'floorplan', label: '第四辑 · 平面图与户型空间（11–18）' },
-        { key: 'core', label: '第一辑 · 底层心法（01–05）' },
-        { key: 'us-luxury', label: '第二辑 · 美国顶豪视野（06–07）' },
-        { key: 'spaces', label: '第三辑 · 空间与软装专项（08–10）' }
-      ];
-
-      const ISSUES = [
+      const CHAPTERS = [
         {
-          vol: 'Vol.01', series: 'core', seriesLabel: '底层心法', time: '4 分钟', tag: '3 阶互动对比',
-          href: './guide/vol-01-subtraction.html',
-          cover: './living-room/flat_c.jpg',
-          title: '为什么“做减法”反而最显贵？',
-          desc: '看懂「100 分视觉预算」与硬装做背景：用同一套实拍家具对比满墙石膏线、黑线磁吸轨道与纯大平顶。'
+          id: 'ch01',
+          code: 'Ch.01',
+          badgeCls: 'bg-sky-600 text-white',
+          count: '🖼️ 18 张高清图',
+          href: './guide/ch-01-aesthetics-lighting-ceiling.html',
+          title: '审美心法、灯光光学与 2.69m 纯平吊顶画册',
+          desc: '同家具硬装减法 3 阶、5500K vs 3000K 冷暖开关灯、24° 洗墙光束、2.69m 纯平原顶全屋实景 + 极窄轨道对比、60-30-10 配色。',
+          covers: ['./living-room/flat_c.jpg', './guide/lighting_warm.jpg', './guide/aes_lighting_physics.jpg'],
+          tags: ['硬装减法', '3000K 光学', '纯平原顶', '7 种吊顶造价']
         },
         {
-          vol: 'Vol.02', series: 'core', seriesLabel: '底层心法', time: '5 分钟', tag: '有结/无结 + 4 色切换',
-          href: './guide/vol-02-flooring.html',
-          cover: './living-room/final_oak_6_champagne_taupe.jpg?v=2',
-          title: '地板选对，房子贵一半',
-          desc: '拆解结疤纯度（Prime/AB）、5–10° 超哑光与去黄底色三大隐形开关，附沈阳地暖大板避坑指南。'
+          id: 'ch02',
+          code: 'Ch.02',
+          badgeCls: 'bg-amber-600 text-white',
+          count: '🖼️ 17 张高清图',
+          href: './guide/ch-02-flooring-materials-trim.html',
+          title: '地板 8 色对比、天然石材、高定定制柜与极简收口',
+          desc: '155㎡ 同视角 8 色橡木/胡桃（含 4 款 100% 无结顶豪色）+ 早期 4 色参考 + 锯切分级、哑光石材、包浆材质、定制柜与四大魔鬼收口。',
+          covers: ['./living-room/final_oak_6_champagne_taupe.jpg?v=2', './guide/aes_flooring_craft.jpg', './guide/reno_custom_cabinetry.jpg'],
+          tags: ['8 色无结大板', '石材岩板', 'ENF 定制', '2.4m 通高门']
         },
         {
-          vol: 'Vol.03', series: 'core', seriesLabel: '底层心法', time: '4 分钟', tag: '冷暖“开关灯” A/B',
-          href: './guide/vol-03-lighting.html',
-          cover: './guide/lighting_warm.jpg',
-          title: '灯光是免费的精装滤镜',
-          desc: '一模一样的房间一键切换 5500K 冷白大白盘 vs 3000K 分层无主灯，掌握 Ra ≥ 95 三层布光公式。'
+          id: 'ch03',
+          code: 'Ch.03',
+          badgeCls: 'bg-indigo-600 text-white',
+          count: '🖼️ 15 张图 + CAD 工具',
+          href: './guide/ch-03-floorplans-layouts-cases.html',
+          title: '平面图、动线洄游、中国户型与改造实战全画册',
+          desc: '全收录 8 张 3D 建筑剖面模型、155㎡ 11.05m 视廊与 A/B/C/D 四大实景落位，内置 4 案例 Before/After 拆改台与 100 分看房打分器。',
+          covers: ['./guide/plan_us_luxury_estate.jpg', './guide/plan_chinese_archetypes.jpg', './living-room/flat_d.jpg'],
+          tags: ['8 张 3D 剖面', 'Before/After', '动线洄游', '100 分打分']
         },
         {
-          vol: 'Vol.04', series: 'core', seriesLabel: '底层心法', time: '4 分钟', tag: '互动色比拆解',
-          href: './guide/vol-04-color-material.html',
-          cover: './guide/color_60_30_10.jpg',
-          title: '60-30-10 黄金配色与「材质对冲」',
-          desc: '不翻车万能色比公式，教你把开发商深红棕窗框收进 10% 做呼应，并用软硬材质对冲制造层次。'
+          id: 'ch04',
+          code: 'Ch.04',
+          badgeCls: 'bg-emerald-600 text-white',
+          count: '🖼️ 14 张高清图',
+          href: './guide/ch-04-whole-home-rooms-styling.html',
+          title: '全屋七大空间实景与软装混搭图鉴',
+          desc: '玄关 800 库、家具化开放餐厨、五星 Spa 主卫、酒店级主卧、可成长玻璃书房、80/20 软装混搭 + 自家 5 件真实欧式家具档案。',
+          covers: ['./guide/reno_storage_entry.jpg', './guide/kitchen_sculpture.jpg', './guide/reno_master_suite.jpg'],
+          tags: ['玄关800库', '开放厨房', 'Spa主卫', '5件真实家具']
         },
         {
-          vol: 'Vol.05', series: 'core', seriesLabel: '底层心法', time: '4 分钟', tag: '8 条卷尺尺寸',
-          href: './guide/vol-05-space-scale.html',
-          cover: './guide/proportion_sightline.jpg',
-          title: '空间为什么会“显大”？',
-          desc: '视廊、留白、满墙通高窗帘与零门槛通铺，对照 155㎡ 11.05m 河景视廊与 8 条黄金人体尺度。'
+          id: 'ch05',
+          code: 'Ch.05',
+          badgeCls: 'bg-rose-600 text-white',
+          count: '🖼️ 10 张图 + 预算计算器',
+          href: './guide/ch-05-engineering-climate-budget.html',
+          title: '毛坯改造、隐蔽工程、北方高层与预算计算器',
+          desc: '毛坯原图 → 4 套方案 1:1 实景对比墙、空调地暖净水设备剖面、沈阳 28F 冬日保命 4 条、35/35/25/5 预算分配器与 16 个救命电位。',
+          covers: ['./guide/reno_mep_comfort.jpg', './guide/adv_northern_climate.jpg', './living-room/site_c.jpg'],
+          tags: ['毛坯 1:1', '沈阳 28F', '16 个电位', '预算分配器']
         },
         {
-          vol: 'Vol.06', series: 'us-luxury', seriesLabel: '美国顶豪视野', time: '5 分钟', tag: '纽约双派系切换',
-          href: './guide/vol-06-us-luxury-apartment.html',
-          cover: './guide/us_apt_modern.jpg',
-          title: '拆解美国千万级 Luxury Apartment',
-          desc: '对比纽约新古典老钱派 vs 曼哈顿现代静奢派，拆出 6 大显贵密码与高层公寓可直接抄的低成本加分项。'
-        },
-        {
-          vol: 'Vol.07', series: 'us-luxury', seriesLabel: '美国顶豪视野', time: '5 分钟', tag: '东西海岸双流派',
-          href: './guide/vol-07-us-luxury-estate.html',
-          cover: './guide/us_estate_california.jpg',
-          title: '美国顶级独栋豪宅（Luxury Estate）设计哲学',
-          desc: '加州现代有机豪宅 vs 东海岸静奢庄园：室内外消融、真材质包浆、Scullery 隐形后台与 80/20 混搭。'
-        },
-        {
-          vol: 'Vol.08', series: 'spaces', seriesLabel: '空间与软装专项', time: '4 分钟', tag: '顶豪 vs 155㎡ 切换',
-          href: './guide/vol-08-furniture-kitchen.html',
-          cover: './guide/kitchen_sculpture.jpg',
-          title: '家具化开放厨房与餐厨一体化',
-          desc: '全嵌入零白电、整板洞石延伸与咖啡水吧龛位，附高层中餐爆炒 ≥1000Pa 烟机与燃气安全 4 铁律。'
-        },
-        {
-          vol: 'Vol.09', series: 'spaces', seriesLabel: '空间与软装专项', time: '4 分钟', tag: '五星 Spa 拆解',
-          href: './guide/vol-09-spa-bathroom.html',
-          cover: './guide/spa_bathroom.jpg',
-          title: '卫生间当五星级 Spa 做',
-          desc: '大规格哑光石材同色美缝、悬空木纹柜 + 背光镜、拉丝古铜告别亮面镀铬，以及沈阳防水防冻避坑。'
-        },
-        {
-          vol: 'Vol.10', series: 'spaces', seriesLabel: '空间与软装专项', time: '5 分钟', tag: '混搭心法',
-          href: './guide/vol-10-soft-furnishing.html',
-          cover: './guide/soft_styling.jpg',
-          title: '软装与“去样板间化”混搭心法',
-          desc: '窗帘 2 倍褶皱、地毯压前腿、挂画高度、一棵高挑树与 80/20 新旧混搭，把房子真正住成自己的家。'
-        },
-        {
-          vol: 'Vol.11', series: 'floorplan', seriesLabel: '平面图与户型空间', time: '5 分钟', tag: '4 图层 CAD 解剖',
-          href: './guide/vol-11-plan-reading-101.html',
-          cover: './guide/plan_reading_101.jpg',
-          title: '平面图零基础扫盲：3 分钟看懂图纸猫腻',
-          desc: '承重墙、烟道立管、标高差（FL-0.100 vs -0.150）与开发商彩平图「缩水家具」照妖镜。'
-        },
-        {
-          vol: 'Vol.12', series: 'floorplan', seriesLabel: '平面图与户型空间', time: '5 分钟', tag: '空间骨相切换',
-          href: './guide/vol-12-spatial-zoning.html',
-          cover: './guide/plan_spatial_zoning.jpg',
-          title: '空间的骨相：公私分区、动静分离与视廊轴线',
-          desc: '用三层隐私递进与 LDKB 合并对比传统格子间，揭秘显大 30% 的贯通视廊轴线。'
-        },
-        {
-          vol: 'Vol.13', series: 'floorplan', seriesLabel: '平面图与户型空间', time: '5 分钟', tag: '4 线动态模拟',
-          href: './guide/vol-13-circulation-flow.html',
-          cover: './guide/plan_circulation_loop.jpg',
-          title: '动线设计全解与显大秘诀「洄游动线」',
-          desc: '归家落尘、厨房工作三角、访客不扰私密与 360° 岛台洄游动态模拟，彻底告别堵车死胡同。'
-        },
-        {
-          vol: 'Vol.14', series: 'floorplan', seriesLabel: '平面图与户型空间', time: '6 分钟', tag: '5 大矢量图谱',
-          href: './guide/vol-14-chinese-floorplans.html',
-          cover: './guide/plan_chinese_archetypes.jpg',
-          title: '中国主流户型图谱：竖厅、眼镜、四叶草与大平层',
-          desc: '一图看懂中国高密度公寓的 5 大经典原型，拆解过道浪费率、连廊隐私与大横厅摆法。'
-        },
-        {
-          vol: 'Vol.15', series: 'floorplan', seriesLabel: '平面图与户型空间', time: '6 分钟', tag: '100 分打分器',
-          href: './guide/vol-15-good-vs-bad-layouts.html',
-          cover: './guide/plan_good_vs_bad.jpg',
-          title: '好户型 vs 坏户型红黑榜 + 在线打分器',
-          desc: '3 组红黑蓝图对决 + 10 项快速看房评分器，分清哪些毛病装修能救、哪些硬伤神仙难救。'
-        },
-        {
-          vol: 'Vol.16', series: 'floorplan', seriesLabel: '平面图与户型空间', time: '5 分钟', tag: '4 档面积演变',
-          href: './guide/vol-16-starter-to-upgrade.html',
-          cover: './guide/plan_starter_to_upgrade.jpg',
-          title: '从刚学到改善：75㎡ 到 220㎡ 空间跃迁全解',
-          desc: '小白看图 3 阶认知进阶，对比 75/110/155/220㎡ 面积预算如何转向公区、800库与家政秩序。'
-        },
-        {
-          vol: 'Vol.17', series: 'floorplan', seriesLabel: '平面图与户型空间', time: '6 分钟', tag: 'Before/After 拆改台',
-          href: './guide/vol-17-layout-optimization-cases.html',
-          cover: './guide/plan_before_after_remodel.jpg',
-          title: '布局优化 8 大手法与 4 个硬核改造案例',
-          desc: 'S 型借位墙、折叠玻璃借光、独立洗烘房与自家 155㎡ 复盘，一键切换拆改前后蓝图。'
-        },
-        {
-          vol: 'Vol.18', series: 'floorplan', seriesLabel: '平面图与户型空间', time: '6 分钟', tag: '3 态蓝图',
-          href: './guide/vol-18-us-luxury-floorplans.html',
-          cover: './guide/plan_us_luxury_estate.jpg',
-          title: '美国顶级豪宅的平面布局密码与落地偷师',
-          desc: 'Gallery 画廊、Scullery 隐形后台厨、Split-Wing 双翼、Mudroom 与 155㎡ 平层 4 招平替。'
-        },
-        {
-          vol: 'Vol.19', series: 'renovation', seriesLabel: '家装落地实战', time: '5 分钟', tag: '3 大收纳剖面',
-          href: './guide/vol-19-entryway-storage.html',
-          cover: './guide/reno_storage_entry.jpg',
-          title: '玄关与全屋收纳系统：800 库与家政间',
-          desc: '「二八藏露」秩序法则与全屋柜体黄金深度表，附玄关、衣柜、独立洗烘间剖面尺寸图。'
-        },
-        {
-          vol: 'Vol.20', series: 'renovation', seriesLabel: '家装落地实战', time: '4 分钟', tag: '防眩光剖面 A/B',
-          href: './guide/vol-20-master-suite.html',
-          cover: './guide/reno_master_suite.jpg',
-          title: '酒店级主卧套房与睡眠设计',
-          desc: '2700K 躺下不刺眼布光、双层交叉轨全遮光盒、静音三件套与必抄床头人体尺度。'
-        },
-        {
-          vol: 'Vol.21', series: 'renovation', seriesLabel: '家装落地实战', time: '5 分钟', tag: '高定收口 A/B',
-          href: './guide/vol-21-custom-cabinetry.html',
-          cover: './guide/reno_custom_cabinetry.jpg',
-          title: '全屋定制柜避坑与高定感秘籍',
-          desc: 'ENF 板材与 PUR/激光封边真相，≤2cm 极窄阴影缝、同色见光板与 5 大合同增项黑洞。'
-        },
-        {
-          vol: 'Vol.22', series: 'renovation', seriesLabel: '家装落地实战', time: '5 分钟', tag: '白墙色温模拟',
-          href: './guide/vol-22-walls-doors-trim.html',
-          cover: './guide/reno_walls_doors_trim.jpg',
-          title: '白墙选色、极简门窗与四大收口细节',
-          desc: '4 大白墙底色 × 日光/暖光实时模拟，2.4m 通高极窄门、3cm 踢脚线与零过门石收口。'
-        },
-        {
-          vol: 'Vol.23', series: 'renovation', seriesLabel: '家装落地实战', time: '5 分钟', tag: '4 图层 + 16 电位',
-          href: './guide/vol-23-mep-comfort-systems.html',
-          cover: './guide/reno_mep_comfort.jpg',
-          title: '隐蔽工程、舒适系统与必留 16 个电位',
-          desc: '空调/新风藏入纯大平顶、北方地暖×无结大板结构、四级全屋净水与水电交底救命电位。'
-        },
-        {
-          vol: 'Vol.24', series: 'renovation', seriesLabel: '家装落地实战', time: '6 分钟', tag: '预算计算器',
-          href: './guide/vol-24-renovation-roadmap-budget.html',
-          cover: './guide/reno_roadmap_budget.jpg',
-          title: '家装全流程时间线与预算分配避坑指南',
-          desc: '交互式 35/35/25/5 预算分配器、8 步施工黄金顺序与 6 大闭口合同防增项要点。'
-        },
-        {
-          vol: 'Vol.25', series: 'advanced', seriesLabel: '风格鉴赏与高阶专题', time: '5 分钟', tag: '6 大风格解码器',
-          href: './guide/vol-25-interior-styles-guide.html',
-          cover: './guide/adv_interior_styles.jpg',
-          title: '全球 6 大主流设计风格图鉴与老钱混搭',
-          desc: '静奢、中古、轻法式、日式、加州有机与 Transitional 色盘配方与防“四不像”指南。'
-        },
-        {
-          vol: 'Vol.26', series: 'advanced', seriesLabel: '风格鉴赏与高阶专题', time: '4 分钟', tag: '4 维评分对比',
-          href: './guide/vol-26-stone-tile-materials.html',
-          cover: './guide/adv_stone_materials.jpg',
-          title: '石材、岩板、瓷砖与微水泥鉴赏课',
-          desc: '一眼分辨真高级哑光石材与塑料假石纹，附逛建材城买瓷砖 4 铁律与台面防崩真相。'
-        },
-        {
-          vol: 'Vol.27', series: 'advanced', seriesLabel: '风格鉴赏与高阶专题', time: '4 分钟', tag: '8 件经典名作',
-          href: './guide/vol-27-iconic-furniture-lighting.html',
-          cover: './guide/adv_iconic_furniture.jpg',
-          title: '百年经典家具与灯具鉴赏：一真带十平',
-          desc: '认识 Eames、Cesca、Togo、Y 椅、PH5、Akari 和纸灯等 8 件永不过时的设计史名作。'
-        },
-        {
-          vol: 'Vol.28', series: 'advanced', seriesLabel: '风格鉴赏与高阶专题', time: '4 分钟', tag: '15 年演进平面图',
-          href: './guide/vol-28-study-flex-kids-room.html',
-          cover: './guide/adv_study_flex_room.jpg',
-          title: '居家书房、去榻榻米与可成长儿童房',
-          desc: '同一间 10㎡ 次卧零拆改“一房三变”，避开榻榻米后悔坑与居家办公黄金尺寸。'
-        },
-        {
-          vol: 'Vol.29', series: 'advanced', seriesLabel: '风格鉴赏与高阶专题', time: '4 分钟', tag: '4 大场景模拟',
-          href: './guide/vol-29-smart-home-scenes.html',
-          cover: './guide/adv_smart_lighting.svg',
-          title: '全屋智能家居与灯光场景设计',
-          desc: '预留零线 + 本地协议断网秒控，一键切换归家/会客/观影/起夜 4 大温柔场景。'
-        },
-        {
-          vol: 'Vol.30', series: 'advanced', seriesLabel: '风格鉴赏与高阶专题', time: '5 分钟', tag: '南北对照',
-          href: './guide/vol-30-northern-climate-design.html',
-          cover: './guide/adv_northern_climate.jpg',
-          title: '北方高层与南北气候家装实战专篇',
-          desc: '沈阳 28F 三玻两腔封窗防结露、供暖季防实木干裂、金属止逆阀与高纬度暖光补偿。'
-        },
-        {
-          vol: 'Vol.31', series: 'aesthetics', seriesLabel: '美学原理与大师思想', time: '5 分钟', tag: '平衡天平实验室',
-          href: './guide/vol-31-home-aesthetics-principles.html',
-          cover: './guide/aes_principles.jpg',
-          title: '家居美学的 6 大底层原理',
-          desc: '黄金比例、视觉重力、38% 负空间留白、三次重复节奏与单一视觉锚点。'
-        },
-        {
-          vol: 'Vol.32', series: 'aesthetics', seriesLabel: '美学原理与大师思想', time: '5 分钟', tag: '光束角光学模拟',
-          href: './guide/vol-32-lighting-physics-art.html',
-          cover: './guide/aes_lighting_physics.jpg',
-          title: '灯光进阶光学课：照度、R9 与光束角',
-          desc: '15°/24°/36°/60° 洗墙光斑模拟、4:1 酒店级明暗对比度、UGR≤19 与 R9≥85 秘诀。'
-        },
-        {
-          vol: 'Vol.33', series: 'aesthetics', seriesLabel: '美学原理与大师思想', time: '5 分钟', tag: '锯切与拼花图鉴',
-          href: './guide/vol-33-flooring-craft-science.html',
-          cover: './guide/aes_flooring_craft.jpg',
-          title: '地板深潜工艺课：锯切法、分级与拼花',
-          desc: '弦切山纹 vs 径切/Rift 极品直纹、欧标 Prime/AB 分级、木蜡油与鱼骨/人字拼损耗。'
-        },
-        {
-          vol: 'Vol.34', series: 'aesthetics', seriesLabel: '美学原理与大师思想', time: '4 分钟', tag: '光泽反射实验室',
-          href: './guide/vol-34-material-tactile-philosophy.html',
-          cover: './guide/aes_material_patina.jpg',
-          title: '材质哲学与触觉美学：诚实材质与包浆',
-          desc: '5°/15°/40°/85° 反射物理演示、85/10/5 光泽配比与越用越美的自然时间包浆。'
-        },
-        {
-          vol: 'Vol.35', series: 'aesthetics', seriesLabel: '美学原理与大师思想', time: '5 分钟', tag: '4 位极简宗师',
-          href: './guide/vol-35-masters-minimal-quiet-luxury.html',
-          cover: './guide/aes_masters_minimal.jpg',
-          title: '世界级大师图鉴（上）：静奢与极简宗师',
-          desc: '密斯、安藤忠雄、Axel Vervoordt 与 Vincent Van Duysen 的核心理念与偷师法。'
-        },
-        {
-          vol: 'Vol.36', series: 'aesthetics', seriesLabel: '美学原理与大师思想', time: '4 分钟', tag: '4 大温润派系',
-          href: './guide/vol-36-masters-warm-eclectic-east.html',
-          cover: './guide/aes_masters_warm.jpg',
-          title: '世界级大师图鉴（下）：温润与东方当代',
-          desc: 'Ilse Crawford、美式温润派、Kelly Wearstler 与梁志天/琚宾/卢志荣东方造境。'
-        },
-        {
-          vol: 'Vol.37', series: 'aesthetics', seriesLabel: '美学原理与大师思想', time: '5 分钟', tag: '二维理念坐标图',
-          href: './guide/vol-37-aesthetic-philosophies.html',
-          cover: './guide/aes_philosophies.jpg',
-          title: '影响全球的 6 大核心美学理念',
-          desc: '包豪斯、侘寂、丹麦 Hygge、静奢、极简与有机建筑的二维坐标定位与居家落地。'
-        },
-        {
-          vol: 'Vol.38', series: 'aesthetics', seriesLabel: '美学原理与大师思想', time: '5 分钟', tag: '5 层拆图法',
-          href: './guide/vol-38-design-thinking-eye-training.html',
-          cover: './guide/aes_eye_training.svg',
-          title: '五层剥洋葱拆图法与 30 天审美训练',
-          desc: '拿自家 155㎡ 客厅实景图练拆解：比例、光影、色比、对冲、收口与 4 周打卡。'
-        },
-        {
-          vol: 'Vol.39', series: 'renovation', seriesLabel: '家装落地实战', time: '6 分钟', tag: '7种剖面 + 费用测算',
-          href: './guide/vol-39-ceiling-design-and-cost.html',
-          cover: './guide/ceiling_types_cover.svg',
-          title: '吊顶常见的 7 种设计与费用预估',
-          desc: '双眼皮、无主灯大平顶、悬浮灯槽、弧形顶、厨卫三选一的互动剖面对比 + 全屋吊顶费用计算器。'
-        },
-        {
-          vol: 'Vol.40', series: 'renovation', seriesLabel: '家装落地实战', time: '6 分钟', tag: '★ 新 · 5 空间实景 + 层高换算',
-          href: './guide/vol-40-pure-flat-ceiling-guide.html',
-          cover: './guide/flat_ceiling_living.jpg',
-          title: '2.69m 低层高纯平原顶全屋实景与施工攻略',
-          desc: '不做大平顶也不做双眼皮：5 空间纯平原顶实景拆解 + 净高换算器 + 白色明装小筒灯与餐厨体块交底清单。'
+          id: 'ch06',
+          code: 'Ch.06',
+          badgeCls: 'bg-violet-600 text-white',
+          count: '🖼️ 26 张高清图 ★ 最多',
+          href: './guide/ch-06-luxury-styles-masters.html',
+          title: '美国顶豪、全球风格与极简大师真实作品画册',
+          desc: '曼哈顿公寓与加州庄园 4 派系、全球 6 大风格与侘寂/Hygge 美学理念 + 密斯/安藤/卒姆托/帕森/奇普菲尔德/SANAA 等 16 张真实 CC 摄影。',
+          covers: ['../minimalist-masters/images/mies_farnsworth_1.jpg', './guide/us_apt_modern.jpg', '../minimalist-masters/images/ando_he_museum.jpg'],
+          tags: ['美国顶豪', '16张大师真图', '侘寂×Hygge', '官网直达']
         }
       ];
 
-      // Support initial series selection via ?series=floorplan or #floorplan
-      function detectInitialFilter() {
-        const params = new URLSearchParams(window.location.search);
-        const q = params.get('series');
-        const h = (window.location.hash || '').replace('#', '');
-        const candidate = q || h;
-        return FILTERS.some((f) => f.key === candidate) ? candidate : 'all';
-      }
-      let activeFilter = detectInitialFilter();
-      function renderHub() {
-        document.getElementById('filter-bar').innerHTML = FILTERS.map((f) => {
-          const act = f.key === activeFilter;
-          return `<button type="button" data-filter="${f.key}" class="px-3.5 py-1.5 rounded-xl border text-xs font-semibold transition-colors ${
-            act
-              ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]'
-              : 'border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)]/60 text-[var(--foreground)]'
-          }">${f.label}</button>`;
-        }).join('');
-        document.querySelectorAll('[data-filter]').forEach((b) => {
-          b.addEventListener('click', () => {
-            activeFilter = b.dataset.filter;
-            const newHash = activeFilter === 'all' ? '' : '#' + activeFilter;
-            if (window.location.hash !== newHash) history.replaceState(null, '', window.location.pathname + window.location.search + newHash);
-            renderHub();
-          });
-        });
+      document.getElementById('chapters-grid').innerHTML = CHAPTERS.map((c) => `
+        <a id="${c.id}" href="${c.href}" class="chapter-card group bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] rounded-2xl overflow-hidden flex flex-col transition-all hover:shadow-lg">
+          <div class="grid grid-cols-3 gap-1 p-1.5 bg-[var(--background)]">
+            <div class="col-span-2 overflow-hidden rounded-xl relative">
+              <img src="${c.covers[0]}" alt="${c.title}" class="mosaic-img w-full aspect-[4/3] object-cover block" loading="lazy" />
+              <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold ${c.badgeCls}">${c.code}</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <div class="flex-1 overflow-hidden rounded-xl">
+                <img src="${c.covers[1]}" alt="" class="mosaic-img w-full h-full object-cover block" loading="lazy" />
+              </div>
+              <div class="flex-1 overflow-hidden rounded-xl relative">
+                <img src="${c.covers[2]}" alt="" class="mosaic-img w-full h-full object-cover block" loading="lazy" />
+                <span class="absolute bottom-1.5 right-1.5 px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-900/75 text-white backdrop-blur">${c.count}</span>
+              </div>
+            </div>
+          </div>
+          <div class="p-5 flex-1 flex flex-col gap-2.5">
+            <h2 class="text-base sm:text-lg font-bold leading-snug group-hover:text-[var(--primary)] transition-colors">${c.title}</h2>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed flex-1">${c.desc}</p>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border)]/70">
+              <div class="flex flex-wrap gap-1.5">
+                ${c.tags.map((t) => `<span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">${t}</span>`).join('')}
+              </div>
+              <span class="text-xs font-bold text-[var(--primary)] shrink-0">打开画册 →</span>
+            </div>
+          </div>
+        </a>
+      `).join('');
 
-        const visible = activeFilter === 'all' ? ISSUES : ISSUES.filter((x) => x.series === activeFilter);
-        document.getElementById('issues-grid').innerHTML = visible.map((item) => {
-          const badgeCls = item.series === 'aesthetics'
-            ? 'bg-violet-600 text-white'
-            : item.series === 'advanced'
-              ? 'bg-teal-600 text-white'
-              : item.series === 'renovation'
-                ? 'bg-rose-600 text-white'
-                : item.series === 'floorplan'
-                  ? 'bg-indigo-600 text-white'
-                  : item.series === 'us-luxury'
-                    ? 'bg-amber-600 text-white'
-                    : item.series === 'spaces'
-                      ? 'bg-emerald-600 text-white'
-                      : 'bg-[var(--primary)] text-[var(--primary-foreground)]';
-          return `
-            <a href="${item.href}" class="group bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] rounded-2xl overflow-hidden flex flex-col transition-all hover:shadow-md">
-              <div class="relative overflow-hidden bg-[var(--background)]">
-                <img src="${item.cover}" alt="${item.title}" class="w-full aspect-video object-cover block group-hover:scale-[1.03] transition-transform duration-300" loading="lazy" />
-                <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[11px] font-bold ${badgeCls}">${item.vol}</span>
-                <span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-900/70 text-white backdrop-blur">${item.tag}</span>
-              </div>
-              <div class="p-4 flex-1 flex flex-col gap-2">
-                <div class="flex items-center justify-between text-[11px] text-[var(--muted-foreground)] font-medium">
-                  <span>${item.seriesLabel}</span>
-                  <span>阅读约 ${item.time}</span>
-                </div>
-                <h2 class="text-sm sm:text-base font-bold leading-snug group-hover:text-[var(--primary)] transition-colors">${item.title}</h2>
-                <p class="text-xs text-[var(--muted-foreground)] leading-relaxed flex-1">${item.desc}</p>
-                <div class="pt-1 text-xs font-semibold text-[var(--primary)]">阅读本篇专题 →</div>
-              </div>
-            </a>
-          `;
-        }).join('');
+      // Gracefully highlight corresponding chapter for legacy hash anchors
+      const HASH_MAP = {
+        '#floorplan': 'ch03',
+        '#renovation': 'ch05',
+        '#advanced': 'ch06',
+        '#aesthetics': 'ch06',
+        '#core': 'ch01',
+        '#spaces': 'ch04'
+      };
+      const mapped = HASH_MAP[window.location.hash];
+      if (mapped) {
+        const el = document.getElementById(mapped);
+        if (el) {
+          el.classList.add('hash-ring');
+          setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'center' }), 120);
+        }
       }
 
-      // 10-Point Checklist
+      // 34-Point Checklist (indices preserved so saved localStorage state stays intact)
       const CHK_KEY = 'g1-155-guide-chk';
       const CHK_ITEMS = [
         '硬装做减法：家具越复杂，墙面和吊顶越要保持纯平干净',
@@ -550,7 +312,6 @@
         renderChk();
       });
 
-      renderHub();
       renderChk();
     })();
   </script>

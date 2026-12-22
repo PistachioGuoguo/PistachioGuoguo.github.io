@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ch.05 · 毛坯改造、隐蔽工程、北方高层与预算计算器（10 图）| AX-G1-HXFD</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --background:#f8fafc; --card:#ffffff; --border:#e2e8f0; --foreground:#0f172a; --muted-foreground:#64748b; --primary:#0284c7; --primary-foreground:#ffffff; }
+    html.dark { --background:#0b1120; --card:#111827; --border:#1f2937; --foreground:#f1f5f9; --muted-foreground:#94a3b8; --primary:#38bdf8; --primary-foreground:#082f49; }
+    html { scroll-behavior: smooth; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .zoomable { cursor: zoom-in; }
+    input[type="range"] { accent-color: #e11d48; }
+    section[id] { scroll-margin-top: 4.5rem; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div class="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-7 space-y-6">
+    <nav class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+      <a href="../design-guide.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">← 返回 6 大视觉专题目录</a>
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="../index.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">📐 平面图</a>
+        <a href="../living-room.html#site" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🏗️ 毛坯对比</a>
+        <button id="theme-toggle" type="button" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🌙 深色模式</button>
+      </div>
+    </nav>
+
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-8 space-y-3">
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="px-2.5 py-0.5 rounded-full font-bold bg-rose-600 text-white">Ch.05 · 视觉画册</span>
+        <span class="px-2.5 py-0.5 rounded-full font-bold bg-rose-500/15 text-rose-700 dark:text-rose-300">🖼️ 10 张对比图 + 预算计算器</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">毛坯改造、隐蔽工程、北方高层与预算计算器</h1>
+      <p class="text-xs sm:text-sm text-[var(--muted-foreground)] max-w-3xl leading-relaxed">
+        一页看全<strong>毛坯 1:1 变身 4 套方案、隐藏空调地暖净水剖面、沈阳 28F 冬日保命攻略、35/35/25/5 预算分配器与 16 个必留救命电位</strong>。
+      </p>
+    </header>
+
+    <div class="sticky top-2 z-30 bg-[var(--card)]/90 backdrop-blur border border-[var(--border)] rounded-2xl px-3 py-2 overflow-x-auto no-scrollbar">
+      <div class="inline-flex items-center gap-2 min-w-max text-xs font-semibold">
+        <a href="#eng" class="px-3 py-1.5 rounded-lg bg-[var(--background)] hover:text-[var(--primary)]">01 隐蔽工程与沈阳气候（5 图）</a>
+        <a href="#site-wall" class="px-3 py-1.5 rounded-lg bg-[var(--background)] hover:text-[var(--primary)]">02 毛坯 1:1 改造对比（5 图）</a>
+        <a href="#budget" class="px-3 py-1.5 rounded-lg bg-[var(--background)] hover:text-[var(--primary)]">03 预算计算器与 16 电位</a>
+      </div>
+    </div>
+
+    <section id="eng" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-4">
+      <h2 class="text-lg sm:text-xl font-bold">01 · 隐蔽工程剖面、沈阳 28F 气候与吊顶/材质情绪板（5 图）</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        <figure class="rounded-xl border border-[var(--border)] bg-[var(--background)] overflow-hidden">
+          <img src="./reno_mep_comfort.jpg" alt="隐蔽工程与设备间 3D 剖面" class="zoomable w-full aspect-video object-cover block" />
+          <figcaption class="p-3 text-xs"><strong>藏在墙顶地里：</strong>边吊线性风口、地暖盘管顺平 50mm 高差、前置→净水→软水→RO。</figcaption>
+        </figure>
+        <figure class="rounded-xl border border-[var(--border)] bg-[var(--background)] overflow-hidden">
+          <img src="./adv_northern_climate.jpg" alt="沈阳冬日高层三玻系统窗客厅" class="zoomable w-full aspect-video object-cover block" />
+          <figcaption class="p-3 text-xs"><strong>沈阳 28F 保命 4 条：</strong>三玻两腔暖边窗 + 40–50% RH 无雾加湿 + 金属止逆阀 + 3000K 暖光。</figcaption>
+        </figure>
+        <figure class="rounded-xl border border-[var(--border)] bg-[var(--background)] overflow-hidden">
+          <img src="./reno_roadmap_budget.jpg" alt="家装材质情绪板与规划" class="zoomable w-full aspect-video object-cover block" />
+          <figcaption class="p-3 text-xs"><strong>开工前铁律：</strong>实体样板拼一块晒自然光，比看 100 张效果图更准。</figcaption>
+        </figure>
+        <figure class="rounded-xl border border-[var(--border)] bg-[var(--background)] overflow-hidden sm:col-span-2">
+          <img src="./ceiling_types_cover.svg" alt="7 种常见吊顶剖面图解" class="zoomable w-full aspect-[21/9] object-cover block" />
+          <figcaption class="p-3 text-xs"><strong>7 种常见吊顶速查：</strong>层高 ≤2.7m 优先原顶找平 / 局部边吊 / 纯大平顶，拒绝厚重叠级。</figcaption>
+        </figure>
+        <figure class="rounded-xl border border-[var(--border)] bg-[var(--background)] overflow-hidden">
+          <img src="../living-room/classic_a.jpg" alt="早期欧式叠级吊顶对照" class="zoomable w-full aspect-video object-cover block" />
+          <figcaption class="p-3 text-xs"><strong>反面参考：</strong>厚重雕花叠级吃掉 20cm 层高，造价翻倍还显压抑。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="site-wall" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-4">
+      <h2 class="text-lg sm:text-xl font-bold">02 · 毛坯实景原图 → 4 套方案 1:1 落地对比墙（5 图）</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <figure class="rounded-xl border-2 border-amber-500/50 bg-[var(--background)] overflow-hidden">
+          <img src="../living-room/site_orig.jpg" alt="毛坯实景原图（原装深红棕三段窗）" class="zoomable w-full aspect-[4/3] object-cover block" />
+          <figcaption class="p-2 text-[11px] font-bold text-center">毛坯实景原图</figcaption>
+        </figure>
+        <figure class="rounded-xl border border-[var(--border)] bg-[var(--background)] overflow-hidden">
+          <img src="../living-room/site_a.jpg" alt="实景改 A：书柜+电视西墙" class="zoomable w-full aspect-[4/3] object-cover block" />
+          <figcaption class="p-2 text-[11px] font-semibold text-center">实景 1:1 · 方案 A</figcaption>
+        </figure>
+        <figure class="rounded-xl border border-[var(--border)] bg-[var(--background)] overflow-hidden">
+          <img src="../living-room/site_b.jpg" alt="实景改 B：东墙书柜+沙发" class="zoomable w-full aspect-[4/3] object-cover block" />
+          <figcaption class="p-2 text-[11px] font-semibold text-center">实景 1:1 · 方案 B</figcaption>
+        </figure>
+        <figure class="rounded-xl border border-[var(--border)] bg-[var(--background)] overflow-hidden">
+          <img src="../living-room/site_c.jpg" alt="实景改 C：去电视纯大书柜" class="zoomable w-full aspect-[4/3] object-cover block" />
+          <figcaption class="p-2 text-[11px] font-semibold text-center">实景 1:1 · 方案 C</figcaption>
+        </figure>
+        <figure class="rounded-xl border border-[var(--border)] bg-[var(--background)] overflow-hidden">
+          <img src="../living-room/site_d.jpg" alt="实景改 D：前移沙发保留电视" class="zoomable w-full aspect-[4/3] object-cover block" />
+          <figcaption class="p-2 text-[11px] font-semibold text-center">实景 1:1 · 方案 D</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="budget" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold">03 · 交互预算分配器（35 / 35 / 25 / 5）& 16 个救命电位</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">拖动滑块实时拆出硬装、主材定制、家具家电与机动金预算</p>
+        </div>
+        <div class="flex items-center gap-3 w-full sm:w-auto">
+          <input type="range" id="b-slider" min="15" max="150" step="1" value="65" class="flex-1 sm:w-48" />
+          <div class="text-right shrink-0 w-20"><span id="b-total" class="text-xl font-bold text-rose-600 dark:text-rose-400 tabular-nums">65</span> <span class="text-xs text-[var(--muted-foreground)]">万</span></div>
+        </div>
+      </div>
+      <div id="b-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs"></div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-[11px] pt-1">
+        <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)]">① 入户鞋柜中空/底部灯带</div>
+        <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)]">② 800 库无线吸尘器充电</div>
+        <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)]">③ 电动窗帘盒双侧插座</div>
+        <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)]">④ 沙发两侧地插/墙插</div>
+        <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)]">⑤ 书柜/餐边柜灯带变压器</div>
+        <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)]">⑥ 餐边柜轨道插座 + PE 管</div>
+        <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)]">⑦ 厨下 RO + 洗碗机 + 垃处</div>
+        <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)]">⑧ 燃气灶下独立大功率</div>
+        <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)]">⑨ 洗烘 4mm² 独立回路</div>
+        <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)]">⑩ 扫拖机器人自动上下水</div>
+        <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)]">⑪ 智能马桶防溅盒插座</div>
+        <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)]">⑫ 浴室镜柜内隐形充电</div>
+        <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)]">⑬ 电热毛巾架暗线插座</div>
+        <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)]">⑭ 床头垫上 +15–20cm 快充</div>
+        <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)]">⑮ 弱电箱双插+超六类网线</div>
+        <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)]">⑯ 吊顶内吸顶 Wi-Fi AP</div>
+      </div>
+    </section>
+
+    <footer class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-semibold">
+      <a href="./ch-04-whole-home-rooms-styling.html" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">← 上一辑：Ch.04 全屋七大空间</a>
+      <a href="../design-guide.html" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">返回 6 大专题目录</a>
+      <a href="./ch-06-luxury-styles-masters.html" class="px-4 py-3 rounded-xl border border-[var(--primary)]/40 bg-[var(--primary)]/10 hover:bg-[var(--primary)]/20 text-[var(--primary)] transition-colors text-center">下一辑：Ch.06 顶豪与大师真图 →</a>
+    </footer>
+  </div>
+  <script src="./guide-shared.js"></script>
+  <script>
+    (function () {
+      const s = document.getElementById('b-slider');
+      function render(v) {
+        const val = +v;
+        document.getElementById('b-total').textContent = val;
+        const rows = [['基础硬装 35%', 0.35, 'text-sky-600 dark:text-sky-400', '拆改、水电、防水找平、吊顶油漆'], ['主材与定制 35%', 0.35, 'text-emerald-600 dark:text-emerald-400', '无结地板、瓷砖、门窗、橱柜衣柜'], ['家具家电软装 25%', 0.25, 'text-amber-600 dark:text-amber-400', '空调新风净水、厨电、沙发灯光窗帘'], ['应急机动金 5%', 0.05, 'text-slate-500', '应对现场惊喜或五金升级']];
+        document.getElementById('b-cards').innerHTML = rows.map(([n, p, c, d]) => `<div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-1"><div class="flex justify-between font-bold"><span>${n}</span><span class="${c} tabular-nums">${(val * p).toFixed(1)} 万</span></div><div class="text-[11px] text-[var(--muted-foreground)]">${d}</div></div>`).join('');
+      }
+      s.addEventListener('input', () => render(s.value));
+      render(65);
+    })();
+  </script>
+</body>
+</html>
