@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vol.40 · 2.69m 低层高怎么做到“不压抑还显贵”？纯平原顶全屋实景与施工攻略 | 给小白讲室内设计</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --background:#f8fafc; --card:#ffffff; --border:#e2e8f0; --foreground:#0f172a; --muted-foreground:#64748b; --primary:#0284c7; --primary-foreground:#ffffff; }
+    html.dark { --background:#0b1120; --card:#111827; --border:#1f2937; --foreground:#f1f5f9; --muted-foreground:#94a3b8; --primary:#38bdf8; --primary-foreground:#082f49; }
+    .zoomable { cursor: zoom-in; }
+    input[type="range"] { accent-color: var(--primary); }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-5 sm:py-8 space-y-6">
+    <nav class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+      <a href="../design-guide.html#renovation" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">← 返回专栏目录（40 篇）</a>
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="../index.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">📐 平面图</a>
+        <a href="../living-room.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🛋️ 客厅方案</a>
+        <button id="theme-toggle" type="button" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🌙 深色模式</button>
+      </div>
+    </nav>
+
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-3">
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="px-2.5 py-0.5 rounded-full font-bold bg-rose-600 text-white">Vol.40</span>
+        <span class="px-2.5 py-0.5 rounded-full font-semibold bg-rose-500/10 text-rose-700 dark:text-rose-400">第五辑 · 家装落地实战</span>
+        <span class="text-[var(--muted-foreground)]">阅读约 6 分钟 · 含 5 空间纯平原顶实景拆解 + 净高红线互动换算器</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight leading-snug">2.69m 低层高怎么做到“不压抑还显贵”？纯平原顶全屋实景与施工攻略</h1>
+      <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
+        如果你既不喜欢俗气的<strong>双眼皮边吊</strong>，层高又卡在 <strong>2.69m</strong> 不敢做全屋大平顶——最优解其实反而是最克制的那一种：<strong>100% 纯平原顶 + 90° 利落直角阴角 + 白色极简明装防眩小筒灯 + 局部隐藏窗帘盒</strong>。不压一厘米层高，还能省下 ¥8,000–15,000 木工费。
+      </p>
+    </header>
+
+    <figure class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden">
+      <img src="./flat_ceiling_living.jpg" alt="2.69m 纯平原顶静奢客厅实景效果图" class="zoomable w-full aspect-video object-cover block" />
+      <figcaption class="px-4 py-3 text-xs text-[var(--muted-foreground)] leading-relaxed">
+        <strong>为什么一眼显贵？</strong>顶面零下吊、零台阶、零黑线磁吸槽，墙面一路利落顶到天花 90° 直角；空调风口藏在书柜顶部，窗帘藏在极窄暗槽里，哑光白小筒灯小到几乎“隐形”。点击任意图片可全屏放大核对细节。
+      </figcaption>
+    </figure>
+
+    <!-- Interactive Module 1: 5-Scene Real-Render Gallery Switcher -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-4">
+      <div>
+        <h2 class="text-base sm:text-lg font-bold">互动实景实验室：5 大空间纯平原顶拆解（点击放大）</h2>
+        <p class="text-xs text-[var(--muted-foreground)]">涵盖 3 张极简静奢参考 + 2 张本户 155㎡ 实装改造图，看看纯平原顶如何兼顾空调、烟管、欧式实木与 28F 蒲河景</p>
+      </div>
+
+      <div class="flex flex-wrap gap-2" id="scene-tabs"></div>
+
+      <div class="relative rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--background)]">
+        <img id="scene-img" src="./flat_ceiling_living.jpg" alt="纯平原顶空间实景" class="zoomable w-full aspect-video object-cover block" />
+        <span id="scene-badge" class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-900/75 text-white backdrop-blur"></span>
+      </div>
+
+      <div id="scene-detail" class="grid grid-cols-1 sm:grid-cols-12 gap-3 text-xs sm:text-sm"></div>
+    </section>
+
+    <!-- Interactive Module 2: 2.69m Height Math Checker -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b border-[var(--border)]">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold">2.69m 净高红线互动换算器：吊完到底还剩多高？</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">切换“毛坯量尺”与“铺完地面量尺”，直观对比 4 种吊顶做法的最终净高与体感结论</p>
+        </div>
+        <div class="inline-flex rounded-xl border border-[var(--border)] p-0.5 bg-[var(--background)] shrink-0">
+          <button type="button" data-hmode="raw" class="hmode-btn px-3 py-1 rounded-lg text-xs font-bold transition-colors">毛坯净高</button>
+          <button type="button" data-hmode="done" class="hmode-btn px-3 py-1 rounded-lg text-xs font-bold transition-colors">已铺地暖/地板</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center text-xs">
+        <div class="sm:col-span-7 space-y-2">
+          <div class="flex items-center justify-between font-semibold">
+            <span class="text-[var(--muted-foreground)]">实测当前顶到地高度</span>
+            <span id="h-val-label" class="text-base font-bold text-[var(--primary)] tabular-nums">2.69 m</span>
+          </div>
+          <input id="h-slider" type="range" min="2.55" max="2.95" step="0.01" value="2.69" class="w-full" />
+          <div class="flex justify-between text-[11px] text-[var(--muted-foreground)] tabular-nums">
+            <span>2.55m</span><span>2.69m（本户）</span><span>2.80m</span><span>2.95m</span>
+          </div>
+        </div>
+        <div id="h-floor-wrap" class="sm:col-span-5 space-y-1.5">
+          <div class="font-semibold text-[var(--muted-foreground)]">地面构造厚度扣减</div>
+          <select id="h-floor" class="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] font-medium">
+            <option value="0.10" selected>地暖 + 瓷砖/大板（-10 cm）</option>
+            <option value="0.09">地暖 + 实木复合地板（-9 cm）</option>
+            <option value="0.05">无地暖 + 仅铺瓷砖/找平（-5 cm）</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="h-results" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs"></div>
+
+      <div id="h-tip" class="rounded-xl border border-[var(--primary)]/30 bg-[var(--primary)]/5 px-4 py-3 text-xs leading-relaxed"></div>
+    </section>
+
+    <!-- Prose Article -->
+    <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-6 text-sm sm:text-[15px] leading-relaxed">
+      <div class="space-y-3">
+        <h2 class="text-lg sm:text-xl font-bold">一、为什么 2.69m 最忌讳「全屋大平顶」和「廉价双眼皮」？</h2>
+        <p>
+          很多业主刚看效果图觉得“大平顶极简好看”，却忽略了一个物理事实：如果 <strong>2.69m 是毛坯净高</strong>，铺完地暖和瓷砖/地板只剩约 <strong>2.59m</strong>；再做一圈 10–14cm 的常规无主灯大平顶，完成面净高会直接掉到 <strong>2.45–2.49m</strong>——人站在客厅抬手就能碰灯，进门瞬间就有“酒店走廊”的压顶感。
+        </p>
+        <p>
+          而<strong>双眼皮边吊</strong>虽然保留了中间高度，但在四周强行切出一道 18–25cm 宽的双层横向台阶线。视觉上等于把墙面“拦腰画了一圈横线”，不仅显得碎、像流水线套餐房，还会打断墙面直通天花的纵向拉伸感。<strong>越是克制的房子，顶面越应该“退到幕后”。</strong>
+        </p>
+      </div>
+
+      <div class="space-y-3">
+        <h2 class="text-lg sm:text-xl font-bold">二、纯平原顶不变成“出租屋大白顶”的 5 大魔鬼细节</h2>
+        <p class="text-[var(--muted-foreground)] text-xs sm:text-sm">同样是不做吊顶，为什么有的家像毛坯出租屋，有的家却像画廊和精品酒店？差别全在这 5 个收口里：</p>
+
+        <div class="grid grid-cols-1 gap-3 text-xs sm:text-sm">
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+            <div class="font-bold text-emerald-700 dark:text-emerald-400">① 顺平找平 + 90° 利落直角阴角（拒绝石膏线与双眼皮）</div>
+            <p class="text-[var(--muted-foreground)]">顶面局部冲筋顺平，墙顶交接处贴 PVC 阴角条拉出像刀切一样笔直的 90° 直角线，刷<strong>哑光珍珠白乳胶漆</strong>（避免亮光漆反射出波浪纹）。没有多余线条切割，墙面仿佛一路长进天花里，视觉自动拔高 10cm。</p>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+            <div class="font-bold text-emerald-700 dark:text-emerald-400">② 白色极简明装防眩小筒灯（Φ55–65mm × 高 65–75mm）</div>
+            <p class="text-[var(--muted-foreground)]">放弃“客厅正中一盏大白盘吸顶灯”和“床头正上方刺眼射灯”。全屋基础照明改用<strong>同色系哑光珍珠白圆柱明装防眩小筒灯</strong>，统一 <strong>3000K 暖白光 / Ra≥95 高显指</strong>，再叠加餐桌一字吊灯、柜内灯带、床头吊灯与落地灯——不开大灯也能营造高级层次。</p>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+            <div class="font-bold text-emerald-700 dark:text-emerald-400">③ 仅靠窗做一条「隐藏双轨窗帘盒」</div>
+            <p class="text-[var(--muted-foreground)]">全屋只有窗洞上方需要局部下挂一条 <strong>宽 20–22cm（电动双轨建议 25cm）× 深 15cm</strong> 的极简暗槽，让通高白纱与遮光帘直接从天花垂到地面。千万不要把窗帘盒凸出来做成厚重的“假梁盒子”，更不要绕着它加一圈发光黄灯带。</p>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+            <div class="font-bold text-emerald-700 dark:text-emerald-400">④ 空调与厨房烟管的「纯平体块」消化法</div>
+            <p class="text-[var(--muted-foreground)]">有风管机/中央空调时，优先把出风口整合到<strong>满墙高柜/书柜上方</strong>或做单边齐平矩形块面，零碎台阶；开放式厨房则顺着原梁线水平拉齐，下挂约 <strong>20cm</strong> 做一整块<strong>耐水石膏板纯平块面</strong>，刚好包住排烟管并与两侧橱柜顶严丝合缝，反而成了框住河景的高级建筑画框。</p>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+            <div class="font-bold text-emerald-700 dark:text-emerald-400">⑤ 把省下的 ¥8,000–15,000 木工费花在刀刃上</div>
+            <p class="text-[var(--muted-foreground)]">对比全屋满吊大平顶或满屋双眼皮，纯平原顶在 122㎡ 套内可直接省下约 <strong>¥8,000–15,000</strong>（木工龙骨 + 石膏板 + 配套挂网油工增量）。把这笔钱转投给 <strong>深杯防眩高显指灯具、优质哑光乳胶漆、精找平冲筋</strong>，以及一扇<strong>极简无框隐形门</strong>，质感立竿见影。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <h2 class="text-lg sm:text-xl font-bold">三、给水电工 & 油工的交底清单（可直接截图发工长）</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5"><strong>1. 顶面开槽走线：</strong>严禁切断混凝土顶板钢筋；灯位水平线按现浇板微开浅槽或套<strong>黄腊管</strong>走线，再挂网粉刷石膏找平。</div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5"><strong>2. 阴角拉直工艺：</strong>全屋墙顶阴角必须嵌 <strong>PVC 阴角条</strong> 并弹激光水平线找直，杜绝波浪边。</div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5"><strong>3. 筒灯灯位与尺寸：</strong>选 Φ55–65mm 哑光白明装防眩圆柱款；客厅建议 <strong>3×3 阵列或 2×3 对称布置</strong>，过道居中补 1 盏。</div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5"><strong>4. 卧室防眩铁律：</strong><strong>严禁在床头枕头正上方排射灯！</strong>仅在衣帽间隐形门前/床尾过道留 1–2 盏小筒灯，睡前光交给低位床头吊灯。</div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5"><strong>5. 开放式厨房块面：</strong>纯平下挂 ~20cm 必须用<strong>耐水石膏板 + 耐水腻子 + 防霉哑光乳胶漆</strong>，并给止逆阀预留隐形检修位。</div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5"><strong>6. 全屋统一色温：</strong>明装筒灯、餐桌吊灯、橱柜底灯带、书柜层板灯全部统一 <strong>3000K / Ra≥95</strong>（拒绝冷白与惨黄混搭）。</div>
+        </div>
+      </div>
+    </article>
+
+    <footer class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-semibold">
+      <a href="./vol-39-ceiling-design-and-cost.html" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">← 上一篇：Vol.39 吊顶 7 种设计与费用</a>
+      <a href="../design-guide.html#renovation" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">返回家装实战目录（40 篇）</a>
+      <a href="../living-room.html" class="px-4 py-3 rounded-xl border border-[var(--primary)]/40 bg-[var(--primary)]/10 hover:bg-[var(--primary)]/20 text-[var(--primary)] transition-colors text-center">查看客厅纯平原顶全系列 →</a>
+    </footer>
+  </div>
+
+  <script src="./guide-shared.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const SCENES = {
+        livingRef: {
+          tab: '① 静奢客厅全景',
+          badge: '参考样板 · 2.69m 纯平原顶客厅',
+          src: './flat_ceiling_living.jpg',
+          alt: '2.69m 纯平原顶静奢客厅全景',
+          points: [
+            ['顶面做法', '零下吊原顶 + 90° 直角阴角，哑光珍珠白乳胶漆；无石膏线、无双眼皮、无黑线轨道。'],
+            ['灯光组合', 'Φ6×H7cm 白色明装防眩圆柱小筒灯 + 书柜内嵌 3000K 层板灯 + 纸艺落地灯，层次极柔和。'],
+            ['空调与窗帘', '空调出风口严丝合缝藏在 4.5m 橡木书柜顶侧，南窗仅留极窄隐藏窗帘暗槽。']
+          ],
+          note: '左侧电视墙搭配同色系无框隐形门，整面墙像整块雕塑画布一样顶到天花，视觉比真实 2.69m 显高至少 15cm。'
+        },
+        kitchenRef: {
+          tab: '② 餐厨体块衔接',
+          badge: '参考样板 · 餐厅原顶 → 厨房纯平块面',
+          src: './flat_ceiling_kitchen_dining.jpg',
+          alt: '开放式餐厨纯平原顶与纯平体块衔接效果',
+          points: [
+            ['餐厅顶面', '100% 纯平原顶，仅装 2 盏极简白色明装小筒灯 + 1 盏极细黑色一字吊灯居中压住餐桌。'],
+            ['厨房块面', '过梁线后顺势水平下挂 ~20cm 做耐水石膏板纯平块面，刚好藏住烟管并齐平橱柜顶。'],
+            ['避坑重点', '绝对不要在餐厨之间做一圈“回字边吊灯槽”——纯平水平收口最利落、不积油烟。']
+          ],
+          note: '厨房的纯平低体块与两侧奶油高柜合围成画框，把窗外河景与天光衬得像一幅巨幅风景画。'
+        },
+        masterRef: {
+          tab: '③ 主卧转角窗',
+          badge: '参考样板 · 主卧纯平原顶 + 无眩光照明',
+          src: './flat_ceiling_master.jpg',
+          alt: '主卧纯平原顶与 90° 转角窗效果图',
+          points: [
+            ['顶面做法', '卧室最该保层高！纯平原顶零压抑，仅在隐形衣帽间门前保留 1 盏白色明装小筒灯。'],
+            ['零眩光铁律', '床头正上方零射灯（躺着绝不晃眼），阅读与氛围全靠两侧低位垂挂的哑光小吊灯。'],
+            ['转角窗收口', '90° 转角窗（ZJC3717）顶面留 L 型极窄隐藏窗帘暗槽，白纱从天花直垂地板。']
+          ],
+          note: '主卧墙面、顶面与左侧无框隐形门统一低饱和奶油白，睡前放松感和安静度拉满。'
+        },
+        g1Living: {
+          tab: '④ 本户客厅实装',
+          badge: '本户 AX-G1-HXFD · 客厅方案 C 实装定稿',
+          src: '../living-room/flat_c.jpg?v=3',
+          alt: '本户 155㎡ 客厅纯平原顶搭配实拍欧式实木家具',
+          points: [
+            ['混搭验证', '纯平原顶不止适合极简风！配厚重焦糖雕花欧式实木家具 + 深红棕窗框，反而最像美术馆展品。'],
+            ['灯位阵列', '3×3 对称白色明装防眩小筒灯 + 右侧门厅过道补 1 盏，去掉黑槽与窗帘盒黄光带后极清爽。'],
+            ['预算省下', '相比原拟满吊大平顶，单客餐厅就少花数千元木工油工费，且完整保留了 2.69m 宝贵净高。']
+          ],
+          note: '可去「客厅实景方案」页一键切换 A/B/C/D 布局及 8 种橡木大板地板颜色，顶面全系已像素级统一。'
+        },
+        g1Kitchen: {
+          tab: '⑤ 本户 28F 蒲河餐厨',
+          badge: '本户 AX-G1-HXFD · 28F 真实蒲河河景餐厨',
+          src: '../kitchen_puhe_realview.jpg?v=3',
+          alt: '本户 28F 蒲河河景开放式餐厨纯平原顶定稿',
+          points: [
+            ['真实视野', '北窗打开直面沈阳 28F 蒲河湾岛实景，纯平顶面与水平体块把所有视觉焦点还给河景。'],
+            ['右侧一体柜', '4.5m 东墙一体柜（咖啡水吧 → 蒸烤高柜 → 零嵌冰箱 → 水槽）直接顶齐纯平顶面，零灰尘缝。'],
+            ['收口升级', '已彻底去掉早期版本的回字形边吊灯槽与暗藏灯带，改为 2 盏白色明装小筒灯 + 纯平厨房块面。']
+          ],
+          note: '全屋餐厨、客厅定稿 4 方案、7 张橡木选色图与 4 张毛坯实景改造图均已同步升级为纯平原顶。'
+        }
+      };
+
+      let curScene = 'livingRef';
+
+      function renderScene() {
+        const s = SCENES[curScene];
+        document.getElementById('scene-tabs').innerHTML = Object.entries(SCENES).map(([k, v]) => `
+          <button type="button" data-scene="${k}" class="px-3 py-1.5 rounded-xl border text-xs font-semibold transition-colors ${
+            k === curScene
+              ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]'
+              : 'border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)]/60 text-[var(--foreground)]'
+          }">${v.tab}</button>
+        `).join('');
+        document.querySelectorAll('[data-scene]').forEach((b) => {
+          b.addEventListener('click', () => { curScene = b.dataset.scene; renderScene(); });
+        });
+        const img = document.getElementById('scene-img');
+        img.src = s.src;
+        img.alt = s.alt;
+        document.getElementById('scene-badge').textContent = s.badge;
+        document.getElementById('scene-detail').innerHTML = `
+          <div class="sm:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            ${s.points.map(([t, d]) => `
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3 space-y-1">
+                <div class="font-bold text-[var(--foreground)]">${t}</div>
+                <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${d}</p>
+              </div>
+            `).join('')}
+          </div>
+          <div class="sm:col-span-4 rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-3 text-xs leading-relaxed">
+            <div class="font-bold text-emerald-700 dark:text-emerald-400 mb-1">设计师点评</div>
+            ${s.note}
+          </div>
+        `;
+      }
+
+      // Module 2: Height Math Checker
+      let hMode = 'raw';
+      function getVerdict(h) {
+        if (h >= 2.55) return { label: '舒展显高', cls: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/30' };
+        if (h >= 2.45) return { label: '偏紧慎选', cls: 'bg-amber-500/15 text-amber-700 dark:text-amber-400 border-amber-500/30' };
+        return { label: '明显压抑', cls: 'bg-rose-500/15 text-rose-700 dark:text-rose-400 border-rose-500/30' };
+      }
+
+      function renderHeight() {
+        document.querySelectorAll('.hmode-btn').forEach((b) => {
+          const active = b.dataset.hmode === hMode;
+          b.className = 'hmode-btn px-3 py-1 rounded-lg text-xs font-bold transition-colors ' + (
+            active ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
+          );
+        });
+        const floorWrap = document.getElementById('h-floor-wrap');
+        floorWrap.classList.toggle('opacity-40', hMode === 'done');
+        document.getElementById('h-floor').disabled = hMode === 'done';
+
+        const measured = Number(document.getElementById('h-slider').value);
+        const floorDrop = hMode === 'raw' ? Number(document.getElementById('h-floor').value) : 0;
+        const baseNet = measured - floorDrop;
+        document.getElementById('h-val-label').textContent = `${measured.toFixed(2)} m`;
+
+        const options = [
+          { name: '纯平原顶（推荐）', drop: 0, extra: '0 cm 下吊 · 省 ¥8k–15k', highlight: true, note: '仅靠窗留暗槽，白明装小筒灯。' },
+          { name: '超薄无主灯大平顶', drop: 0.07, extra: '-7 cm · 需超薄射灯', highlight: false, note: '极考验油工和龙骨精度，偏贵。' },
+          { name: '常规无主灯大平顶', drop: 0.12, extra: '-12 cm · 常规满吊', highlight: false, note: '可藏常规筒射灯与管线，但最吃层高。' },
+          { name: '双眼皮 / 边吊', drop: 0.00, edgeDrop: 0.18, extra: '中 0 / 四周 -18 cm', highlight: false, note: '横向线条切割墙面，容易显碎显旧。' }
+        ];
+
+        document.getElementById('h-results').innerHTML = options.map((o) => {
+          const finalH = baseNet - o.drop;
+          const v = getVerdict(o.edgeDrop ? baseNet - 0.12 : finalH);
+          const displayH = o.edgeDrop ? `中 ${baseNet.toFixed(2)} / 边 ${(baseNet - o.edgeDrop).toFixed(2)}m` : `${finalH.toFixed(2)} m`;
+          const verdictText = o.edgeDrop ? '视觉显碎' : v.label;
+          const badgeCls = o.edgeDrop ? 'bg-slate-500/15 text-slate-600 dark:text-slate-300 border-slate-500/30' : v.cls;
+          return `
+            <div class="rounded-xl border ${o.highlight ? 'border-emerald-500/60 bg-emerald-500/5 ring-1 ring-emerald-500/20' : 'border-[var(--border)] bg-[var(--background)]'} p-3.5 space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <span class="font-bold text-[var(--foreground)] leading-tight">${o.name}</span>
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold border shrink-0 ${badgeCls}">${verdictText}</span>
+              </div>
+              <div class="${o.edgeDrop ? 'text-sm' : 'text-xl'} font-extrabold tabular-nums tracking-tight">${displayH}</div>
+              <div class="text-[11px] font-semibold text-[var(--muted-foreground)]">${o.extra}</div>
+              <p class="text-[11px] text-[var(--muted-foreground)] leading-relaxed">${o.note}</p>
+            </div>
+          `;
+        }).join('');
+
+        const tip = baseNet < 2.65
+          ? `按当前参数扣除地面后，<strong>可用基础净高仅 ${baseNet.toFixed(2)} m</strong>。如果再做 12cm 常规大平顶，完成面只有 <strong>${(baseNet - 0.12).toFixed(2)} m</strong>，明显偏压抑——强烈建议选 <strong>纯平原顶 + 白色明装防眩小筒灯</strong>，把每一厘米高度都留给居住呼吸感！`
+          : `按当前参数扣除地面后，<strong>可用基础净高约 ${baseNet.toFixed(2)} m</strong>。即使条件允许做超薄大平顶，<strong>纯平原顶</strong> 依然是最省预算、最耐看且最显高（多赚 7–12cm 净高）的顶配方案。`;
+        document.getElementById('h-tip').innerHTML = tip;
+      }
+
+      document.querySelectorAll('.hmode-btn').forEach((b) => {
+        b.addEventListener('click', () => { hMode = b.dataset.hmode; renderHeight(); });
+      });
+      document.getElementById('h-slider').addEventListener('input', renderHeight);
+      document.getElementById('h-floor').addEventListener('change', renderHeight);
+
+      renderScene();
+      renderHeight();
+    })();
+  </script>
+</body>
+</html>
