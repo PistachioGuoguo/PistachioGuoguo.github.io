@@ -80,54 +80,58 @@
   <div class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5">
 
     <!-- Header -->
-    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-      <div class="space-y-1 min-w-0">
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-600 text-white">
-            已核对结构图 AX-G1-HXFD
-          </span>
-          <span class="text-xs font-medium text-[var(--muted-foreground)]">
-            东边户 · 建面约 155㎡ / 套内 122㎡ · 沈阳 · 100% 避开承重绿墙
-          </span>
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+      <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
+        <div class="space-y-1 min-w-0 flex-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-600 text-white whitespace-nowrap">
+              已核对结构图 AX-G1-HXFD
+            </span>
+            <span class="text-xs font-medium text-[var(--muted-foreground)]">
+              东边户 · 建面约 155㎡ / 套内 122㎡ · 沈阳 · 100% 避开承重绿墙
+            </span>
+          </div>
+          <h1 class="text-lg sm:text-2xl font-bold tracking-tight">
+            结构图校准版 · 五版本结构改造方案
+          </h1>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+            已按你提供的 CAD 结构图精准还原 <strong>绿=剪力墙(禁拆)</strong>、<strong>黄=轻质墙(可改)</strong> 与 <strong>红点=排水立管/烟道</strong>，所有拆改均零触碰承重墙
+          </p>
         </div>
-        <h1 class="text-lg sm:text-2xl font-bold tracking-tight">
-          结构图校准版 · 五版本结构改造方案
-        </h1>
-        <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
-          已按你提供的 CAD 结构图精准还原 <strong>绿=剪力墙(禁拆)</strong>、<strong>黄=轻质墙(可改)</strong> 与 <strong>红点=排水立管/烟道</strong>，所有拆改均零触碰承重墙
-        </p>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <div class="px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-xs">
+            <div class="text-[var(--muted-foreground)]">绿墙承重</div>
+            <div class="font-bold text-sm text-emerald-500">100% 保留</div>
+          </div>
+          <div class="px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-xs">
+            <div class="text-[var(--muted-foreground)]">厨房预留门</div>
+            <div class="font-bold text-sm tabular-nums">TLM1621</div>
+          </div>
+          <div class="px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-xs">
+            <div class="text-[var(--muted-foreground)]">客餐厅结板高差</div>
+            <div class="font-bold text-sm tabular-nums text-amber-500">50 mm</div>
+          </div>
+          <button id="theme-toggle" type="button" class="px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-semibold transition-colors whitespace-nowrap">
+            🌙 深色模式
+          </button>
+        </div>
       </div>
-      <div class="flex flex-wrap gap-2 shrink-0">
-        <div class="px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-xs">
-          <div class="text-[var(--muted-foreground)]">绿墙承重</div>
-          <div class="font-bold text-sm text-emerald-500">100% 保留</div>
-        </div>
-        <div class="px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-xs">
-          <div class="text-[var(--muted-foreground)]">厨房预留门</div>
-          <div class="font-bold text-sm tabular-nums">TLM1621</div>
-        </div>
-        <div class="px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-xs">
-          <div class="text-[var(--muted-foreground)]">客餐厅结板高差</div>
-          <div class="font-bold text-sm tabular-nums text-amber-500">50 mm</div>
-        </div>
-        <a href="./living-room.html" class="px-3 py-2 rounded-xl border border-[var(--primary)]/40 bg-[var(--primary)]/10 hover:bg-[var(--primary)]/20 text-xs font-semibold text-[var(--primary)] transition-colors inline-flex items-center gap-1">
+      <div class="pt-3 border-t border-[var(--border)] flex flex-wrap items-center gap-2">
+        <a href="./living-room.html" class="px-3 py-2 rounded-xl border border-[var(--primary)]/40 bg-[var(--primary)]/10 hover:bg-[var(--primary)]/20 text-xs font-semibold text-[var(--primary)] transition-colors inline-flex items-center gap-1 whitespace-nowrap">
           🛋️ 客厅效果图系列 →
         </a>
-        <a href="./design-guide.html" class="px-3 py-2 rounded-xl border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 text-xs font-semibold text-amber-700 dark:text-amber-400 transition-colors inline-flex items-center gap-1">
+        <a href="./design-guide.html" class="px-3 py-2 rounded-xl border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 text-xs font-semibold text-amber-700 dark:text-amber-400 transition-colors inline-flex items-center gap-1 whitespace-nowrap">
           📖 给小白的设计专栏（38 篇）→
         </a>
-        <a href="./design-guide.html#floorplan" class="px-3 py-2 rounded-xl border border-indigo-500/40 bg-indigo-500/10 hover:bg-indigo-500/20 text-xs font-semibold text-indigo-700 dark:text-indigo-400 transition-colors inline-flex items-center gap-1">
+        <a href="./design-guide.html#floorplan" class="px-3 py-2 rounded-xl border border-indigo-500/40 bg-indigo-500/10 hover:bg-indigo-500/20 text-xs font-semibold text-indigo-700 dark:text-indigo-400 transition-colors inline-flex items-center gap-1 whitespace-nowrap">
           📐 户型与平面图专题 →
         </a>
-        <a href="./ax-g1-hxfd-original.dxf" download="AX-G1-HXFD_原结构图_东边户.dxf" class="px-3 py-2 rounded-xl border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-xs font-semibold text-emerald-700 dark:text-emerald-400 transition-colors inline-flex items-center gap-1">
+        <a href="./ax-g1-hxfd-original.dxf" download="AX-G1-HXFD_原结构图_东边户.dxf" class="px-3 py-2 rounded-xl border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-xs font-semibold text-emerald-700 dark:text-emerald-400 transition-colors inline-flex items-center gap-1 whitespace-nowrap">
           📐 下载原结构图 DXF
         </a>
-        <a href="./ax-g1-hxfd-plan-d.dxf" download="AX-G1-HXFD_方案D_美式隐藏衣帽间改造图.dxf" class="px-3 py-2 rounded-xl border border-sky-500/40 bg-sky-500/10 hover:bg-sky-500/20 text-xs font-semibold text-sky-700 dark:text-sky-400 transition-colors inline-flex items-center gap-1">
+        <a href="./ax-g1-hxfd-plan-d.dxf" download="AX-G1-HXFD_方案D_美式隐藏衣帽间改造图.dxf" class="px-3 py-2 rounded-xl border border-sky-500/40 bg-sky-500/10 hover:bg-sky-500/20 text-xs font-semibold text-sky-700 dark:text-sky-400 transition-colors inline-flex items-center gap-1 whitespace-nowrap">
           📐 下载方案D CAD
         </a>
-        <button id="theme-toggle" type="button" class="px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-semibold transition-colors">
-          🌙 深色模式
-        </button>
       </div>
     </header>
 
