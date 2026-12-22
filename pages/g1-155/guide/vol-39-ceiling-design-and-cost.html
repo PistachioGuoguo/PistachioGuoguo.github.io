@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vol.39 · 吊顶常见的 7 种设计与费用预估 | 给小白讲室内设计</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --background:#f8fafc; --card:#ffffff; --border:#e2e8f0; --foreground:#0f172a; --muted-foreground:#64748b; --primary:#0284c7; --primary-foreground:#ffffff; }
+    html.dark { --background:#0b1120; --card:#111827; --border:#1f2937; --foreground:#f1f5f9; --muted-foreground:#94a3b8; --primary:#38bdf8; --primary-foreground:#082f49; }
+    .plan-grid {
+      background-image:
+        linear-gradient(to right, color-mix(in srgb, var(--border) 42%, transparent) 1px, transparent 1px),
+        linear-gradient(to bottom, color-mix(in srgb, var(--border) 42%, transparent) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+    input[type="checkbox"] { accent-color: var(--primary); }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-5 sm:py-8 space-y-6">
+    <nav class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+      <a href="../design-guide.html#renovation" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">← 返回专栏目录（39 篇）</a>
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="../index.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">📐 平面图</a>
+        <a href="../living-room.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🛋️ 客厅方案</a>
+        <button id="theme-toggle" type="button" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">🌙 深色模式</button>
+      </div>
+    </nav>
+
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-3">
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="px-2.5 py-0.5 rounded-full font-bold bg-rose-600 text-white">Vol.39</span>
+        <span class="px-2.5 py-0.5 rounded-full font-semibold bg-rose-500/10 text-rose-700 dark:text-rose-400">第五辑 · 家装落地实战</span>
+        <span class="text-[var(--muted-foreground)]">阅读约 6 分钟 · 含 7 种吊顶剖面实验室 + 全屋费用互动预估器</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight leading-snug">吊顶常见的 7 种设计与费用预估：省钱不压层高，怎么选最显高级？</h1>
+      <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
+        吊顶的本质不是“雕花炫技”，而是<strong>藏管线、藏灯具、修正梁位和做视觉减法</strong>。选对了既显层高又省上万块；选错了又压抑又积灰，钱还打水漂。
+      </p>
+    </header>
+
+    <figure class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden">
+      <img src="./ceiling_types_cover.svg" alt="常见吊顶剖面与费用指南示意图" class="w-full h-auto block" />
+      <figcaption class="px-4 py-3 text-xs text-[var(--muted-foreground)] leading-relaxed">
+        <strong>一句话先定方向：</strong>预算紧/层高 ≤2.65m 选<strong>双眼皮边吊或无吊顶</strong>；想装无主灯且显极简高级选<strong>大平顶</strong>；只有厨卫按防潮检修选<strong>蜂窝大板/铝扣板/耐水石膏板</strong>。
+      </figcaption>
+    </figure>
+
+    <!-- Interactive Module 1: 7 Ceiling Types Cross-Section Lab -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-4">
+      <div>
+        <h2 class="text-base sm:text-lg font-bold">互动剖面实验室：7 种常见吊顶一键看懂结构与单价</h2>
+        <p class="text-xs text-[var(--muted-foreground)]">点击任意做法，查看真实剖面示意、压低层高、参考单价及避坑要点（假设原始净高 2.80m）</p>
+      </div>
+
+      <div class="flex flex-wrap gap-2" id="ceil-tabs"></div>
+
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] plan-grid p-3 overflow-x-auto">
+        <div class="min-w-[560px]">
+          <svg id="ceil-svg" viewBox="0 0 720 260" class="w-full h-auto block"></svg>
+        </div>
+      </div>
+
+      <div id="ceil-detail" class="grid grid-cols-1 sm:grid-cols-12 gap-3 text-xs sm:text-sm"></div>
+    </section>
+
+    <!-- Interactive Module 2: Full-House Ceiling Cost Estimator -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b border-[var(--border)]">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold">互动费用预估器：算算你家全屋吊顶大概要花多少钱？</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">按 2026 沈阳/二线城市主流行情估算（可切一线城市系数），清晰拆分木工、油工增量与厨卫吊顶</p>
+        </div>
+        <div class="inline-flex rounded-xl border border-[var(--border)] p-0.5 bg-[var(--background)] shrink-0">
+          <button type="button" data-city="1.0" class="city-btn px-3 py-1 rounded-lg text-xs font-bold transition-colors">沈阳/二线基准</button>
+          <button type="button" data-city="1.25" class="city-btn px-3 py-1 rounded-lg text-xs font-bold transition-colors">一线 +25%</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+        <div class="space-y-1.5">
+          <div class="font-semibold text-[var(--muted-foreground)]">套内面积档位</div>
+          <select id="calc-area" class="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] font-medium">
+            <option value="85">约 85㎡ 刚需（公区30/卧38/厨卫12）</option>
+            <option value="122" selected>约 122㎡ 套内 · 本户G1-155</option>
+            <option value="160">约 160㎡ 大平层（公区62/卧68/厨卫19）</option>
+          </select>
+        </div>
+        <div class="space-y-1.5">
+          <div class="font-semibold text-[var(--muted-foreground)]">客餐厅/公区做法</div>
+          <select id="calc-pub" class="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] font-medium">
+            <option value="none">无吊顶/极简石膏线</option>
+            <option value="eyelid">双眼皮边吊（性价比）</option>
+            <option value="flat" selected>无主灯大平顶（显大极简）</option>
+            <option value="float">悬浮吊顶/暗藏灯槽</option>
+            <option value="arc">奶油风弧形吊顶</option>
+          </select>
+        </div>
+        <div class="space-y-1.5">
+          <div class="font-semibold text-[var(--muted-foreground)]">卧室做法</div>
+          <select id="calc-bed" class="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] font-medium">
+            <option value="none">无吊顶/纯阴角</option>
+            <option value="eyelid" selected>双眼皮边吊（省层高）</option>
+            <option value="ac">局部空调边吊</option>
+            <option value="flat">无主灯大平顶</option>
+          </select>
+        </div>
+        <div class="space-y-1.5">
+          <div class="font-semibold text-[var(--muted-foreground)]">厨卫吊顶</div>
+          <select id="calc-kb" class="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] font-medium">
+            <option value="alu">普通铝扣板（经济）</option>
+            <option value="honeycomb" selected>蜂窝大板（主流显大）</option>
+            <option value="gypsum">耐水石膏板（开放厨首选）</option>
+          </select>
+        </div>
+      </div>
+
+      <label class="inline-flex items-center gap-2 text-xs font-medium cursor-pointer select-none">
+        <input id="calc-curtain" type="checkbox" checked class="w-4 h-4 rounded" />
+        加做全屋双层电动窗帘盒（净宽 20–25cm，含木工基层）
+      </label>
+
+      <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 pt-1">
+        <div class="sm:col-span-5 rounded-xl border border-[var(--primary)]/35 bg-[var(--primary)]/5 p-4 flex flex-col justify-between gap-2">
+          <div class="text-xs text-[var(--muted-foreground)]">预估全屋吊顶总预算区间（含木工+厨卫+配套油工增量）</div>
+          <div id="c-total" class="text-2xl sm:text-3xl font-extrabold tracking-tight tabular-nums"></div>
+          <div class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            注：不含中央空调/风管机设备费、不含筒射灯/灯带/浴霸等电器灯具费用。
+          </div>
+        </div>
+        <div class="sm:col-span-7 grid grid-cols-2 gap-2.5 text-xs" id="c-breakdown"></div>
+      </div>
+    </section>
+
+    <!-- Comparison Table -->
+    <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-5 text-sm leading-relaxed">
+      <div class="space-y-1">
+        <h2 class="text-lg sm:text-xl font-bold">一、7 种常见吊顶横向速查表</h2>
+        <p class="text-xs text-[var(--muted-foreground)]">计价口径最容易踩坑——务必看清报价是按「延米（周长）」还是「㎡（展开/投影面积）」算！</p>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs sm:text-sm min-w-[660px] border-collapse">
+          <thead class="bg-[var(--background)] text-[var(--muted-foreground)] text-xs">
+            <tr class="border-b border-[var(--border)]">
+              <th class="text-left py-2.5 px-3 font-semibold">吊顶做法</th>
+              <th class="text-left py-2.5 px-3 font-semibold">压低层高</th>
+              <th class="text-left py-2.5 px-3 font-semibold">积灰程度</th>
+              <th class="text-left py-2.5 px-3 font-semibold">藏空调/无主灯</th>
+              <th class="text-right py-2.5 px-3 font-semibold">木工参考单价</th>
+              <th class="text-center py-2.5 px-3 font-semibold">推荐度</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--border)]">
+            <tr>
+              <td class="py-2.5 px-3 font-bold">无吊顶 / 极简石膏线</td>
+              <td class="py-2.5 px-3">0 cm</td>
+              <td class="py-2.5 px-3">不积灰</td>
+              <td class="py-2.5 px-3">不可藏（用明装灯）</td>
+              <td class="py-2.5 px-3 text-right tabular-nums">¥0–50 / 米</td>
+              <td class="py-2.5 px-3 text-center">★★★★☆</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 font-bold">双眼皮边吊</td>
+              <td class="py-2.5 px-3">边 18–25cm / 中 0</td>
+              <td class="py-2.5 px-3">不积灰</td>
+              <td class="py-2.5 px-3">局部可藏边管</td>
+              <td class="py-2.5 px-3 text-right tabular-nums">¥60–110 / 延米</td>
+              <td class="py-2.5 px-3 text-center">★★★★★</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 font-bold">无主灯大平顶</td>
+              <td class="py-2.5 px-3">满吊 10–15cm</td>
+              <td class="py-2.5 px-3">不积灰</td>
+              <td class="py-2.5 px-3">极佳（全能）</td>
+              <td class="py-2.5 px-3 text-right tabular-nums">¥150–230 / ㎡</td>
+              <td class="py-2.5 px-3 text-center">★★★★★</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 font-bold">悬浮吊顶 / 暗藏灯槽</td>
+              <td class="py-2.5 px-3">满吊 12–18cm</td>
+              <td class="py-2.5 px-3">槽内微积灰</td>
+              <td class="py-2.5 px-3">极佳（氛围强）</td>
+              <td class="py-2.5 px-3 text-right tabular-nums">¥200–320 / ㎡</td>
+              <td class="py-2.5 px-3 text-center">★★★★☆</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 font-bold">局部空调边吊 + 窗帘盒</td>
+              <td class="py-2.5 px-3">局部 28–32cm</td>
+              <td class="py-2.5 px-3">不积灰</td>
+              <td class="py-2.5 px-3">专藏风管/内机</td>
+              <td class="py-2.5 px-3 text-right tabular-nums">¥130–200 / 延米</td>
+              <td class="py-2.5 px-3 text-center">★★★★★</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 font-bold">奶油风弧形吊顶</td>
+              <td class="py-2.5 px-3">边 15–22cm</td>
+              <td class="py-2.5 px-3">不积灰</td>
+              <td class="py-2.5 px-3">中等（可嵌灯带）</td>
+              <td class="py-2.5 px-3 text-right tabular-nums">¥120–240 / 延米</td>
+              <td class="py-2.5 px-3 text-center">★★★★☆</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 font-bold">厨卫吊顶（三选一）</td>
+              <td class="py-2.5 px-3">满吊 15–25cm</td>
+              <td class="py-2.5 px-3">易擦洗</td>
+              <td class="py-2.5 px-3">藏烟管/浴霸/冷热管</td>
+              <td class="py-2.5 px-3 text-right tabular-nums">¥90–420 / ㎡</td>
+              <td class="py-2.5 px-3 text-center">厨卫必装</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="rounded-xl border border-amber-500/35 bg-amber-500/10 p-4 text-xs sm:text-sm space-y-1.5">
+        <div class="font-bold text-amber-700 dark:text-amber-400">二、结合本户 G1-155（套内 122㎡ · 开放式蒲河厨房）的推荐搭配</div>
+        <p class="leading-relaxed text-[var(--foreground)]">
+          <strong>客餐厅 + 开放式厨房</strong>统一做<strong>无主灯大平顶（下挂 10–12cm，厨房用耐水石膏板无缝拉通！）</strong>，这样从客厅一眼望穿到 28F 蒲河阳台顶部没有任何铝扣板接缝割裂；<strong>三个卧室</strong>用<strong>极窄双眼皮边吊 + 局部空调边吊 + 25cm 双层电动窗帘盒</strong>（省层高又省钱）；<strong>两个明卫</strong>选<strong>哑光白蜂窝大板</strong>（大气好检修）。按沈阳行情整套约 <strong>¥1.4～1.9 万</strong>（含油工顺平增量）。
+        </p>
+      </div>
+
+      <div class="space-y-3 pt-1">
+        <h2 class="text-lg sm:text-xl font-bold">三、吊顶施工与报价 5 大避坑铁律</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1">
+            <div class="font-bold text-rose-600 dark:text-rose-400">① 必须轻钢龙骨（少用木龙骨）</div>
+            <p class="text-[var(--muted-foreground)]">北方供暖室内极干、南方易潮，木龙骨时间久容易变形开裂。全屋吊顶优先<strong>国标轻钢龙骨 + 双层或优质纸面石膏板</strong>。</p>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1">
+            <div class="font-bold text-rose-600 dark:text-rose-400">② 石膏板转角必做「7 字整板拐角」</div>
+            <p class="text-[var(--muted-foreground)]">L 型拐角绝对不能用两块板拼接，要用一整块石膏板切割成 7 字形转弯，螺丝全部刷<strong>防锈漆</strong>（防止几年后顶面冒黄锈点！）。</p>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1">
+            <div class="font-bold text-rose-600 dark:text-rose-400">③ 盯死报价口径，警惕“重复算钱”</div>
+            <p class="text-[var(--muted-foreground)]">问清是按<strong>投影面积</strong>还是<strong>展开面积</strong>算、跌级/双眼皮/弧形/灯槽是否另收加工费、<strong>石膏板满挂网和刮腻子乳胶漆是不是单独计费</strong>（通常油工是另算的！）。</p>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1">
+            <div class="font-bold text-rose-600 dark:text-rose-400">④ 灯槽遮光 & 变压器检修位</div>
+            <p class="text-[var(--muted-foreground)]">悬浮吊顶/边吊灯槽一定要做<strong>铝槽 + 硅胶柔光灯带</strong>，防止看到一颗颗刺眼灯珠；所有<strong>驱动变压器必须放能伸手够到的检修口/空调回风口内</strong>。</p>
+          </div>
+        </div>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)]"><strong>⑤ 第五条（开放式厨房/卫生间专项）：</strong>如果厨房或卫生间敢用石膏板平顶，<strong>必须选耐水石膏板 + 耐水腻子 + 防霉外墙级乳胶漆</strong>，并提前在浴霸、排风止逆阀、烟道检修位置留好隐形检修口。</p>
+      </div>
+    </article>
+
+    <footer class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-semibold">
+      <a href="./vol-38-design-thinking-eye-training.html" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">← 上一篇：Vol.38 五层拆图法</a>
+      <a href="../design-guide.html#renovation" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-center">返回家装实战目录（39 篇）</a>
+      <a href="../index.html" class="px-4 py-3 rounded-xl border border-[var(--primary)]/40 bg-[var(--primary)]/10 hover:bg-[var(--primary)]/20 text-[var(--primary)] transition-colors text-center">打开 155㎡ 交互平面图 →</a>
+    </footer>
+  </div>
+
+  <script src="./guide-shared.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const CEILINGS = {
+        none: {
+          label: '① 无吊顶/石膏线',
+          drop: '0 cm（净高 2.80m）',
+          price: '¥0–50 / 米（石膏线）',
+          dust: '不积灰',
+          bestFor: '层高 ≤2.65m、极简原木、预算极紧凑',
+          pros: '100% 保留原始层高、零木工吊顶费用、环保省工期。',
+          cons: '藏不了中央空调管线和嵌入式无主灯，只能选超薄吸顶灯或明装轨道/射灯。',
+          svg: () => `
+            <rect x="40" y="32" width="640" height="22" fill="#94a3b8"/>
+            <text x="360" y="47" text-anchor="middle" font-size="12" fill="#ffffff" font-weight="600">原始混凝土顶板 (2.80m)</text>
+            <rect x="40" y="54" width="24" height="176" fill="#cbd5e1"/>
+            <rect x="656" y="54" width="24" height="176" fill="#cbd5e1"/>
+            <path d="M 64 54 L 84 54 L 64 74 Z" fill="#e2e8f0" stroke="#475569" stroke-width="1.2"/>
+            <path d="M 656 54 L 636 54 L 656 74 Z" fill="#e2e8f0" stroke="#475569" stroke-width="1.2"/>
+            <rect x="310" y="54" width="100" height="12" rx="3" fill="#0f172a"/>
+            <line x1="360" y1="68" x2="360" y2="215" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="5 4"/>
+            <text x="372" y="150" font-size="13" fill="#0284c7" font-weight="700">净高 2.80m（零损耗）</text>
+            <text x="115" y="96" font-size="12" fill="#64748b">极简石膏线/纯直角阴角</text>
+          `
+        },
+        eyelid: {
+          label: '② 双眼皮边吊 ★',
+          drop: '边 18–25cm / 中 0cm',
+          price: '¥60–110 / 延米',
+          dust: '不积灰',
+          bestFor: '刚需/改善卧室、预算均衡的大众家庭',
+          pros: '性价比王者！完全不压中间层高、不积灰、比老式跌级回型顶高级十倍。',
+          cons: '中间无法嵌筒射灯，主光仍需搭配吸顶灯/吊灯；若要藏风管机需单侧加宽。',
+          svg: () => `
+            <rect x="40" y="32" width="640" height="22" fill="#94a3b8"/>
+            <rect x="40" y="54" width="24" height="176" fill="#cbd5e1"/>
+            <rect x="656" y="54" width="24" height="176" fill="#cbd5e1"/>
+            <rect x="64" y="54" width="110" height="46" fill="#e2e8f0" stroke="#334155" stroke-width="1.6"/>
+            <rect x="64" y="100" width="84" height="14" fill="#f1f5f9" stroke="#334155" stroke-width="1.6"/>
+            <rect x="546" y="54" width="110" height="46" fill="#e2e8f0" stroke="#334155" stroke-width="1.6"/>
+            <rect x="572" y="100" width="84" height="14" fill="#f1f5f9" stroke="#334155" stroke-width="1.6"/>
+            <line x1="360" y1="56" x2="360" y2="218" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="5 4"/>
+            <text x="372" y="146" font-size="13" fill="#0284c7" font-weight="700">中部净高 2.80m</text>
+            <text x="190" y="96" font-size="12" fill="#be123c" font-weight="600">← 错层 2–3cm 立体双眼皮</text>
+            <text x="530" y="96" text-anchor="end" font-size="12" fill="#64748b">无槽不藏灰 →</text>
+          `
+        },
+        flat: {
+          label: '③ 无主灯大平顶 ★',
+          drop: '满吊 10–15cm（约 2.68m）',
+          price: '¥150–230 / ㎡',
+          dust: '不积灰',
+          bestFor: '大平层、客餐厅、开放式厨房、极简风',
+          pros: '视觉极度干净显大！可任意嵌入防眩筒射灯、磁吸轨道、线性灯与音响，藏尽全屋线管。',
+          cons: '费用高于双眼皮，会全屋压低约 12cm；层高低于 2.60m 需谨慎。',
+          svg: () => `
+            <rect x="40" y="32" width="640" height="22" fill="#94a3b8"/>
+            <rect x="40" y="54" width="24" height="176" fill="#cbd5e1"/>
+            <rect x="656" y="54" width="24" height="176" fill="#cbd5e1"/>
+            <rect x="64" y="54" width="592" height="36" fill="rgba(148,163,184,0.18)"/>
+            <rect x="64" y="90" width="592" height="12" fill="#e2e8f0" stroke="#334155" stroke-width="1.6"/>
+            <line x1="150" y1="54" x2="150" y2="90" stroke="#64748b" stroke-width="1.5"/>
+            <line x1="360" y1="54" x2="360" y2="90" stroke="#64748b" stroke-width="1.5"/>
+            <line x1="570" y1="54" x2="570" y2="90" stroke="#64748b" stroke-width="1.5"/>
+            <polygon points="210,102 162,210 258,210" fill="rgba(251,191,36,0.28)"/>
+            <polygon points="510,102 462,210 558,210" fill="rgba(251,191,36,0.28)"/>
+            <rect x="200" y="92" width="20" height="10" fill="#0f172a"/>
+            <rect x="500" y="92" width="20" height="10" fill="#0f172a"/>
+            <line x1="360" y1="104" x2="360" y2="218" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="5 4"/>
+            <text x="372" y="160" font-size="13" fill="#0284c7" font-weight="700">净高约 2.68m</text>
+            <text x="86" y="75" font-size="12" fill="#475569">轻钢龙骨空腔藏线管/灯具</text>
+          `
+        },
+        float: {
+          label: '④ 悬浮吊顶/灯槽',
+          drop: '满吊 12–18cm',
+          price: '¥200–320 / ㎡',
+          dust: '槽内微积灰',
+          bestFor: '意式极简、大横厅客厅、注重夜间氛围感',
+          pros: '四周见光不见灯，仿佛天花板浮在空中，夜晚开灯带氛围感直接封神。',
+          cons: '工艺最贵（需加固边缘防开裂 + 铝槽柔光灯带），顶部 15cm 凹槽偶有积灰。',
+          svg: () => `
+            <rect x="40" y="32" width="640" height="22" fill="#94a3b8"/>
+            <rect x="40" y="54" width="24" height="176" fill="#cbd5e1"/>
+            <rect x="656" y="54" width="24" height="176" fill="#cbd5e1"/>
+            <polygon points="116,96 64,96 64,200 160,200" fill="rgba(251,191,36,0.34)"/>
+            <polygon points="604,96 656,96 656,200 560,200" fill="rgba(251,191,36,0.34)"/>
+            <rect x="120" y="94" width="480" height="16" rx="2" fill="#e2e8f0" stroke="#334155" stroke-width="1.6"/>
+            <circle cx="126" cy="89" r="5" fill="#f59e0b"/>
+            <circle cx="594" cy="89" r="5" fill="#f59e0b"/>
+            <line x1="280" y1="54" x2="280" y2="94" stroke="#64748b" stroke-width="1.5"/>
+            <line x1="440" y1="54" x2="440" y2="94" stroke="#64748b" stroke-width="1.5"/>
+            <text x="360" y="156" text-anchor="middle" font-size="13" fill="#b45309" font-weight="700">四周留 15cm 悬浮缝 · 见光不见灯</text>
+            <text x="360" y="76" text-anchor="middle" font-size="12" fill="#475569">必留可够到驱动变压器检修口</text>
+          `
+        },
+        ac: {
+          label: '⑤ 空调边吊+窗帘盒',
+          drop: '局部下挂 28–32cm',
+          price: '¥130–200 / 延米',
+          dust: '不积灰',
+          bestFor: '装中央空调/风管机、但不想压低全屋层高的空间',
+          pros: '只把内机那一条墙面压低 30cm，其余 80% 天花保持原高，顺手藏起双层电动窗帘轨道。',
+          cons: '边吊宽度常达 55–65cm，视觉不如纯大平顶齐整，需做好与双眼皮的收口过渡。',
+          svg: () => `
+            <rect x="40" y="32" width="640" height="22" fill="#94a3b8"/>
+            <rect x="40" y="54" width="24" height="176" fill="#cbd5e1"/>
+            <rect x="656" y="54" width="24" height="176" fill="#cbd5e1"/>
+            <rect x="64" y="54" width="220" height="86" fill="#e2e8f0" stroke="#334155" stroke-width="1.6"/>
+            <rect x="86" y="68" width="160" height="44" rx="4" fill="#0ea5e9" fill-opacity="0.22" stroke="#0284c7" stroke-width="1.5"/>
+            <text x="166" y="95" text-anchor="middle" font-size="12" fill="#0369a1" font-weight="700">风管机/中央空调</text>
+            <rect x="572" y="54" width="24" height="58" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
+            <line x1="612" y1="54" x2="612" y2="210" stroke="#64748b" stroke-width="2" stroke-dasharray="3 3"/>
+            <line x1="636" y1="54" x2="636" y2="210" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <text x="560" y="132" text-anchor="end" font-size="12" fill="#475569">双层窗帘盒(20–25cm宽) →</text>
+            <text x="415" y="148" text-anchor="middle" font-size="13" fill="#0284c7" font-weight="700">大面积仍留 2.80m 层高</text>
+          `
+        },
+        arc: {
+          label: '⑥ 奶油风弧形吊顶',
+          drop: '边 15–22cm（R100–200）',
+          price: '¥120–240 / 延米',
+          dust: '不积灰',
+          bestFor: '奶油原木风、法式轻复古、儿童房',
+          pros: '柔化墙顶硬直角，光线顺着圆弧漫反射非常温润有包裹感，拍照极其出片。',
+          cons: '对木工手艺和油工弧面顺滑度要求高，工费比双眼皮贵近一倍；太复杂的造型易过时。',
+          svg: () => `
+            <rect x="40" y="32" width="640" height="22" fill="#94a3b8"/>
+            <rect x="40" y="54" width="24" height="176" fill="#cbd5e1"/>
+            <rect x="656" y="54" width="24" height="176" fill="#cbd5e1"/>
+            <path d="M 64 148 Q 64 78 148 78 L 572 78 Q 656 78 656 148 L 656 54 L 64 54 Z" fill="#f1f5f9" stroke="#334155" stroke-width="1.6"/>
+            <text x="360" y="140" text-anchor="middle" font-size="13" fill="#7c3aed" font-weight="700">R100–R200 圆弧过渡 · 柔化阴角</text>
+            <text x="360" y="168" text-anchor="middle" font-size="12" fill="#64748b">建议克制做成大圆弧，别堆叠复杂波浪造型</text>
+          `
+        },
+        kb: {
+          label: '⑦ 厨卫三种吊顶',
+          drop: '满吊 15–25cm（藏管道）',
+          price: '¥90–420 / ㎡',
+          dust: '易擦洗',
+          bestFor: '厨房与卫生间（按开放/封闭选）',
+          pros: '铝扣板(¥90–150/㎡)最省钱检修秒拆；蜂窝大板(¥220–360/㎡)整洁显大；耐水石膏板(¥200–420/㎡)开放式厨房零接缝最强。',
+          cons: '石膏板若漏水检修较麻烦，必留隐形检修口；蜂窝大板需认准真铝蜂窝芯+品牌龙骨。',
+          svg: () => `
+            <g font-size="12" text-anchor="middle">
+              <rect x="44" y="46" width="196" height="174" rx="10" fill="var(--card)" stroke="var(--border)" stroke-width="1.4"/>
+              <text x="142" y="76" font-weight="700" fill="var(--foreground)">① 普通铝扣板</text>
+              <rect x="64" y="96" width="156" height="58" fill="#e2e8f0" stroke="#64748b"/>
+              <line x1="116" y1="96" x2="116" y2="154" stroke="#64748b"/>
+              <line x1="168" y1="96" x2="168" y2="154" stroke="#64748b"/>
+              <line x1="64" y1="125" x2="220" y2="125" stroke="#64748b"/>
+              <text x="142" y="180" fill="#0284c7" font-weight="700">¥90–150 / ㎡</text>
+              <text x="142" y="202" fill="var(--muted-foreground)">最省钱 · 检修超方便</text>
+
+              <rect x="262" y="46" width="196" height="174" rx="10" fill="var(--card)" stroke="var(--border)" stroke-width="1.4"/>
+              <text x="360" y="76" font-weight="700" fill="var(--foreground)">② 蜂窝大板 ★</text>
+              <rect x="282" y="96" width="156" height="58" fill="#e2e8f0" stroke="#475569"/>
+              <line x1="360" y1="96" x2="360" y2="154" stroke="#94a3b8" stroke-dasharray="3 2"/>
+              <text x="360" y="180" fill="#0284c7" font-weight="700">¥220–360 / ㎡</text>
+              <text x="360" y="202" fill="var(--muted-foreground)">整洁显大 · 厨卫通杀</text>
+
+              <rect x="480" y="46" width="196" height="174" rx="10" fill="var(--card)" stroke="var(--border)" stroke-width="1.4"/>
+              <text x="578" y="76" font-weight="700" fill="var(--foreground)">③ 耐水石膏板</text>
+              <rect x="500" y="96" width="156" height="58" fill="#f1f5f9" stroke="#334155"/>
+              <text x="578" y="180" fill="#be123c" font-weight="700">¥200–420 / ㎡</text>
+              <text x="578" y="202" fill="var(--muted-foreground)">零接缝 · 开放厨绝配</text>
+            </g>
+          `
+        }
+      };
+
+      let activeCeil = 'flat';
+      function renderCeilLab() {
+        const tabs = document.getElementById('ceil-tabs');
+        tabs.innerHTML = Object.entries(CEILINGS).map(([k, v]) => {
+          const act = k === activeCeil;
+          return `<button type="button" data-ck="${k}" class="px-3 py-1.5 rounded-xl border text-xs font-semibold transition-colors ${
+            act ? 'border-rose-600 bg-rose-600 text-white' : 'border-[var(--border)] bg-[var(--background)] hover:border-rose-500/60'
+          }">${v.label}</button>`;
+        }).join('');
+        tabs.querySelectorAll('button').forEach((b) => {
+          b.addEventListener('click', () => { activeCeil = b.dataset.ck; renderCeilLab(); });
+        });
+
+        const item = CEILINGS[activeCeil];
+        document.getElementById('ceil-svg').innerHTML = item.svg();
+        document.getElementById('ceil-detail').innerHTML = `
+          <div class="sm:col-span-4 rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-2">
+            <div><span class="text-xs text-[var(--muted-foreground)] block">压低层高</span><strong class="text-sm">${item.drop}</strong></div>
+            <div><span class="text-xs text-[var(--muted-foreground)] block">参考单价（木工+辅材）</span><strong class="text-sm text-rose-600 dark:text-rose-400 tabular-nums">${item.price}</strong></div>
+            <div><span class="text-xs text-[var(--muted-foreground)] block">积灰程度</span><strong class="text-sm">${item.dust}</strong></div>
+          </div>
+          <div class="sm:col-span-8 rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-1.5 leading-relaxed">
+            <div><strong class="text-emerald-600 dark:text-emerald-400">优点：</strong>${item.pros}</div>
+            <div><strong class="text-amber-600 dark:text-amber-400">注意：</strong>${item.cons}</div>
+            <div><strong class="text-[var(--primary)]">最适合：</strong>${item.bestFor}</div>
+          </div>
+        `;
+      }
+
+      // Cost Calculator
+      let cityFactor = 1.0;
+      const AREA_MAP = {
+        '85':  { pubArea: 30, pubPerim: 22, bedArea: 38, bedPerim: 36, kbArea: 12, curtainM: 8 },
+        '122': { pubArea: 48, pubPerim: 30, bedArea: 52, bedPerim: 48, kbArea: 16, curtainM: 12 },
+        '160': { pubArea: 62, pubPerim: 36, bedArea: 68, bedPerim: 56, kbArea: 19, curtainM: 15 }
+      };
+      const PUB_COST = {
+        none:   (a) => ({ wood: a.pubPerim * 30, paint: 0 }),
+        eyelid: (a) => ({ wood: a.pubPerim * 85, paint: a.pubPerim * 25 }),
+        flat:   (a) => ({ wood: a.pubArea * 185, paint: a.pubArea * 42 }),
+        float:  (a) => ({ wood: a.pubArea * 255, paint: a.pubArea * 48 }),
+        arc:    (a) => ({ wood: a.pubPerim * 175, paint: a.pubPerim * 38 })
+      };
+      const BED_COST = {
+        none:   () => ({ wood: 0, paint: 0 }),
+        eyelid: (a) => ({ wood: a.bedPerim * 80, paint: a.bedPerim * 22 }),
+        ac:     (a) => ({ wood: a.bedPerim * 115, paint: a.bedPerim * 26 }),
+        flat:   (a) => ({ wood: a.bedArea * 175, paint: a.bedArea * 40 })
+      };
+      const KB_RATE = { alu: 120, honeycomb: 290, gypsum: 270 };
+
+      function renderCalc() {
+        document.querySelectorAll('.city-btn').forEach((b) => {
+          const act = Number(b.dataset.city) === cityFactor;
+          b.className = act
+            ? 'city-btn px-3 py-1 rounded-lg text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)]'
+            : 'city-btn px-3 py-1 rounded-lg text-xs font-bold text-[var(--muted-foreground)]';
+        });
+
+        const a = AREA_MAP[document.getElementById('calc-area').value];
+        const pub = PUB_COST[document.getElementById('calc-pub').value](a);
+        const bed = BED_COST[document.getElementById('calc-bed').value](a);
+        const kbVal = a.kbArea * KB_RATE[document.getElementById('calc-kb').value];
+        const curtain = document.getElementById('calc-curtain').checked ? a.curtainM * 120 : 0;
+
+        const woodTotal = Math.round((pub.wood + bed.wood + curtain) * cityFactor);
+        const paintExtra = Math.round((pub.paint + bed.paint) * cityFactor);
+        const kbTotal = Math.round(kbVal * cityFactor);
+        const mid = woodTotal + paintExtra + kbTotal;
+        const low = Math.round(mid * 0.88 / 100) * 100;
+        const high = Math.round(mid * 1.15 / 100) * 100;
+
+        document.getElementById('c-total').textContent = `¥${low.toLocaleString()} ～ ¥${high.toLocaleString()}`;
+        const cards = [
+          ['木工吊顶+窗帘盒', woodTotal, '含轻钢龙骨/石膏板/人工'],
+          ['配套油工增量', paintExtra, '接缝挂网/顺平/腻子漆'],
+          ['厨卫集成/耐水顶', kbTotal, `约 ${a.kbArea}㎡ 厨卫面积`],
+          ['占硬装估算比', 0, mid > 0 ? '建议控在硬装 7%–12%' : '极省']
+        ];
+        document.getElementById('c-breakdown').innerHTML = cards.map(([title, val, desc], idx) => `
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3 space-y-1">
+            <div class="text-[var(--muted-foreground)]">${title}</div>
+            <div class="text-sm sm:text-base font-bold tabular-nums">${idx === 3 ? '理性区间' : `¥${val.toLocaleString()}`}</div>
+            <div class="text-xs text-[var(--muted-foreground)]">${desc}</div>
+          </div>
+        `).join('');
+      }
+
+      document.querySelectorAll('.city-btn').forEach((b) => {
+        b.addEventListener('click', () => { cityFactor = Number(b.dataset.city); renderCalc(); });
+      });
+      ['calc-area', 'calc-pub', 'calc-bed', 'calc-kb', 'calc-curtain'].forEach((id) => {
+        document.getElementById(id).addEventListener('change', renderCalc);
+      });
+
+      renderCeilLab();
+      renderCalc();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#faf6f0"/>
+      <stop offset="100%" stop-color="#efe8dc"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#d8cec0" stroke-width="0.8"/>
+    </pattern>
+    <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fde68a" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#fde68a" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="960" height="540" fill="url(#bg)"/>
+  <rect width="960" height="540" fill="url(#grid)" opacity="0.65"/>
+
+  <!-- Header -->
+  <text x="56" y="66" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#be123c" letter-spacing="1.5">VOL.39 · CEILING CROSS-SECTIONS</text>
+  <text x="56" y="108" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="800" fill="#1e293b">常见吊顶剖面与费用指南</text>
+
+  <!-- Card 1: 双眼皮边吊 -->
+  <g transform="translate(56, 148)">
+    <rect width="410" height="162" rx="14" fill="#ffffff" stroke="#d6cbbe" stroke-width="1.5"/>
+    <text x="22" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#0f172a">① 双眼皮边吊</text>
+    <text x="388" y="34" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#be123c">¥60–110 / 延米</text>
+    <!-- concrete slab -->
+    <rect x="24" y="54" width="362" height="14" fill="#94a3b8"/>
+    <!-- walls -->
+    <rect x="24" y="68" width="12" height="72" fill="#cbd5e1"/>
+    <rect x="374" y="68" width="12" height="72" fill="#cbd5e1"/>
+    <!-- left step double-eyelid -->
+    <rect x="36" y="68" width="66" height="32" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+    <rect x="36" y="100" width="52" height="10" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+    <!-- right step double-eyelid -->
+    <rect x="308" y="68" width="66" height="32" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+    <rect x="322" y="100" width="52" height="10" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+    <text x="205" y="112" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#64748b">中间保留原始层高 · 不积灰</text>
+  </g>
+
+  <!-- Card 2: 无主灯大平顶 -->
+  <g transform="translate(494, 148)">
+    <rect width="410" height="162" rx="14" fill="#ffffff" stroke="#d6cbbe" stroke-width="1.5"/>
+    <text x="22" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#0f172a">② 无主灯大平顶</text>
+    <text x="388" y="34" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#0284c7">¥150–230 / ㎡</text>
+    <rect x="24" y="54" width="362" height="14" fill="#94a3b8"/>
+    <rect x="24" y="68" width="12" height="72" fill="#cbd5e1"/>
+    <rect x="374" y="68" width="12" height="72" fill="#cbd5e1"/>
+    <!-- flat dropped ceiling -->
+    <rect x="36" y="88" width="338" height="12" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+    <!-- recessed light cones -->
+    <polygon points="122,100 100,140 144,140" fill="url(#glow)"/>
+    <polygon points="288,100 266,140 310,140" fill="url(#glow)"/>
+    <rect x="116" y="92" width="12" height="9" fill="#0f172a"/>
+    <rect x="282" y="92" width="12" height="9" fill="#0f172a"/>
+    <text x="205" y="130" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#64748b">满吊 10–15cm · 极简最显大</text>
+  </g>
+
+  <!-- Card 3: 悬浮吊顶 / 灯槽 -->
+  <g transform="translate(56, 334)">
+    <rect width="410" height="162" rx="14" fill="#ffffff" stroke="#d6cbbe" stroke-width="1.5"/>
+    <text x="22" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#0f172a">③ 悬浮吊顶 · 暗藏灯槽</text>
+    <text x="388" y="34" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#d97706">¥200–320 / ㎡</text>
+    <rect x="24" y="54" width="362" height="14" fill="#94a3b8"/>
+    <rect x="24" y="68" width="12" height="72" fill="#cbd5e1"/>
+    <rect x="374" y="68" width="12" height="72" fill="#cbd5e1"/>
+    <!-- floating slab with gap + warm glow -->
+    <polygon points="64,96 36,96 36,136 86,136" fill="url(#glow)"/>
+    <polygon points="346,96 374,96 374,136 324,136" fill="url(#glow)"/>
+    <rect x="68" y="90" width="274" height="14" rx="2" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+    <circle cx="72" cy="87" r="3.5" fill="#f59e0b"/>
+    <circle cx="338" cy="87" r="3.5" fill="#f59e0b"/>
+    <text x="205" y="130" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#64748b">四周留 15cm 见光缝 · 氛围感拉满</text>
+  </g>
+
+  <!-- Card 4: 奶油弧形吊顶 -->
+  <g transform="translate(494, 334)">
+    <rect width="410" height="162" rx="14" fill="#ffffff" stroke="#d6cbbe" stroke-width="1.5"/>
+    <text x="22" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#0f172a">④ 奶油风弧形阴角</text>
+    <text x="388" y="34" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#7c3aed">¥120–240 / 延米</text>
+    <rect x="24" y="54" width="362" height="14" fill="#94a3b8"/>
+    <rect x="24" y="68" width="12" height="72" fill="#cbd5e1"/>
+    <rect x="374" y="68" width="12" height="72" fill="#cbd5e1"/>
+    <!-- smooth curved coves -->
+    <path d="M 36 120 Q 36 82 78 82 L 332 82 Q 374 82 374 120 L 374 68 L 36 68 Z" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+    <text x="205" y="122" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#64748b">R100–R200 圆弧 · 柔化空间线条</text>
+  </g>
+</svg>
