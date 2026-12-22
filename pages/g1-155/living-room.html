@@ -59,7 +59,7 @@
             AX-G1-HXFD · 155㎡ 大宽厅效果图系列
           </span>
           <span class="text-xs font-medium text-[var(--muted-foreground)]">
-            共 36 张实景与对比图 · 沈阳 28F · 厅宽 4.8m × 深 5.05m
+            共 40 张实景与对比图 · 沈阳 28F · 厅宽 4.8m × 深 5.05m
           </span>
         </div>
         <h1 class="text-lg sm:text-2xl font-bold tracking-tight">
@@ -86,6 +86,7 @@
     <nav class="sticky top-2 z-30 bg-[var(--card)]/95 backdrop-blur border border-[var(--border)] rounded-2xl px-3 py-2 overflow-x-auto no-scrollbar shadow-sm">
       <div class="inline-flex sm:flex items-center gap-1.5 min-w-max sm:min-w-0 text-xs font-semibold">
         <a href="#final" class="px-3 py-1.5 rounded-lg bg-[var(--primary)]/10 text-[var(--primary)] hover:bg-[var(--primary)]/20 transition-colors">★ 最终定稿（纯平原顶）</a>
+        <a href="#lighting" class="px-3 py-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--background)] transition-colors">💡 灯具对比（5 种）★ 新</a>
         <a href="#oak" class="px-3 py-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--background)] transition-colors">橡木大板选色（8 色）</a>
         <a href="#archive" class="px-3 py-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--background)] transition-colors">设计演进档案</a>
         <a href="#site" class="px-3 py-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--background)] transition-colors">毛坯实景改造</a>
@@ -149,6 +150,67 @@
             对照 AX-G1-HXFD 平面结构图核对尺寸 →
           </a>
         </aside>
+      </div>
+    </section>
+
+    <!-- Section 1.5: Lighting Fixture Comparison (5 schemes, same camera angle) -->
+    <section id="lighting" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-rose-600 text-white">★ 新对比</span>
+            <h2 class="text-base sm:text-lg font-bold">纯平原顶 · 5 种灯具方案同机位对比（含极窄轨道 + 白灯头参考实装）</h2>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">基于方案 C 同一机位、同一套实拍家具与 2.69m 纯平原顶，直接对比你新发的「极窄细轨 + 白射灯」与其他 4 种灯具做法</p>
+        </div>
+        <a id="light-open-raw" href="./living-room/light_slim_track_white.jpg" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg border border-[var(--border)] hover:border-[var(--primary)] text-xs font-medium text-[var(--primary)] transition-colors shrink-0 text-center">
+          查看当前高清图 ↗
+        </a>
+      </div>
+
+      <div class="overflow-x-auto no-scrollbar -mx-1 px-1">
+        <div id="light-tabs" class="inline-flex sm:flex flex-wrap gap-2 min-w-max sm:min-w-0"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <div class="lg:col-span-8 space-y-3 min-w-0">
+          <div class="relative rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--background)]">
+            <img id="light-main-img" src="./living-room/light_slim_track_white.jpg" alt="灯具方案对比" class="zoomable w-full aspect-video object-cover block" />
+            <span id="light-badge" class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-900/75 text-white backdrop-blur"></span>
+          </div>
+          <div id="light-thumbs" class="grid grid-cols-2 sm:grid-cols-5 gap-2"></div>
+        </div>
+
+        <aside class="lg:col-span-4 space-y-3">
+          <div id="light-info-card" class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-3"></div>
+          <div id="light-ref-card" class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3 flex items-center gap-3 cursor-pointer hover:border-[var(--primary)] transition-colors">
+            <img src="./living-room/ref_slim_track.jpg" alt="用户提供的极窄轨道参考原图" class="w-16 h-20 rounded-lg object-cover border border-[var(--border)] shrink-0" />
+            <div class="space-y-1 text-xs min-w-0">
+              <div class="font-bold text-[var(--foreground)]">你提供的参考原图 ↗</div>
+              <p class="text-[11px] text-[var(--muted-foreground)] leading-snug">纯平原顶两侧极窄深色细轨 + 白色可调圆柱射灯，点击放大核对细节。</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="overflow-x-auto rounded-xl border border-[var(--border)]">
+        <table class="w-full text-xs sm:text-sm min-w-[700px]">
+          <thead class="bg-[var(--background)] text-[var(--muted-foreground)] text-xs">
+            <tr>
+              <th class="text-left py-2.5 px-3 font-semibold">灯具方案</th>
+              <th class="text-left py-2.5 px-3 font-semibold">吊顶损耗</th>
+              <th class="text-left py-2.5 px-3 font-semibold">顶面视觉干净度</th>
+              <th class="text-left py-2.5 px-3 font-semibold">洗墙/调角度灵活度</th>
+              <th class="text-left py-2.5 px-3 font-semibold">客厅参考预算</th>
+              <th class="text-left py-2.5 px-3 font-semibold">适配建议</th>
+            </tr>
+          </thead>
+          <tbody id="light-table-body" class="divide-y divide-[var(--border)]"></tbody>
+        </table>
+      </div>
+
+      <div class="rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs leading-relaxed">
+        <strong>极窄明装轨道施工避坑（2.69m 原顶专用）：</strong>一定要选 <strong>5–8mm 超薄明装低压轨（24V/48V）</strong>，零开槽不伤顶板钢筋；驱动变压器藏进<strong>南窗窗帘盒或书柜顶侧</strong>并留检修位；灯头统一选<strong>哑光白深杯防眩可调款（3000K / Ra≥95）</strong>，比黑灯头更融入白顶！
       </div>
     </section>
 
@@ -251,7 +313,7 @@
     <!-- Section 5: Real Furniture & Site References -->
     <section id="refs" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
       <div>
-        <h2 class="text-base sm:text-lg font-bold">实拍家具与现场参考素材库（7 张）</h2>
+        <h2 class="text-base sm:text-lg font-bold">实拍家具与现场参考素材库（8 张）</h2>
         <p class="text-xs text-[var(--muted-foreground)]">以上效果图均严格按下列实拍家具与现场照片还原；点击任意素材可全屏放大核对细节</p>
       </div>
       <div id="refs-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3"></div>
@@ -512,26 +574,115 @@
         { src: './living-room/ref_tv_console.jpg', title: '实拍 · 三组罗马柱电视柜', desc: '4 根罗马柱 + 中段开放格 + 两侧双开木门' },
         { src: './living-room/ref_coffee_table.jpg', title: '实拍 · 双抽雕花全实木茶几', desc: '卷草雕花围边 + 下层开放格与双抽' },
         { src: './living-room/site_orig.jpg', title: '现场 · 毛坯客厅与原装窗户', desc: '三段式深红棕窗框 + 窗下矮墙 + 真实楼景' },
-        { src: './living-room/ref_ceiling.jpg?v=3', title: '参考 · 2.69m 纯平原顶 + 白色明装防眩小筒灯', desc: '零下吊、90° 利落阴角、无双眼皮无黑槽、隐藏窗帘盒' }
+        { src: './living-room/ref_ceiling.jpg?v=3', title: '参考 · 2.69m 纯平原顶 + 白色明装防眩小筒灯', desc: '零下吊、90° 利落阴角、无双眼皮无黑槽、隐藏窗帘盒' },
+        { src: './living-room/ref_slim_track.jpg', title: '参考 · 极窄明装细轨 + 白可调射灯', desc: '纯平原顶两侧平行细轨 + 白色圆柱可调灯头（零吊顶损耗）' }
+      ];
+
+      const LIGHTING_ITEMS = [
+        {
+          key: 'slim_bw',
+          shortLabel: '1 · 极窄黑细轨 + 白射灯 ★新参考',
+          title: '方案 1：双侧极窄黑细轨（~8mm）+ 6 盏白可调圆柱射灯',
+          tag: '★ 新参考复刻',
+          tagTone: 'rose',
+          src: './living-room/light_slim_track_white.jpg',
+          drop: '0 cm（明装低压轨）',
+          cleanliness: '★★★★☆ 利落建筑感',
+          flex: '★★★★★ 任意滑动/调角洗墙',
+          budget: '约 ¥1,800–3,200',
+          style: '极细黑线勾勒纵深 + 白灯头减存在感，画廊级线条感，呼应深红棕窗框。',
+          pros: '零吊顶损耗、不伤钢筋；后续挪家具/加挂画都能随时滑动灯头精准打光，书柜雕花层次拉满。',
+          cons: '两条极细黑线在白顶上有轻微几何存在感；需藏好变压器（窗帘盒或书柜顶）。',
+          advice: '喜欢你新发参考图的纵深线条感，首选这款！'
+        },
+        {
+          key: 'slim_ww',
+          shortLabel: '2 · 全白极窄轨 + 白射灯',
+          title: '方案 2：双侧全白极窄明装轨（~8mm）+ 6 盏白可调射灯',
+          tag: '轨道隐形推荐',
+          tagTone: 'emerald',
+          src: './living-room/light_slim_track_allwhite.jpg',
+          drop: '0 cm（明装低压轨）',
+          cleanliness: '★★★★★ 轨道几乎隐形',
+          flex: '★★★★★ 任意滑动/调角洗墙',
+          budget: '约 ¥1,900–3,400',
+          style: '轨道与哑光珍珠白顶面同色融合，保留全部可调光优势同时弱化黑线切割。',
+          pros: '既有极窄轨的灵活洗墙与零层高损耗，又比黑轨更柔和耐看、不割裂白顶。',
+          cons: '白轨若沾灰不如黑轨隐蔽，选哑光静电喷涂款更耐看。',
+          advice: '想要极窄轨功能但怕黑线突兀，闭眼选全白！'
+        },
+        {
+          key: 'cyl4',
+          shortLabel: '3 · 4 盏白明装小筒灯 (2×2)',
+          title: '方案 3：极简 4 盏白色明装防眩小筒灯（2×2）+ 过道 1 盏',
+          tag: '当前定稿',
+          tagTone: 'sky',
+          src: './living-room/flat_c.jpg?v=4',
+          drop: '0 cm（原顶浅槽走线）',
+          cleanliness: '★★★★★ 整片留白极干净',
+          flex: '★★☆☆☆ 固定点位不可调',
+          budget: '约 ¥800–1,600',
+          style: '克制对称、预算最低，把中间与靠窗整片天花彻底留白。',
+          pros: '无轨道线条、零积灰、成本低，搭配欧式实木厚重家具毫无工业感。',
+          cons: '灯位固定，无法像轨道灯那样精准斜打书柜雕花或未来挂画。',
+          advice: '预算最省、追求绝对无轨道简洁感首选。'
+        },
+        {
+          key: 'zero',
+          shortLabel: '4 · 零顶灯纯氛围光',
+          title: '方案 4：客厅零顶灯 + 落地灯 + 台灯 + 书柜内嵌灯带',
+          tag: '静奢顶配氛围',
+          tagTone: 'amber',
+          src: './living-room/light_zero_ceiling.jpg',
+          drop: '0 cm（顶面零开孔）',
+          cleanliness: '★★★★★ 100% 雕塑级白顶',
+          flex: '★★★★☆ 移动落地灯/台灯',
+          budget: '约 ¥1,500–4,000',
+          style: '曼哈顿上东区/老钱风最爱：所有光源都在视线高度以下，温暖松弛如美术馆。',
+          pros: '天花像完整画布无任何灯具打扰，与雕花欧式家具绝配、夜晚氛围天花板。',
+          cons: '全屋最大亮度较低，若家里习惯“灯火通明”或常做精细清洁，建议搭配 2 盏隐藏筒灯或白轨。',
+          advice: '最推荐与「方案 2 全白极窄轨」混搭：平时开落地灯，打扫/来客开轨道灯。'
+        },
+        {
+          key: 'mag_black',
+          shortLabel: '5 · 嵌入式黑宽磁吸轨 (对照)',
+          title: '方案 5：嵌入式黑宽磁吸轨道（传统满吊大平顶对照）',
+          tag: '传统对照',
+          tagTone: 'slate',
+          src: './living-room/track_c.jpg',
+          drop: '10–14 cm（需满吊）',
+          cleanliness: '★★★☆☆ 黑缝宽且易积灰',
+          flex: '★★★★★ 模块化可增减灯头',
+          budget: '约 ¥4,500–8,000+吊顶',
+          style: '宽黑槽对比强，偏现代工业/极简风。',
+          pros: '轨道内嵌平齐，可选泛光条、格栅灯、射灯多种模块。',
+          cons: '2.69m 层高满吊后明显压抑，且宽黑槽易显过时、与暖欧式家具气质冲突。',
+          advice: '仅作对比留档，本户 2.69m 层高不建议选。'
+        }
       ];
 
       // State
       const state = {
         layoutKey: 'c',
         ceilingMode: 'flat',
+        lightKey: 'slim_bw',
         siteKey: 'orig',
         oakKey: 'oak6',
         oakVersion: 'final',
         archiveTab: 'classic'
       };
 
-      // Parse initial hash (#flat-a .. #flat-d or #track-a ..)
+      // Parse initial hash (#flat-a .. #flat-d or #track-a .. or #light-slim_bw)
       function applyHash() {
         const h = (location.hash || '').replace('#', '').toLowerCase();
         const m = h.match(/^(flat|track)-([abcd])$/);
         if (m) {
           state.ceilingMode = m[1];
           state.layoutKey = m[2];
+        }
+        const lm = h.match(/^light-([a-z0-9_]+)$/);
+        if (lm && LIGHTING_ITEMS.some((x) => x.key === lm[1])) {
+          state.lightKey = lm[1];
         }
       }
       applyHash();
@@ -823,12 +974,106 @@
         });
       }
 
+      // Render Section 1.5: Lighting Comparison
+      function renderLighting() {
+        const cur = LIGHTING_ITEMS.find((x) => x.key === state.lightKey) || LIGHTING_ITEMS[0];
+        document.getElementById('light-tabs').innerHTML = LIGHTING_ITEMS.map((item) => {
+          const active = item.key === state.lightKey;
+          return `<button type="button" data-light="${item.key}" class="px-3 py-2 rounded-xl border text-xs font-semibold transition-colors ${
+            active
+              ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]'
+              : 'border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)]/60 text-[var(--foreground)]'
+          }">${item.shortLabel}</button>`;
+        }).join('');
+        document.querySelectorAll('[data-light]').forEach((b) => {
+          b.addEventListener('click', () => {
+            state.lightKey = b.dataset.light;
+            history.replaceState(null, '', `#light-${state.lightKey}`);
+            renderLighting();
+          });
+        });
+
+        const img = document.getElementById('light-main-img');
+        img.src = cur.src;
+        img.alt = cur.title;
+        img.onclick = () => openLightbox(cur.src, `${cur.title} · ${cur.drop} · ${cur.budget}`);
+        document.getElementById('light-badge').textContent = `${cur.shortLabel} · ${cur.drop}`;
+        document.getElementById('light-open-raw').href = cur.src;
+
+        const toneCls = cur.tagTone === 'rose'
+          ? 'bg-rose-500/15 text-rose-700 dark:text-rose-400'
+          : cur.tagTone === 'emerald'
+            ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400'
+            : cur.tagTone === 'sky'
+              ? 'bg-sky-500/15 text-sky-700 dark:text-sky-400'
+              : cur.tagTone === 'amber'
+                ? 'bg-amber-500/15 text-amber-700 dark:text-amber-400'
+                : 'bg-slate-500/15 text-slate-600 dark:text-slate-300';
+
+        document.getElementById('light-info-card').innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="px-2 py-0.5 rounded-md text-xs font-semibold ${toneCls}">${cur.tag}</span>
+            <span class="text-xs font-semibold text-[var(--muted-foreground)]">${cur.budget}</span>
+          </div>
+          <h3 class="text-sm font-bold leading-snug">${cur.title}</h3>
+          <div class="space-y-2 text-xs leading-relaxed">
+            <div><span class="font-semibold">吊顶损耗：</span>${cur.drop}</div>
+            <div><span class="font-semibold">视觉风格：</span>${cur.style}</div>
+            <div><span class="font-semibold text-emerald-600 dark:text-emerald-400">优势：</span>${cur.pros}</div>
+            <div><span class="font-semibold text-amber-600 dark:text-amber-400">留意：</span>${cur.cons}</div>
+          </div>
+        `;
+
+        document.getElementById('light-thumbs').innerHTML = LIGHTING_ITEMS.map((item) => {
+          const active = item.key === state.lightKey;
+          return `
+            <button type="button" data-lthumb="${item.key}" class="text-left rounded-xl border border-[var(--border)] overflow-hidden bg-[var(--background)] transition-all ${active ? 'thumb-active' : 'hover:border-[var(--primary)]/50'}">
+              <img src="${item.src}" alt="${item.shortLabel}" class="w-full aspect-video object-cover block" loading="lazy" />
+              <div class="px-2 py-1.5 text-[11px] font-semibold truncate">${item.shortLabel.replace(/ ★.*$/, '')}</div>
+            </button>
+          `;
+        }).join('');
+        document.querySelectorAll('[data-lthumb]').forEach((b) => {
+          b.addEventListener('click', () => {
+            state.lightKey = b.dataset.lthumb;
+            history.replaceState(null, '', `#light-${state.lightKey}`);
+            renderLighting();
+          });
+        });
+
+        document.getElementById('light-table-body').innerHTML = LIGHTING_ITEMS.map((item) => {
+          const active = item.key === state.lightKey;
+          return `
+            <tr data-lightrow="${item.key}" class="cursor-pointer transition-colors ${active ? 'bg-[var(--primary)]/10' : 'hover:bg-[var(--background)]'}">
+              <td class="py-2.5 px-3 font-semibold whitespace-nowrap">${item.shortLabel}</td>
+              <td class="py-2.5 px-3 whitespace-nowrap">${item.drop}</td>
+              <td class="py-2.5 px-3">${item.cleanliness}</td>
+              <td class="py-2.5 px-3">${item.flex}</td>
+              <td class="py-2.5 px-3 whitespace-nowrap">${item.budget}</td>
+              <td class="py-2.5 px-3 text-[var(--muted-foreground)]">${item.advice}</td>
+            </tr>
+          `;
+        }).join('');
+        document.querySelectorAll('[data-lightrow]').forEach((tr) => {
+          tr.addEventListener('click', () => {
+            state.lightKey = tr.dataset.lightrow;
+            history.replaceState(null, '', `#light-${state.lightKey}`);
+            renderLighting();
+          });
+        });
+      }
+      document.getElementById('light-ref-card').addEventListener('click', () => {
+        openLightbox('./living-room/ref_slim_track.jpg', '用户提供的参考原图：纯平原顶两侧极窄深色细轨 + 白色可调圆柱射灯');
+      });
+
       window.addEventListener('hashchange', () => {
         applyHash();
         renderFinal();
+        renderLighting();
       });
 
       renderFinal();
+      renderLighting();
       renderSite();
       renderOak();
       renderArchive();
