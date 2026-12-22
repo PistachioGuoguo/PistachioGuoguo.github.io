@@ -1475,8 +1475,8 @@
           audience: '爱极简/重环保/收纳控',
           storageLabel: '★★★★★ ~14m挂架',
           masterLabel: '★★★★★ 5.5㎡隐形',
-          demolitionDelta: 19000,
-          demoLabel: '+1.5～2.3 万',
+          demolitionDelta: 17000,
+          demoLabel: '+1.3～2.0 万',
           cabinetArea: 32,
           rating: '美式隐藏',
           wallsToVerify: [
@@ -1527,19 +1527,14 @@
               title: '沈阳落地美式壁橱 4 大工艺要点',
               area: '轻钢龙骨 + 防尘折叠门 + 感应灯',
               summary: '① 隔墙必做「轻钢龙骨 + 欧松板基层 + 石膏板」牢牢吃钉不脱落；② 沈阳春秋风沙大，用平板全开折叠门/隐形门替代镂空百叶门和布帘（省得擦灰崩溃）；③ 靠卫生间墙面防水刷到顶 + 防霉漆；④ 门框顶预留人体感应灯带/筒灯。',
-              tip: '全屋 5 处合计约 14m 等效挂衣/储物长度，但全屋定制木柜面积从 52㎡ 直降到 ~32㎡，省钱又极度环保！'
+              tip: '全屋 5 处合计约 14m 等效挂衣/储物长度，但定制木柜从 52㎡ 直降到 ~32㎡；公卫取消过道外置洗手台保持走廊整洁，内部保留无框玻璃淋浴隔断即可。'
             }
           ],
           renderOverlay(layers) {
             const st = layers.struct;
             let s = '';
-            // Public bath dry/wet separation (yellow south wall)
-            s += lightWall(8550, 4500, 9050, 4500, st);
-            s += rect(8580, 1620, 1890, 920, 'rgba(14,165,233,0.1)', '#0ea5e9', 1, 'stroke-dasharray="4 2"');
-            s += toilet(8680, 2780, 640, 420);
-            s += basin(8760, 3720, 780, 560);
-            s += newWall(8550, 3520, 9650, 3520);
-            s += doorArc(9720, 3520, 700, 0, -90, '#0284c7');
+            // Public bath: clean enclosed American-style Full Bath (no exposed vanity in corridor!)
+            s += bathPublicStandard(st);
             s += bathMasterStandard(st);
 
             // Laundry room kept, north door widened M0721 -> 800mm, safe room FMZ0921 kept
@@ -1566,8 +1561,6 @@
               s += demoLine(0, 7850, 2550, 7850);
               // Widen M0721
               s += demoLine(8900, 6000, 9820, 6000);
-              // Public bath south yellow wall
-              s += demoLine(8550, 4500, 9120, 4500);
               // Blue zones for all 5 hidden built-in closets
               s += newZone(460, 6030, 2070, 1100);   // #1 800库
               s += newZone(460, 7170, 2070, 660);    // #2 SW Reach-in
@@ -1636,7 +1629,7 @@
 
             s += roomLabel(6880, 1180, '开放式厨房', '左灶 · 右4.5m一体柜');
             s += roomLabel(6570, 4340, '河景餐厅', '竖摆6人桌');
-            s += roomLabel(9525, 2480, '公卫湿区', '干湿分离');
+            s += roomLabel(9525, 2980, '公卫', '美式全封闭');
             s += roomLabel(12250, 3150, '北次卧/书房', '#4壁橱2.8m');
             s += roomLabel(14400, 2980, '主卫', '明卫');
             s += roomLabel(1520, 6820, '#1 800库', '2.4㎡');
