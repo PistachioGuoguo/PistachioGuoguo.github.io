@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>室内设计与家居美学 · 6 大高密度视觉画册专题（100 张图）| AX-G1-HXFD</title>
+  <title>室内设计与家居美学 · 7 大高密度视觉画册专题（106 张图）| AX-G1-HXFD</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
@@ -43,14 +43,14 @@
               给小白讲室内设计 · 浓缩画册版
             </span>
             <span class="px-2.5 py-0.5 rounded-full font-bold bg-[var(--primary)]/10 text-[var(--primary)]">
-              6 大专题 · 共 100 张高清图（含 16 张大师真图）
+              7 大专题 · 共 106 张高清图（含 16 张大师真图）
             </span>
           </div>
           <h1 class="text-xl sm:text-3xl font-bold tracking-tight leading-snug">
-            大幅浓缩，看图说话：6 辑装下审美、地板、户型、全屋空间与大师真作
+            大幅浓缩，看图说话：7 辑装下审美、地板、户型、全屋空间、厨房选材与大师真作
           </h1>
           <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed max-w-2xl">
-            把原本零散的 40 篇短文精炼重组成 <strong>6 辑高密度视觉画册</strong>——每辑集中呈现 <strong>10–26 张高清实景、剖面模型与对比墙</strong>，点开任意一张即可全屏左右翻页细看。
+            把原本零散的 40 篇短文精炼重组成 <strong>7 辑高密度视觉画册</strong>——每辑集中呈现 <strong>6–26 张高清实景、剖面模型与对比墙</strong>，点开任意一张即可全屏左右翻页细看。
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2 shrink-0">
@@ -96,10 +96,10 @@
 
     <!-- Footer -->
     <footer class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-[var(--muted-foreground)]">
-      <div>AX-G1-HXFD · 浓缩视觉画册版 · 100 张高清图 × 6 大专题 × 原有 40 篇深链依然保留可访问</div>
+      <div>AX-G1-HXFD · 浓缩视觉画册版 · 106 张高清图 × 7 大专题 × 原有 40 篇深链依然保留可访问</div>
       <div class="flex flex-wrap gap-2">
         <a href="./living-room.html" class="px-3.5 py-2 rounded-xl border border-[var(--primary)]/40 bg-[var(--primary)]/10 hover:bg-[var(--primary)]/20 text-xs font-semibold text-[var(--primary)] transition-colors">
-          🛋️ 客厅实景对比（36 图）
+          🛋️ 客厅实景对比（40 图）
         </a>
         <a href="../minimalist-masters/index.html" class="px-3.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-semibold transition-colors">
           🏛️ 极简大师真实作品集（20 图）
@@ -189,6 +189,17 @@
           desc: '曼哈顿公寓与加州庄园 4 派系、全球 6 大风格与侘寂/Hygge 美学理念 + 密斯/安藤/卒姆托/帕森/奇普菲尔德/SANAA 等 16 张真实 CC 摄影。',
           covers: ['../minimalist-masters/images/mies_farnsworth_1.jpg', './guide/us_apt_modern.jpg', '../minimalist-masters/images/ando_he_museum.jpg'],
           tags: ['美国顶豪', '16张大师真图', '侘寂×Hygge', '官网直达']
+        },
+        {
+          id: 'ch07',
+          code: 'Ch.07',
+          badgeCls: 'bg-teal-600 text-white',
+          count: '🖼️ 6 张实景 + 决策器 ★ 新',
+          href: './guide/ch-07-luxury-kitchen-flooring.html',
+          title: '国外豪宅开放式厨房：木地板通铺 vs 厨房换砖全图鉴',
+          desc: '北美 70% 通铺 vs 欧洲 60% 换天然石：自家 28F 蒲河餐厨同机位 4 地面对比（橡木/暖米灰莱姆石/低对比棋盘格/深炭青石）+ 零高低差收口 + 30 秒决策器。',
+          covers: ['./guide/kitchen_floor_limestone_warm.jpg', './guide/kitchen_floor_wood_seamless.jpg', './guide/kitchen_floor_checkerboard.jpg'],
+          tags: ['通铺 vs 换砖', '莱姆石/棋盘格', '选色铁律', '零高低差收口']
         }
       ];
 
@@ -229,7 +240,8 @@
         '#advanced': 'ch06',
         '#aesthetics': 'ch06',
         '#core': 'ch01',
-        '#spaces': 'ch04'
+        '#spaces': 'ch04',
+        '#kitchen-floor': 'ch07'
       };
       const mapped = HASH_MAP[window.location.hash];
       if (mapped) {
