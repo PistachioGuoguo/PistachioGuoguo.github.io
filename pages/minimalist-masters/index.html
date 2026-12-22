@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>极简主义大师真实作品集 · Minimalist Masters Real Portfolio Archive | zzsang.com</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #64748b;
+      --primary: #0f172a;
+      --primary-foreground: #f8fafc;
+      --accent: #0284c7;
+    }
+    html.dark {
+      --background: #0b1120;
+      --card: #111827;
+      --border: #1f2937;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --primary: #f1f5f9;
+      --primary-foreground: #0b1120;
+      --accent: #38bdf8;
+    }
+    html { scroll-behavior: smooth; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .zoomable { cursor: zoom-in; }
+    .arch-card:hover .arch-img { transform: scale(1.03); }
+    .arch-img { transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div class="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-8 space-y-8">
+
+    <!-- Editorial Cover Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-8 space-y-5">
+      <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-5">
+        <div class="space-y-2.5 min-w-0">
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="px-2.5 py-0.5 rounded-full font-bold bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900">
+              真实作品集档案 · Real Built Works
+            </span>
+            <span class="text-[var(--muted-foreground)] font-medium">
+              8 位普利兹克奖与极简宗师 · 20 张 CC 授权实景 · 8 家官网直达
+            </span>
+          </div>
+          <h1 class="text-2xl sm:text-4xl font-bold tracking-tight leading-snug">
+            极简主义大师真实作品集
+          </h1>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed max-w-2xl">
+            不同于效果图或 AI 概念渲染，这里收录的每一张都是<strong>真实建成、来自 Wikimedia Commons 合规授权的建筑与室内摄影</strong>。从密斯的巴塞罗那馆到安藤忠雄的光之教堂、卒姆托的瓦尔斯温泉与约翰·帕森的伦敦设计博物馆——每一幅都附「设计师视角看什么」家居美学拆解。
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <a href="/" class="px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--accent)] text-xs font-semibold transition-colors">
+            ← 博客首页
+          </a>
+          <a href="../g1-155/design-guide.html" class="px-3 py-2 rounded-xl border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 text-xs font-semibold text-amber-700 dark:text-amber-400 transition-colors">
+            📖 室内设计 40 篇专栏
+          </a>
+          <a href="../g1-155/living-room.html" class="px-3 py-2 rounded-xl border border-[var(--accent)]/40 bg-[var(--accent)]/10 hover:bg-[var(--accent)]/20 text-xs font-semibold text-[var(--accent)] transition-colors">
+            🛋️ 155㎡ 客厅实战
+          </a>
+          <button id="theme-toggle" type="button" class="px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--accent)] text-xs font-semibold transition-colors">
+            🌙 深色模式
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter Bar + Quick Jump -->
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-1 border-t border-[var(--border)]">
+        <div class="overflow-x-auto no-scrollbar -mx-1 px-1">
+          <div id="filter-bar" class="inline-flex sm:flex flex-wrap items-center gap-2 min-w-max sm:min-w-0"></div>
+        </div>
+        <a href="#studios" class="text-xs font-semibold text-[var(--accent)] hover:underline shrink-0">
+          ↓ 直达 8 位私宅大师官方作品集
+        </a>
+      </div>
+    </header>
+
+    <!-- 8 Masters Real Photography Sections -->
+    <main id="masters-container" class="space-y-8"></main>
+
+    <!-- Official Private Residence Studio Portfolio Directory -->
+    <section id="studios" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-8 space-y-5">
+      <div class="space-y-1.5">
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span class="px-2.5 py-0.5 rounded-full font-bold bg-amber-600 text-white">官方作品集直达</span>
+          <span class="text-[var(--muted-foreground)]">私宅室内受版权保护，请直达工作室官网欣赏高清原图</span>
+        </div>
+        <h2 class="text-lg sm:text-2xl font-bold tracking-tight">当代极简住宅室内大师官方作品集导航</h2>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+          像 Vincent Van Duysen、Axel Vervoordt、Claudio Silvestrin 等大师的代表作多为私人豪宅，照片版权归工作室与摄影师所有，因此不直接转载。点击下方卡片即可直达官网高清作品集。
+        </p>
+      </div>
+      <div id="studios-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+    </section>
+
+    <!-- Attribution & Footer -->
+    <footer class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-[var(--muted-foreground)]">
+      <div class="space-y-1">
+        <div class="font-semibold text-[var(--foreground)]">版权与来源说明</div>
+        <p>本页 20 张实景摄影均来自 Wikimedia Commons，按对应 Creative Commons（CC BY / CC BY-SA）协议本地化归档并逐张署名。点击任意图片可放大浏览高清图与建筑详情。</p>
+      </div>
+      <div class="flex flex-wrap gap-2 shrink-0">
+        <a href="../g1-155/design-guide.html#aesthetics" class="px-3.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--accent)] font-semibold transition-colors">
+          ✨ 第七辑：美学原理与大师思想
+        </a>
+        <a href="/" class="px-3.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--accent)] font-semibold transition-colors">
+          ← 返回博客首页
+        </a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Full-Screen Gallery Lightbox -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/92 p-3 sm:p-6" role="dialog" aria-modal="true" aria-label="作品高清大图预览">
+    <div class="relative max-w-6xl w-full flex flex-col items-center gap-3">
+      <div class="w-full flex items-center justify-between gap-3 text-white text-xs sm:text-sm">
+        <div class="min-w-0">
+          <div id="lb-title" class="font-bold truncate"></div>
+          <div id="lb-credit" class="text-[11px] text-white/70 truncate"></div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="lb-prev" type="button" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 transition-colors text-xs font-semibold">← 上一张</button>
+          <span id="lb-counter" class="text-xs text-white/75 tabular-nums px-1"></span>
+          <button id="lb-next" type="button" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 transition-colors text-xs font-semibold">下一张 →</button>
+          <a id="lb-raw" href="#" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 transition-colors text-xs hidden sm:inline-flex">原图 ↗</a>
+          <button id="lb-close" type="button" class="px-3 py-1.5 rounded-lg bg-white/20 hover:bg-white/30 transition-colors text-xs font-semibold">关闭 (Esc)</button>
+        </div>
+      </div>
+      <img id="lb-img" src="" alt="" class="max-h-[72vh] w-auto max-w-full rounded-xl border border-white/15 object-contain shadow-2xl" />
+      <p id="lb-note" class="text-xs sm:text-sm text-white/85 text-center max-w-3xl leading-relaxed"></p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Theme sync shared across blog pages
+      const THEME_KEY = 'g1-155-theme';
+      const themeBtn = document.getElementById('theme-toggle');
+      function applyTheme(dark) {
+        document.documentElement.classList.toggle('dark', dark);
+        themeBtn.textContent = dark ? '☀️ 浅色模式' : '🌙 深色模式';
+      }
+      applyTheme(localStorage.getItem(THEME_KEY) === 'dark');
+      themeBtn.addEventListener('click', () => {
+        const nextDark = !document.documentElement.classList.contains('dark');
+        localStorage.setItem(THEME_KEY, nextDark ? 'dark' : 'light');
+        applyTheme(nextDark);
+      });
+
+      const FILTERS = [
+        { key: 'all', label: '全部 8 位大师（20 张实景）' },
+        { key: 'foundation', label: '现代极简奠基（密斯 · 约翰·帕森）' },
+        { key: 'concrete-light', label: '光影与混凝土（安藤忠雄 · 坎波·巴埃萨）' },
+        { key: 'stone-quiet', label: '石材与静奢（卒姆托 · 奇普菲尔德）' },
+        { key: 'east-nature', label: '东方轻盈与自然（SANAA · 隈研吾）' }
+      ];
+
+      const MASTERS = [
+        {
+          id: 'mies',
+          num: '01',
+          group: 'foundation',
+          groupLabel: '现代极简奠基',
+          name: 'Ludwig Mies van der Rohe · 密斯·凡·德·罗',
+          subtitle: '1886–1969 · “Less is more（少即是多）” · 流动开放平面奠基人',
+          bio: '现代极简主义与开放式 LDK 户型的真正祖师爷。他取消承重隔墙，只用几片精准比例的天然石材、钢柱和通透玻璃界定空间，让天花板与地板像水平面一样无限延展。',
+          officialUrl: 'https://miesbcn.com',
+          officialLabel: '巴塞罗那馆官网 ↗',
+          works: [
+            {
+              src: './images/mies_barcelona_1.jpg',
+              title: 'Barcelona Pavilion 巴塞罗那馆 · 西班牙 (1929 / 1986 重建)',
+              look: '看水平延展的洞石平台、镜面水池与平薄屋檐——今天大平层“去繁复吊顶、强调整体水平线条”的审美源头就在这里。',
+              credit: 'Enfo · CC BY-SA 3.0 · Wikimedia Commons'
+            },
+            {
+              src: './images/mies_barcelona_2.jpg',
+              title: 'Barcelona Pavilion 内部石材与玻璃交界',
+              look: '注意不同天然石材之间克制的拼缝与零多余雕花：当材质本身足够高级，墙面只需要安静站立。',
+              credit: 'Enfo · CC BY-SA 3.0 · Wikimedia Commons'
+            },
+            {
+              src: './images/mies_farnsworth_1.jpg',
+              title: 'Farnsworth House 范斯沃斯住宅室内 · 美国伊利诺伊 (1951)',
+              look: '整面无框落地玻璃把四季森林变成客厅挂画，浅暖洞石地面与纯白平顶形成教科书级的静奢留白。',
+              credit: 'Victor Grigas · CC BY-SA 3.0 · Wikimedia Commons'
+            },
+            {
+              src: './images/mies_farnsworth_2.jpg',
+              title: 'Farnsworth House 实木核心筒与壁炉',
+              look: '极简绝不是冰冷：在纯白与玻璃的理性容器里，用一整块温润的春木/胡桃木核心筒收拢全部收纳与功能，温度瞬间拉满。',
+              credit: 'Victor Grigas · CC BY-SA 3.0 · Wikimedia Commons'
+            }
+          ]
+        },
+        {
+          id: 'ando',
+          num: '02',
+          group: 'concrete-light',
+          groupLabel: '光影与混凝土',
+          name: 'Tadao Ando · 安藤忠雄',
+          subtitle: '1941– · 1995 普利兹克奖 · 清水混凝土与自然光影诗人',
+          bio: '自学成才的建筑传奇，用克制的模板对拉孔清水混凝土、纯粹几何体块和精准切开的光缝，证明“阴影与留白”才是最高级的装饰材料。',
+          officialUrl: 'https://tadao-ando-archive.com',
+          officialLabel: '安藤作品档案 ↗',
+          works: [
+            {
+              src: './images/ando_church_light.jpg',
+              title: 'Church of the Light 光之教堂 · 日本大阪茨木 (1989)',
+              look: '整座空间几乎零装饰，只靠墙体一道十字光缝把自然光“雕刻”进暗室——真正懂光的设计师，会把明暗对比度当成免费精装。',
+              credit: 'Bujatt · CC BY-SA 2.5 · Wikimedia Commons'
+            },
+            {
+              src: './images/ando_he_museum.jpg',
+              title: 'He Art Museum 顺德和美术馆清水混凝土阶梯 · 中国广东 (2020)',
+              look: '看清水混凝土如何通过精准的对拉孔模数与顶部天光引导视线向前延伸——光暗递进比任何炫彩灯槽都更震撼。',
+              credit: 'Travis Zhang · CC BY-SA 4.0 · Wikimedia Commons'
+            },
+            {
+              src: './images/ando_langen.jpg',
+              title: 'Langen Foundation 兰根基金会美术馆 · 德国诺伊斯 (2004)',
+              look: '把厚重混凝土核心体包裹在轻盈玻璃廊道与静水池之中，内外双重界面制造出静谧的过渡缓冲区。',
+              credit: 'Anıl Öztaş · CC BY-SA 4.0 · Wikimedia Commons'
+            },
+            {
+              src: './images/ando_hyogo.jpg',
+              title: 'Hyogo Prefectural Museum of Art 兵库县立美术馆螺旋楼梯 · 日本神户',
+              look: '流畅克制的弧线与大面积哑光墙面产生节奏感——居家楼梯或过道想显高级，靠比例与光影而非浮夸扶手。',
+              credit: 'Daniel Lu · CC BY-SA 4.0 · Wikimedia Commons'
+            }
+          ]
+        },
+        {
+          id: 'zumthor',
+          num: '03',
+          group: 'stone-quiet',
+          groupLabel: '石材与静奢',
+          name: 'Peter Zumthor · 彼得·卒姆托',
+          subtitle: '1943– · 2009 普利兹克奖 · 材质氛围与感官静奢宗师',
+          bio: '瑞士隐士建筑师，几乎不做商业宣传，一年只接极少数项目。他痴迷于石材、水汽、光线与声学的真实触感，定义了什么叫“沉默却令人震撼的奢华”。',
+          officialUrl: 'https://zumthor.bjorkan.no',
+          officialLabel: '卒姆托项目档案 ↗',
+          works: [
+            {
+              src: './images/zumthor_vals.jpg',
+              title: 'Therme Vals 瓦尔斯温泉浴场石英岩立面 · 瑞士 (1996)',
+              look: '由 6 万块当地切片石英岩层层叠砌，整栋建筑像直接从阿尔卑斯山坡切出来的石匣：注意同一材质不同厚度形成的水平肌理与克制洞口。',
+              credit: 'Gunnar Klack · CC BY-SA 4.0 · Wikimedia Commons'
+            },
+            {
+              src: './images/zumthor_bregenz.jpg',
+              title: 'Kunsthaus Bregenz 布雷根茨美术馆咖啡空间 · 奥地利 (1997)',
+              look: '冷峻雾面玻璃、细腻混凝土墙与温润深色家具对话，哪怕零复杂吊顶也自带高级画廊气场。',
+              credit: 'Andreas Praefcke · CC BY 3.0 · Wikimedia Commons'
+            }
+          ]
+        },
+        {
+          id: 'pawson',
+          num: '04',
+          group: 'foundation',
+          groupLabel: '现代极简奠基',
+          name: 'John Pawson · 约翰·帕森',
+          subtitle: '1949– · 当代“绝对极简主义之父” · 比例与木作细节教科书',
+          bio: '曾深受日本禅宗与建筑师仓俣史朗影响。他把“做减法”推演到极致——踢脚线、门缝、灯带、收纳全部隐入精准的几何线面，却因大量使用温润白橡与石灰石而充满宁静感。',
+          officialUrl: 'https://www.johnpawson.com/works',
+          officialLabel: 'John Pawson 官网 ↗',
+          works: [
+            {
+              src: './images/pawson_design_museum_1.jpg',
+              title: 'London Design Museum 伦敦设计博物馆屋顶几何 · 英国 (2016)',
+              look: '抬头看保留自 1962 年的双曲抛物面混凝土肋板屋顶与极简现代天窗的精准交汇：黑白光影下的纯净结构线条，就是最耐看的建筑装饰。',
+              credit: '35mmMan · CC BY 2.0 · Wikimedia Commons'
+            },
+            {
+              src: './images/pawson_design_museum_2.jpg',
+              title: 'London Design Museum 肯辛顿外立面与广场',
+              look: '把保留下来的 1960 年代双曲抛物面老建筑屋顶与当代极简立面缝合——新旧共存的克制手法，同样适用于给老家具配现代极简外壳。',
+              credit: '35mmMan · CC BY 2.0 · Wikimedia Commons'
+            }
+          ]
+        },
+        {
+          id: 'chipperfield',
+          num: '05',
+          group: 'stone-quiet',
+          groupLabel: '石材与静奢',
+          name: 'David Chipperfield · 大卫·奇普菲尔德',
+          subtitle: '1953– · 2023 普利兹克奖 · 新古典极简与静默柱廊',
+          bio: '英国建筑大师，擅长在历史语境中创造极度安静、比例庄严、经得起百年审视的公共与住宅建筑。他的“克制古典秩序”正是欧美静奢公寓最爱引用的语言。',
+          officialUrl: 'https://davidchipperfield.com/projects',
+          officialLabel: 'Chipperfield 官网 ↗',
+          works: [
+            {
+              src: './images/chipperfield_james_simon_1.jpg',
+              title: 'James-Simon-Galerie 柏林博物馆岛入口画廊 · 德国 (2019)',
+              look: '纤细重复的浅米灰人造石柱廊在夕阳下拉出极度优雅的阴影韵律——极简风并不等于空洞，精准重复的节奏本身就是高级装饰。',
+              credit: 'Gunnar Klack · CC BY-SA 4.0 · Wikimedia Commons'
+            },
+            {
+              src: './images/chipperfield_james_simon_2.jpg',
+              title: 'James-Simon-Galerie 柱廊与古典建筑对话',
+              look: '注意新材质特意调成接近邻近老石材的柔和低饱和底色：装修时让新地板、新墙漆迁就既有实木家具或窗框，也是同一套底层逻辑。',
+              credit: 'Eleda2020 · CC BY-SA 4.0 · Wikimedia Commons'
+            }
+          ]
+        },
+        {
+          id: 'sanaa',
+          num: '06',
+          group: 'east-nature',
+          groupLabel: '东方轻盈与自然',
+          name: 'SANAA（妹岛和世 & 西泽立卫）',
+          subtitle: '2010 普利兹克奖 · 去重力感、超薄楼板与通透流动空间',
+          bio: '如果说欧洲极简像沉稳的石头，SANAA 的日本极简就像一片轻盈的云。她们用极细钢管柱、无缝大玻璃和白色微坡楼板，彻底消融了室内与户外、房间与走廊的僵硬边界。',
+          officialUrl: 'https://www.sanaa.co.jp',
+          officialLabel: 'SANAA 官网 ↗',
+          works: [
+            {
+              src: './images/sanaa_rolex.jpg',
+              title: 'EPFL Rolex Learning Center 劳力士学习中心 · 瑞士洛桑 (2010)',
+              look: '整座巨型空间没有一堵死板隔墙，高低起伏的纯白平面靠曲线庭院自然分区——启示我们：家里的动静分区也可以靠视角、动线与矮家具轻柔界定。',
+              credit: 'Guilhem Vellut · CC BY 2.0 · Wikimedia Commons'
+            },
+            {
+              src: './images/sanaa_kanazawa.jpg',
+              title: '21st Century Museum of Contemporary Art 金泽 21 世纪美术馆 · 日本 (2004)',
+              look: '360° 全透明圆环玻璃幕墙 + 纯白轻薄出挑屋檐，让室内时刻浸润在柔和天光与绿意里。',
+              credit: '金沢市 · CC BY 2.1 jp · Wikimedia Commons'
+            }
+          ]
+        },
+        {
+          id: 'baeza',
+          num: '07',
+          group: 'concrete-light',
+          groupLabel: '光影与混凝土',
+          name: 'Alberto Campo Baeza · 阿尔伯托·坎波·巴埃萨',
+          subtitle: '1946– · 西班牙建筑诗哲 · “建筑就是一座捕捉光的盒子”',
+          bio: '当代最纯粹的白色极简建筑诗人之一。他擅长在南欧炽烈阳光下用厚实的纯白粉刷墙、极浅水池与精准洞口，把流动的时间凝固在安静的几何画面里。',
+          officialUrl: 'https://www.campobaeza.com',
+          officialLabel: 'Campo Baeza 官网 ↗',
+          works: [
+            {
+              src: './images/baeza_casa_gaspar.jpg',
+              title: 'Casa Gaspar 加斯帕住宅 · 西班牙萨奥拉 (1992)',
+              look: '外围纯白院墙护住内部柠檬树与静水庭院，室内白墙与地面齐平延伸——教科书级的“以少胜多、借光显大”私宅范本。',
+              credit: 'Petter Palander · CC BY 2.0 · Wikimedia Commons'
+            },
+            {
+              src: './images/baeza_granada.jpg',
+              title: 'Museum of Memory of Andalusia 安达卢西亚记忆博物馆 · 西班牙格拉纳达 (2009)',
+              look: '大尺度纯白极简立面与干净的体块切口，没有任何碎线条干扰视觉——正是 Vol.01「100 分视觉预算」的最佳实证。',
+              credit: 'Balbo · CC BY-SA 3.0 · Wikimedia Commons'
+            }
+          ]
+        },
+        {
+          id: 'kuma',
+          num: '08',
+          group: 'east-nature',
+          groupLabel: '东方轻盈与自然',
+          name: 'Kengo Kuma · 隈研吾',
+          subtitle: '1954– · 弱建筑（Natural Architecture）· 东方竹木与深檐光影',
+          bio: '反对冰冷霸道的水泥巨头，主张让建筑“柔和地消失在自然里”。他把日本传统格栅、竹林、和纸与大挑檐翻译成极简温润的当代木作语汇，极易被普通家庭借鉴。',
+          officialUrl: 'https://kkaa.co.jp/en/project/',
+          officialLabel: '隈研吾事务所官网 ↗',
+          works: [
+            {
+              src: './images/kuma_nezu_entrance.jpg',
+              title: 'Nezu Museum 根津美术馆竹林长廊入口 · 日本东京 (2009)',
+              look: '极简长走廊用竹篱、石板与自然天光制造出极具仪式感的“归家缓冲”（类似 Vol.18 美国顶豪 Gallery 的东方诗意版！）。',
+              credit: 'Kentin · CC BY-SA 3.0 · Wikimedia Commons'
+            },
+            {
+              src: './images/kuma_nezu_cafe.jpg',
+              title: 'Nezu Museum Café 庭院木作茶室 · 日本东京',
+              look: '纤细温润的原木构件 + 落地玻璃直望四季庭院，告诉我们：只要木色克制统一、留白充分，东方温润风照样高级又现代。',
+              credit: 'Wpcpey · CC BY-SA 4.0 · Wikimedia Commons'
+            }
+          ]
+        }
+      ];
+
+      const STUDIOS = [
+        { name: 'John Pawson', loc: '伦敦 · 当代极简之父', url: 'https://www.johnpawson.com/works', mustSee: '必看：Home Farm、Neuendorf House、Nový Dvůr 修道院' },
+        { name: 'Vincent Van Duysen', loc: '安特卫普 · 比利时暖极简', url: 'https://vincentvanduysen.com/projects', mustSee: '必看：Belgian Quiet Luxury 私人住宅与 Molteni&C 展厅' },
+        { name: 'Axel Vervoordt', loc: '安特卫普 · 侘寂静奢鼻祖', url: 'https://www.axel-vervoordt.com/design', mustSee: '必看：Kanaal 改造社区、古堡与古董极简混搭私宅' },
+        { name: 'Claudio Silvestrin', loc: '伦敦/米兰 · 雕塑石材静奢', url: 'https://www.claudiosilvestrin.com', mustSee: '必看：Neuendorf Villa、Giorgio Armani 极简旗舰店' },
+        { name: 'Norm Architects', loc: '哥本哈根 · 柔和极简', url: 'https://normcph.com/work/', mustSee: '必看：Soft Minimalism 丹麦温润原木住宅与精品酒店' },
+        { name: 'Joseph Dirand', loc: '巴黎 · 石材与黄铜古典极简', url: 'https://josephdirand.com', mustSee: '必看：巴黎奥斯曼公寓与高端大理石黄铜极简室内' },
+        { name: 'David Chipperfield', loc: '伦敦/柏林 · 静默新古典', url: 'https://davidchipperfield.com/projects', mustSee: '必看：上海西岸美术馆、柏林新博物馆修缮' },
+        { name: 'Keiji Ashizawa 芦泽启治', loc: '东京 · 诚实极简木作', url: 'https://www.keijidesign.com/works/', mustSee: '必看：Honest Design 东京私宅与 Karimoku Case 空间' }
+      ];
+
+      // Build flat gallery array for lightbox next/prev navigation
+      const ALL_WORKS = [];
+      MASTERS.forEach(m => {
+        m.works.forEach(w => ALL_WORKS.push({ ...w, master: m.name }));
+      });
+
+      let activeFilter = 'all';
+      function render() {
+        document.getElementById('filter-bar').innerHTML = FILTERS.map(f => {
+          const act = f.key === activeFilter;
+          return `<button type="button" data-f="${f.key}" class="px-3 py-1.5 rounded-xl border text-xs font-semibold transition-colors ${
+            act
+              ? 'border-slate-900 bg-slate-900 text-white dark:border-slate-100 dark:bg-slate-100 dark:text-slate-900'
+              : 'border-[var(--border)] bg-[var(--background)] hover:border-[var(--accent)]/60'
+          }">${f.label}</button>`;
+        }).join('');
+        document.querySelectorAll('[data-f]').forEach(b => {
+          b.addEventListener('click', () => { activeFilter = b.dataset.f; render(); });
+        });
+
+        const visible = activeFilter === 'all' ? MASTERS : MASTERS.filter(m => m.group === activeFilter);
+        document.getElementById('masters-container').innerHTML = visible.map(m => `
+          <section id="${m.id}" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-7 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 border-b border-[var(--border)] pb-4">
+              <div class="space-y-1.5 min-w-0">
+                <div class="flex flex-wrap items-center gap-2 text-xs">
+                  <span class="px-2 py-0.5 rounded-md font-mono font-bold bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900">${m.num}</span>
+                  <span class="px-2.5 py-0.5 rounded-full font-semibold bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">${m.groupLabel}</span>
+                </div>
+                <h2 class="text-lg sm:text-2xl font-bold tracking-tight">${m.name}</h2>
+                <p class="text-xs sm:text-sm font-medium text-[var(--accent)]">${m.subtitle}</p>
+                <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed max-w-3xl">${m.bio}</p>
+              </div>
+              <a href="${m.officialUrl}" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--accent)] text-xs font-semibold transition-colors shrink-0 inline-flex items-center gap-1">
+                ${m.officialLabel}
+              </a>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${m.works.map(w => {
+                const idx = ALL_WORKS.findIndex(x => x.src === w.src);
+                return `
+                  <figure class="arch-card group rounded-2xl border border-[var(--border)] bg-[var(--background)] overflow-hidden flex flex-col">
+                    <div class="overflow-hidden bg-slate-900/5">
+                      <img src="${w.src}" alt="${w.title}" data-lb-idx="${idx}" loading="lazy" class="zoomable arch-img w-full aspect-[4/3] object-cover block" />
+                    </div>
+                    <figcaption class="p-4 space-y-2 flex-1 flex flex-col">
+                      <h3 class="text-xs sm:text-sm font-bold leading-snug">${w.title}</h3>
+                      <p class="text-xs text-[var(--foreground)]/85 leading-relaxed flex-1"><strong class="text-[var(--accent)]">设计师视角：</strong>${w.look}</p>
+                      <div class="text-[11px] text-[var(--muted-foreground)] pt-1 border-t border-[var(--border)]/70">摄影署名：${w.credit}</div>
+                    </figcaption>
+                  </figure>
+                `;
+              }).join('')}
+            </div>
+          </section>
+        `).join('');
+
+        document.getElementById('studios-grid').innerHTML = STUDIOS.map(s => `
+          <a href="${s.url}" target="_blank" rel="noopener" class="group rounded-2xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--accent)] p-4 flex flex-col justify-between gap-2.5 transition-all hover:shadow-sm">
+            <div class="space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-sm font-bold group-hover:text-[var(--accent)] transition-colors">${s.name}</span>
+                <span class="text-xs text-[var(--muted-foreground)] group-hover:text-[var(--accent)]">↗</span>
+              </div>
+              <div class="text-[11px] font-medium text-[var(--muted-foreground)]">${s.loc}</div>
+              <p class="text-xs leading-relaxed pt-1">${s.mustSee}</p>
+            </div>
+            <div class="text-[11px] font-semibold text-[var(--accent)]">访问官方作品集 →</div>
+          </a>
+        `).join('');
+      }
+
+      // Lightbox
+      const lb = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lb-img');
+      const lbTitle = document.getElementById('lb-title');
+      const lbCredit = document.getElementById('lb-credit');
+      const lbNote = document.getElementById('lb-note');
+      const lbCounter = document.getElementById('lb-counter');
+      const lbRaw = document.getElementById('lb-raw');
+      let lbIdx = 0;
+
+      function showLb(i) {
+        lbIdx = (i + ALL_WORKS.length) % ALL_WORKS.length;
+        const item = ALL_WORKS[lbIdx];
+        lbImg.src = item.src;
+        lbImg.alt = item.title;
+        lbTitle.textContent = `${item.master} · ${item.title}`;
+        lbCredit.textContent = `摄影署名：${item.credit}`;
+        lbNote.textContent = `设计师视角：${item.look}`;
+        lbCounter.textContent = `${lbIdx + 1} / ${ALL_WORKS.length}`;
+        lbRaw.href = item.src;
+        lb.classList.remove('hidden');
+        lb.classList.add('flex');
+      }
+      function closeLb() {
+        lb.classList.add('hidden');
+        lb.classList.remove('flex');
+        lbImg.src = '';
+      }
+
+      document.addEventListener('click', (e) => {
+        const img = e.target.closest('img[data-lb-idx]');
+        if (img) showLb(Number(img.dataset.lbIdx));
+      });
+      document.getElementById('lb-prev').addEventListener('click', () => showLb(lbIdx - 1));
+      document.getElementById('lb-next').addEventListener('click', () => showLb(lbIdx + 1));
+      document.getElementById('lb-close').addEventListener('click', closeLb);
+      lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
+      document.addEventListener('keydown', (e) => {
+        if (lb.classList.contains('hidden')) return;
+        if (e.key === 'Escape') closeLb();
+        if (e.key === 'ArrowLeft') showLb(lbIdx - 1);
+        if (e.key === 'ArrowRight') showLb(lbIdx + 1);
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
