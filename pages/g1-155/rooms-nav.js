@@ -3,13 +3,12 @@
 
   const ITEMS = [
     {
-      key: 'living-room',
+      key: 'living',
       emoji: '🛋️',
-      title: '客厅（4.8×5.05m 大宽厅）',
-      sub: '纯平原顶 / 8 色地板 / 毛坯对比',
-      count: '40 图',
-      href: './living-room.html',
-      highlight: 'bg-sky-500/10 text-[var(--primary)]'
+      title: '客厅（理想静奢大宽厅）',
+      sub: '纯平原顶 / 书墙 / 视廊 / 3000K 暮色',
+      count: '4 图',
+      href: './rooms.html#living'
     },
     {
       key: 'kitchen',
@@ -82,11 +81,15 @@
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl shadow-xl overflow-hidden backdrop-blur">
           <div class="px-3.5 py-2 border-b border-[var(--border)] bg-[var(--background)]/70 flex items-center justify-between text-[11px] font-bold text-[var(--muted-foreground)]">
             <span>AX-G1-HXFD · 各房间效果图</span>
-            <span class="tabular-nums">共 51 图</span>
+            <span class="tabular-nums">全屋 15 图</span>
           </div>
           <div class="py-1 divide-y divide-[var(--border)]/40" data-rm-list></div>
           <a href="./rooms.html" data-rm-item="all" class="flex items-center justify-between gap-2 px-3.5 py-2.5 border-t border-[var(--border)] bg-[var(--background)]/60 hover:bg-[var(--primary)]/10 text-xs font-bold text-[var(--primary)] transition-colors">
-            <span>✨ 全屋各房间效果图总览（11 图）</span>
+            <span>✨ 全屋理想效果图总览（15 图）</span>
+            <span>→</span>
+          </a>
+          <a href="./living-room.html" data-rm-link class="flex items-center justify-between gap-2 px-3.5 py-2 border-t border-[var(--border)]/60 bg-[var(--background)]/30 hover:bg-[var(--background)] text-[11px] font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors">
+            <span>📁 历史旧家具客厅档案（40 图）</span>
             <span>→</span>
           </a>
         </div>
@@ -102,9 +105,10 @@
     let hoverTimer = null;
 
     function getActiveItemKey() {
-      if (activePage === 'living-room') return 'living-room';
+      if (activePage === 'living-room') return 'archive';
       if (activePage === 'rooms') {
         const hash = (window.location.hash || '').replace('#', '');
+        if (hash.startsWith('living')) return 'living';
         if (ITEMS.some((i) => i.key === hash)) return hash;
         return 'all';
       }
@@ -120,7 +124,7 @@
           : 'hover:bg-[var(--background)] text-[var(--foreground)]';
         const badgeCls = active
           ? 'bg-[var(--primary)] text-[var(--primary-foreground)]'
-          : item.key === 'living-room'
+          : item.key === 'living'
             ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
             : 'bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]';
         return `
