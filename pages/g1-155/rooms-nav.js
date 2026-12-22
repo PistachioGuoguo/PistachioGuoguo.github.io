@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  const ITEMS = [
+  const IDEAL_ITEMS = [
     {
       key: 'living',
       emoji: '🛋️',
@@ -60,75 +60,101 @@
     }
   ];
 
+  const REAL_ITEMS = [
+    {
+      key: 'real-compare',
+      emoji: '🪟',
+      title: '实际客厅窗 · 欧式 vs 理想家具',
+      sub: '同窗同机位拉帘 / 并排 / 瞬切对比',
+      count: '3 组 A/B',
+      href: './real-living-compare.html',
+      featured: true
+    },
+    {
+      key: 'living-room',
+      emoji: '🛋️',
+      title: '实际客厅窗 · 欧式老家具全档案',
+      sub: '4 布局 / 8 色地板 / 5 种灯具',
+      count: '40 图',
+      href: './living-room.html'
+    },
+    {
+      key: 'site',
+      emoji: '🏗️',
+      title: '毛坯原图 → 1:1 改造对比',
+      sub: '真实毛坯三段窗现场对比',
+      count: '5 图',
+      href: './living-room.html#site'
+    },
+    {
+      key: 'real-kitchen',
+      emoji: '🍽️',
+      title: '28F 蒲河实景餐厨',
+      sub: '真实 28F 蒲河湾窗景 + 5 地面',
+      count: '5 图',
+      href: './rooms.html#kitchen'
+    }
+  ];
+
   const canHover = window.matchMedia && window.matchMedia('(hover: hover)').matches;
+  const controllers = [];
 
-  document.querySelectorAll('[data-renders-menu]').forEach((mount) => {
+  function closeAllExcept(exceptCtrl) {
+    controllers.forEach((c) => {
+      if (c !== exceptCtrl) c.close();
+    });
+  }
+
+  function mountDropdown(mount, cfg) {
     const activePage = mount.dataset.active || 'index';
-    const isActiveSection = activePage === 'living-room' || activePage === 'rooms';
-
+    const isActiveSection = cfg.isSectionActive(activePage);
     mount.classList.add('relative', 'inline-block');
 
     const triggerCls = isActiveSection
-      ? 'px-3 py-2 rounded-xl border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold transition-colors inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer'
-      : 'px-3 py-2 rounded-xl border border-[var(--primary)]/40 bg-[var(--primary)]/10 hover:bg-[var(--primary)]/20 text-xs font-semibold text-[var(--primary)] transition-colors inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer';
+      ? cfg.activeTriggerCls
+      : cfg.idleTriggerCls;
 
     mount.innerHTML = `
-      <button type="button" class="${triggerCls}" data-rm-trigger aria-haspopup="menu" aria-expanded="false">
-        <span>🖼️ 效果图</span>
-        <span class="text-[10px] opacity-85 transition-transform duration-150" data-rm-caret>▾</span>
+      <button type="button" class="${triggerCls}" data-dd-trigger aria-haspopup="menu" aria-expanded="false">
+        <span>${cfg.label}</span>
+        <span class="text-[10px] opacity-85 transition-transform duration-150" data-dd-caret>▾</span>
       </button>
-      <div class="hidden absolute left-0 top-full pt-1.5 z-50 w-72 max-w-[calc(100vw-2rem)]" data-rm-panel role="menu">
+      <div class="hidden absolute left-0 top-full pt-1.5 z-50 w-72 max-w-[calc(100vw-2rem)]" data-dd-panel role="menu">
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl shadow-xl overflow-hidden backdrop-blur">
           <div class="px-3.5 py-2 border-b border-[var(--border)] bg-[var(--background)]/70 flex items-center justify-between text-[11px] font-bold text-[var(--muted-foreground)]">
-            <span>AX-G1-HXFD · 各房间效果图</span>
-            <span class="tabular-nums">全屋 15 图</span>
+            <span>${cfg.headerTitle}</span>
+            <span class="tabular-nums">${cfg.headerBadge}</span>
           </div>
-          <div class="py-1 divide-y divide-[var(--border)]/40" data-rm-list></div>
-          <a href="./rooms.html" data-rm-item="all" class="flex items-center justify-between gap-2 px-3.5 py-2.5 border-t border-[var(--border)] bg-[var(--background)]/60 hover:bg-[var(--primary)]/10 text-xs font-bold text-[var(--primary)] transition-colors">
-            <span>✨ 全屋理想效果图总览（15 图）</span>
-            <span>→</span>
-          </a>
-          <a href="./living-room.html" data-rm-link class="flex items-center justify-between gap-2 px-3.5 py-2 border-t border-[var(--border)]/60 bg-[var(--background)]/30 hover:bg-[var(--background)] text-[11px] font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors">
-            <span>📁 历史旧家具客厅档案（40 图）</span>
-            <span>→</span>
-          </a>
+          <div class="py-1 divide-y divide-[var(--border)]/40" data-dd-list></div>
+          ${cfg.footerHtml}
         </div>
       </div>
     `;
 
-    const trigger = mount.querySelector('[data-rm-trigger]');
-    const caret = mount.querySelector('[data-rm-caret]');
-    const panel = mount.querySelector('[data-rm-panel]');
-    const list = mount.querySelector('[data-rm-list]');
+    const trigger = mount.querySelector('[data-dd-trigger]');
+    const caret = mount.querySelector('[data-dd-caret]');
+    const panel = mount.querySelector('[data-dd-panel]');
+    const list = mount.querySelector('[data-dd-list]');
 
     let isOpen = false;
     let hoverTimer = null;
 
-    function getActiveItemKey() {
-      if (activePage === 'living-room') return 'archive';
-      if (activePage === 'rooms') {
-        const hash = (window.location.hash || '').replace('#', '');
-        if (hash.startsWith('living')) return 'living';
-        if (ITEMS.some((i) => i.key === hash)) return hash;
-        return 'all';
-      }
-      return '';
-    }
-
     function renderItems() {
-      const currentKey = getActiveItemKey();
-      list.innerHTML = ITEMS.map((item) => {
+      const currentKey = cfg.getActiveKey(activePage);
+      list.innerHTML = cfg.items.map((item) => {
         const active = item.key === currentKey;
         const rowCls = active
-          ? 'bg-[var(--primary)]/12 text-[var(--primary)]'
+          ? cfg.activeRowCls
           : 'hover:bg-[var(--background)] text-[var(--foreground)]';
         const badgeCls = active
-          ? 'bg-[var(--primary)] text-[var(--primary-foreground)]'
-          : item.key === 'living'
-            ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
-            : 'bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]';
+          ? cfg.activeBadgeCls
+          : item.featured
+            ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300'
+            : item.key === 'living'
+              ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+              : 'bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]';
         return `
-          <a href="${item.href}" role="menuitem" data-rm-link class="flex items-center justify-between gap-2.5 px-3.5 py-2.5 transition-colors ${rowCls}">
+          <a href="${item.href}" role="menuitem" data-dd-link class="flex items-center justify-between gap-2.5 px-3.5 py-2.5 transition-colors ${rowCls}">
             <div class="flex items-center gap-2.5 min-w-0">
               <span class="text-base leading-none shrink-0">${item.emoji}</span>
               <div class="min-w-0">
@@ -141,18 +167,22 @@
         `;
       }).join('');
 
-      panel.querySelectorAll('[data-rm-link]').forEach((a) => {
-        a.addEventListener('click', () => {
-          setOpen(false);
-        });
+      panel.querySelectorAll('[data-dd-link]').forEach((a) => {
+        a.addEventListener('click', () => setOpen(false));
       });
     }
+
+    const ctrl = {
+      close: () => setOpen(false)
+    };
+    controllers.push(ctrl);
 
     function setOpen(next) {
       if (hoverTimer) {
         clearTimeout(hoverTimer);
         hoverTimer = null;
       }
+      if (next) closeAllExcept(ctrl);
       isOpen = next;
       panel.classList.toggle('hidden', !next);
       trigger.setAttribute('aria-expanded', String(next));
@@ -183,15 +213,68 @@
       if (e.key === 'Escape' && isOpen) setOpen(false);
     });
 
-    window.addEventListener('hashchange', () => {
-      if (activePage === 'rooms') renderItems();
+    window.addEventListener('hashchange', () => renderItems());
+
+    panel.querySelectorAll('[data-dd-footer-link]').forEach((a) => {
+      a.addEventListener('click', () => setOpen(false));
     });
 
-    const footerAll = mount.querySelector('[data-rm-item="all"]');
-    if (footerAll) {
-      footerAll.addEventListener('click', () => setOpen(false));
-    }
-
     renderItems();
+  }
+
+  // Mount Dropdown 1: 理想效果图
+  document.querySelectorAll('[data-renders-menu]').forEach((mount) => {
+    mountDropdown(mount, {
+      label: '🖼️ 理想效果图',
+      headerTitle: 'AX-G1-HXFD · 各房间理想效果图',
+      headerBadge: '全屋 15 图',
+      items: IDEAL_ITEMS,
+      isSectionActive: (ap) => ap === 'rooms',
+      activeTriggerCls: 'px-3 py-2 rounded-xl border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold transition-colors inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer',
+      idleTriggerCls: 'px-3 py-2 rounded-xl border border-[var(--primary)]/40 bg-[var(--primary)]/10 hover:bg-[var(--primary)]/20 text-xs font-semibold text-[var(--primary)] transition-colors inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer',
+      activeRowCls: 'bg-[var(--primary)]/12 text-[var(--primary)]',
+      activeBadgeCls: 'bg-[var(--primary)] text-[var(--primary-foreground)]',
+      getActiveKey: (ap) => {
+        if (ap !== 'rooms') return '';
+        const h = (window.location.hash || '').replace('#', '');
+        if (h.startsWith('living')) return 'living';
+        if (IDEAL_ITEMS.some((i) => i.key === h)) return h;
+        return '';
+      },
+      footerHtml: `
+        <a href="./rooms.html" data-dd-footer-link class="flex items-center justify-between gap-2 px-3.5 py-2.5 border-t border-[var(--border)] bg-[var(--background)]/60 hover:bg-[var(--primary)]/10 text-xs font-bold text-[var(--primary)] transition-colors">
+          <span>✨ 全屋理想效果图总览（15 图）</span>
+          <span>→</span>
+        </a>
+      `
+    });
+  });
+
+  // Mount Dropdown 2: 实际建筑对比
+  document.querySelectorAll('[data-real-menu]').forEach((mount) => {
+    mountDropdown(mount, {
+      label: '🏗️ 实际建筑对比',
+      headerTitle: '实际建筑落地 · 逐项实景对比',
+      headerBadge: '已上线 4 项',
+      items: REAL_ITEMS,
+      isSectionActive: (ap) => ap === 'real-compare' || ap === 'living-room',
+      activeTriggerCls: 'px-3 py-2 rounded-xl border border-amber-600 bg-amber-600 text-white text-xs font-semibold transition-colors inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer',
+      idleTriggerCls: 'px-3 py-2 rounded-xl border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-xs font-semibold text-emerald-700 dark:text-emerald-300 transition-colors inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer',
+      activeRowCls: 'bg-amber-500/12 text-amber-700 dark:text-amber-300',
+      activeBadgeCls: 'bg-amber-600 text-white',
+      getActiveKey: (ap) => {
+        if (ap === 'real-compare') return 'real-compare';
+        if (ap === 'living-room') {
+          return (window.location.hash || '') === '#site' ? 'site' : 'living-room';
+        }
+        if (ap === 'rooms' && (window.location.hash || '') === '#kitchen') return 'real-kitchen';
+        return '';
+      },
+      footerHtml: `
+        <div class="px-3.5 py-2 border-t border-[var(--border)] bg-[var(--background)]/40 text-[11px] text-[var(--muted-foreground)]">
+          🛠️ 其余房间将按建筑实际尺寸逐项补充
+        </div>
+      `
+    });
   });
 })();

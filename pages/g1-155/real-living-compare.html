@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AX-G1-HXFD · 实际客厅窗对比：已有欧式老家具 vs 理想静奢家具</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #64748b;
+      --primary: #0284c7;
+      --primary-foreground: #ffffff;
+    }
+    html.dark {
+      --background: #0b1120;
+      --card: #111827;
+      --border: #1f2937;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --primary: #38bdf8;
+      --primary-foreground: #082f49;
+    }
+    html { scroll-behavior: smooth; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .zoomable { cursor: zoom-in; }
+
+    /* Before/After Curtain Split Slider */
+    .compare-stage {
+      position: relative;
+      --pos: 50%;
+      user-select: none;
+      touch-action: pan-y;
+    }
+    .compare-overlay {
+      position: absolute;
+      inset: 0;
+      clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+      pointer-events: none;
+    }
+    .compare-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--pos);
+      width: 2px;
+      background: #ffffff;
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.5);
+      transform: translateX(-1px);
+      pointer-events: none;
+    }
+    .compare-handle {
+      position: absolute;
+      top: 50%;
+      left: var(--pos);
+      transform: translate(-50%, -50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.96);
+      color: #0f172a;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      pointer-events: none;
+    }
+    .compare-range {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      opacity: 0;
+      cursor: ew-resize;
+      z-index: 20;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5">
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+      <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
+        <div class="space-y-1.5 min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-600 text-white">
+              AX-G1-HXFD · 实际建筑实景对照
+            </span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
+              同窗 · 同顶 · 同地板 · 仅替换家具
+            </span>
+          </div>
+          <h1 class="text-lg sm:text-2xl font-bold tracking-tight">
+            真实三段式客厅窗：已有欧式老家具 vs 理想静奢家具（3 组 A/B 实景对比）
+          </h1>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] max-w-3xl">
+            100% 锁定你家<strong>真实的深红棕三段窗、低窗下墙、窗外沈阳高层楼景、2.69m 纯平原顶与 4 颗白色小筒灯</strong>，只把家具从雕花欧式老家具切换为理想静奢家具，用眼睛直接看差距。
+          </p>
+        </div>
+        <button id="theme-toggle" type="button" class="px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-semibold transition-colors whitespace-nowrap self-start shrink-0">
+          🌙 深色模式
+        </button>
+      </div>
+
+      <div class="pt-3 border-t border-[var(--border)] flex flex-wrap items-center gap-2">
+        <a href="../../index.html" class="px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-semibold transition-colors inline-flex items-center gap-1 whitespace-nowrap">
+          ← 博客首页
+        </a>
+        <a href="./index.html" class="px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-semibold transition-colors inline-flex items-center gap-1 whitespace-nowrap">
+          📐 平面结构设计图
+        </a>
+        <div data-renders-menu data-active="real-compare"></div>
+        <div data-real-menu data-active="real-compare"></div>
+        <a href="./design-guide.html" class="px-3 py-2 rounded-xl border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 text-xs font-semibold text-amber-700 dark:text-amber-400 transition-colors inline-flex items-center gap-1 whitespace-nowrap">
+          📖 7 大理想视觉画册（95 图）→
+        </a>
+      </div>
+    </header>
+
+    <!-- Interactive Stage -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-6 space-y-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <!-- Pair Tabs -->
+        <div class="overflow-x-auto no-scrollbar -mx-1 px-1">
+          <div id="pair-tabs" class="inline-flex flex-wrap gap-2 min-w-max sm:min-w-0"></div>
+        </div>
+
+        <!-- View Mode Switcher -->
+        <div class="inline-flex p-1 rounded-xl border border-[var(--border)] bg-[var(--background)] shrink-0 self-start" role="group" aria-label="对比模式">
+          <button type="button" data-mode="slider" class="mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">↔ 拖动拉帘</button>
+          <button type="button" data-mode="side" class="mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">⬜⬜ 左右并排</button>
+          <button type="button" data-mode="toggle" class="mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">⚡ 一键瞬切</button>
+        </div>
+      </div>
+
+      <!-- Dynamic Stage Body -->
+      <div id="stage-body"></div>
+
+      <!-- Pair Summary & Quick Actions -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 pt-1">
+        <div id="pair-meta" class="lg:col-span-8 rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 text-xs sm:text-sm space-y-1.5"></div>
+        <div class="lg:col-span-4 rounded-xl border border-amber-500/35 bg-amber-500/5 p-4 text-xs space-y-2.5 flex flex-col justify-between">
+          <div class="leading-relaxed">
+            <strong class="text-amber-700 dark:text-amber-300">💡 对比小技巧：</strong>
+            拉帘模式下可左右拖动中间白线；瞬切模式下按 <kbd class="px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] text-[10px] font-bold">Space</kbd> 键即可零延迟闪切对比！
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="show-site-orig" type="button" class="px-3 py-1.5 rounded-lg border border-amber-500/40 bg-[var(--card)] hover:border-amber-500 text-xs font-semibold transition-colors">
+              查看毛坯实景原图 ↗
+            </button>
+            <a id="open-left-raw" href="./living-room/flat_c.jpg" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] text-[11px] font-semibold transition-colors">欧式原图 ↗</a>
+            <a id="open-right-raw" href="./rooms/real_compare_wide_notv.jpg" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] text-[11px] font-semibold transition-colors">理想原图 ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5-Dimension Decision Matrix -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-6 space-y-4">
+      <div>
+        <h2 class="text-base sm:text-lg font-bold">五维度理性对比：同样是这扇真实窗户，换家具到底差在哪？</h2>
+        <p class="text-xs text-[var(--muted-foreground)]">窗框和楼景没变，变的是视觉留白、材质重量与日常生活松弛感</p>
+      </div>
+      <div class="overflow-x-auto rounded-xl border border-[var(--border)]">
+        <table class="w-full text-xs sm:text-sm min-w-[640px]">
+          <thead class="bg-[var(--background)] text-[var(--muted-foreground)]">
+            <tr>
+              <th class="text-left py-2.5 px-3 font-semibold">对比维度</th>
+              <th class="text-left py-2.5 px-3 font-semibold">已有欧式雕花老家具</th>
+              <th class="text-left py-2.5 px-3 font-semibold text-emerald-700 dark:text-emerald-400">理想现代静奢家具</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--border)] text-xs">
+            <tr>
+              <td class="py-2.5 px-3 font-bold whitespace-nowrap">视觉显大与呼吸感</td>
+              <td class="py-2.5 px-3 text-[var(--muted-foreground)]">高靠背 + 弧形扶手 + 满花纹布艺占据大量视觉面积，2.69m 层高略显紧凑。</td>
+              <td class="py-2.5 px-3">低矮模块沙发 + 留白大白墙，视线一路顺滑扫向窗外，体感大出约 15%。</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 font-bold whitespace-nowrap">与深红棕三段窗融合度</td>
+              <td class="py-2.5 px-3 text-[var(--muted-foreground)]">窗框偏现代简洁铝材，与重雕花木头和贵妃椅在时代语言上略微打架。</td>
+              <td class="py-2.5 px-3">把深红棕窗框收编成 10% 深色线条，与胡桃木边柜/单椅色温自然咬合。</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 font-bold whitespace-nowrap">墙面负空间与收纳</td>
+              <td class="py-2.5 px-3 text-[var(--muted-foreground)]">拱顶玻璃书柜体块厚重、顶面易积灰，视觉压迫感偏强。</td>
+              <td class="py-2.5 px-3">通顶齐平白橡书架 + 底部无拉手隐形柜，既装更多书又像建筑墙面的一部分。</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 font-bold whitespace-nowrap">动线与采光通透度</td>
+              <td class="py-2.5 px-3 text-[var(--muted-foreground)]">贵妃椅横摆窗前略挡窗下动线和扫地机器人，茶几桌角偏厚。</td>
+              <td class="py-2.5 px-3">轻盈胡桃木单椅替代贵妃椅，窗前采光无遮挡，扫拖和通行都更顺畅。</td>
+            </tr>
+            <tr class="bg-emerald-500/5">
+              <td class="py-2.5 px-3 font-bold whitespace-nowrap">折中实操建议</td>
+              <td colspan="2" class="py-2.5 px-3 leading-relaxed">
+                <strong>如果长辈希望保留感情价值：</strong>可采用 <strong>80/20 过渡混搭法</strong>——核心主位换上低矮素色沙发 + 洞石茶几 + 通顶白橡书墙，只保留 <strong>1 件最喜欢的欧式实木单品（如书柜或单椅）</strong> 作为复古焦点，既保留回忆又不压垮全屋气质。
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- All 3 Pairs + Bare Site Overview Grid -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold">全部对照图一览（点击任意图片全屏左右翻页）</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">从原始毛坯三段窗出发，一览 3 组同机位对比结果</p>
+        </div>
+        <a href="./living-room.html#site" class="text-xs font-semibold text-[var(--primary)] hover:underline">查看完整毛坯 1:1 方案 A/B/C/D →</a>
+      </div>
+      <div id="overview-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+    </section>
+
+    <footer class="text-xs text-[var(--muted-foreground)] flex flex-wrap items-center justify-between gap-2 px-1 pb-4">
+      <span>AX-G1-HXFD · 实际客厅窗对比 · 保留真窗真楼景</span>
+      <div class="flex flex-wrap gap-3">
+        <a href="./index.html" class="hover:text-[var(--primary)] font-semibold">← 返回平面图</a>
+        <a href="./rooms.html" class="hover:text-[var(--primary)] font-semibold">全屋理想效果图（15 图）</a>
+        <a href="./living-room.html" class="hover:text-[var(--primary)] font-semibold">旧家具全档案（40 图）→</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Fullscreen Gallery Lightbox -->
+  <div id="lb-modal" class="hidden fixed inset-0 z-[100] bg-slate-950/92 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true">
+    <button id="lb-close" type="button" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white text-lg font-bold transition-colors" aria-label="关闭大图">✕</button>
+    <button id="lb-prev" type="button" class="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white text-lg font-bold transition-colors" aria-label="上一张">←</button>
+    <button id="lb-next" type="button" class="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white text-lg font-bold transition-colors" aria-label="下一张">→</button>
+    <div class="max-w-5xl w-full flex flex-col items-center gap-3">
+      <img id="lb-img" src="" alt="" class="max-h-[78vh] w-auto max-w-full rounded-xl shadow-2xl object-contain" />
+      <div class="text-center text-white/90 text-xs sm:text-sm space-y-1">
+        <div id="lb-caption" class="font-medium"></div>
+        <div id="lb-counter" class="text-[11px] text-white/60 tabular-nums"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./rooms-nav.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      // Theme sync
+      const THEME_KEY = 'g1-155-theme';
+      const themeBtn = document.getElementById('theme-toggle');
+      function applyTheme(dark) {
+        document.documentElement.classList.toggle('dark', dark);
+        themeBtn.textContent = dark ? '☀️ 浅色模式' : '🌙 深色模式';
+      }
+      applyTheme(localStorage.getItem(THEME_KEY) === 'dark');
+      themeBtn.addEventListener('click', () => {
+        const nextDark = !document.documentElement.classList.contains('dark');
+        localStorage.setItem(THEME_KEY, nextDark ? 'dark' : 'light');
+        applyTheme(nextDark);
+      });
+
+      const PAIRS = [
+        {
+          id: 'wide-notv',
+          tab: '组 1 · 退后大广角（无电视书墙）★',
+          title: '退后 16:9 大广角 · 去电视书厅对比',
+          desc: '完全锁定右侧门厅过道、深红棕三段窗、低窗下墙、沈阳楼景与 2.69m 纯平原顶，对比「雕花欧式书柜+贵妃椅」与「通顶白橡开放书墙+低矮燕麦沙发+鞍革单椅」。',
+          leftLabel: '已有欧式老家具（方案 C）',
+          rightLabel: '理想静奢家具（无电视书墙）',
+          leftSrc: './living-room/flat_c.jpg',
+          rightSrc: './rooms/real_compare_wide_notv.jpg',
+          aspectCls: 'aspect-video'
+        },
+        {
+          id: 'wide-tv',
+          tab: '组 2 · 退后大广角（电视/边柜方案）',
+          title: '退后 16:9 大广角 · 保留电视方案对比',
+          desc: '同机位对比「东墙笨重书柜+雕花电视柜」与「留白大肌理画墙+燕麦沙发+悬浮胡桃极简电视柜」，保留电视功能的同时空间瞬间大一圈。',
+          leftLabel: '已有欧式老家具（方案 D）',
+          rightLabel: '理想静奢家具（电视+悬浮边柜）',
+          leftSrc: './living-room/flat_d.jpg',
+          rightSrc: './rooms/real_compare_wide_tv.jpg',
+          aspectCls: 'aspect-video'
+        },
+        {
+          id: 'site-1to1',
+          tab: '组 3 · 毛坯实景 1:1 机位（真窗真阳光）',
+          title: '真实毛坯机位 1:1 · 阳光地坪实装对比',
+          desc: '严格锁定毛坯照片拍摄机位与地面阳光条带，直接把「老家具实景改 C」与「理想静奢家具」叠在一起拉帘对照！',
+          leftLabel: '已有欧式老家具（实景改 C）',
+          rightLabel: '理想静奢家具（实景 1:1）',
+          leftSrc: './living-room/site_c.jpg',
+          rightSrc: './rooms/real_compare_site_1to1.jpg',
+          aspectCls: 'aspect-[4/3] max-w-4xl mx-auto'
+        }
+      ];
+
+      let curPairId = 'wide-notv';
+      let curMode = 'slider';
+      let sliderPos = 50;
+      let toggleSide = 'right';
+
+      function getCur() {
+        return PAIRS.find((p) => p.id === curPairId) || PAIRS[0];
+      }
+
+      function renderTabs() {
+        document.getElementById('pair-tabs').innerHTML = PAIRS.map((p) => `
+          <button type="button" data-pair="${p.id}" class="px-3 py-2 rounded-xl border text-xs font-semibold transition-colors ${
+            p.id === curPairId
+              ? 'border-amber-600 bg-amber-600 text-white'
+              : 'border-[var(--border)] bg-[var(--background)] hover:border-amber-500/60'
+          }">${p.tab}</button>
+        `).join('');
+        document.querySelectorAll('[data-pair]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            curPairId = btn.dataset.pair;
+            renderAll();
+          });
+        });
+
+        document.querySelectorAll('.mode-btn').forEach((btn) => {
+          const active = btn.dataset.mode === curMode;
+          btn.className = `mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+            active
+              ? 'bg-[var(--primary)] text-[var(--primary-foreground)]'
+              : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
+          }`;
+        });
+      }
+
+      function renderStage() {
+        const p = getCur();
+        const body = document.getElementById('stage-body');
+
+        if (curMode === 'slider') {
+          body.innerHTML = `
+            <div class="compare-stage rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--background)] ${p.aspectCls}" style="--pos: ${sliderPos}%;">
+              <img src="${p.rightSrc}" alt="${p.rightLabel}" class="w-full h-full object-cover block" draggable="false" />
+              <div class="compare-overlay">
+                <img src="${p.leftSrc}" alt="${p.leftLabel}" class="w-full h-full object-cover block" draggable="false" />
+              </div>
+              <div class="compare-line"></div>
+              <div class="compare-handle" aria-hidden="true">◀▶</div>
+              <span class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-900/75 text-white backdrop-blur pointer-events-none">左侧：${p.leftLabel}</span>
+              <span class="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-700/85 text-white backdrop-blur pointer-events-none">右侧：${p.rightLabel}</span>
+              <input id="compare-range" class="compare-range" type="range" min="0" max="100" value="${sliderPos}" aria-label="拖动对比滑块" />
+            </div>
+          `;
+          const stage = body.querySelector('.compare-stage');
+          const range = document.getElementById('compare-range');
+          range.addEventListener('input', () => {
+            sliderPos = +range.value;
+            stage.style.setProperty('--pos', `${sliderPos}%`);
+          });
+        } else if (curMode === 'side') {
+          body.innerHTML = `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <figure class="rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--background)]">
+                <div class="relative">
+                  <img src="${p.leftSrc}" alt="${p.leftLabel}" class="zoomable w-full aspect-video object-cover block" />
+                  <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-900/75 text-white backdrop-blur">A · 已有欧式老家具</span>
+                </div>
+                <figcaption class="px-3 py-2 text-xs font-semibold">${p.leftLabel}</figcaption>
+              </figure>
+              <figure class="rounded-xl overflow-hidden border-2 border-emerald-500/60 bg-[var(--background)]">
+                <div class="relative">
+                  <img src="${p.rightSrc}" alt="${p.rightLabel}" class="zoomable w-full aspect-video object-cover block" />
+                  <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-700/90 text-white backdrop-blur">B · 理想静奢家具</span>
+                </div>
+                <figcaption class="px-3 py-2 text-xs font-semibold text-emerald-700 dark:text-emerald-400">${p.rightLabel}</figcaption>
+              </figure>
+            </div>
+          `;
+        } else {
+          const isLeft = toggleSide === 'left';
+          body.innerHTML = `
+            <div class="space-y-3">
+              <div class="relative rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--background)] ${p.aspectCls}">
+                <img id="blink-img" src="${isLeft ? p.leftSrc : p.rightSrc}" alt="${isLeft ? p.leftLabel : p.rightLabel}" class="zoomable w-full h-full object-cover block" />
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold ${isLeft ? 'bg-slate-900/80' : 'bg-emerald-700/90'} text-white backdrop-blur">
+                  当前显示：${isLeft ? p.leftLabel : p.rightLabel}
+                </span>
+              </div>
+              <div class="flex flex-wrap items-center justify-center gap-2">
+                <button type="button" id="blink-left" class="px-4 py-2 rounded-xl border text-xs font-bold transition-colors ${isLeft ? 'border-slate-900 bg-slate-900 text-white dark:border-slate-100 dark:bg-slate-100 dark:text-slate-900' : 'border-[var(--border)] bg-[var(--background)]'}">A · 已有欧式老家具</button>
+                <button type="button" id="blink-swap" class="px-4 py-2 rounded-xl border border-amber-500/50 bg-amber-500/10 hover:bg-amber-500/20 text-amber-700 dark:text-amber-300 text-xs font-bold transition-colors">⇄ 瞬间切换 (Space)</button>
+                <button type="button" id="blink-right" class="px-4 py-2 rounded-xl border text-xs font-bold transition-colors ${!isLeft ? 'border-emerald-600 bg-emerald-600 text-white' : 'border-[var(--border)] bg-[var(--background)]'}">B · 理想静奢家具</button>
+              </div>
+            </div>
+          `;
+          document.getElementById('blink-left').addEventListener('click', () => { toggleSide = 'left'; renderStage(); });
+          document.getElementById('blink-right').addEventListener('click', () => { toggleSide = 'right'; renderStage(); });
+          document.getElementById('blink-swap').addEventListener('click', () => { toggleSide = isLeft ? 'right' : 'left'; renderStage(); });
+        }
+
+        document.getElementById('pair-meta').innerHTML = `
+          <div class="font-bold text-sm sm:text-base">${p.title}</div>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${p.desc}</p>
+        `;
+        document.getElementById('open-left-raw').href = p.leftSrc;
+        document.getElementById('open-right-raw').href = p.rightSrc;
+      }
+
+      function renderOverview() {
+        const cards = [
+          { src: './living-room/site_orig.jpg', label: '毛坯实景原图（基准三段窗）', tag: '原始现场' },
+          { src: './living-room/flat_c.jpg', label: '组 1-A · 欧式老家具（无电视）', tag: '欧式' },
+          { src: './rooms/real_compare_wide_notv.jpg', label: '组 1-B · 理想静奢（通顶书墙）', tag: '理想 ★' },
+          { src: './living-room/flat_d.jpg', label: '组 2-A · 欧式老家具（有电视）', tag: '欧式' },
+          { src: './rooms/real_compare_wide_tv.jpg', label: '组 2-B · 理想静奢（悬浮边柜）', tag: '理想 ★' },
+          { src: './living-room/site_c.jpg', label: '组 3-A · 毛坯 1:1 欧式老家具', tag: '欧式' },
+          { src: './rooms/real_compare_site_1to1.jpg', label: '组 3-B · 毛坯 1:1 理想静奢', tag: '理想 ★' },
+          { src: './rooms/living_hero_south.jpg', label: '参考：纯理想窗景版客厅', tag: '纯理想' }
+        ];
+        document.getElementById('overview-grid').innerHTML = cards.map((c) => `
+          <figure class="rounded-xl border border-[var(--border)] bg-[var(--background)] overflow-hidden">
+            <div class="relative">
+              <img src="${c.src}" alt="${c.label}" class="zoomable w-full aspect-video object-cover block" loading="lazy" />
+              <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md text-[10px] font-bold ${c.tag.includes('理想') ? 'bg-emerald-700/85 text-white' : 'bg-slate-900/75 text-white'}">${c.tag}</span>
+            </div>
+            <figcaption class="px-2.5 py-2 text-[11px] font-semibold truncate">${c.label}</figcaption>
+          </figure>
+        `).join('');
+      }
+
+      function renderAll() {
+        renderTabs();
+        renderStage();
+      }
+
+      document.querySelectorAll('.mode-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          curMode = btn.dataset.mode;
+          renderAll();
+        });
+      });
+
+      // Space toggles blink mode when not focused on an input
+      document.addEventListener('keydown', (e) => {
+        if (e.code === 'Space' && curMode === 'toggle' && document.getElementById('lb-modal').classList.contains('hidden')) {
+          const tag = (document.activeElement && document.activeElement.tagName) || '';
+          if (tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'BUTTON') {
+            e.preventDefault();
+            toggleSide = toggleSide === 'left' ? 'right' : 'left';
+            renderStage();
+          }
+        }
+      });
+
+      // Lightbox gallery
+      const lb = document.getElementById('lb-modal');
+      const lbImg = document.getElementById('lb-img');
+      const lbCap = document.getElementById('lb-caption');
+      const lbCnt = document.getElementById('lb-counter');
+      let lbList = [];
+      let lbIdx = 0;
+
+      function openLb(src, alt) {
+        lbList = Array.from(document.querySelectorAll('img.zoomable')).map((el) => ({ src: el.currentSrc || el.src, alt: el.alt || '' }));
+        const found = lbList.findIndex((x) => x.src.endsWith(src.replace('./', '')) || x.alt === alt);
+        if (found >= 0) {
+          lbIdx = found;
+        } else {
+          lbList.unshift({ src, alt });
+          lbIdx = 0;
+        }
+        showLb(lbIdx);
+        lb.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function showLb(i) {
+        if (!lbList.length) return;
+        lbIdx = (i + lbList.length) % lbList.length;
+        const item = lbList[lbIdx];
+        lbImg.src = item.src;
+        lbImg.alt = item.alt;
+        lbCap.textContent = item.alt;
+        lbCnt.textContent = `${lbIdx + 1} / ${lbList.length}（支持 ← / → 方向键与 Esc 关闭）`;
+      }
+
+      function closeLb() {
+        lb.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+
+      document.addEventListener('click', (e) => {
+        if (e.target && e.target.matches && e.target.matches('img.zoomable')) {
+          openLb(e.target.currentSrc || e.target.src, e.target.alt || '');
+        }
+      });
+      document.getElementById('show-site-orig').addEventListener('click', () => {
+        openLb('./living-room/site_orig.jpg', '毛坯实景原图（真实深红棕三段窗 + 低窗下墙 + 沈阳楼景）');
+      });
+      document.getElementById('lb-close').addEventListener('click', closeLb);
+      document.getElementById('lb-prev').addEventListener('click', () => showLb(lbIdx - 1));
+      document.getElementById('lb-next').addEventListener('click', () => showLb(lbIdx + 1));
+      lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
+      document.addEventListener('keydown', (e) => {
+        if (lb.classList.contains('hidden')) return;
+        if (e.key === 'Escape') closeLb();
+        else if (e.key === 'ArrowLeft') showLb(lbIdx - 1);
+        else if (e.key === 'ArrowRight') showLb(lbIdx + 1);
+      });
+
+      renderAll();
+      renderOverview();
+    })();
+  </script>
+</body>
+</html>
