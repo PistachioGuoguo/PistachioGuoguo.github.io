@@ -151,4 +151,14 @@
       render();
     }
   };
+
+  // Load unified top navigation bar on static GitHub Pages (no-op when local server already injected it)
+  if (!document.getElementById('reno-global-nav') && !window.__renoSiteNavLoaded) {
+    const cur = document.currentScript;
+    const baseSrc = cur && cur.src ? cur.src.replace(/guide-shared\.js(?:\?.*)?$/, '../site-nav.js') : '/pages/g1-155/site-nav.js';
+    const s = document.createElement('script');
+    s.src = baseSrc;
+    s.defer = true;
+    (document.head || document.body || document.documentElement).appendChild(s);
+  }
 })();

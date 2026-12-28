@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AX-G1-HXFD · 东南角窗主卧家具摆放 & 空间测算台（东床西柜）</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #64748b;
+      --primary: #0284c7;
+      --primary-foreground: #ffffff;
+    }
+    html.dark {
+      --background: #0b1120;
+      --card: #111827;
+      --border: #1f2937;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --primary: #38bdf8;
+      --primary-foreground: #082f49;
+    }
+    html { scroll-behavior: smooth; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .zoomable { cursor: zoom-in; }
+    input[type="checkbox"], input[type="range"] { accent-color: var(--primary); }
+    .svg-label {
+      font-weight: 700;
+      text-anchor: middle;
+      dominant-baseline: middle;
+      pointer-events: none;
+    }
+    .svg-sub {
+      text-anchor: middle;
+      dominant-baseline: middle;
+      pointer-events: none;
+    }
+    .svg-dim {
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+      text-anchor: middle;
+      dominant-baseline: middle;
+      pointer-events: none;
+    }
+    .plan-grid {
+      background-image:
+        linear-gradient(to right, color-mix(in srgb, var(--border) 38%, transparent) 1px, transparent 1px),
+        linear-gradient(to bottom, color-mix(in srgb, var(--border) 38%, transparent) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    section[id] { scroll-margin-top: 4.5rem; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5">
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+      <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
+        <div class="space-y-1.5 min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-600 text-white">
+              AX-G1-HXFD · 东南角窗主卧定稿
+            </span>
+            <span class="text-xs font-medium text-[var(--muted-foreground)]">
+              3.80m × 5.40m = 20.52㎡ · 上北下南 1:1 平面图 · 4 张 16:9 锁帧效果图（1344×756）
+            </span>
+          </div>
+          <h1 class="text-lg sm:text-2xl font-bold tracking-tight">
+            东南角窗主卧家具摆放：东床西柜 + 剩余空间测算
+          </h1>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] max-w-3xl">
+            已定稿<strong>「东床西柜（衣柜对着床）」</strong>方案：平面图恢复标准<strong>上北下南</strong> CAD 朝向，东墙放床与双床头柜（原装开关零改动），西墙放四门衣柜，南窗整块留白约 <strong>5.4㎡</strong>，集中对比 4 套座椅方案。
+          </p>
+        </div>
+        <button id="theme-toggle" type="button" class="px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-semibold transition-colors whitespace-nowrap self-start shrink-0">
+          🌙 深色模式
+        </button>
+      </div>
+
+      <div class="pt-3 border-t border-[var(--border)] flex flex-wrap items-center gap-2">
+        <a href="../../index.html" class="px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-semibold transition-colors inline-flex items-center gap-1 whitespace-nowrap">
+          ← 返回首页
+        </a>
+        <a href="./index.html" class="px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-semibold transition-colors inline-flex items-center gap-1 whitespace-nowrap">
+          📐 平面结构设计图
+        </a>
+        <div data-renders-menu data-active="master-bedroom" class="relative inline-block"></div>
+        <div data-real-menu data-active="master-bedroom" class="relative inline-block"></div>
+        <a href="./design-guide.html" class="px-3 py-2 rounded-xl border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 text-xs font-semibold text-amber-700 dark:text-amber-400 transition-colors inline-flex items-center gap-1 whitespace-nowrap">
+          📖 7 大理想视觉画册
+        </a>
+      </div>
+    </header>
+
+    <!-- Quick Jump Bar -->
+    <nav class="sticky top-2 z-30 bg-[var(--card)]/95 backdrop-blur border border-[var(--border)] rounded-2xl px-3 py-2 overflow-x-auto no-scrollbar shadow-sm">
+      <div class="inline-flex sm:flex items-center gap-1.5 min-w-max sm:min-w-0 text-xs font-semibold">
+        <a href="#floorplan-calc" class="px-3 py-1.5 rounded-lg bg-[var(--primary)]/10 text-[var(--primary)] hover:bg-[var(--primary)]/20 transition-colors">📐 上北下南 1:1 平面图</a>
+        <a href="#renders-compare" class="px-3 py-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--background)] transition-colors">🖼️ A / B / C / D 效果图</a>
+        <a href="#decision" class="px-3 py-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--background)] transition-colors">📋 座椅选型对比</a>
+      </div>
+    </nav>
+
+    <!-- Core Verdict Callout -->
+    <div class="rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-4 py-3 text-xs sm:text-sm space-y-1">
+      <div class="font-bold text-emerald-700 dark:text-emerald-300">
+        ★ 已定稿核心尺寸：「东床西柜」对称稳妥、开关零改动、南窗整块留白
+      </div>
+      <p class="text-[var(--foreground)] leading-relaxed">
+        <strong>实测精算（东西 380cm × 南北 540cm）：</strong>东墙摆双人床 <strong>190×207cm</strong> + 双床头柜 <strong>67×48cm × 2</strong>（合计 324cm，原装床头开关零改动）；西墙进门垛南侧摆四门衣柜 <strong>205×58×225cm</strong>；床尾 ↔ 衣柜净走道 <strong>115cm</strong>（单扇柜门 51cm 全开后仍余 <strong>64cm</strong>）；南侧转角窗留出整块约 <strong>5.4㎡</strong> 活动区。
+      </p>
+    </div>
+
+    <!-- Section 1: North-South 1:1 Interactive Floor Plan -->
+    <section id="floorplan-calc" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold">1. 上北下南 1:1 互动平面图 & 剩余空间实时测算</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">标准 CAD 朝向（上北下南 · 左西右东），默认展示「★ 方案 A · 东床西柜 + 欧式单人沙发」，支持微调床/柜位置与床头柜数量</p>
+        </div>
+        <span class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--background)] text-xs font-semibold text-[var(--muted-foreground)] whitespace-nowrap self-start">
+          🧭 固定朝向：上北下南
+        </span>
+      </div>
+
+      <!-- Single clean row of 4 preset tabs -->
+      <div id="preset-tabs" class="flex flex-wrap gap-2"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <!-- SVG Canvas -->
+        <div class="lg:col-span-7 xl:col-span-8 bg-[var(--background)] border border-[var(--border)] rounded-2xl overflow-hidden min-w-0">
+          <div class="px-3.5 py-2 border-b border-[var(--border)] flex flex-wrap items-center gap-x-3.5 gap-y-1 text-[11px] text-[var(--muted-foreground)]">
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-2 rounded-sm bg-emerald-600 inline-block"></span>剪力墙</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-2 rounded-sm bg-amber-400 border border-amber-600 inline-block"></span>轻质墙</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-2 rounded-sm bg-sky-500 inline-block"></span>角窗 ZJC3717</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-2 rounded-sm bg-emerald-500/20 border border-emerald-500/60 inline-block"></span>南窗留白区</span>
+            <span class="ml-auto font-semibold text-[var(--primary)]">📷 上北下南：站西北望南（东墙=照片左 · 西墙=照片右）</span>
+          </div>
+          <div class="plan-grid p-3 sm:p-5 flex justify-center items-center">
+            <svg id="bedroom-svg" viewBox="-75 -58 530 690" class="w-full max-w-[440px] h-auto block select-none" role="img" aria-label="主卧 3.8×5.4m 上北下南东床西柜平面图"></svg>
+          </div>
+        </div>
+
+        <!-- Right Controls + Live Readouts -->
+        <aside class="lg:col-span-5 xl:col-span-4 space-y-3 min-w-0">
+          <div id="clearance-cards" class="grid grid-cols-2 gap-2.5"></div>
+          <div id="preset-verdict" class="rounded-2xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-2 text-xs leading-relaxed"></div>
+
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-3.5 text-xs">
+            <div class="font-bold text-sm">位置微调（实时重算走道与南窗留白）</div>
+
+            <div class="space-y-1">
+              <div class="flex items-center justify-between">
+                <label for="bed-north-slider" class="font-medium">大床距北墙（主卫门侧）</label>
+                <span id="bed-north-val" class="font-bold tabular-nums text-[var(--primary)]">75 cm</span>
+              </div>
+              <input id="bed-north-slider" type="range" min="60" max="95" step="5" value="75" class="w-full" />
+              <div class="flex justify-between text-[10px] text-[var(--muted-foreground)]"><span>60cm（更靠近北）</span><span>75cm（默认）</span><span>95cm</span></div>
+            </div>
+
+            <div class="space-y-1">
+              <div class="flex items-center justify-between">
+                <label for="wardrobe-top-slider" class="font-medium">衣柜距进门垛（西墙）</label>
+                <span id="wardrobe-top-val" class="font-bold tabular-nums text-[var(--primary)]">10 cm</span>
+              </div>
+              <input id="wardrobe-top-slider" type="range" min="0" max="80" step="5" value="10" class="w-full" />
+              <div class="flex justify-between text-[10px] text-[var(--muted-foreground)]"><span>0cm（紧贴门垛）</span><span>10cm（默认）</span><span>80cm</span></div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-medium">床头柜数量（67cm/个）</span>
+              <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--card)] p-0.5">
+                <button type="button" data-ns="2" class="ns-btn px-2.5 py-1 rounded-md text-xs font-semibold">2 个</button>
+                <button type="button" data-ns="1" class="ns-btn px-2.5 py-1 rounded-md text-xs font-semibold">1 个</button>
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-[var(--border)] flex flex-wrap gap-x-3.5 gap-y-2">
+              <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="layer-dims" checked /> 尺寸标注</label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="layer-arcs" checked /> 开门弧线</label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="layer-zone" checked /> 留白热区</label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="layer-outlets" checked /> 开关插座</label>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Section 2: Single Large 16:9 Render with A / B / C / D Switcher -->
+    <section id="renders-compare" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+      <div>
+        <h2 class="text-base sm:text-lg font-bold">2. 四套座椅效果图（A / B / C / D）</h2>
+        <p class="text-xs text-[var(--muted-foreground)]">东床西柜同一机位 16:9 大图（1344×756），切换下方 A / B / C / D 即可瞬切查看，点击大图可全屏放大</p>
+      </div>
+
+      <div id="render-switcher" class="flex flex-wrap gap-2" role="tablist" aria-label="切换效果图方案"></div>
+
+      <div class="rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--background)]">
+        <div class="relative aspect-video bg-slate-900/5 overflow-hidden">
+          <img id="hero-render-img" src="./master-bedroom/master_armchair_euro.jpg" data-caption="方案 A · 欧式单人沙发" alt="方案 A · 欧式单人沙发" class="zoomable w-full h-full object-cover block" />
+          <span id="hero-render-badge" class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold bg-slate-900/75 text-white backdrop-blur pointer-events-none">方案 A · 欧式单人沙发</span>
+          <span id="hero-render-tag" class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-600 text-white shadow-sm pointer-events-none">★ 推荐利旧</span>
+        </div>
+        <div class="p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-t border-[var(--border)]">
+          <div class="space-y-0.5 min-w-0">
+            <div id="hero-render-title" class="font-bold text-sm">方案 A · 欧式单人沙发</div>
+            <p id="hero-render-desc" class="text-xs text-[var(--muted-foreground)] leading-relaxed">既有欧式单人沙发斜放西南角，配小圆几；零预算利旧且不挡转角窗。</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button type="button" id="hero-render-zoom" class="px-3 py-1.5 rounded-xl border border-[var(--primary)]/40 bg-[var(--primary)]/10 hover:bg-[var(--primary)]/20 text-xs font-semibold text-[var(--primary)] transition-colors whitespace-nowrap">
+              🔍 全屏放大
+            </button>
+            <a id="hero-render-raw" href="./master-bedroom/master_armchair_euro.jpg" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] text-xs font-semibold text-[var(--primary)] transition-colors whitespace-nowrap">
+              原图 (1344×756) ↗
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3.5 py-2.5 flex items-center gap-3">
+        <img src="./master-bedroom/site_orig.jpg" data-caption="毛坯实拍原图（VR 竖屏截图参考）" alt="毛坯实拍原图" class="zoomable w-14 h-16 object-cover rounded-lg border border-[var(--border)] shrink-0" loading="lazy" />
+        <div class="text-xs space-y-0.5 min-w-0">
+          <div class="font-semibold">毛坯实拍原图参考</div>
+          <div class="text-[var(--muted-foreground)]">VR 竖屏原始截图，点击缩略图可放大查看窗框与插座位置。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: 4-Option Seating Decision Matrix -->
+    <section id="decision" class="space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold">3. 东床西柜 · 四种座椅选型决策矩阵</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">基于 AX-G1-HXFD 东边户实测 380×540cm 与既有家具精确尺寸</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="rounded-xl border border-emerald-500/50 bg-emerald-500/8 p-4 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <strong class="text-sm text-emerald-700 dark:text-emerald-300">★ 方案 A · 欧式单人沙发</strong>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-600 text-white">推荐利旧</span>
+            </div>
+            <p class="leading-relaxed">既有单人沙发（127×~95cm）斜放西南角配 Ø45cm 小边几，<strong>零预算利旧</strong>，保住双床头柜，完全不挡南转角窗采光与动线。</p>
+            <div class="text-[var(--muted-foreground)] pt-1 border-t border-emerald-500/20">实操提示：建议再复测一下单人沙发实际进深。</div>
+          </div>
+
+          <div class="rounded-xl border border-amber-500/40 bg-amber-500/5 p-4 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <strong class="text-sm text-amber-700 dark:text-amber-300">方案 B · 欧式贵妃椅</strong>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-600 text-white">可选</span>
+            </div>
+            <p class="leading-relaxed">既有贵妃椅（185×78cm）横靠南窗，双床头柜下东南角与南床头柜仅留 <strong>~45cm</strong> 偏紧，适合极爱靠窗躺卧。</p>
+            <div class="text-[var(--muted-foreground)] pt-1 border-t border-amber-500/20">优化技巧：<strong>改 1 个床头柜</strong>（只留北侧）可将贵妃椅过道扩至 <strong>~112cm</strong>！</div>
+          </div>
+
+          <div class="rounded-xl border border-slate-400/40 bg-[var(--background)] p-4 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <strong class="text-sm">方案 C · 纯留白</strong>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-600 text-white">极简显大</span>
+            </div>
+            <p class="leading-relaxed">南窗整块保留约 <strong>5.4㎡</strong> 空地，视觉最干净显大、扫地机与窗帘零障碍，方便瑜伽/儿童互动/临时收纳。</p>
+            <div class="text-[var(--muted-foreground)] pt-1 border-t border-[var(--border)]">取舍：睡前暂缺独立落座阅读位。</div>
+          </div>
+
+          <div class="rounded-xl border border-sky-500/40 bg-sky-500/5 p-4 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <strong class="text-sm text-sky-700 dark:text-sky-300">方案 D · 轻奢单人椅</strong>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-600 text-white">最轻盈</span>
+            </div>
+            <p class="leading-relaxed">新购现代羊羔绒单椅（82×85cm）+ 脚凳（55×45cm），体量小巧线条轻盈，对西南角落的呼吸感与酒店氛围最好。</p>
+            <div class="text-[var(--muted-foreground)] pt-1 border-t border-sky-500/20">取舍：需额外预算新购单椅、脚凳与小边几。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-[var(--muted-foreground)]">
+      <div>AX-G1-HXFD · 东南角窗主卧（3.80m × 5.40m）东床西柜定稿工作台</div>
+      <div class="flex flex-wrap gap-2">
+        <a href="./index.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-semibold transition-colors">📐 返回平面结构图</a>
+        <a href="./furniture.html" class="px-3 py-1.5 rounded-xl border border-[var(--primary)]/40 bg-[var(--primary)]/10 hover:bg-[var(--primary)]/20 text-[var(--primary)] font-semibold transition-colors">🛋️ 返回家具布置</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="./rooms-nav.js"></script>
+  <script src="./guide/guide-shared.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const ROOM_W = 3800; // West (0) -> East (3800)
+      const ROOM_D = 5400; // North (0) -> South (5400)
+      const SCALE = 0.1;   // 1000mm -> 100px
+
+      const BED_W = 1900;
+      const BED_L = 2070;
+      const NS_W = 670;
+      const NS_D = 480;
+      const WARD_W = 2050;
+      const WARD_D = 580;
+      const DOOR_SOUTH_Y = 1500;
+      const CHAISE_W = 1850;
+      const CHAISE_D = 780;
+      const CHAISE_Y = ROOM_D - 180 - CHAISE_D; // 4440mm (flush north of curtain box)
+
+      const PRESETS = {
+        armchair_euro: {
+          key: 'armchair_euro',
+          tabLabel: '★ 方案 A · 欧式单人沙发',
+          shortName: '方案 A · 单人沙发',
+          badgeClass: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300',
+          img: './master-bedroom/master_armchair_euro.jpg',
+          seatTitle: '东床西柜 + 欧式单人沙发（127×~95cm）斜放西南角',
+          verdict: '最稳妥的零预算利旧方案！保留完整双床头柜与 115cm 主走道，欧式单人沙发斜放西南实墙角配 Ø45cm 小边几，完全不遮挡南转角窗光线与动线。',
+          pros: '零预算利旧、原装床头开关零改动、双床头柜全保住、西南阅读角舒展不挡窗。',
+          cons: '单人沙发实测进深建议再核对一次；床尾距衣柜 115cm，习惯无遮挡感需试住适应。'
+        },
+        chaise_euro: {
+          key: 'chaise_euro',
+          tabLabel: '方案 B · 欧式贵妃椅',
+          shortName: '方案 B · 贵妃椅',
+          badgeClass: 'bg-amber-500/15 text-amber-700 dark:text-amber-300',
+          img: './master-bedroom/master_chaise_euro.jpg',
+          seatTitle: '东床西柜 + 欧式贵妃椅（185×78cm）横靠南窗',
+          verdict: '同样可零预算利旧既有贵妃椅，适合喜欢靠窗躺卧阅读。但保留 2 个床头柜时，南床头柜前仅余约 45cm 偏紧；将床头柜减为 1 个可立刻扩至 ~112cm！',
+          pros: '零预算利旧、午后南窗躺卧感极佳、原装床头开关零改动。',
+          cons: '双床头柜下东南角过道仅 ~45cm（可上方切换「1 个床头柜」实时查看改善）。'
+        },
+        clean: {
+          key: 'clean',
+          tabLabel: '方案 C · 纯床+衣柜留白',
+          shortName: '方案 C · 纯留白',
+          badgeClass: 'bg-slate-500/15 text-slate-700 dark:text-slate-300',
+          img: './master-bedroom/master_base_clean.jpg',
+          seatTitle: '东床西柜 · 南窗整块纯留白（约 5.4㎡）',
+          verdict: '基准极简方案：只放床、双床头柜与四门衣柜，南转角窗前留出整块约 5.4㎡ 开阔空地，采光通风与空间显大效果最佳。',
+          pros: '南窗完全无遮挡、最显大通透、窗帘开合与日常清洁零阻碍。',
+          cons: '睡前与换衣缺少独立落座点。'
+        },
+        armchair_modern: {
+          key: 'armchair_modern',
+          tabLabel: '方案 D · 轻奢单人椅 + 脚凳',
+          shortName: '方案 D · 轻奢单椅',
+          badgeClass: 'bg-sky-500/15 text-sky-700 dark:text-sky-300',
+          img: './master-bedroom/master_armchair_modern.jpg',
+          seatTitle: '东床西柜 + 轻奢单人椅（82×85cm）+ 脚凳',
+          verdict: '视觉最轻盈的升级方案：现代羊羔绒单椅搭配脚凳与小圆几放在西南角，体量比欧式单人沙发更克制，让南窗前更有精品酒店的呼吸感。',
+          pros: '线条轻盈不显满、角落呼吸感最强、双床头柜与原装开关零改动。',
+          cons: '需新购单人椅、脚凳与边几。'
+        }
+      };
+
+      const RENDERS = [
+        { key: 'armchair_euro', code: 'A', label: '方案 A · 欧式单人沙发', badge: '★ 推荐利旧', badgeClass: 'bg-emerald-600 text-white', img: './master-bedroom/master_armchair_euro.jpg', desc: '既有欧式单人沙发斜放西南角，配小圆几；零预算利旧且不挡转角窗。' },
+        { key: 'chaise_euro', code: 'B', label: '方案 B · 欧式贵妃椅', badge: '可选', badgeClass: 'bg-amber-600 text-white', img: './master-bedroom/master_chaise_euro.jpg', desc: '既有贵妃椅横靠南窗；双床头柜下过道约 45cm，改 1 个床头柜可扩至 ~112cm。' },
+        { key: 'clean', code: 'C', label: '方案 C · 纯床 + 衣柜留白', badge: '极简显大', badgeClass: 'bg-slate-600 text-white', img: './master-bedroom/master_base_clean.jpg', desc: '纯床 + 双床头柜 + 四门衣柜基准图，南窗整块约 5.4㎡ 留白。' },
+        { key: 'armchair_modern', code: 'D', label: '方案 D · 轻奢单人椅 + 脚凳', badge: '最轻盈', badgeClass: 'bg-sky-600 text-white', img: './master-bedroom/master_armchair_modern.jpg', desc: '现代轻奢单人椅 + 脚凳斜放西南角，体量最轻盈。' }
+      ];
+
+      const state = {
+        preset: 'armchair_euro',
+        bedNorthCm: 75,
+        wardrobeTopCm: 10,
+        nightstands: 2,
+        layers: { dims: true, arcs: true, zone: true, outlets: true }
+      };
+
+      const svgEl = document.getElementById('bedroom-svg');
+      const presetTabs = document.getElementById('preset-tabs');
+      const clearanceCards = document.getElementById('clearance-cards');
+      const presetVerdict = document.getElementById('preset-verdict');
+      const bedNorthSlider = document.getElementById('bed-north-slider');
+      const bedNorthVal = document.getElementById('bed-north-val');
+      const wardTopSlider = document.getElementById('wardrobe-top-slider');
+      const wardTopVal = document.getElementById('wardrobe-top-val');
+
+      function px(x, y) {
+        return [x * SCALE, y * SCALE];
+      }
+      function pRect(x, y, w, h) {
+        const [x1, y1] = px(x, y);
+        const [x2, y2] = px(x + w, y + h);
+        return [Math.min(x1, x2), Math.min(y1, y2), Math.abs(x2 - x1), Math.abs(y2 - y1)];
+      }
+      function rect(x, y, w, h, fill, stroke = 'none', sw = 1, extra = '') {
+        const [rx, ry, rw, rh] = pRect(x, y, w, h);
+        return `<rect x="${rx}" y="${ry}" width="${rw}" height="${rh}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" ${extra} />`;
+      }
+      function line(x1, y1, x2, y2, stroke, sw = 1, extra = '') {
+        const [ax, ay] = px(x1, y1);
+        const [bx, by] = px(x2, y2);
+        return `<line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="${stroke}" stroke-width="${sw}" ${extra} />`;
+      }
+      function label(x, y, text, cls, size, fill, extra = '') {
+        const [cx, cy] = px(x, y);
+        return `<text x="${cx}" y="${cy}" class="${cls}" font-size="${size}" fill="${fill}" ${extra}>${text}</text>`;
+      }
+      function dimLine(x1, y1, x2, y2, text, color = '#0284c7') {
+        const [ax, ay] = px(x1, y1);
+        const [bx, by] = px(x2, y2);
+        const mx = (ax + bx) / 2;
+        const my = (ay + by) / 2;
+        return `
+          <g>
+            <line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="${color}" stroke-width="1.3" stroke-dasharray="3 2" />
+            <circle cx="${ax}" cy="${ay}" r="2.6" fill="${color}" />
+            <circle cx="${bx}" cy="${by}" r="2.6" fill="${color}" />
+            <rect x="${mx - 23}" y="${my - 8}" width="46" height="16" rx="4" fill="var(--card)" stroke="${color}" stroke-width="0.95" />
+            <text x="${mx}" y="${my + 0.5}" class="svg-dim" font-size="9.5" font-weight="700" fill="${color}">${text}</text>
+          </g>`;
+      }
+      function arcPath(cx0, cy0, rMm, startDeg, endDeg, stroke, sw = 1.1) {
+        const rad = (d) => (d * Math.PI) / 180;
+        const [ox, oy] = px(cx0, cy0);
+        const [sx, sy] = px(cx0 + rMm * Math.cos(rad(startDeg)), cy0 + rMm * Math.sin(rad(startDeg)));
+        const [ex, ey] = px(cx0 + rMm * Math.cos(rad(endDeg)), cy0 + rMm * Math.sin(rad(endDeg)));
+        const r = rMm * SCALE;
+        const sweep = endDeg > startDeg ? 1 : 0;
+        return `<path d="M ${ox} ${oy} L ${sx} ${sy} A ${r} ${r} 0 0 ${sweep} ${ex} ${ey}" fill="none" stroke="${stroke}" stroke-width="${sw}" stroke-dasharray="3 2" />`;
+      }
+
+      function renderPlan() {
+        const L = state.layers;
+        const p = PRESETS[state.preset] || PRESETS.armchair_euro;
+
+        const bedNorth = state.bedNorthCm * 10;
+        const totalBedSpan = BED_W + state.nightstands * NS_W;
+        const bedTopY = bedNorth + NS_W; // always keep north nightstand anchored next to bed
+        const bedBotY = bedTopY + BED_W;
+        const bedSouthY = bedNorth + totalBedSpan;
+        const bedFootX = ROOM_W - BED_L; // 1730
+
+        const wardY1 = DOOR_SOUTH_Y + state.wardrobeTopCm * 10;
+        const wardY2 = wardY1 + WARD_W;
+        const leafW = WARD_W / 4; // 512.5mm
+
+        const centerAisleMm = bedFootX - WARD_D; // 1150mm
+        const centerAisleCm = Math.round(centerAisleMm / 10);
+        const openAfterDoorCm = centerAisleCm - 51;
+        const eastWindowDepthCm = Math.round((ROOM_D - bedSouthY) / 10);
+        const westWindowDepthCm = Math.round((ROOM_D - wardY2) / 10);
+        const openAreaSqm = Math.max(
+          0,
+          ((ROOM_D - bedSouthY) / 1000) * (ROOM_W / 1000) +
+            Math.max(0, (bedSouthY - wardY2) / 1000) * (bedFootX / 1000)
+        );
+        const chaiseGapCm = Math.round((CHAISE_Y - bedSouthY) / 10);
+
+        // Floor background
+        let s = rect(0, 0, ROOM_W, ROOM_D, 'color-mix(in srgb, #d6b892 20%, var(--card))');
+
+        // South open zone highlight
+        if (L.zone && bedSouthY < ROOM_D) {
+          s += rect(0, bedSouthY, ROOM_W, ROOM_D - bedSouthY, 'rgba(16,185,129,0.12)', 'rgba(16,185,129,0.45)', 1, 'stroke-dasharray="4 3"');
+          if (wardY2 < bedSouthY) {
+            s += rect(0, wardY2, bedFootX, bedSouthY - wardY2, 'rgba(16,185,129,0.08)', 'none');
+          }
+        }
+
+        // Walls (North-South CAD exact geometry)
+        s += line(0, 0, 1700, 0, '#eab308', 6.5);                 // North light wall west
+        s += line(2500, 0, ROOM_W, 0, '#eab308', 6.5);            // North light wall east
+        s += line(ROOM_W, 0, ROOM_W, 4650, '#059669', 8);         // East shear wall
+        s += line(ROOM_W, 4650, ROOM_W, ROOM_D, '#0284c7', 7);    // SE corner window glass
+        s += line(0, ROOM_D, 900, ROOM_D, '#059669', 8);          // SW solid shear pier
+        s += line(900, ROOM_D, ROOM_W, ROOM_D, '#0284c7', 7);     // South window ZJC3717
+        s += line(0, 0, 0, 150, '#eab308', 6.5);                  // West north stub
+        s += line(0, 1050, 0, 1500, '#eab308', 6.5);              // West door pier
+        s += line(0, 1500, 0, ROOM_D, '#059669', 8);              // West shear wall
+        // Curtain box
+        s += rect(860, ROOM_D - 180, ROOM_W - 860, 180, 'rgba(148,163,184,0.16)', 'rgba(100,116,139,0.5)', 0.8, 'stroke-dasharray="3 2"');
+
+        // Door opening arcs
+        if (L.arcs) {
+          s += arcPath(0, 150, 900, 0, 90, 'var(--muted-foreground)');       // Entry door M0923 opening inward
+          s += arcPath(2500, 0, 800, 270, 180, 'var(--muted-foreground)');   // Master bath M0821 opening north
+        }
+
+        // Bed + nightstands on East wall
+        s += rect(ROOM_W - NS_D, bedNorth, NS_D, NS_W, 'rgba(180,83,9,0.22)', '#92400e', 1.1, 'rx="2"');
+        s += label(ROOM_W - NS_D / 2, bedNorth + NS_W / 2, '床头柜', 'svg-sub', 8, '#78350f');
+
+        s += rect(bedFootX, bedTopY, BED_L, BED_W, 'color-mix(in srgb, #92400e 16%, var(--card))', '#78350f', 1.6, 'rx="4"');
+        s += rect(ROOM_W - 110, bedTopY + 30, 100, BED_W - 60, '#78350f', 'none', 0, 'rx="2"'); // headboard
+        s += rect(ROOM_W - 560, bedTopY + 180, 410, 680, 'var(--card)', '#a8a29e', 1, 'rx="6"'); // pillow 1
+        s += rect(ROOM_W - 560, bedTopY + BED_W - 860, 410, 680, 'var(--card)', '#a8a29e', 1, 'rx="6"'); // pillow 2
+        s += label(ROOM_W - 1350, bedTopY + BED_W / 2, '实木双人床 190×207', 'svg-label', 10.2, '#78350f');
+
+        if (state.nightstands === 2) {
+          s += rect(ROOM_W - NS_D, bedBotY, NS_D, NS_W, 'rgba(180,83,9,0.22)', '#92400e', 1.1, 'rx="2"');
+          s += label(ROOM_W - NS_D / 2, bedBotY + NS_W / 2, '床头柜', 'svg-sub', 8, '#78350f');
+        }
+
+        // Wardrobe on West wall
+        s += rect(0, wardY1, WARD_D, WARD_W, 'color-mix(in srgb, #b45309 24%, var(--card))', '#92400e', 1.6, 'rx="2"');
+        for (let i = 1; i < 4; i++) {
+          s += line(0, wardY1 + leafW * i, WARD_D, wardY1 + leafW * i, '#92400e', 0.8);
+        }
+        if (L.arcs) {
+          s += arcPath(WARD_D, wardY1, leafW, 0, 90, '#b45309', 0.9);
+          s += arcPath(WARD_D, wardY2, leafW, 0, -90, '#b45309', 0.9);
+        }
+        const [wx, wy] = px(WARD_D / 2, wardY1 + WARD_W / 2);
+        s += `<text x="${wx}" y="${wy}" class="svg-sub" font-size="9" font-weight="700" fill="#78350f" transform="rotate(-90 ${wx} ${wy})">四门衣柜 205×58</text>`;
+
+        // Seating overlays per preset
+        if (state.preset === 'armchair_euro') {
+          const [cx, cy] = px(820, 4600);
+          s += `<g transform="translate(${cx} ${cy}) rotate(32)">
+            <rect x="-63.5" y="-47.5" width="127" height="95" rx="8" fill="rgba(16,185,129,0.22)" stroke="#047857" stroke-width="1.6" />
+            <rect x="-63.5" y="25" width="127" height="22.5" rx="4" fill="rgba(4,120,87,0.35)" />
+          </g>`;
+          const [tx, ty] = px(340, 3880);
+          s += `<circle cx="${tx}" cy="${ty}" r="22.5" fill="var(--card)" stroke="#78350f" stroke-width="1.2" />`;
+          s += label(820, 4600, '单人沙发 127×95', 'svg-label', 8.8, '#065f46');
+        } else if (state.preset === 'chaise_euro') {
+          s += rect(1220, CHAISE_Y, CHAISE_W, CHAISE_D, 'rgba(217,119,6,0.24)', '#b45309', 1.6, 'rx="10"');
+          s += rect(1260, CHAISE_Y + 50, 340, CHAISE_D - 100, 'rgba(180,83,9,0.32)', '#b45309', 1, 'rx="5"');
+          s += label(2220, CHAISE_Y + CHAISE_D / 2, '贵妃椅 185×78', 'svg-label', 9.5, '#92400e');
+          if (L.dims) {
+            const cColor = chaiseGapCm < 60 ? '#d97706' : '#059669';
+            s += dimLine(2680, bedSouthY, 2680, CHAISE_Y, `${chaiseGapCm}cm`, cColor);
+          }
+        } else if (state.preset === 'armchair_modern') {
+          const [cx, cy] = px(740, 4660);
+          s += `<g transform="translate(${cx} ${cy}) rotate(32)">
+            <rect x="-41" y="-42.5" width="82" height="85" rx="10" fill="rgba(2,132,199,0.22)" stroke="#0369a1" stroke-width="1.6" />
+            <rect x="-41" y="23" width="82" height="19.5" rx="5" fill="rgba(3,105,161,0.35)" />
+          </g>`;
+          const [ox, oy] = px(1380, 4300);
+          s += `<g transform="translate(${ox} ${oy}) rotate(32)">
+            <rect x="-27.5" y="-22.5" width="55" height="45" rx="6" fill="rgba(2,132,199,0.14)" stroke="#0369a1" stroke-width="1.2" />
+          </g>`;
+          const [tx, ty] = px(320, 4050);
+          s += `<circle cx="${tx}" cy="${ty}" r="21" fill="var(--card)" stroke="#0369a1" stroke-width="1.2" />`;
+          s += label(740, 4660, '轻奢单椅', 'svg-label', 8.5, '#0c4a6e');
+        } else {
+          s += label(1900, Math.min(ROOM_D - 520, bedSouthY + (ROOM_D - bedSouthY) / 2), `南窗留白区 · 约 ${openAreaSqm.toFixed(1)} ㎡`, 'svg-label', 10.5, '#047857');
+        }
+
+        // Dimension lines
+        if (L.dims) {
+          s += dimLine(WARD_D, 2500, bedFootX, 2500, `${centerAisleCm}cm`, '#0284c7');
+          if (state.preset !== 'chaise_euro') {
+            s += dimLine(2980, bedSouthY, 2980, ROOM_D, `${eastWindowDepthCm}cm`, '#059669');
+          }
+          s += dimLine(280, wardY2, 280, ROOM_D, `${westWindowDepthCm}cm`, '#059669');
+        }
+
+        // Outlets
+        if (L.outlets) {
+          [1650, 2250, 2850].forEach((oy) => {
+            const [ox, oyPx] = px(ROOM_W - 35, oy);
+            s += `<circle cx="${ox}" cy="${oyPx}" r="3.2" fill="#f59e0b" />`;
+          });
+          [3200, 3420].forEach((oy) => {
+            const [ox, oyPx] = px(35, oy);
+            s += `<circle cx="${ox}" cy="${oyPx}" r="3.2" fill="#8b5cf6" />`;
+          });
+        }
+
+        // Standard North-South CAD outer dimension labels
+        const outer = `
+          <g fill="var(--muted-foreground)" stroke="var(--muted-foreground)" stroke-width="0.9">
+            <line x1="0" y1="-26" x2="380" y2="-26" /><line x1="0" y1="-32" x2="0" y2="-20" /><line x1="380" y1="-32" x2="380" y2="-20" />
+            <text x="190" y="-38" stroke="none" class="svg-dim" font-size="11">380 cm（北墙 · 主卫门 M0821）</text>
+            <line x1="0" y1="566" x2="380" y2="566" /><line x1="0" y1="560" x2="0" y2="572" /><line x1="380" y1="560" x2="380" y2="572" />
+            <text x="190" y="582" stroke="none" class="svg-dim" font-size="11">380 cm（南转角窗 ZJC3717）</text>
+            <line x1="-26" y1="0" x2="-26" y2="540" /><line x1="-32" y1="0" x2="-20" y2="0" /><line x1="-32" y1="540" x2="-20" y2="540" />
+            <text x="-44" y="270" stroke="none" class="svg-dim" font-size="11" transform="rotate(-90 -44 270)">540 cm（西墙 · 进门/衣柜 · 照片右）</text>
+            <line x1="406" y1="0" x2="406" y2="540" /><line x1="400" y1="0" x2="412" y2="0" /><line x1="400" y1="540" x2="412" y2="540" />
+            <text x="424" y="270" stroke="none" class="svg-dim" font-size="11" transform="rotate(90 424 270)">540 cm（东墙 · 床头/开关 · 照片左）</text>
+          </g>`;
+
+        svgEl.innerHTML = s + outer;
+
+        // Dynamic 3rd clearance card
+        let thirdCard = '';
+        if (state.preset === 'chaise_euro') {
+          const ok = chaiseGapCm >= 60;
+          thirdCard = `
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
+              <div class="text-[11px] text-[var(--muted-foreground)]">贵妃椅 ↔ 南床头柜</div>
+              <div class="text-lg font-extrabold tabular-nums ${ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'}">${chaiseGapCm} cm</div>
+              <div class="text-[10px] text-[var(--muted-foreground)]">${ok ? '✅ 通行舒适（≥60cm）' : '偏紧，改 1 柜可扩至 ~112cm'}</div>
+            </div>`;
+        } else if (state.preset === 'clean') {
+          thirdCard = `
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
+              <div class="text-[11px] text-[var(--muted-foreground)]">全屋零遮挡通透度</div>
+              <div class="text-sm font-extrabold text-emerald-600 dark:text-emerald-400 pt-1">最高</div>
+              <div class="text-[10px] text-[var(--muted-foreground)]">${openAreaSqm.toFixed(1)}㎡ 整块留白</div>
+            </div>`;
+        } else {
+          thirdCard = `
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
+              <div class="text-[11px] text-[var(--muted-foreground)]">西南阅读角净余</div>
+              <div class="text-sm font-extrabold text-emerald-600 dark:text-emerald-400 pt-1">舒适舒展</div>
+              <div class="text-[10px] text-[var(--muted-foreground)]">不挡转角窗采光与动线</div>
+            </div>`;
+        }
+
+        clearanceCards.innerHTML = `
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
+            <div class="text-[11px] text-[var(--muted-foreground)]">床尾 ↔ 衣柜净走道</div>
+            <div class="text-lg font-extrabold tabular-nums text-[var(--primary)]">${centerAisleCm} cm</div>
+            <div class="text-[10px] text-[var(--muted-foreground)]">柜门全开余 ${openAfterDoorCm} cm</div>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
+            <div class="text-[11px] text-[var(--muted-foreground)]">南窗剩余留白面积</div>
+            <div class="text-lg font-extrabold tabular-nums text-emerald-600 dark:text-emerald-400">${openAreaSqm.toFixed(1)} ㎡</div>
+            <div class="text-[10px] text-[var(--muted-foreground)]">东深 ${eastWindowDepthCm}cm · 西深 ${westWindowDepthCm}cm</div>
+          </div>
+          ${thirdCard}
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
+            <div class="text-[11px] text-[var(--muted-foreground)]">原装开关 & 开门动线</div>
+            <div class="text-xs font-bold text-emerald-700 dark:text-emerald-300 pt-1 leading-snug">✅ 东墙床头开关对位 · 进门/主卫零挡门</div>
+          </div>`;
+
+        presetVerdict.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <strong class="text-sm">${p.seatTitle}</strong>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${p.badgeClass}">${p.shortName}</span>
+          </div>
+          <p class="text-[var(--foreground)]">${p.verdict}</p>
+          <div class="text-[11px] text-[var(--muted-foreground)] space-y-0.5 pt-1 border-t border-[var(--border)]">
+            <div><strong class="text-emerald-600 dark:text-emerald-400">优点：</strong>${p.pros}</div>
+            <div><strong class="text-amber-600 dark:text-amber-400">注意：</strong>${p.cons}</div>
+          </div>`;
+
+        document.querySelectorAll('[data-preset]').forEach((btn) => {
+          const act = btn.dataset.preset === state.preset;
+          btn.className = `px-3 py-1.5 rounded-xl border text-xs font-semibold transition-colors whitespace-nowrap ${
+            act
+              ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]'
+              : 'border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)]/60 text-[var(--foreground)]'
+          }`;
+        });
+        document.querySelectorAll('.ns-btn').forEach((btn) => {
+          const act = Number(btn.dataset.ns) === state.nightstands;
+          btn.className = `ns-btn px-2.5 py-1 rounded-md text-xs font-semibold transition-colors ${
+            act ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
+          }`;
+        });
+      }
+
+      // Mount preset tabs
+      presetTabs.innerHTML = Object.values(PRESETS)
+        .map((p) => `<button type="button" data-preset="${p.key}">${p.tabLabel}</button>`)
+        .join('');
+
+      presetTabs.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-preset]');
+        if (!btn) return;
+        state.preset = btn.dataset.preset;
+        renderPlan();
+        renderHeroImage();
+      });
+
+      bedNorthSlider.addEventListener('input', () => {
+        state.bedNorthCm = Number(bedNorthSlider.value);
+        bedNorthVal.textContent = `${state.bedNorthCm} cm`;
+        renderPlan();
+      });
+      wardTopSlider.addEventListener('input', () => {
+        state.wardrobeTopCm = Number(wardTopSlider.value);
+        wardTopVal.textContent = `${state.wardrobeTopCm} cm`;
+        renderPlan();
+      });
+      document.querySelectorAll('.ns-btn').forEach((b) =>
+        b.addEventListener('click', () => {
+          state.nightstands = Number(b.dataset.ns);
+          renderPlan();
+        })
+      );
+      ['dims', 'arcs', 'zone', 'outlets'].forEach((k) =>
+        document.getElementById(`layer-${k}`).addEventListener('change', (e) => {
+          state.layers[k] = e.target.checked;
+          renderPlan();
+        })
+      );
+
+      // Section 2: Single Large 16:9 Render with A / B / C / D Switcher
+      const renderSwitcher = document.getElementById('render-switcher');
+      const heroImg = document.getElementById('hero-render-img');
+      const heroBadge = document.getElementById('hero-render-badge');
+      const heroTag = document.getElementById('hero-render-tag');
+      const heroTitle = document.getElementById('hero-render-title');
+      const heroDesc = document.getElementById('hero-render-desc');
+      const heroRaw = document.getElementById('hero-render-raw');
+      const heroZoom = document.getElementById('hero-render-zoom');
+
+      renderSwitcher.innerHTML = RENDERS.map((r) => {
+        const shortLabel = r.label.replace(/^方案\s*/, '') + (r.code === 'A' ? ' ★' : '');
+        return `<button type="button" role="tab" data-rkey="${r.key}">${shortLabel}</button>`;
+      }).join('');
+
+      function renderHeroImage() {
+        const cur = RENDERS.find((r) => r.key === state.preset) || RENDERS[0];
+        heroImg.src = cur.img;
+        heroImg.alt = cur.label;
+        heroImg.dataset.caption = `${cur.label} — ${cur.desc}`;
+        heroBadge.textContent = cur.label;
+        heroTag.textContent = cur.badge;
+        heroTag.className = `absolute top-3 right-3 px-2.5 py-1 rounded-full text-xs font-bold shadow-sm pointer-events-none ${cur.badgeClass}`;
+        heroTitle.textContent = cur.label;
+        heroDesc.textContent = cur.desc;
+        heroRaw.href = cur.img;
+
+        renderSwitcher.querySelectorAll('button[data-rkey]').forEach((btn) => {
+          const act = btn.dataset.rkey === cur.key;
+          btn.setAttribute('aria-selected', act ? 'true' : 'false');
+          btn.className = `px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap ${
+            act
+              ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] shadow-sm'
+              : 'border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)]/60 text-[var(--foreground)]'
+          }`;
+        });
+      }
+
+      renderSwitcher.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-rkey]');
+        if (!btn) return;
+        state.preset = btn.dataset.rkey;
+        renderPlan();
+        renderHeroImage();
+      });
+
+      heroZoom.addEventListener('click', () => {
+        const cur = RENDERS.find((r) => r.key === state.preset) || RENDERS[0];
+        if (window.GuideUI && window.GuideUI.openLightbox) {
+          window.GuideUI.openLightbox(cur.img, `${cur.label} — ${cur.desc}`);
+        }
+      });
+
+      renderPlan();
+      renderHeroImage();
+    })();
+  </script>
+</body>
+</html>

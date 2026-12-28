@@ -62,6 +62,15 @@
 
   const REAL_ITEMS = [
     {
+      key: 'master-bedroom',
+      emoji: '🛏️',
+      title: '主卧家具摆放 · 床/衣柜/沙发/贵妃椅',
+      sub: '3.8×5.4m 实测平面图 + 4 套同机位效果图',
+      count: '5 图 + 平面',
+      href: './master-bedroom.html',
+      featured: true
+    },
+    {
       key: 'real-compare',
       emoji: '🪟',
       title: '实际客厅窗 · 欧式 vs 理想家具',
@@ -255,14 +264,15 @@
     mountDropdown(mount, {
       label: '🏗️ 实际建筑对比',
       headerTitle: '实际建筑落地 · 逐项实景对比',
-      headerBadge: '已上线 4 项',
+      headerBadge: '已上线 5 项',
       items: REAL_ITEMS,
-      isSectionActive: (ap) => ap === 'real-compare' || ap === 'living-room',
+      isSectionActive: (ap) => ap === 'real-compare' || ap === 'living-room' || ap === 'master-bedroom',
       activeTriggerCls: 'px-3 py-2 rounded-xl border border-amber-600 bg-amber-600 text-white text-xs font-semibold transition-colors inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer',
       idleTriggerCls: 'px-3 py-2 rounded-xl border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-xs font-semibold text-emerald-700 dark:text-emerald-300 transition-colors inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer',
       activeRowCls: 'bg-amber-500/12 text-amber-700 dark:text-amber-300',
       activeBadgeCls: 'bg-amber-600 text-white',
       getActiveKey: (ap) => {
+        if (ap === 'master-bedroom') return 'master-bedroom';
         if (ap === 'real-compare') return 'real-compare';
         if (ap === 'living-room') {
           return (window.location.hash || '') === '#site' ? 'site' : 'living-room';
@@ -277,4 +287,14 @@
       `
     });
   });
+
+  // Load unified top navigation bar on static GitHub Pages (no-op when local server already injected it)
+  if (!document.getElementById('reno-global-nav') && !window.__renoSiteNavLoaded) {
+    const cur = document.currentScript;
+    const baseSrc = cur && cur.src ? cur.src.replace(/rooms-nav\.js(?:\?.*)?$/, 'site-nav.js') : '/pages/g1-155/site-nav.js';
+    const s = document.createElement('script');
+    s.src = baseSrc;
+    s.defer = true;
+    (document.head || document.body || document.documentElement).appendChild(s);
+  }
 })();
