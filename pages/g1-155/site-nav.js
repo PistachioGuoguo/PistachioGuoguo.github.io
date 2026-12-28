@@ -40,15 +40,22 @@
       key: 'kitchen',
       emoji: '🍽️',
       label: '厨房',
-      sub: '3.3×4.5m · 开放餐厨 + 4.5m 柜',
-      href: '/pages/g1-155/rooms.html#kitchen',
+      sub: '3.3×4.5m · 蒲河河景 + 三玻平开门 + 4 方案',
+      href: '/pages/g1-155/kitchen.html',
     },
     {
       key: 'bath',
       emoji: '🛁',
-      label: '卫生间',
-      sub: '主卫 2.3×2.9m + 公卫 1.95×2.9m',
-      href: '/pages/g1-155/rooms.html#bath',
+      label: '主卫',
+      sub: '2.30×2.90m · 上北下南平面 + 4 效果图',
+      href: '/pages/g1-155/master-bath.html',
+    },
+    {
+      key: 'guest-bath',
+      emoji: '🚿',
+      label: '客卫',
+      sub: '1.95×2.90m · 干湿分离平面 + 4 效果图',
+      href: '/pages/g1-155/guest-bath.html',
     },
   ];
 
@@ -97,7 +104,7 @@
       href: '/pages/g1-155/furniture.html',
       label: '家具布置',
       children: FURNITURE_ITEMS,
-      dropdownHead: '全屋家具布置 · 5 大空间',
+      dropdownHead: '全屋家具布置 · 6 大空间',
       dropdownFoot: '查看家具布置总览 →',
     },
     {
@@ -127,6 +134,9 @@
     if (p.endsWith('/pages/g1-155/living-room.html')) return { tab: 'furniture', sub: 'living' };
     if (p.endsWith('/pages/g1-155/master-bedroom.html')) return { tab: 'furniture', sub: 'bedroom' };
     if (p.endsWith('/pages/g1-155/north-study.html')) return { tab: 'furniture', sub: 'study' };
+    if (p.endsWith('/pages/g1-155/kitchen.html')) return { tab: 'furniture', sub: 'kitchen' };
+    if (p.endsWith('/pages/g1-155/master-bath.html')) return { tab: 'furniture', sub: 'bath' };
+    if (p.endsWith('/pages/g1-155/guest-bath.html')) return { tab: 'furniture', sub: 'guest-bath' };
     if (p.endsWith('/pages/g1-155/rooms.html')) {
       if (h === 'kitchen' || h === 'bath') return { tab: 'furniture', sub: h };
       return { tab: 'extend', sub: 'rooms' };

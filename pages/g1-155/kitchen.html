@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AX-G1-HXFD · 28F 蒲河河景开放餐厨工作台（单扇平开门 + 大块固定三玻）</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #64748b;
+      --primary: #0284c7;
+      --primary-foreground: #ffffff;
+    }
+    html.dark {
+      --background: #0b1120;
+      --card: #111827;
+      --border: #1f2937;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --primary: #38bdf8;
+      --primary-foreground: #082f49;
+    }
+    html { scroll-behavior: smooth; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .zoomable { cursor: zoom-in; }
+    input[type="checkbox"], input[type="range"] { accent-color: var(--primary); }
+    .svg-label { font-weight: 700; text-anchor: middle; dominant-baseline: middle; pointer-events: none; }
+    .svg-sub { text-anchor: middle; dominant-baseline: middle; pointer-events: none; }
+    .svg-dim { font-size: 11px; font-variant-numeric: tabular-nums; text-anchor: middle; dominant-baseline: middle; pointer-events: none; }
+    .plan-grid {
+      background-image:
+        linear-gradient(to right, color-mix(in srgb, var(--border) 38%, transparent) 1px, transparent 1px),
+        linear-gradient(to bottom, color-mix(in srgb, var(--border) 38%, transparent) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    details > summary { list-style: none; cursor: pointer; }
+    details > summary::-webkit-details-marker { display: none; }
+    details .chev { transition: transform 0.2s ease; display: inline-block; }
+    details[open] > summary .chev { transform: rotate(90deg); }
+    section[id], details[id] { scroll-margin-top: 4.5rem; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5">
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+      <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
+        <div class="space-y-1.5 min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-600 text-white">
+              AX-G1-HXFD · 28F 蒲河河景餐厨工作台
+            </span>
+            <span class="text-xs font-medium text-[var(--muted-foreground)]">
+              3.30m × 4.50m = 14.85㎡ · 单扇平开门（70cm）+ 大块固定三玻（110cm）· 4 张 16:9 效果图（1344×756）
+            </span>
+          </div>
+          <h1 class="text-lg sm:text-2xl font-bold tracking-tight">
+            厨房 &amp; 餐厨布置：单扇平开门配大块固定三玻 + 蒲河河景
+          </h1>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] max-w-3xl">
+            拆除 <code>TLM1621</code> 黄色轻质门垛拉通 <strong>11.05m 南北蒲河视廊</strong>；<strong>西墙拆门垛做 60cm 封闭式对称玄关衣柜（外套全挂封闭柜内防油烟、藏强电箱，腰部仅留约 40cm 高暖木窄台面壁龛放手机、钥匙），与东墙 4.4m 齐平一体柜左右完全对称</strong>；北窗洞口（180cm，保留两侧 75cm 承重绿角墙）升级为<strong>左侧 70cm 单扇平开门 + 右侧 110cm 整块固定三玻落地窗</strong>，沿用 28F 蒲河湾实景。
+          </p>
+        </div>
+        <button id="theme-toggle" type="button" class="px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-semibold transition-colors whitespace-nowrap self-start shrink-0">
+          🌙 深色模式
+        </button>
+      </div>
+
+      <div class="pt-3 border-t border-[var(--border)] flex flex-wrap items-center gap-2">
+        <a href="./index.html" class="px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-semibold transition-colors inline-flex items-center gap-1 whitespace-nowrap">
+          ← 平面结构设计图
+        </a>
+        <div data-renders-menu data-active="kitchen" class="relative inline-block"></div>
+        <div data-real-menu data-active="kitchen" class="relative inline-block"></div>
+        <a href="./furniture.html" class="px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-semibold transition-colors inline-flex items-center gap-1 whitespace-nowrap">
+          🛋️ 家具布置总览
+        </a>
+        <a href="./guide/ch-07-luxury-kitchen-flooring.html" class="px-3 py-2 rounded-xl border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 text-xs font-semibold text-amber-700 dark:text-amber-400 transition-colors inline-flex items-center gap-1 whitespace-nowrap">
+          📖 厨房木地板 vs 换砖画册
+        </a>
+      </div>
+    </header>
+
+    <!-- Quick Jump Bar -->
+    <nav class="sticky top-2 z-30 bg-[var(--card)]/95 backdrop-blur border border-[var(--border)] rounded-2xl px-3 py-2 overflow-x-auto no-scrollbar shadow-sm">
+      <div class="inline-flex sm:flex items-center gap-1.5 min-w-max sm:min-w-0 text-xs font-semibold">
+        <a href="#floorplan-calc" class="px-3 py-1.5 rounded-lg bg-[var(--primary)]/10 text-[var(--primary)] hover:bg-[var(--primary)]/20 transition-colors">📐 上北下南 1:1 平面图</a>
+        <a href="#renders-compare" class="px-3 py-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--background)] transition-colors">🖼️ A / B / C / D 效果图</a>
+        <a href="#west-wall-compare" class="px-3 py-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--background)] transition-colors">🧱 西墙收口 3 方案</a>
+        <a href="#lighting-compare" class="px-3 py-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--background)] transition-colors">💡 餐厅吊灯 4 选</a>
+        <a href="#decision" class="px-3 py-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--background)] transition-colors">📋 方案对比 &amp; 施工要点</a>
+      </div>
+    </nav>
+
+    <!-- Core Verdict Callout -->
+    <div class="rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-4 py-3 text-xs sm:text-sm space-y-1">
+      <div class="font-bold text-emerald-700 dark:text-emerald-300">
+        ★ 核心结构结论：保留两侧 75cm 承重绿角墙 · 北窗升级「70cm 单扇平开门 + 110cm 大块固定三玻」
+      </div>
+      <p class="text-[var(--foreground)] leading-relaxed">
+        <strong>沈阳 28F 高层最优门窗解：</strong>推拉门气密差易灌风结霜，换成<strong>左侧 70cm 断桥单扇平开门（日常通风/进出阳台）+ 右侧 110cm 整块固定三玻两腔 Low-E 落地窗（无横梁遮挡）</strong>，既抗高层风压保温防结露，又把 28F 蒲河河湾全景完整框成一幅画！
+      </p>
+    </div>
+
+    <!-- Section 1: North-South 1:1 Interactive CAD Floor Plan -->
+    <section id="floorplan-calc" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold">1. 上北下南 1:1 互动平面图 &amp; 过道尺寸测算</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">标准 CAD 朝向（上北下南 · 左西右东），北侧含 220×105cm 蒲河观景阳台，支持餐桌南北位置微调与方案切换</p>
+        </div>
+        <span class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--background)] text-xs font-semibold text-[var(--muted-foreground)] whitespace-nowrap self-start">
+          🧭 固定朝向：上北下南
+        </span>
+      </div>
+
+      <div id="preset-tabs" class="flex flex-wrap gap-2"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <div class="lg:col-span-7 xl:col-span-8 bg-[var(--background)] border border-[var(--border)] rounded-2xl overflow-hidden min-w-0">
+          <div class="px-3.5 py-2 border-b border-[var(--border)] flex flex-wrap items-center gap-x-3.5 gap-y-1 text-[11px] text-[var(--muted-foreground)]">
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-2 rounded-sm bg-emerald-600 inline-block"></span>剪力墙（不动）</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-0.5 bg-rose-500 inline-block"></span>拆黄墙门垛 / 窗台</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-2 rounded-sm bg-sky-500 inline-block"></span>平开门 + 大块固定三玻</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span>烟道 / 上下水</span>
+            <span class="ml-auto font-semibold text-[var(--primary)]">📷 站餐厅望北：直望 28F 蒲河湾</span>
+          </div>
+          <div class="plan-grid p-3 sm:p-5 flex justify-center items-center">
+            <svg id="kitchen-svg" viewBox="-78 -172 496 710" class="w-full max-w-[445px] h-auto block select-none" role="img" aria-label="厨房与开放式餐厅 3.30×4.50m 上北下南 1:1 平面图"></svg>
+          </div>
+        </div>
+
+        <aside class="lg:col-span-5 xl:col-span-4 space-y-3 min-w-0">
+          <div id="clearance-cards" class="grid grid-cols-2 gap-2.5"></div>
+          <div id="preset-verdict" class="rounded-2xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-2 text-xs leading-relaxed"></div>
+
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-3.5 text-xs">
+            <div class="font-bold text-sm">位置微调 &amp; 图层开关</div>
+
+            <div class="space-y-1.5">
+              <div class="font-medium">西墙门垛收口方式（同步下方 2B）</div>
+              <div id="west-plan-toggle" class="grid grid-cols-3 gap-1.5">
+                <button type="button" data-wmode="sym_closet" class="wmode-btn px-2 py-1.5 rounded-lg border text-[11px] font-semibold transition-colors">★1·对称衣柜</button>
+                <button type="button" data-wmode="keep_pier" class="wmode-btn px-2 py-1.5 rounded-lg border text-[11px] font-semibold transition-colors">2·不拆垛</button>
+                <button type="button" data-wmode="bare_exposed" class="wmode-btn px-2 py-1.5 rounded-lg border text-[11px] font-semibold transition-colors">3·拆垛露侧</button>
+              </div>
+            </div>
+
+            <div class="space-y-1">
+              <div class="flex items-center justify-between">
+                <label for="table-y-slider" class="font-medium">餐桌南北位置微调（160×90cm）</label>
+                <span id="table-y-val" class="font-bold tabular-nums text-[var(--primary)]">0 cm</span>
+              </div>
+              <input id="table-y-slider" type="range" min="-30" max="30" step="5" value="0" class="w-full" />
+              <div class="flex justify-between text-[10px] text-[var(--muted-foreground)]"><span>-30cm（靠北）</span><span>默认居中</span><span>+30cm（靠南）</span></div>
+            </div>
+
+            <div class="pt-2 border-t border-[var(--border)] flex flex-wrap gap-x-3.5 gap-y-2">
+              <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="layer-dims" checked /> 尺寸标注</label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="layer-demo" checked /> 拆改标注</label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="layer-arcs" checked /> 开门弧线</label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="layer-vista" checked /> 河景视廊</label>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--background)] p-3.5 text-xs space-y-1.5">
+            <div class="font-bold text-[var(--foreground)]">关键实测尺寸速查：</div>
+            <div class="text-[var(--muted-foreground)] leading-relaxed">
+              • 西墙厨房段：烟道 <code>46×54cm</code> + 灶具地柜 <code>60×136cm</code><br/>
+              • 西墙通柜 <code>60×238cm</code>：封闭式对称玄关衣柜（防油烟+藏电箱），腰部留约 40cm 高暖木窄台面放手机、钥匙<br/>
+              • 东墙通柜 <code>4.4m</code>：水槽 <code>210</code> → 零嵌冰箱 <code>90</code> → 蒸烤水吧 <code>132cm</code><br/>
+              • 既有长餐桌：<code>160×90×78cm</code>（对称衣柜后净宽 210cm，两侧约 60/60cm，或可缩衣柜至 45–50cm）<br/>
+              • 高差提醒：餐厅结板 <code>FL-0.100</code> 比客厅高 <code>50mm</code>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Section 2: Single Large 16:9 Render with A / B / C / D Switcher -->
+    <section id="renders-compare" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+      <div>
+        <h2 class="text-base sm:text-lg font-bold">2. 厨房 &amp; 餐厨四套效果图（A / B / C / D）</h2>
+        <p class="text-xs text-[var(--muted-foreground)]">按毛坯实拍 <strong>3.30m×4.50m×2.80m 真实比例校准（非广角拉宽）</strong>：双排 60cm 柜后净宽 <strong>2.10m</strong>、北窗 180cm 两侧仅留约 <strong>15cm</strong> 墙垛，默认<strong>意式多层折光飞碟吊灯（2700K，纯平顶去明装筒灯）</strong>，如实还原空间尺度</p>
+      </div>
+
+      <div id="render-switcher" class="flex flex-wrap gap-2" role="tablist" aria-label="切换餐厨效果图方案"></div>
+
+      <div class="rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--background)]">
+        <div class="relative aspect-video bg-slate-900/5 overflow-hidden">
+          <img id="hero-render-img" src="./kitchen/kitchen_d_open_oak_floor.jpg" data-caption="方案 A · 香槟灰橡木全通铺（氛围吊灯）" alt="方案 A · 香槟灰橡木全通铺（氛围吊灯）" class="zoomable w-full h-full object-cover block" />
+          <span id="hero-render-badge" class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold bg-slate-900/75 text-white backdrop-blur pointer-events-none">方案 A · 香槟灰橡木通铺</span>
+          <span id="hero-render-tag" class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-600 text-white shadow-sm pointer-events-none">★ 首选推荐</span>
+        </div>
+        <div class="p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-t border-[var(--border)]">
+          <div class="space-y-0.5 min-w-0">
+            <div id="hero-render-title" class="font-bold text-sm">方案 A · 香槟灰橡木全通铺（氛围吊灯）</div>
+            <p id="hero-render-desc" class="text-xs text-[var(--muted-foreground)] leading-relaxed"></p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button type="button" id="hero-render-zoom" class="px-3 py-1.5 rounded-xl border border-[var(--primary)]/40 bg-[var(--primary)]/10 hover:bg-[var(--primary)]/20 text-xs font-semibold text-[var(--primary)] transition-colors whitespace-nowrap">
+              🔍 全屏放大
+            </button>
+            <a id="hero-render-raw" href="./kitchen/kitchen_d_open_oak_floor.jpg" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] text-xs font-semibold text-[var(--primary)] transition-colors whitespace-nowrap">
+              原图 (1344×756) ↗
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reference Strip -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2.5 flex items-center gap-3">
+          <img src="./kitchen/site_orig.jpg" data-caption="毛坯餐厨原图（VR 竖屏截图：两侧 TLM1621 门垛与左墙电箱）" alt="毛坯餐厨原图" class="zoomable w-14 h-16 object-cover rounded-lg border border-[var(--border)] shrink-0" loading="lazy" />
+          <div class="text-xs space-y-0.5 min-w-0">
+            <div class="font-semibold">毛坯餐厨实拍原图</div>
+            <div class="text-[var(--muted-foreground)] text-[11px]">左侧可见强电箱（可用挂画隐形），中部黑色门框为待拆 <code>TLM1621</code>。</div>
+          </div>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2.5 flex items-center gap-3">
+          <img src="./kitchen_puhe_realview.jpg" data-caption="28F 蒲河湾实景与一体柜架构参考" alt="28F 蒲河实景参考" class="zoomable w-20 h-14 object-cover rounded-lg border border-[var(--border)] shrink-0" loading="lazy" />
+          <div class="text-xs space-y-0.5 min-w-0">
+            <div class="font-semibold">28F 蒲河实景参考</div>
+            <div class="text-[var(--muted-foreground)] text-[11px]">沿用河湾 U 型岛屿、红亭与天际线实景及东墙一体柜排布。</div>
+          </div>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2.5 flex items-center gap-3">
+          <img src="./living-room/ref_dining_table.jpg" data-caption="实拍既有欧式实木长餐桌（160×90×78cm）及配套雕花餐椅" alt="实拍长餐桌参考" class="zoomable w-20 h-14 object-cover rounded-lg border border-[var(--border)] shrink-0" loading="lazy" />
+          <div class="text-xs space-y-0.5 min-w-0">
+            <div class="font-semibold">既有实木餐桌实拍</div>
+            <div class="text-[var(--muted-foreground)] text-[11px]">实测 <code>160×90×78cm</code>，竖摆顺应河景纵深轴线。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2B: West Wall Junction Comparison (True Flat 450cm West Wall) -->
+    <section id="west-wall-compare" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+      <div class="flex flex-wrap items-start justify-between gap-2">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold">2B. 西墙收口专题对比（真实平直西墙 450cm）</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">按毛坯实拍 <strong>3.30m×4.50m×2.80m 真实比例校准</strong>：对比「封闭式对称 60cm 玄关衣柜（净宽 2.10m）」「不拆墙留真实 <strong>85cm</strong> 深原西门垛（彻底挡住灶台，净宽 2.70m）」「拆垛啥都不做（60cm 灶台探出）」三种真实落地效果</p>
+        </div>
+        <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-600/15 text-amber-700 dark:text-amber-300 shrink-0">联动上方平面图</span>
+      </div>
+
+      <div id="west-switcher" class="flex flex-wrap gap-2" role="tablist" aria-label="切换西墙收口方案"></div>
+
+      <div class="rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--background)]">
+        <div class="relative aspect-video bg-slate-900/5 overflow-hidden">
+          <img id="west-render-img" src="./kitchen/kitchen_west_3_sym_closet.jpg" data-caption="1 · 拆垛做封闭式对称 60cm 玄关衣柜（当前默认）" alt="西墙收口对比效果图" class="zoomable w-full h-full object-cover block" loading="lazy" />
+          <span id="west-render-badge" class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold bg-slate-900/75 text-white backdrop-blur pointer-events-none">1 · 封闭式对称玄关衣柜</span>
+          <span id="west-render-tag" class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-600 text-white shadow-sm pointer-events-none">★ 当前默认</span>
+        </div>
+        <div class="p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-t border-[var(--border)]">
+          <div class="space-y-0.5 min-w-0">
+            <div id="west-render-title" class="font-bold text-sm">1 · 拆垛做封闭式对称 60cm 玄关衣柜（防油烟+手机钥匙台）</div>
+            <p id="west-render-desc" class="text-xs text-[var(--muted-foreground)] leading-relaxed"></p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button type="button" id="west-render-zoom" class="px-3 py-1.5 rounded-xl border border-[var(--primary)]/40 bg-[var(--primary)]/10 hover:bg-[var(--primary)]/20 text-xs font-semibold text-[var(--primary)] transition-colors whitespace-nowrap">
+              🔍 全屏放大
+            </button>
+            <a id="west-render-raw" href="./kitchen/kitchen_west_3_sym_closet.jpg" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] text-xs font-semibold text-[var(--primary)] transition-colors whitespace-nowrap">
+              原图 (1344×756) ↗
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">
+        <div class="rounded-xl border border-emerald-500/40 bg-emerald-500/5 p-3 space-y-1">
+          <div class="font-bold text-emerald-700 dark:text-emerald-300">★ 1 · 拆垛封闭式对称 60cm 玄关衣柜（默认）</div>
+          <div class="text-[var(--muted-foreground)]">净宽缩至 <strong>210cm</strong> · 过道 <strong>60 / 60cm</strong> ⚠️<br/>外套全收封闭柜防油烟，腰部仅留约 40cm 高暖木窄台放手机、钥匙；已同步至 A/B/C/D 全部效果图。</div>
+        </div>
+        <div class="rounded-xl border border-sky-500/40 bg-sky-500/5 p-3 space-y-1">
+          <div class="font-bold text-sky-700 dark:text-sky-300">2 · 不拆墙（留真实 85cm 深原西门垛）</div>
+          <div class="text-[var(--muted-foreground)]">餐厅净宽 <strong>270cm</strong> · 过道 <strong>87 / 93cm</strong><br/>85cm 白门垛比 60cm 灶台深 25cm，彻底挡住整个灶台与吊柜。</div>
+        </div>
+        <div class="rounded-xl border border-slate-400/40 bg-slate-500/5 p-3 space-y-1">
+          <div class="font-bold text-slate-700 dark:text-slate-300">3 · 拆垛啥都不做（露侧）</div>
+          <div class="text-[var(--muted-foreground)]">餐厅净宽 <strong>270cm</strong> · 过道 <strong>87 / 93cm</strong><br/>视觉最通透，60cm 灶台柜直接探出做白色见光侧板。</div>
+        </div>
+      </div>
+
+      <details class="rounded-xl border border-[var(--border)] bg-[var(--background)] overflow-hidden">
+        <summary class="px-3.5 py-2.5 flex items-center gap-2 text-xs font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors">
+          <span class="chev text-[11px]">▸</span>
+          <span>📋 三种西墙方案详细利弊 &amp; 尺寸精算（默认折叠，点击展开）</span>
+        </summary>
+        <div class="p-3 pt-2 border-t border-[var(--border)] bg-[var(--card)] overflow-x-auto">
+          <table class="w-full text-xs min-w-[660px]">
+            <thead class="bg-[var(--background)] text-[var(--muted-foreground)]">
+              <tr>
+                <th class="text-left py-2 px-3 font-semibold">西墙方案</th>
+                <th class="text-left py-2 px-3 font-semibold">餐厅净宽 / 餐椅过道</th>
+                <th class="text-left py-2 px-3 font-semibold">强电箱处理</th>
+                <th class="text-left py-2 px-3 font-semibold">灶台遮挡 &amp; 防油</th>
+                <th class="text-left py-2 px-3 font-semibold">储物增量</th>
+                <th class="text-left py-2 px-3 font-semibold">落地建议</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border)]">
+              <tr>
+                <td class="py-2 px-3 font-semibold whitespace-nowrap">★ 1 · 封闭式对称 60cm 衣柜（默认）</td>
+                <td class="py-2 px-3 tabular-nums text-amber-700 dark:text-amber-300 font-semibold">210cm · 60 / 60cm ⚠️</td>
+                <td class="py-2 px-3 text-emerald-700 dark:text-emerald-300 font-semibold">✅ 彻底藏入柜内</td>
+                <td class="py-2 px-3 text-emerald-700 dark:text-emerald-300 font-semibold">✅ 齐平关门防油烟</td>
+                <td class="py-2 px-3 text-emerald-700 dark:text-emerald-300 font-semibold">✅ 2.4m封闭柜+窄台</td>
+                <td class="py-2 px-3">常住2–4人或缩至 45–50cm 柜</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 font-semibold whitespace-nowrap">2 · 不拆墙（留 85cm 原西门垛）</td>
+                <td class="py-2 px-3 tabular-nums">270cm · <strong>87 / 93cm</strong></td>
+                <td class="py-2 px-3">无框挂画隐形</td>
+                <td class="py-2 px-3 text-emerald-700 dark:text-emerald-300 font-semibold">✅ 85cm 深彻底挡住灶台</td>
+                <td class="py-2 px-3">无</td>
+                <td class="py-2 px-3">最省钱省心、过道宽敞</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 font-semibold whitespace-nowrap">3 · 拆垛啥都不做（露侧）</td>
+                <td class="py-2 px-3 tabular-nums">270cm · <strong>87 / 93cm</strong></td>
+                <td class="py-2 px-3">无框挂画隐形</td>
+                <td class="py-2 px-3">⚠️ 灶台地/吊柜探出 60cm</td>
+                <td class="py-2 px-3">无</td>
+                <td class="py-2 px-3">需做好同色哑光见光板</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <!-- Section 2C: Dining Pendant Lighting Comparison (6 Options on Oak Floor + Closed Symmetrical Closet Base) -->
+    <section id="lighting-compare" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+      <div class="flex flex-wrap items-start justify-between gap-2">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold">2C. 餐厅吊灯专题对比（橡木通铺 + 东西对称封闭衣柜 · 真实 2.10m 净宽基图）</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">已定稿 <strong>意式多层折光飞碟灯（PH 5 风）</strong> 为默认款；其余 3 款均在同一校准比例基图（纯平顶无明装筒灯）上等比切换</p>
+        </div>
+        <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-600/15 text-emerald-700 dark:text-emerald-300 shrink-0">默认：飞碟灯</span>
+      </div>
+
+      <div id="light-switcher" class="flex flex-wrap gap-2" role="tablist" aria-label="切换餐厅吊灯方案"></div>
+
+      <div class="rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--background)]">
+        <div class="relative aspect-video bg-slate-900/5 overflow-hidden">
+          <img id="light-render-img" src="./kitchen/kitchen_light_5_saucer_pendant.jpg" data-caption="1 · 意式多层折光飞碟灯（当前默认）" alt="餐厅吊灯对比效果图" class="zoomable w-full h-full object-cover block" loading="lazy" />
+          <span id="light-render-badge" class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold bg-slate-900/75 text-white backdrop-blur pointer-events-none">1 · 意式多层折光飞碟灯</span>
+          <span id="light-render-tag" class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-600 text-white shadow-sm pointer-events-none">★ 当前默认</span>
+        </div>
+        <div class="p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-t border-[var(--border)]">
+          <div class="space-y-0.5 min-w-0">
+            <div id="light-render-title" class="font-bold text-sm">1 · 意式多层折光飞碟灯（当前默认）</div>
+            <p id="light-render-desc" class="text-xs text-[var(--muted-foreground)] leading-relaxed"></p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button type="button" id="light-render-zoom" class="px-3 py-1.5 rounded-xl border border-[var(--primary)]/40 bg-[var(--primary)]/10 hover:bg-[var(--primary)]/20 text-xs font-semibold text-[var(--primary)] transition-colors whitespace-nowrap">
+              🔍 全屏放大
+            </button>
+            <a id="light-render-raw" href="./kitchen/kitchen_light_5_saucer_pendant.jpg" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] text-xs font-semibold text-[var(--primary)] transition-colors whitespace-nowrap">
+              原图 (1344×756) ↗
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <details class="rounded-xl border border-[var(--border)] bg-[var(--background)] overflow-hidden">
+        <summary class="px-3.5 py-2.5 flex items-center gap-2 text-xs font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors">
+          <span class="chev text-[11px]">▸</span>
+          <span>📋 4 款餐厅灯具风格、防油烟清洁与河景遮挡对比（默认折叠，点击展开）</span>
+        </summary>
+        <div class="p-3 pt-2 border-t border-[var(--border)] bg-[var(--card)] overflow-x-auto">
+          <table class="w-full text-xs min-w-[680px]">
+            <thead class="bg-[var(--background)] text-[var(--muted-foreground)]">
+              <tr>
+                <th class="text-left py-2 px-3 font-semibold">灯具方案</th>
+                <th class="text-left py-2 px-3 font-semibold">风格气质</th>
+                <th class="text-left py-2 px-3 font-semibold">防油烟 / 清洁难度</th>
+                <th class="text-left py-2 px-3 font-semibold">蒲河视廊遮挡</th>
+                <th class="text-left py-2 px-3 font-semibold">色温与氛围建议</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border)]">
+              <tr>
+                <td class="py-2 px-3 font-semibold whitespace-nowrap">★ 1 · 意式多层折光飞碟灯（当前默认）</td>
+                <td class="py-2 px-3">北欧中古 / 防眩光聚光</td>
+                <td class="py-2 px-3">🟡 多层烤漆铝板偶需擦尘</td>
+                <td class="py-2 px-3">轻微（扁平飞碟遮挡小）</td>
+                <td class="py-2 px-3">2700K 零眩光聚照桌面，吃饭氛围最暖</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 font-semibold whitespace-nowrap">2 · 野口勇风和纸球灯（Akari 纸球灯）</td>
+                <td class="py-2 px-3">侘寂 / 日式东方松弛感</td>
+                <td class="py-2 px-3 text-amber-700 dark:text-amber-300 font-semibold">⚠️ 和纸怕油烟，需配强烟机</td>
+                <td class="py-2 px-3">中等（圆球体量较柔和）</td>
+                <td class="py-2 px-3">2700K 柔和月光感，建议吊高至离桌 ≥80cm</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 font-semibold whitespace-nowrap">3 · 拉丝黄铜四头乳白球（原款对照）</td>
+                <td class="py-2 px-3">轻法式 / 温润对称</td>
+                <td class="py-2 px-3 text-emerald-700 dark:text-emerald-300 font-semibold">✅ 磨砂玻璃一擦即净</td>
+                <td class="py-2 px-3">轻微（横向线性不挡中轴）</td>
+                <td class="py-2 px-3">2700K，呼应既有实木餐桌与暖木壁龛</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 font-semibold whitespace-nowrap">4 · 去吊灯 · 纯平顶隐形光（零遮挡河景）</td>
+                <td class="py-2 px-3">极致减法 / 大平层纯平顶</td>
+                <td class="py-2 px-3 text-emerald-700 dark:text-emerald-300 font-semibold">✅ 零吊灯零积灰油烟</td>
+                <td class="py-2 px-3 text-emerald-700 dark:text-emerald-300 font-semibold">✅ 100% 零遮挡 28F 蒲河湾</td>
+                <td class="py-2 px-3">靠橱柜/壁龛灯带+日间河景采光（夜间可配落地灯）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <!-- Section 3: 4-Option Comparison & Collapsed Construction Details -->
+    <section id="decision" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+      <div>
+        <h2 class="text-base sm:text-lg font-bold">3. 餐厨四方案对比与落地要点</h2>
+        <p class="text-xs text-[var(--muted-foreground)]">结合沈阳 28F 高层气候、油烟习惯与既有餐桌利旧需求快速决策</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+        <div class="rounded-xl border border-emerald-500/50 bg-emerald-500/8 p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <strong class="text-sm text-emerald-700 dark:text-emerald-300">★ 方案 A · 香槟灰橡木全通铺</strong>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-600 text-white">首选推荐</span>
+          </div>
+          <p class="leading-relaxed">默认<strong>西墙封闭式对称 60cm 玄关衣柜（防油烟+腰部手机钥匙窄台）+ 东墙 4.4m 一体柜</strong>，搭配<strong>香槟灰褐无结橡木大板</strong>零扣条通铺至北窗、<strong>意式多层折光飞碟吊灯（2700K，纯平顶）</strong>与既有实木餐桌，真实 2.10m 净宽紧凑耐看。</p>
+          <div class="text-[var(--muted-foreground)] pt-1 border-t border-emerald-500/20">注意：水槽/洗碗机周边做好防水防溢密封。</div>
+        </div>
+
+        <div class="rounded-xl border border-amber-500/40 bg-amber-500/5 p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <strong class="text-sm text-amber-700 dark:text-amber-300">方案 B · 莱姆石大砖对照</strong>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-600 text-white">耐水好打理</span>
+          </div>
+          <p class="leading-relaxed">保留同款<strong>对称 60cm 玄关衣柜 + 东墙一体柜</strong>与意式多层折光飞碟吊灯，仅将地面替换为 <strong>900×900mm 哑光莱姆石大砖</strong>，防水耐油污极好打理。</p>
+          <div class="text-[var(--muted-foreground)] pt-1 border-t border-amber-500/20">关键：配大吸力烟机 + 烟道双止逆阀。</div>
+        </div>
+
+        <div class="rounded-xl border border-sky-500/40 bg-sky-500/5 p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <strong class="text-sm text-sky-700 dark:text-sky-300">方案 C · 极窄三联动玻璃门</strong>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-600 text-white">防油烟</span>
+          </div>
+          <p class="leading-relaxed">延续方案 A <strong>对称衣柜 + 香槟灰橡木地板</strong>，在 210cm 餐厨洞口加装<strong>极窄黑框超白三联动吊轨移门（无地轨）</strong>，爆炒隔油烟、平时拉开望河。</p>
+          <div class="text-[var(--muted-foreground)] pt-1 border-t border-sky-500/20">取舍：需吊轨加固与预留收门厚度。</div>
+        </div>
+
+        <div class="rounded-xl border border-indigo-400/40 bg-indigo-500/5 p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <strong class="text-sm text-indigo-700 dark:text-indigo-300">方案 D · 全开放 + 极简餐桌</strong>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-600 text-white">现代对照</span>
+          </div>
+          <p class="leading-relaxed">延续方案 A <strong>对称衣柜 + 香槟灰橡木地板 + 意式多层折光飞碟吊灯</strong>，将既有雕花桌椅替换为<strong>纤细原木长桌 + 浅咖皮餐椅</strong>，线条更利落轻量。</p>
+          <div class="text-[var(--muted-foreground)] pt-1 border-t border-indigo-400/20">取舍：需额外预算新购餐桌与 4 把餐椅。</div>
+        </div>
+      </div>
+
+      <details class="rounded-xl border border-[var(--border)] bg-[var(--background)] overflow-hidden">
+        <summary class="px-3.5 py-2.5 flex items-center gap-2 text-xs font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors">
+          <span class="chev text-[11px]">▸</span>
+          <span>📋 28F 北窗三玻门窗 &amp; 餐厨施工要点（默认折叠，点击展开）</span>
+        </summary>
+        <div class="p-4 border-t border-[var(--border)] bg-[var(--card)] grid grid-cols-1 md:grid-cols-2 gap-3 text-xs leading-relaxed">
+          <div class="space-y-1">
+            <div class="font-bold text-[var(--foreground)]">1. 沈阳 28F 高层三玻门窗参数</div>
+            <p class="text-[var(--muted-foreground)]">推荐 <strong>系统断桥铝窗（壁厚 ≥1.8–2.0mm）+ 三玻两腔 Low-E 充氩气（5+12A+5+12A+5）</strong>；左侧单扇平开门净宽约 70cm，采用多点锁闭 + 三道 EPDM 密封胶条抗风压防结霜；右侧整块固定三玻约 110cm 宽，无中挺遮挡，玻璃务必选钢化超白玻并确认电梯尺寸可上楼。</p>
+          </div>
+          <div class="space-y-1">
+            <div class="font-bold text-[var(--foreground)]">2. 50mm 高差找平 &amp; 零嵌散热</div>
+            <p class="text-[var(--muted-foreground)]">开发商餐厅结板 <code>FL-0.100</code> 比客厅 <code>FL-0.150</code> 高 50mm，客餐厅无门槛石通铺前须拉通激光找平；零嵌冰箱务必选<strong>底部前置散热</strong>型号（两侧仅留 4–5mm 缝），并按家电型号复核东墙 60cm 进深与开门角度；左侧强电箱建议用磁吸无框画遮蔽，随时便于检修。</p>
+          </div>
+          <div class="space-y-1">
+            <div class="font-bold text-[var(--foreground)]">3. 承重红线与排烟细节</div>
+            <p class="text-[var(--muted-foreground)]">仅拆 <code>TLM1621</code> 两侧黄色轻质门垛与北窗下非承重窗台墙；<strong>严禁切割北墙左右各 75cm 绿色剪力墙垛</strong>。NW 烟道安装全金属密封止逆阀，开放式布局建议选用 <strong>≥22–24 m³/min 大吸力变频烟机</strong>，低位插座与净水器电源预留在水槽下柜。</p>
+          </div>
+          <div class="space-y-1">
+            <div class="font-bold text-[var(--foreground)]">4. 阳台护栏与防水安全</div>
+            <p class="text-[var(--muted-foreground)]">北侧室外平台升级观景阳台时，务必确认物业合规并配置 <strong>≥1.1m 极窄边框超白夹胶玻璃安全护栏</strong>、做好阳台门槛石挡水与地漏坡度；北方冬季极寒日可紧闭单扇平开门，确保三玻整面室内零冷风渗透。</p>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <footer class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-[var(--muted-foreground)]">
+      <div>AX-G1-HXFD · 28F 蒲河河景开放餐厨（3.30m × 4.50m）工作台</div>
+      <div class="flex flex-wrap gap-2">
+        <a href="./index.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-semibold transition-colors">📐 平面结构图</a>
+        <a href="./living-room.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-semibold transition-colors">🛋️ 客厅 4 件套</a>
+        <a href="./furniture.html" class="px-3 py-1.5 rounded-xl border border-[var(--primary)]/40 bg-[var(--primary)]/10 hover:bg-[var(--primary)]/20 text-[var(--primary)] font-semibold transition-colors">🪑 家具布置总览</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="./rooms-nav.js"></script>
+  <script src="./guide/guide-shared.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const ROOM_W = 3300; // West (0) -> East (3300)
+      const ROOM_D = 4500; // North (0) -> South (4500)
+      const SCALE = 0.1;   // 1000mm -> 100px
+
+      const TABLE_W = 900;
+      const TABLE_L = 1600;
+      const BASE_TABLE_X = 870; // X=870..1770 (leaves 87cm west, 93cm east to 2700mm cabinet line!)
+      const BASE_TABLE_Y = 2570;
+
+      const PRESETS = {
+        open_oak_floor: {
+          key: 'open_oak_floor',
+          code: 'A',
+          tabLabel: '★ 方案 A · 香槟灰橡木全通铺（氛围吊灯）',
+          label: '方案 A · 香槟灰橡木通铺',
+          badge: '★ 首选推荐',
+          badgeClass: 'bg-emerald-600 text-white',
+          pillClass: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300',
+          img: './kitchen/kitchen_d_open_oak_floor.jpg',
+          hasGlassDoor: false,
+          woodFloor: true,
+          verdict: '已定调首选！西墙拆门垛做 60cm 封闭式对称玄关衣柜（外套全挂封闭柜内防油烟、隐藏强电箱），腰部仅留约 40cm 高暖木色窄台面壁龛（与东墙水吧台面等高，随手放手机、钥匙等小物），搭配香槟灰橡木大板零扣条通铺与意式多层折光飞碟吊灯（PH 5 风 · 2700K，纯平顶去明装筒灯）。',
+          pros: '外套关门防油烟最实用、手机钥匙随手放、左右对称颜值高级、强电箱彻底藏入柜内、直用既有实木餐桌零购桌预算。',
+          cons: '60cm 深对称柜使餐区净宽缩至 210cm（双侧过道约 60/60cm 偏紧，可改 45–50cm 薄柜）；水槽/洗碗机周边做好防水密封。'
+        },
+        open_euro: {
+          key: 'open_euro',
+          code: 'B',
+          tabLabel: '方案 B · 莱姆石大砖对照（既有餐桌）',
+          label: '方案 B · 莱姆石大砖对照',
+          badge: '耐水好打理',
+          badgeClass: 'bg-amber-600 text-white',
+          pillClass: 'bg-amber-500/15 text-amber-700 dark:text-amber-300',
+          img: './kitchen/kitchen_a_open_euro.jpg',
+          hasGlassDoor: false,
+          woodFloor: false,
+          verdict: '耐水耐造对照版：保持同款西墙封闭式对称 60cm 玄关衣柜（防油烟、腰部留窄手机钥匙台）、东墙 4.4m 一体柜、意式多层折光飞碟吊灯与既有欧式餐桌不变，仅将地面改为 900×900mm 哑光莱姆石大砖。',
+          pros: '大砖防水耐油污极好打理、零购桌预算、对称立面与蒲河采光最大化。',
+          cons: '与客厅木地板交接处需提前找平 50mm 高差并处理极窄压条。'
+        },
+        glass_partition: {
+          key: 'glass_partition',
+          code: 'C',
+          tabLabel: '方案 C · 极窄三联动透明玻璃门',
+          label: '方案 C · 三联动玻璃门',
+          badge: '防油烟',
+          badgeClass: 'bg-sky-600 text-white',
+          pillClass: 'bg-sky-500/15 text-sky-700 dark:text-sky-300',
+          img: './kitchen/kitchen_b_glass_partition.jpg',
+          hasGlassDoor: true,
+          woodFloor: true,
+          verdict: '中式爆炒家庭折中方案：延续方案 A 的封闭式对称 60cm 玄关衣柜（防油烟+手机钥匙窄台）+ 香槟灰橡木全通铺，在 210cm 餐厨分界洞口加装超窄黑框超白透明三联动吊轨移门（无地轨）——做饭隔油烟、平时拉开依旧对称通透。',
+          pros: '彻底隔离油烟与洗碗机噪音、无地轨不断裂木地板、超白玻璃几乎不损采光与河景纵深。',
+          cons: '需提前加固顶部吊轨并预留约 6–8cm 轨道空间，移门滑道需定期清洁。'
+        },
+        open_modern: {
+          key: 'open_modern',
+          code: 'D',
+          tabLabel: '方案 D · 全开放 + 极简原木餐桌',
+          label: '方案 D · 极简原木餐桌',
+          badge: '现代对照',
+          badgeClass: 'bg-indigo-600 text-white',
+          pillClass: 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300',
+          img: './kitchen/kitchen_c_open_modern.jpg',
+          hasGlassDoor: false,
+          woodFloor: true,
+          verdict: '极简美学对照版：延续方案 A 的封闭式对称 60cm 玄关衣柜（防油烟+手机钥匙窄台）、香槟灰橡木全通铺与意式多层折光飞碟吊灯，将既有雕花餐桌椅替换为纤细原木长桌与 4 把浅咖皮餐椅，在 210cm 净宽内更轻盈好坐。',
+          pros: '纤细椅型让 60/60cm 过道更宽松好进出，与哑光奶油柜体和极窄三玻窗气场高度一致。',
+          cons: '需额外新购餐桌与 4 把餐椅，既有实木餐桌需另作安排。'
+        }
+      };
+
+      const RENDERS = Object.values(PRESETS).map((p) => ({
+        key: p.key, code: p.code, label: p.label, badge: p.badge, badgeClass: p.badgeClass, img: p.img, desc: p.verdict
+      }));
+
+      const WEST_MODES = {
+        sym_closet: {
+          key: 'sym_closet',
+          tabLabel: '★ 1 · 拆垛封闭式对称 60cm 衣柜（默认）',
+          label: '1 · 封闭式对称玄关衣柜',
+          badge: '★ 当前默认',
+          badgeClass: 'bg-emerald-600 text-white',
+          img: './kitchen/kitchen_west_3_sym_closet.jpg',
+          desc: '拆西门垛后沿整面西墙做 60cm 深无拉手封闭式通顶玄关衣柜（外套全挂封闭柜内防油烟，顺手藏入强电箱），腰部仅留一条约 40cm 高暖木色窄台面壁龛（与东墙水吧台面等高，随手放手机、钥匙等小物）。已同步为上方 A/B/C/D 默认效果；餐厅净宽约 210cm（过道约 60/60cm，或可缩柜至 45–50cm）。'
+        },
+        keep_pier: {
+          key: 'keep_pier',
+          tabLabel: '2 · 不拆墙（留原西门垛）',
+          label: '2 · 不拆墙（留原西门垛）',
+          badge: '宽过道对照',
+          badgeClass: 'bg-sky-600 text-white',
+          img: './kitchen/kitchen_west_1_keep_pier.jpg',
+          desc: '按毛坯实拍真实比例还原：保留 85cm 深白墙西门垛（比 60cm 灶台深 25cm，彻底完全挡住灶具与吊柜侧面！），拆掉黑门框后配无框挂画挡电箱，餐厅净宽保住 270cm（87/93cm 宽过道）。'
+        },
+        bare_exposed: {
+          key: 'bare_exposed',
+          tabLabel: '3 · 拆垛啥都不做（60cm 灶台探出）',
+          label: '3 · 拆垛啥都不做（露侧）',
+          badge: '最通透',
+          badgeClass: 'bg-slate-600 text-white',
+          img: './kitchen/kitchen_west_2_bare_exposed.jpg',
+          desc: '彻底拆除西门垛且不打柜子：左侧平直西墙直通厨房，60cm 深的灶具地柜与吊柜直接从白墙探出，露出同色见光侧板，保持 87/93cm 宽过道。'
+        }
+      };
+
+      const state = {
+        preset: 'open_oak_floor',
+        westMode: 'sym_closet',
+        tableOffsetCm: 0,
+        layers: { dims: true, demo: true, arcs: true, vista: true }
+      };
+
+      const svgEl = document.getElementById('kitchen-svg');
+      const presetTabs = document.getElementById('preset-tabs');
+      const clearanceCards = document.getElementById('clearance-cards');
+      const presetVerdict = document.getElementById('preset-verdict');
+      const tableYSlider = document.getElementById('table-y-slider');
+      const tableYVal = document.getElementById('table-y-val');
+
+      function px(x, y) { return [x * SCALE, y * SCALE]; }
+      function pRect(x, y, w, h) {
+        const [x1, y1] = px(x, y);
+        const [x2, y2] = px(x + w, y + h);
+        return [Math.min(x1, x2), Math.min(y1, y2), Math.abs(x2 - x1), Math.abs(y2 - y1)];
+      }
+      function rect(x, y, w, h, fill, stroke = 'none', sw = 1, extra = '') {
+        const [rx, ry, rw, rh] = pRect(x, y, w, h);
+        return `<rect x="${rx}" y="${ry}" width="${rw}" height="${rh}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" ${extra} />`;
+      }
+      function line(x1, y1, x2, y2, stroke, sw = 1, extra = '') {
+        const [ax, ay] = px(x1, y1);
+        const [bx, by] = px(x2, y2);
+        return `<line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="${stroke}" stroke-width="${sw}" ${extra} />`;
+      }
+      function label(x, y, text, cls, size, fill) {
+        const [cx, cy] = px(x, y);
+        return `<text x="${cx}" y="${cy}" class="${cls}" font-size="${size}" fill="${fill}">${text}</text>`;
+      }
+      function dimLine(x1, y1, x2, y2, text, color = '#0284c7') {
+        const [ax, ay] = px(x1, y1);
+        const [bx, by] = px(x2, y2);
+        const mx = (ax + bx) / 2, my = (ay + by) / 2;
+        return `<g><line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="${color}" stroke-width="1.3" stroke-dasharray="3 2" /><circle cx="${ax}" cy="${ay}" r="2.6" fill="${color}" /><circle cx="${bx}" cy="${by}" r="2.6" fill="${color}" /><rect x="${mx - 23}" y="${my - 8}" width="46" height="16" rx="4" fill="var(--card)" stroke="${color}" stroke-width="0.95" /><text x="${mx}" y="${my + 0.5}" class="svg-dim" font-size="9.5" font-weight="700" fill="${color}">${text}</text></g>`;
+      }
+      function arcPath(cx0, cy0, rMm, startDeg, endDeg, stroke, sw = 1.15) {
+        const rad = (d) => (d * Math.PI) / 180;
+        const [ox, oy] = px(cx0, cy0);
+        const [sx, sy] = px(cx0 + rMm * Math.cos(rad(startDeg)), cy0 + rMm * Math.sin(rad(startDeg)));
+        const [ex, ey] = px(cx0 + rMm * Math.cos(rad(endDeg)), cy0 + rMm * Math.sin(rad(endDeg)));
+        return `<path d="M ${ox} ${oy} L ${sx} ${sy} A ${rMm * SCALE} ${rMm * SCALE} 0 0 ${endDeg > startDeg ? 1 : 0} ${ex} ${ey}" fill="none" stroke="${stroke}" stroke-width="${sw}" stroke-dasharray="3 2" />`;
+      }
+
+      function renderPlan() {
+        const L = state.layers;
+        const p = PRESETS[state.preset] || PRESETS.open_euro;
+        const tY = BASE_TABLE_Y + state.tableOffsetCm * 10;
+
+        let s = `<defs>
+          <marker id="vista-arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0ea5e9" />
+          </marker>
+        </defs>`;
+
+        // Floor fill (limestone tile vs champagne oak wood)
+        const floorBg = p.woodFloor
+          ? 'color-mix(in srgb, #b8a58e 32%, var(--card))'
+          : 'color-mix(in srgb, #d6d0c4 28%, var(--card))';
+        s += rect(0, 0, ROOM_W, ROOM_D, floorBg);
+
+        // North 28F Puhe River Balcony (220×105cm, centered over X=550..2750)
+        s += rect(550, -1050, 2200, 1050, 'rgba(14,165,233,0.12)', '#0284c7', 1.6, 'stroke-dasharray="4 3"');
+        s += line(550, -1050, 2750, -1050, '#0284c7', 4.5); // 1.1m+ safety railing
+        s += label(1650, -640, '28F 蒲河观景阳台', 'svg-label', 10.2, '#0369a1');
+        s += label(1650, -390, '220×105cm · 1.1m+极窄玻璃护栏', 'svg-sub', 7.8, 'var(--muted-foreground)');
+
+        // South open portal to foyer / living room
+        s += line(0, ROOM_D, ROOM_W, ROOM_D, '#94a3b8', 1.4, 'stroke-dasharray="5 4"');
+        s += label(1650, ROOM_D + 165, '↓ 开放连通入户玄关 & 客厅（11.05m 南北视廊） ↓', 'svg-sub', 8.2, 'var(--muted-foreground)');
+
+        // Green shear walls (100% preserved!)
+        s += line(0, 0, 0, ROOM_D, '#059669', 8);            // West shear wall
+        s += line(ROOM_W, 0, ROOM_W, ROOM_D, '#059669', 8);  // East shear wall
+        s += line(0, 0, 750, 0, '#059669', 8);               // North-West shear corner (75cm)
+        s += line(2550, 0, ROOM_W, 0, '#059669', 8);         // North-East shear corner (75cm)
+
+        // North 180cm opening: LEFT 70cm SINGLE HINGED DOOR + RIGHT 110cm LARGE FIXED TRIPLE-GLAZED WINDOW!
+        // Single hinged door (X=750..1450)
+        s += line(750, 0, 1450, 0, '#0284c7', 5);
+        s += line(750, 0, 750, 620, '#0284c7', 2.2); // subtle ajar indicator
+        if (L.arcs) {
+          s += arcPath(750, 0, 700, 0, 90, '#0284c7', 1.2);
+        }
+        s += label(1100, 175, '单扇平开门', 'svg-sub', 7.5, '#0369a1');
+        s += label(1100, 325, '70cm', 'svg-sub', 7.2, '#0369a1');
+
+        // Divider mullion at X=1450
+        s += line(1450, -35, 1450, 35, '#0f172a', 3);
+
+        // Large fixed triple-glazed picture window (X=1450..2550)
+        s += rect(1450, -35, 1100, 70, 'rgba(56,189,248,0.35)', '#0284c7', 1.8);
+        s += line(1450, 0, 2550, 0, '#0284c7', 1.2);
+        s += label(2000, 175, '大块固定三玻落地窗', 'svg-sub', 7.8, '#0369a1');
+        s += label(2000, 325, '110cm 整块无框挡', 'svg-sub', 7.0, '#0369a1');
+
+        // Demolished TLM1621 doorway piers (Y=2050) + sill — synced with westMode
+        if (L.demo) {
+          s += line(750, -50, 2550, -50, '#ef4444', 2, 'stroke-dasharray="5 4"');
+          if (!p.hasGlassDoor) {
+            if (state.westMode === 'bare_exposed') {
+              s += line(0, 2050, 850, 2050, '#ef4444', 3.2, 'stroke-dasharray="7 5"');
+            } else if (state.westMode === 'sym_closet') {
+              s += line(600, 2050, 850, 2050, '#ef4444', 3.2, 'stroke-dasharray="7 5"');
+            }
+            s += line(2450, 2050, 2700, 2050, '#ef4444', 3.2, 'stroke-dasharray="7 5"');
+            if (state.westMode === 'keep_pier') {
+              s += label(1720, 2050, '东门垛已拆 · 保留西门垛', 'svg-sub', 7.6, '#dc2626');
+            } else if (state.westMode === 'bare_exposed') {
+              s += label(1650, 2050, '已拆 TLM1621（灶台探出 60cm）', 'svg-sub', 7.6, '#dc2626');
+            } else if (state.westMode === 'sym_closet') {
+              s += label(1650, 2050, '已拆 TLM1621（东西 60cm 对称通柜）', 'svg-sub', 7.4, '#dc2626');
+            }
+          }
+        }
+        // Keep original West stub pier (yellow lightweight wall, true 85cm deep hiding 60cm cooktop!)
+        if (state.westMode === 'keep_pier') {
+          s += line(0, 2050, 850, 2050, '#eab308', 6.5);
+          s += label(425, 2175, '留原西门垛 85cm', 'svg-sub', 7.2, '#b45309');
+        }
+        // Highlight exposed 60cm cooktop cabinet end panel when demolished bare
+        if (state.westMode === 'bare_exposed') {
+          s += line(0, 2000, 600, 2000, '#f59e0b', 3.5);
+          s += label(300, 2150, '探出 60cm 见光侧', 'svg-sub', 6.8, '#d97706');
+        }
+
+        // Scheme C: Slim 3-panel crystal-clear glass sliding partition spanning the exact 210cm clear opening (X=600..2700)
+        if (p.hasGlassDoor) {
+          s += rect(600, 2025, 2100, 50, 'rgba(56,189,248,0.28)', '#0284c7', 1.4);
+          s += line(1300, 2025, 1300, 2075, '#0f172a', 1.5);
+          s += line(2000, 2025, 2000, 2075, '#0f172a', 1.5);
+          s += label(1650, 1920, '极窄三联动透明玻璃门（210cm 洞口 · 无地轨）', 'svg-sub', 7.6, '#0369a1');
+        }
+
+        // NW Flue shaft (46×54cm)
+        s += rect(40, 40, 460, 540, 'rgba(225,29,72,0.22)', '#e11d48', 1.4);
+        s += line(40, 40, 500, 580, '#e11d48', 1);
+        s += label(270, 310, '烟道', 'svg-sub', 8.2, '#be123c');
+
+        // West coat closet (60×238cm flush with cooktop) OR flat wall electrical box
+        if (state.westMode === 'sym_closet') {
+          s += rect(0, 2070, 600, 2380, 'color-mix(in srgb, #b45309 20%, var(--card))', '#92400e', 1.6, 'rx="2"');
+          s += rect(0, 3150, 600, 900, 'rgba(217,119,6,0.22)', '#92400e', 1.1);
+          const [clx, cly] = px(300, 3260);
+          s += `<text x="${clx}" y="${cly}" class="svg-sub" font-size="7.4" font-weight="700" fill="#78350f" transform="rotate(-90 ${clx} ${cly})">封闭玄关衣柜 60×238 (防油烟+手机钥匙台)</text>`;
+        } else {
+          // Electrical box marker on flat West dining wall (from VR site photo!)
+          s += rect(15, 2920, 65, 420, 'rgba(245,158,11,0.35)', '#d97706', 1.1);
+          const [ex, ey] = px(200, 3130);
+          s += `<text x="${ex}" y="${ey}" class="svg-sub" font-size="7.2" fill="#b45309" transform="rotate(-90 ${ex} ${ey})">强电箱(挂画挡)</text>`;
+        }
+
+        // West Kitchen Cooktop Cabinet (60×136cm)
+        s += rect(0, 640, 600, 1360, 'color-mix(in srgb, #f5f5f4 80%, var(--card))', '#78716c', 1.5, 'rx="2"');
+        s += rect(100, 960, 400, 680, 'var(--card)', '#334155', 1.2, 'rx="3"');
+        s += `<circle cx="${px(300, 1140)[0]}" cy="${px(300, 1140)[1]}" r="4.6" fill="none" stroke="#0f172a" stroke-width="1.2" />`;
+        s += `<circle cx="${px(300, 1450)[0]}" cy="${px(300, 1450)[1]}" r="4.6" fill="none" stroke="#0f172a" stroke-width="1.2" />`;
+        const [wx, wy] = px(300, 1320);
+        s += `<text x="${wx}" y="${wy}" class="svg-sub" font-size="7.5" fill="#475569" transform="rotate(-90 ${wx} ${wy})">灶具烟机 60×136</text>`;
+
+        // East Wall 4.4m Flush Continuous Cabinet Run (X=2700..3300)
+        // 1) Sink & prep (Y=50..2150)
+        s += rect(2700, 50, 600, 2100, 'color-mix(in srgb, #f5f5f4 80%, var(--card))', '#78716c', 1.5, 'rx="2"');
+        s += rect(2800, 260, 400, 660, 'rgba(14,165,233,0.12)', '#0284c7', 1.2, 'rx="3"');
+        const [sx, sy] = px(3000, 1480);
+        s += `<text x="${sx}" y="${sy}" class="svg-sub" font-size="8" font-weight="700" fill="#475569" transform="rotate(-90 ${sx} ${sy})">水槽切配 210cm</text>`;
+        // Red water/drain dot
+        const [rdx, rdy] = px(3245, 590);
+        s += `<circle cx="${rdx}" cy="${rdy}" r="3.4" fill="#e11d48" />`;
+
+        // 2) Zero-gap built-in fridge (Y=2180..3080)
+        s += rect(2700, 2180, 600, 900, 'rgba(14,165,233,0.18)', '#0284c7', 1.5, 'rx="2"');
+        const [fx, fy] = px(3000, 2630);
+        s += `<text x="${fx}" y="${fy}" class="svg-sub" font-size="8" font-weight="700" fill="#0369a1" transform="rotate(-90 ${fx} ${fy})">零嵌冰箱 90cm</text>`;
+
+        // 3) Oven/steamer tower + oak water/coffee bar niche (Y=3100..4420)
+        s += rect(2700, 3100, 600, 1320, 'color-mix(in srgb, #b45309 20%, var(--card))', '#92400e', 1.5, 'rx="2"');
+        const [ox, oy] = px(3000, 3760);
+        s += `<text x="${ox}" y="${oy}" class="svg-sub" font-size="8" font-weight="700" fill="#78350f" transform="rotate(-90 ${ox} ${oy})">蒸烤水吧 132cm</text>`;
+
+        // Dining table (90×160cm vertical) + 6 chairs (auto-centered in clear width!)
+        const isSymCloset = state.westMode === 'sym_closet';
+        const tableX = isSymCloset ? 1200 : BASE_TABLE_X;
+        const westAisleCm = isSymCloset ? 60 : 87;
+        const eastAisleCm = isSymCloset ? 60 : 93;
+        s += rect(tableX, tY, TABLE_W, TABLE_L, 'color-mix(in srgb, #92400e 22%, var(--card))', '#78350f', 1.6, 'rx="5"');
+        [270, 800, 1330].forEach((dy) => {
+          s += rect(tableX - 240, tY + dy - 160, 200, 320, 'var(--card)', '#92400e', 1, 'rx="3"');
+          s += rect(tableX + TABLE_W + 40, tY + dy - 160, 200, 320, 'var(--card)', '#92400e', 1, 'rx="3"');
+        });
+        s += label(tableX + TABLE_W / 2, tY + TABLE_L / 2, '长餐桌', 'svg-label', 9.2, '#78350f');
+        s += label(tableX + TABLE_W / 2, tY + TABLE_L / 2 + 190, '160×90cm', 'svg-sub', 7.8, '#92400e');
+
+        // River vista axis arrow
+        if (L.vista) {
+          const [vx, vy1] = px(1850, 1780);
+          const [, vy2] = px(1850, 560);
+          s += `<line x1="${vx}" y1="${vy1}" x2="${vx}" y2="${vy2}" stroke="#0ea5e9" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#vista-arr)" opacity="0.82" />`;
+          s += label(1850, 1210, '28F 蒲河视廊', 'svg-sub', 7.8, '#0284c7');
+        }
+
+        // Internal clear dimension lines
+        if (L.dims) {
+          s += dimLine(600, 1480, 2700, 1480, '210cm', '#059669');
+          const aisleColor = isSymCloset ? '#d97706' : '#0284c7';
+          s += dimLine(isSymCloset ? 600 : 0, tY + TABLE_L / 2 + 410, tableX, tY + TABLE_L / 2 + 410, `${westAisleCm}cm`, aisleColor);
+          s += dimLine(tableX + TABLE_W, tY + TABLE_L / 2 + 410, 2700, tY + TABLE_L / 2 + 410, `${eastAisleCm}cm`, aisleColor);
+        }
+
+        // Outer CAD dimension lines
+        const outer = `
+          <g fill="var(--muted-foreground)" stroke="var(--muted-foreground)" stroke-width="0.9">
+            <line x1="0" y1="-132" x2="75" y2="-132" /><line x1="0" y1="-138" x2="0" y2="-126" /><line x1="75" y1="-138" x2="75" y2="-126" />
+            <text x="37.5" y="-146" stroke="none" class="svg-dim" font-size="9.5">75绿墙</text>
+            <line x1="75" y1="-132" x2="145" y2="-132" /><line x1="145" y1="-138" x2="145" y2="-126" />
+            <text x="110" y="-146" stroke="none" class="svg-dim" font-size="9.5" fill="#0284c7">70平开门</text>
+            <line x1="145" y1="-132" x2="255" y2="-132" /><line x1="255" y1="-138" x2="255" y2="-126" />
+            <text x="200" y="-146" stroke="none" class="svg-dim" font-size="9.5" fill="#0284c7">110固定三玻</text>
+            <line x1="255" y1="-132" x2="330" y2="-132" /><line x1="330" y1="-138" x2="330" y2="-126" />
+            <text x="292.5" y="-146" stroke="none" class="svg-dim" font-size="9.5">75绿墙</text>
+            <line x1="-28" y1="0" x2="-28" y2="205" /><line x1="-34" y1="0" x2="-22" y2="0" /><line x1="-34" y1="205" x2="-22" y2="205" />
+            <text x="-46" y="102.5" stroke="none" class="svg-dim" font-size="10" transform="rotate(-90 -46 102.5)">205cm (厨房)</text>
+            <line x1="-28" y1="205" x2="-28" y2="450" /><line x1="-34" y1="450" x2="-22" y2="450" />
+            <text x="-46" y="327.5" stroke="none" class="svg-dim" font-size="10" transform="rotate(-90 -46 327.5)">245cm (餐厅)</text>
+            <line x1="358" y1="0" x2="358" y2="450" /><line x1="352" y1="0" x2="364" y2="0" /><line x1="352" y1="450" x2="364" y2="450" />
+            <text x="376" y="225" stroke="none" class="svg-dim" font-size="10.2" transform="rotate(90 376 225)">450cm（东墙通体柜 4.4m）</text>
+          </g>`;
+
+        svgEl.innerHTML = s + outer;
+
+        const northGapCm = Math.round((tY - 2050) / 10);
+        clearanceCards.innerHTML = `
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
+            <div class="text-[11px] text-[var(--muted-foreground)]">餐桌西 / 东侧净过道</div>
+            <div class="text-lg font-extrabold tabular-nums ${isSymCloset ? 'text-amber-600 dark:text-amber-400' : 'text-[var(--primary)]'}">${westAisleCm} / ${eastAisleCm} cm</div>
+            <div class="text-[10px] text-[var(--muted-foreground)]">${isSymCloset ? '⚠️ 净宽 210cm 偏紧（或衣柜缩至 45–50cm）' : '双侧均 ≥85cm 舒适通行'}</div>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
+            <div class="text-[11px] text-[var(--muted-foreground)]">厨房中轴净操作宽</div>
+            <div class="text-lg font-extrabold tabular-nums text-emerald-600 dark:text-emerald-400">210 cm</div>
+            <div class="text-[10px] text-[var(--muted-foreground)]">双人备菜转身极宽敞</div>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
+            <div class="text-[11px] text-[var(--muted-foreground)]">北窗蒲河观景开口</div>
+            <div class="text-sm font-extrabold text-sky-700 dark:text-sky-300 pt-1">70平开门 + 110三玻</div>
+            <div class="text-[10px] text-[var(--muted-foreground)]">共 180cm · 保留双侧绿角墙</div>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
+            <div class="text-[11px] text-[var(--muted-foreground)]">餐桌距厨房分界线</div>
+            <div class="text-lg font-extrabold tabular-nums text-emerald-600 dark:text-emerald-400">${northGapCm} cm</div>
+            <div class="text-[10px] text-[var(--muted-foreground)]">${p.hasGlassDoor ? '三联动玻璃门前留足拉开距' : '开放动线畅通无阻'}</div>
+          </div>`;
+
+        presetVerdict.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <strong class="text-sm">${p.label}</strong>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${p.pillClass}">${p.badge}</span>
+          </div>
+          <p class="text-[var(--foreground)]">${p.verdict}</p>
+          <div class="text-[11px] text-[var(--muted-foreground)] space-y-0.5 pt-1 border-t border-[var(--border)]">
+            <div><strong class="text-emerald-600 dark:text-emerald-400">优点：</strong>${p.pros}</div>
+            <div><strong class="text-amber-600 dark:text-amber-400">留意：</strong>${p.cons}</div>
+          </div>`;
+
+        document.querySelectorAll('[data-preset]').forEach((btn) => {
+          const act = btn.dataset.preset === state.preset;
+          btn.className = `px-3 py-1.5 rounded-xl border text-xs font-semibold transition-colors whitespace-nowrap ${
+            act ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]' : 'border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)]/60 text-[var(--foreground)]'
+          }`;
+        });
+      }
+
+      presetTabs.innerHTML = Object.values(PRESETS).map((p) => `<button type="button" data-preset="${p.key}">${p.tabLabel}</button>`).join('');
+      presetTabs.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-preset]');
+        if (!btn) return;
+        state.preset = btn.dataset.preset;
+        renderPlan();
+        renderHeroImage();
+      });
+      tableYSlider.addEventListener('input', () => {
+        state.tableOffsetCm = Number(tableYSlider.value);
+        tableYVal.textContent = `${state.tableOffsetCm > 0 ? '+' : ''}${state.tableOffsetCm} cm`;
+        renderPlan();
+      });
+      ['dims', 'demo', 'arcs', 'vista'].forEach((k) =>
+        document.getElementById(`layer-${k}`).addEventListener('change', (e) => {
+          state.layers[k] = e.target.checked;
+          renderPlan();
+        })
+      );
+
+      // Section 2: Hero 16:9 Render Switcher
+      const renderSwitcher = document.getElementById('render-switcher');
+      const heroImg = document.getElementById('hero-render-img');
+      const heroBadge = document.getElementById('hero-render-badge');
+      const heroTag = document.getElementById('hero-render-tag');
+      const heroTitle = document.getElementById('hero-render-title');
+      const heroDesc = document.getElementById('hero-render-desc');
+      const heroRaw = document.getElementById('hero-render-raw');
+      const heroZoom = document.getElementById('hero-render-zoom');
+
+      renderSwitcher.innerHTML = RENDERS.map((r) => `<button type="button" role="tab" data-rkey="${r.key}">${r.label.replace(/^方案\s*/, '')}${r.code === 'A' ? ' ★' : ''}</button>`).join('');
+      function renderHeroImage() {
+        const cur = RENDERS.find((r) => r.key === state.preset) || RENDERS[0];
+        heroImg.src = cur.img;
+        heroImg.alt = cur.label;
+        heroImg.dataset.caption = `${cur.label} — ${cur.desc}`;
+        heroBadge.textContent = cur.label;
+        heroTag.textContent = cur.badge;
+        heroTag.className = `absolute top-3 right-3 px-2.5 py-1 rounded-full text-xs font-bold shadow-sm pointer-events-none ${cur.badgeClass}`;
+        heroTitle.textContent = cur.label;
+        heroDesc.textContent = cur.desc;
+        heroRaw.href = cur.img;
+        renderSwitcher.querySelectorAll('button[data-rkey]').forEach((btn) => {
+          const act = btn.dataset.rkey === cur.key;
+          btn.setAttribute('aria-selected', act ? 'true' : 'false');
+          btn.className = `px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap ${
+            act ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] shadow-sm' : 'border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)]/60 text-[var(--foreground)]'
+          }`;
+        });
+      }
+      renderSwitcher.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-rkey]');
+        if (!btn) return;
+        state.preset = btn.dataset.rkey;
+        renderPlan();
+        renderHeroImage();
+      });
+      heroZoom.addEventListener('click', () => {
+        const cur = RENDERS.find((r) => r.key === state.preset) || RENDERS[0];
+        if (window.GuideUI && window.GuideUI.openLightbox) {
+          window.GuideUI.openLightbox(cur.img, `${cur.label} — ${cur.desc}`);
+        }
+      });
+
+      // Section 2B: West Wall Junction Switcher (synced with Section 1 floor plan!)
+      const westSwitcher = document.getElementById('west-switcher');
+      const westImg = document.getElementById('west-render-img');
+      const westBadge = document.getElementById('west-render-badge');
+      const westTag = document.getElementById('west-render-tag');
+      const westTitle = document.getElementById('west-render-title');
+      const westDesc = document.getElementById('west-render-desc');
+      const westRaw = document.getElementById('west-render-raw');
+      const westZoom = document.getElementById('west-render-zoom');
+
+      westSwitcher.innerHTML = Object.values(WEST_MODES)
+        .map((w) => `<button type="button" role="tab" data-wtab="${w.key}">${w.tabLabel}</button>`)
+        .join('');
+
+      function renderWestWall() {
+        const cur = WEST_MODES[state.westMode] || WEST_MODES.sym_closet;
+        westImg.src = cur.img;
+        westImg.alt = cur.label;
+        westImg.dataset.caption = `${cur.label} — ${cur.desc}`;
+        westBadge.textContent = cur.label;
+        westTag.textContent = cur.badge;
+        westTag.className = `absolute top-3 right-3 px-2.5 py-1 rounded-full text-xs font-bold shadow-sm pointer-events-none ${cur.badgeClass}`;
+        westTitle.textContent = cur.label;
+        westDesc.textContent = cur.desc;
+        westRaw.href = cur.img;
+        westSwitcher.querySelectorAll('button[data-wtab]').forEach((btn) => {
+          const act = btn.dataset.wtab === cur.key;
+          btn.setAttribute('aria-selected', act ? 'true' : 'false');
+          btn.className = `px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap ${
+            act ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] shadow-sm' : 'border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)]/60 text-[var(--foreground)]'
+          }`;
+        });
+        document.querySelectorAll('.wmode-btn').forEach((btn) => {
+          const act = btn.dataset.wmode === cur.key;
+          btn.className = `wmode-btn px-2 py-1.5 rounded-lg border text-[11px] font-semibold transition-colors ${
+            act ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]' : 'border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]/60 text-[var(--foreground)]'
+          }`;
+        });
+      }
+      function setWestMode(mode) {
+        state.westMode = mode;
+        renderPlan();
+        renderWestWall();
+      }
+      westSwitcher.addEventListener('click', (e) => {
+        const b = e.target.closest('button[data-wtab]');
+        if (b) setWestMode(b.dataset.wtab);
+      });
+      document.getElementById('west-plan-toggle').addEventListener('click', (e) => {
+        const b = e.target.closest('button[data-wmode]');
+        if (b) setWestMode(b.dataset.wmode);
+      });
+      westZoom.addEventListener('click', () => {
+        const cur = WEST_MODES[state.westMode] || WEST_MODES.sym_closet;
+        if (window.GuideUI && window.GuideUI.openLightbox) {
+          window.GuideUI.openLightbox(cur.img, `${cur.label} — ${cur.desc}`);
+        }
+      });
+
+      // Section 2C: Dining Pendant Lighting Switcher (6 Options — PH 5 Saucer Default!)
+      const LIGHT_OPTIONS = [
+        {
+          key: 'saucer_pendant',
+          tabLabel: '★ 1 · 意式多层折光飞碟灯（默认）',
+          label: '1 · 意式多层折光飞碟灯',
+          badge: '★ 当前默认',
+          badgeClass: 'bg-emerald-600 text-white',
+          img: './kitchen/kitchen_light_5_saucer_pendant.jpg',
+          desc: '已定调默认！灵感来自 PH 5 的哑光暖白 + 香槟黄铜多层折光飞碟吊灯（2700K，纯平顶去明装筒灯），层叠反射做到餐桌零眩光聚光，在真实 2.10m 净宽里精致温馨。'
+        },
+        {
+          key: 'paper_globe',
+          tabLabel: '2 · 野口勇风和纸球灯（Akari）',
+          label: '2 · 野口勇风和纸球灯',
+          badge: '侘寂氛围',
+          badgeClass: 'bg-amber-600 text-white',
+          img: './kitchen/kitchen_light_2_paper_globe.jpg',
+          desc: '去掉前排明装筒灯还原纯平顶，换上约 50–55cm 宽手工和纸竹骨球灯（2700K 柔和月光感），视觉极度松弛温暖；开放式餐厨需配大吸力烟机并适当吊高防油烟。'
+        },
+        {
+          key: 'brass_4globe',
+          tabLabel: '3 · 拉丝黄铜四头乳白球（原款对照）',
+          label: '3 · 拉丝黄铜四头乳白球',
+          badge: '原款对照',
+          badgeClass: 'bg-rose-600 text-white',
+          img: './kitchen/kitchen_light_1_brass_4globe.jpg',
+          desc: '早期基准对照款：横向拉丝黄铜杆 + 四颗磨砂云石/乳白球灯罩（2700K），呼应既有实木餐桌与对称暖木壁龛，玻璃灯罩耐油烟好擦洗。'
+        },
+        {
+          key: 'no_pendant',
+          tabLabel: '4 · 去吊灯 · 纯平顶隐形光',
+          label: '4 · 去吊灯 · 纯平顶隐形光',
+          badge: '零遮挡河景',
+          badgeClass: 'bg-slate-600 text-white',
+          img: './kitchen/kitchen_light_6_no_pendant.jpg',
+          desc: '彻底去掉吊灯与前排明装筒灯，留出极致干净的纯平顶！日间靠 28F 蒲河窗景自然采光，夜间由西侧手机钥匙壁龛、东侧水吧壁龛及吊柜底灯带撑起层次，零积灰油烟。'
+        }
+      ];
+      state.lightKey = 'saucer_pendant';
+
+      const lightSwitcher = document.getElementById('light-switcher');
+      const lightImg = document.getElementById('light-render-img');
+      const lightBadge = document.getElementById('light-render-badge');
+      const lightTag = document.getElementById('light-render-tag');
+      const lightTitle = document.getElementById('light-render-title');
+      const lightDesc = document.getElementById('light-render-desc');
+      const lightRaw = document.getElementById('light-render-raw');
+      const lightZoom = document.getElementById('light-render-zoom');
+
+      lightSwitcher.innerHTML = LIGHT_OPTIONS
+        .map((l) => `<button type="button" role="tab" data-lkey="${l.key}">${l.tabLabel}</button>`)
+        .join('');
+
+      function renderLighting() {
+        const cur = LIGHT_OPTIONS.find((l) => l.key === state.lightKey) || LIGHT_OPTIONS[0];
+        lightImg.src = cur.img;
+        lightImg.alt = cur.label;
+        lightImg.dataset.caption = `${cur.label} — ${cur.desc}`;
+        lightBadge.textContent = cur.label;
+        lightTag.textContent = cur.badge;
+        lightTag.className = `absolute top-3 right-3 px-2.5 py-1 rounded-full text-xs font-bold shadow-sm pointer-events-none ${cur.badgeClass}`;
+        lightTitle.textContent = cur.label;
+        lightDesc.textContent = cur.desc;
+        lightRaw.href = cur.img;
+        lightSwitcher.querySelectorAll('button[data-lkey]').forEach((btn) => {
+          const act = btn.dataset.lkey === cur.key;
+          btn.setAttribute('aria-selected', act ? 'true' : 'false');
+          btn.className = `px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap ${
+            act ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] shadow-sm' : 'border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)]/60 text-[var(--foreground)]'
+          }`;
+        });
+      }
+      lightSwitcher.addEventListener('click', (e) => {
+        const b = e.target.closest('button[data-lkey]');
+        if (!b) return;
+        state.lightKey = b.dataset.lkey;
+        renderLighting();
+      });
+      lightZoom.addEventListener('click', () => {
+        const cur = LIGHT_OPTIONS.find((l) => l.key === state.lightKey) || LIGHT_OPTIONS[0];
+        if (window.GuideUI && window.GuideUI.openLightbox) {
+          window.GuideUI.openLightbox(cur.img, `${cur.label} — ${cur.desc}`);
+        }
+      });
+
+      renderPlan();
+      renderHeroImage();
+      renderWestWall();
+      renderLighting();
+    })();
+  </script>
+</body>
+</html>

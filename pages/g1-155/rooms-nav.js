@@ -107,10 +107,11 @@
     {
       key: 'real-kitchen',
       emoji: '🍽️',
-      title: '28F 蒲河实景餐厨',
-      sub: '真实 28F 蒲河湾窗景 + 5 地面',
-      count: '5 图',
-      href: './rooms.html#kitchen'
+      title: '28F 蒲河河景开放餐厨 · 三玻平开门',
+      sub: '3.3×4.5m 实测平面图 + 4 套同机位效果图',
+      count: '5 图 + 平面',
+      href: './kitchen.html',
+      featured: true
     }
   ];
 
@@ -275,7 +276,7 @@
       headerTitle: '实际建筑落地 · 逐项实景对比',
       headerBadge: '已上线 6 项',
       items: REAL_ITEMS,
-      isSectionActive: (ap) => ap === 'real-compare' || ap === 'living-room' || ap === 'master-bedroom' || ap === 'north-study',
+      isSectionActive: (ap) => ap === 'real-compare' || ap === 'living-room' || ap === 'master-bedroom' || ap === 'north-study' || ap === 'kitchen',
       activeTriggerCls: 'px-3 py-2 rounded-xl border border-amber-600 bg-amber-600 text-white text-xs font-semibold transition-colors inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer',
       idleTriggerCls: 'px-3 py-2 rounded-xl border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-xs font-semibold text-emerald-700 dark:text-emerald-300 transition-colors inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer',
       activeRowCls: 'bg-amber-500/12 text-amber-700 dark:text-amber-300',
@@ -283,6 +284,7 @@
       getActiveKey: (ap) => {
         if (ap === 'master-bedroom') return 'master-bedroom';
         if (ap === 'north-study') return 'north-study';
+        if (ap === 'kitchen') return 'real-kitchen';
         if (ap === 'real-compare') return 'real-compare';
         if (ap === 'living-room') {
           return (window.location.hash || '') === '#site' ? 'site' : 'living-room';
