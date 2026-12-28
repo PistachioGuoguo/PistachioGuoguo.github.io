@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AX-G1-HXFD · 北卧并入主卧大套房：书柜 + 书桌 4 方案测算台</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #64748b;
+      --primary: #0284c7;
+      --primary-foreground: #ffffff;
+    }
+    html.dark {
+      --background: #0b1120;
+      --card: #111827;
+      --border: #1f2937;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --primary: #38bdf8;
+      --primary-foreground: #082f49;
+    }
+    html { scroll-behavior: smooth; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .zoomable { cursor: zoom-in; }
+    input[type="checkbox"], input[type="range"] { accent-color: var(--primary); }
+    .svg-label {
+      font-weight: 700;
+      text-anchor: middle;
+      dominant-baseline: middle;
+      pointer-events: none;
+    }
+    .svg-sub {
+      text-anchor: middle;
+      dominant-baseline: middle;
+      pointer-events: none;
+    }
+    .svg-dim {
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+      text-anchor: middle;
+      dominant-baseline: middle;
+      pointer-events: none;
+    }
+    .plan-grid {
+      background-image:
+        linear-gradient(to right, color-mix(in srgb, var(--border) 38%, transparent) 1px, transparent 1px),
+        linear-gradient(to bottom, color-mix(in srgb, var(--border) 38%, transparent) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    section[id] { scroll-margin-top: 4.5rem; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5">
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+      <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
+        <div class="space-y-1.5 min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-600 text-white">
+              AX-G1-HXFD · A 当前方案（套房联动）
+            </span>
+            <span class="text-xs font-medium text-[var(--muted-foreground)]">
+              北书房 + 主卧 = 28.5㎡（含主卫 35.2㎡）· 封主卧原门 M0923 · 4 张 16:9 锁帧效果图（1344×756）
+            </span>
+          </div>
+          <h1 class="text-lg sm:text-2xl font-bold tracking-tight">
+            封主卧原门 · 经北书房进主卧：28.5㎡ 套房平面与 4 方案效果图
+          </h1>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] max-w-3xl">
+            与总平面图「<strong>A · 当前方案</strong>」严格同步：<strong>封堵主卧西门 M0923</strong>（主卧西墙变 5.4m 整墙），<strong>仅拆北书房南黄墙东段 150cm</strong>，保留西侧<strong>北书房原门 M0921</strong> 作为套房唯一入口——<strong>零动绿色剪力墙</strong>，285cm 大书柜零卡死齐平收口！
+          </p>
+        </div>
+        <button id="theme-toggle" type="button" class="px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-semibold transition-colors whitespace-nowrap self-start shrink-0">
+          🌙 深色模式
+        </button>
+      </div>
+
+      <div class="pt-3 border-t border-[var(--border)] flex flex-wrap items-center gap-2">
+        <a href="../../index.html" class="px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-semibold transition-colors inline-flex items-center gap-1 whitespace-nowrap">
+          ← 返回首页
+        </a>
+        <a href="./index.html" class="px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-semibold transition-colors inline-flex items-center gap-1 whitespace-nowrap">
+          📐 平面结构设计图
+        </a>
+        <div data-renders-menu data-active="north-study" class="relative inline-block"></div>
+        <div data-real-menu data-active="north-study" class="relative inline-block"></div>
+        <a href="./design-guide.html" class="px-3 py-2 rounded-xl border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 text-xs font-semibold text-amber-700 dark:text-amber-400 transition-colors inline-flex items-center gap-1 whitespace-nowrap">
+          📖 7 大理想视觉画册
+        </a>
+      </div>
+    </header>
+
+    <!-- Quick Jump Bar -->
+    <nav class="sticky top-2 z-30 bg-[var(--card)]/95 backdrop-blur border border-[var(--border)] rounded-2xl px-3 py-2 overflow-x-auto no-scrollbar shadow-sm">
+      <div class="inline-flex sm:flex items-center gap-1.5 min-w-max sm:min-w-0 text-xs font-semibold">
+        <a href="#floorplan-calc" class="px-3 py-1.5 rounded-lg bg-[var(--primary)]/10 text-[var(--primary)] hover:bg-[var(--primary)]/20 transition-colors">📐 打通套房 1:1 平面图</a>
+        <a href="#renders-compare" class="px-3 py-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--background)] transition-colors">🖼️ A / B / C / D 效果图</a>
+        <a href="#decision" class="px-3 py-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--background)] transition-colors">📋 四方案选型对比</a>
+      </div>
+    </nav>
+
+    <!-- Core Verdict Callout -->
+    <div class="rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 text-xs sm:text-sm space-y-1">
+      <div class="font-bold text-emerald-700 dark:text-emerald-300">
+        ✅ 已与总图「A · 当前方案」同步：封主卧原门 M0923 · 从北书房 M0921 进主卧！
+      </div>
+      <p class="text-[var(--foreground)] leading-relaxed">
+        <strong>最小拆改高收益：</strong>① <strong>蓝线封堵</strong>主卧原西门 <code>M0923</code>（主卧西墙升级 <strong>5.40m 完整整墙</strong>，零门洞干扰且隐私翻倍）；② <strong>红虚线仅拆</strong>北书房南黄墙东段 <code>150cm</code>（西侧原门 <code>M0921</code> 保留作套房唯一入口）；③ <strong>零动绿墙</strong>，285cm 三组大书柜顺东剪力墙齐平收口（距主卫门 <code>M0821</code> 仍余 <code>20cm</code>）。
+      </p>
+    </div>
+
+    <!-- Section 1: Full Merged-Suite North-South 1:1 Interactive Floor Plan -->
+    <section id="floorplan-calc" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold">1. A · 当前方案 · 上北下南 1:1 互动平面图</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">上方北书房（275×290cm）保留西侧 M0921 为套房入口，东段 150cm 黄墙拆除直通主卧；下方主卧西墙封门 M0923 变整墙</p>
+        </div>
+        <span class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--background)] text-xs font-semibold text-[var(--muted-foreground)] whitespace-nowrap self-start">
+          🧭 固定朝向：上北下南
+        </span>
+      </div>
+
+      <!-- Single row of 4 preset tabs -->
+      <div id="preset-tabs" class="flex flex-wrap gap-2"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <!-- SVG Canvas -->
+        <div class="lg:col-span-7 xl:col-span-8 bg-[var(--background)] border border-[var(--border)] rounded-2xl overflow-hidden min-w-0">
+          <div class="px-3.5 py-2 border-b border-[var(--border)] flex flex-wrap items-center gap-x-3.5 gap-y-1 text-[11px] text-[var(--muted-foreground)]">
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-2 rounded-sm bg-emerald-600 inline-block"></span>剪力墙（不动）</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-2 rounded-sm bg-amber-400 border border-amber-600 inline-block"></span>轻质墙</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-0.5 bg-rose-500 inline-block"></span>拆东段 150cm 黄墙</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-2 rounded-sm bg-sky-500 inline-block"></span>窗户 / 封门 M0923</span>
+            <span class="ml-auto font-semibold text-[var(--primary)]">📷 站主卧望北：经书房进主卧</span>
+          </div>
+          <div class="plan-grid p-3 sm:p-5 flex justify-center items-center">
+            <svg id="suite-svg" viewBox="-78 -56 660 950" class="w-full max-w-[490px] h-auto block select-none" role="img" aria-label="北卧并入主卧 30.4㎡ 总统套房上北下南平面图"></svg>
+          </div>
+        </div>
+
+        <!-- Right Controls + Live Readouts -->
+        <aside class="lg:col-span-5 xl:col-span-4 space-y-3 min-w-0">
+          <div id="clearance-cards" class="grid grid-cols-2 gap-2.5"></div>
+          <div id="preset-verdict" class="rounded-2xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-2 text-xs leading-relaxed"></div>
+
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-3.5 text-xs">
+            <div class="font-bold text-sm">书桌位置微调 & 图层开关</div>
+
+            <div class="space-y-1">
+              <div class="flex items-center justify-between">
+                <label for="desk-offset-slider" class="font-medium" id="desk-offset-label">书桌位置微调</label>
+                <span id="desk-offset-val" class="font-bold tabular-nums text-[var(--primary)]">0 cm</span>
+              </div>
+              <input id="desk-offset-slider" type="range" min="-25" max="25" step="5" value="0" class="w-full" />
+              <div class="flex justify-between text-[10px] text-[var(--muted-foreground)]"><span>-25cm</span><span>默认居中</span><span>+25cm</span></div>
+            </div>
+
+            <div class="pt-2 border-t border-[var(--border)] flex flex-wrap gap-x-3.5 gap-y-2">
+              <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="layer-dims" checked /> 尺寸标注</label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="layer-demo" checked /> 拆改标注</label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="layer-arcs" checked /> 开门弧线</label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="layer-flow" checked /> 采光动线</label>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--background)] p-3.5 text-xs space-y-1.5">
+            <div class="font-bold text-[var(--foreground)]">主卧睡眠区保持定稿不变：</div>
+            <div class="text-[var(--muted-foreground)] leading-relaxed">
+              • 东墙：双人床 <code>190×207</code> + 双床头柜 <code>67×48×2</code><br/>
+              • 西墙：四门衣柜 <code>205×58×225</code>（净走道 <code>115cm</code>）<br/>
+              • 西南角：欧式单人沙发 <code>127×95</code>（不挡角窗）
+            </div>
+            <a href="./master-bedroom.html" class="inline-flex items-center gap-1 font-semibold text-[var(--primary)] hover:underline pt-1">查看主卧睡眠区独立页面 →</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Section 2: Single Large 16:9 Render with A / B / C / D Switcher -->
+    <section id="renders-compare" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+      <div>
+        <h2 class="text-base sm:text-lg font-bold">2. 打通套房四套效果图（A / B / C / D）</h2>
+        <p class="text-xs text-[var(--muted-foreground)]">机位后退至套房开放前厅望向北侧书房，直观呈现拆墙后的通透感；点击 A / B / C / D 瞬切大图，点击大图可全屏放大</p>
+      </div>
+
+      <div id="render-switcher" class="flex flex-wrap gap-2" role="tablist" aria-label="切换效果图方案"></div>
+
+      <div class="rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--background)]">
+        <div class="relative aspect-video bg-slate-900/5 overflow-hidden">
+          <img id="hero-render-img" src="./north-study/study_a_west_desk.jpg" data-caption="方案 A · 东柜西桌（155cm 贯通中轴）" alt="方案 A · 东柜西桌" class="zoomable w-full h-full object-cover block" />
+          <span id="hero-render-badge" class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold bg-slate-900/75 text-white backdrop-blur pointer-events-none">方案 A · 东柜西桌</span>
+          <span id="hero-render-tag" class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-600 text-white shadow-sm pointer-events-none">★ 最推荐</span>
+        </div>
+        <div class="p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-t border-[var(--border)]">
+          <div class="space-y-0.5 min-w-0">
+            <div id="hero-render-title" class="font-bold text-sm">方案 A · 东柜西桌（155cm 贯通中轴）</div>
+            <p id="hero-render-desc" class="text-xs text-[var(--muted-foreground)] leading-relaxed">拆掉南黄墙后，东墙完整三组拱顶大书柜直抵敞开转角，西墙双柜书桌，中间 155cm 超宽采光轴线直通主卧！</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button type="button" id="hero-render-zoom" class="px-3 py-1.5 rounded-xl border border-[var(--primary)]/40 bg-[var(--primary)]/10 hover:bg-[var(--primary)]/20 text-xs font-semibold text-[var(--primary)] transition-colors whitespace-nowrap">
+              🔍 全屏放大
+            </button>
+            <a id="hero-render-raw" href="./north-study/study_a_west_desk.jpg" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] text-xs font-semibold text-[var(--primary)] transition-colors whitespace-nowrap">
+              原图 (1344×756) ↗
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3.5 py-2.5 flex items-center gap-3">
+        <img src="./north-study/site_orig.jpg" data-caption="北卧拆墙前毛坯实拍原图（VR 竖屏截图参考）" alt="北卧毛坯实拍原图" class="zoomable w-14 h-16 object-cover rounded-lg border border-[var(--border)] shrink-0" loading="lazy" />
+        <div class="text-xs space-y-0.5 min-w-0">
+          <div class="font-semibold">北卧拆墙前毛坯原图参考</div>
+          <div class="text-[var(--muted-foreground)]">保留原北窗双扇深红棕框与 28F 蒲河视野，仅拆除南侧黄色轻质墙并入主卧套房。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: 4-Option Decision Matrix -->
+    <section id="decision" class="space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold">3. 打通套房 · 四方案书桌摆放选型对比</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">拆墙后 285cm 三组大书柜 4 套方案均可零卡死入墙，核心区别在动线与办公朝向</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="rounded-xl border border-emerald-500/50 bg-emerald-500/8 p-4 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <strong class="text-sm text-emerald-700 dark:text-emerald-300">★ 方案 A · 东柜西桌</strong>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-600 text-white">最推荐</span>
+            </div>
+            <p class="leading-relaxed">书桌贴西墙、书柜贴东墙，<strong>155cm 超宽中轴从北窗直通主卧</strong>，采光通风效率最高，进出套房零障碍。</p>
+            <div class="text-[var(--muted-foreground)] pt-1 border-t border-emerald-500/20">实操提示：西墙插座就近给电脑和台灯供电。</div>
+          </div>
+
+          <div class="rounded-xl border border-sky-500/40 bg-sky-500/5 p-4 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <strong class="text-sm text-sky-700 dark:text-sky-300">方案 B · 靠北窗桌</strong>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-600 text-white">景观好</span>
+            </div>
+            <p class="leading-relaxed">书桌居中贴北窗直望 28F 蒲河景，<strong>桌后连通主卧前厅高达 340cm</strong>，西墙整面留白可挂大画。</p>
+            <div class="text-[var(--muted-foreground)] pt-1 border-t border-sky-500/20">取舍：写字/屏幕需防北窗逆光，建议配柔光纱帘。</div>
+          </div>
+
+          <div class="rounded-xl border border-indigo-400/40 bg-indigo-500/5 p-4 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <strong class="text-sm text-indigo-700 dark:text-indigo-300">方案 C · 背柜老板位</strong>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-600 text-white">仪式感</span>
+            </div>
+            <p class="leading-relaxed">书桌平行于书柜居中朝西摆放，背靠三组拱顶大书柜，<strong>线上会议与办公气场极强</strong>。</p>
+            <div class="text-[var(--muted-foreground)] pt-1 border-t border-indigo-400/20">取舍：西侧走道约 65cm、椅位区约 90cm，偏紧凑。</div>
+          </div>
+
+          <div class="rounded-xl border border-amber-500/40 bg-amber-500/5 p-4 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <strong class="text-sm text-amber-700 dark:text-amber-300">方案 D · 半岛横桌</strong>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-600 text-white">坐北朝南</span>
+            </div>
+            <p class="leading-relaxed">书桌横放作半岛贴西墙，<strong>人背靠北窗坐北朝南望向主卧</strong>，自然划分书房与前厅功能区，右侧留 <strong>78cm</strong> 通行。</p>
+            <div class="text-[var(--muted-foreground)] pt-1 border-t border-amber-500/20">实操提示：拆墙打通套房后才独有的豪宅摆法。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-[var(--muted-foreground)]">
+      <div>AX-G1-HXFD · 北卧并入主卧 30.4㎡ 总统套房工作台</div>
+      <div class="flex flex-wrap gap-2">
+        <a href="./master-bedroom.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-semibold transition-colors">🛏️ 主卧睡眠区</a>
+        <a href="./index.html" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-semibold transition-colors">📐 平面结构图</a>
+        <a href="./furniture.html" class="px-3 py-1.5 rounded-xl border border-[var(--primary)]/40 bg-[var(--primary)]/10 hover:bg-[var(--primary)]/20 text-[var(--primary)] font-semibold transition-colors">🛋️ 家具布置</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="./rooms-nav.js"></script>
+  <script src="./guide/guide-shared.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      // Merged suite local coordinates (origin = NW corner of North Study, x=10500, y=1600 in global CAD)
+      const SUITE_W = 5050; // West (0) -> East (5050)
+      const SUITE_H = 8300; // North (0) -> South (8300)
+      const SCALE = 0.1;    // 1000mm -> 100px
+
+      const STUDY_W = 2750;
+      const STUDY_H = 2900;
+      const BOOK_LEN = 2850;
+      const BOOK_D = 400;
+      const DESK_W = 1570;
+      const DESK_D = 800;
+
+      // Master Bedroom zone (X=1250..5050, Y=2900..8300)
+      const MB_X = 1250;
+      const MB_Y = 2900;
+      const MB_W = 3800;
+      const MB_H = 5400;
+
+      const PRESETS = {
+        west_desk: {
+          key: 'west_desk',
+          code: 'A',
+          tabLabel: '★ 方案 A · 东柜西桌（155cm 贯通中轴）',
+          label: '方案 A · 东柜西桌',
+          badge: '★ 最推荐',
+          badgeClass: 'bg-emerald-600 text-white',
+          pillClass: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300',
+          img: './north-study/study_a_west_desk.jpg',
+          offsetLabel: '书桌南北位置微调（西墙）',
+          verdict: '打通套房后的最佳解法！拆掉南黄墙后，东墙完整三组拱顶大书柜（285×40cm）利落收口在敞开转角处，西墙摆双柜书桌，中间留出 155cm 超宽采光轴线直通主卧睡眠区！',
+          pros: '155cm 贯通中轴、285cm 大书柜零卡死、南北双窗对流最佳、进出套房极其舒展。',
+          cons: '书桌左侧贴西黄墙，建议提前在西墙预留电脑与台灯插座。'
+        },
+        window_desk: {
+          key: 'window_desk',
+          code: 'B',
+          tabLabel: '方案 B · 东柜 + 靠北窗书桌',
+          label: '方案 B · 东柜靠窗桌',
+          badge: '景观好',
+          badgeClass: 'bg-sky-600 text-white',
+          pillClass: 'bg-sky-500/15 text-sky-700 dark:text-sky-300',
+          img: './north-study/study_b_window_desk.jpg',
+          offsetLabel: '书桌东西位置微调（北窗）',
+          verdict: '景观党首选！双柜大书桌居中贴北窗直望 28F 蒲河河景，身后一直贯通至主卧前厅高达 340cm 敞亮无比，西墙整面留白可挂画。',
+          pros: '28F 北窗河景正对眼前、书桌后方通透度满分、大书柜完整入墙。',
+          cons: '写字/看屏幕可能受北窗逆光反光影响，建议配柔光百叶或纱帘。'
+        },
+        ceo_desk: {
+          key: 'ceo_desk',
+          code: 'C',
+          tabLabel: '方案 C · 东柜 + 背柜老板位',
+          label: '方案 C · 东柜老板位',
+          badge: '仪式感',
+          badgeClass: 'bg-indigo-600 text-white',
+          pillClass: 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300',
+          img: './north-study/study_c_ceo_desk.jpg',
+          offsetLabel: '书桌东西位置微调（中轴）',
+          verdict: '最有仪式感的套房书房摆法！书桌平行东墙大书柜居中朝西放置，背靠三组拱顶实木书柜，视频会议背景气场拉满，北窗光从侧上方柔和洒入。',
+          pros: '背靠大书柜有仪式感、视频会议背景高级、无需面壁办公。',
+          cons: '西侧过道约 65cm、椅位区约 90cm 略紧凑，地面走线需提前埋地插。'
+        },
+        peninsula_desk: {
+          key: 'peninsula_desk',
+          code: 'D',
+          tabLabel: '方案 D · 东柜 + 半岛横桌（坐北朝南）',
+          label: '方案 D · 半岛横桌(坐北朝南)',
+          badge: '坐北朝南',
+          badgeClass: 'bg-amber-600 text-white',
+          pillClass: 'bg-amber-500/15 text-amber-700 dark:text-amber-300',
+          img: './north-study/study_d_peninsula_desk.jpg',
+          offsetLabel: '半岛书桌南北位置微调',
+          verdict: '拆墙打通套房后才独有的豪宅摆法！书桌横放作半岛贴西墙，人背靠北窗坐北朝南望向主卧与前厅，自然区分书房与前厅，右侧留 78cm 通行道。',
+          pros: '坐北朝南视野霸气、自然划分书房与前厅分区、北窗采光从身后两侧环绕。',
+          cons: '书桌右侧距书柜 78cm，进出需略留意；需预留西墙侧边插座。'
+        }
+      };
+
+      const RENDERS = Object.values(PRESETS).map((p) => ({
+        key: p.key,
+        code: p.code,
+        label: p.label,
+        badge: p.badge,
+        badgeClass: p.badgeClass,
+        img: p.img,
+        desc: p.verdict
+      }));
+
+      const state = {
+        preset: 'west_desk',
+        deskOffsetCm: 0,
+        layers: { dims: true, demo: true, arcs: true, flow: true }
+      };
+
+      const svgEl = document.getElementById('suite-svg');
+      const presetTabs = document.getElementById('preset-tabs');
+      const clearanceCards = document.getElementById('clearance-cards');
+      const presetVerdict = document.getElementById('preset-verdict');
+      const deskOffsetSlider = document.getElementById('desk-offset-slider');
+      const deskOffsetVal = document.getElementById('desk-offset-val');
+      const deskOffsetLabel = document.getElementById('desk-offset-label');
+
+      function px(x, y) { return [x * SCALE, y * SCALE]; }
+      function pRect(x, y, w, h) {
+        const [x1, y1] = px(x, y);
+        const [x2, y2] = px(x + w, y + h);
+        return [Math.min(x1, x2), Math.min(y1, y2), Math.abs(x2 - x1), Math.abs(y2 - y1)];
+      }
+      function rect(x, y, w, h, fill, stroke = 'none', sw = 1, extra = '') {
+        const [rx, ry, rw, rh] = pRect(x, y, w, h);
+        return `<rect x="${rx}" y="${ry}" width="${rw}" height="${rh}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" ${extra} />`;
+      }
+      function line(x1, y1, x2, y2, stroke, sw = 1, extra = '') {
+        const [ax, ay] = px(x1, y1);
+        const [bx, by] = px(x2, y2);
+        return `<line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="${stroke}" stroke-width="${sw}" ${extra} />`;
+      }
+      function label(x, y, text, cls, size, fill, extra = '') {
+        const [cx, cy] = px(x, y);
+        return `<text x="${cx}" y="${cy}" class="${cls}" font-size="${size}" fill="${fill}" ${extra}>${text}</text>`;
+      }
+      function dimLine(x1, y1, x2, y2, text, color = '#0284c7') {
+        const [ax, ay] = px(x1, y1);
+        const [bx, by] = px(x2, y2);
+        const mx = (ax + bx) / 2;
+        const my = (ay + by) / 2;
+        return `
+          <g>
+            <line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="${color}" stroke-width="1.3" stroke-dasharray="3 2" />
+            <circle cx="${ax}" cy="${ay}" r="2.6" fill="${color}" />
+            <circle cx="${bx}" cy="${by}" r="2.6" fill="${color}" />
+            <rect x="${mx - 23}" y="${my - 8}" width="46" height="16" rx="4" fill="var(--card)" stroke="${color}" stroke-width="0.95" />
+            <text x="${mx}" y="${my + 0.5}" class="svg-dim" font-size="9.5" font-weight="700" fill="${color}">${text}</text>
+          </g>`;
+      }
+      function arcPath(cx0, cy0, rMm, startDeg, endDeg, stroke, sw = 1.1) {
+        const rad = (d) => (d * Math.PI) / 180;
+        const [ox, oy] = px(cx0, cy0);
+        const [sx, sy] = px(cx0 + rMm * Math.cos(rad(startDeg)), cy0 + rMm * Math.sin(rad(startDeg)));
+        const [ex, ey] = px(cx0 + rMm * Math.cos(rad(endDeg)), cy0 + rMm * Math.sin(rad(endDeg)));
+        const r = rMm * SCALE;
+        const sweep = endDeg > startDeg ? 1 : 0;
+        return `<path d="M ${ox} ${oy} L ${sx} ${sy} A ${r} ${r} 0 0 ${sweep} ${ex} ${ey}" fill="none" stroke="${stroke}" stroke-width="${sw}" stroke-dasharray="3 2" />`;
+      }
+
+      function renderPlan() {
+        const L = state.layers;
+        const p = PRESETS[state.preset] || PRESETS.west_desk;
+        const off = state.deskOffsetCm * 10;
+        deskOffsetLabel.textContent = p.offsetLabel;
+
+        let s = `<defs>
+          <marker id="flow-arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0ea5e9" />
+          </marker>
+        </defs>`;
+
+        // Continuous wood floor for merged 28.5㎡ private suite (North Study + Master Bedroom)
+        const woodBg = 'color-mix(in srgb, #d6b892 20%, var(--card))';
+        s += rect(0, 0, STUDY_W, STUDY_H, woodBg);           // North Study
+        s += rect(MB_X, MB_Y, MB_W, MB_H, woodBg);           // Master Bedroom
+        // Public East hallway (outside suite, west of sealed M0923)
+        s += rect(0, 2900, MB_X, 1500, 'color-mix(in srgb, var(--muted-foreground) 8%, var(--card))');
+        s += label(625, 3820, '东过道 (公共)', 'svg-sub', 8.2, 'var(--muted-foreground)');
+
+        // Master Bath wet zone (kept untouched!)
+        s += rect(STUDY_W, 0, 2300, STUDY_H, 'color-mix(in srgb, #0ea5e9 10%, var(--card))');
+        s += label(STUDY_W + 1150, 1450, '主卫 230×290', 'svg-label', 10, '#0369a1');
+        s += label(STUDY_W + 1150, 1780, '明卫 · 西侧绿墙不动', 'svg-sub', 8.2, 'var(--muted-foreground)');
+
+        // Subtle zone divider tint for Study
+        s += rect(0, 0, STUDY_W, STUDY_H, 'rgba(16,185,129,0.06)', 'none');
+
+        // ====== STRUCTURAL GREEN SHEAR WALLS (100% PRESERVED) ======
+        s += line(0, 0, 600, 0, '#059669', 8);                // North study shear west
+        s += line(2150, 0, 3350, 0, '#059669', 8);            // North study/bath shear middle
+        s += line(4450, 0, SUITE_W, 0, '#059669', 8);         // Master bath north east
+        s += line(STUDY_W, 0, STUDY_W, STUDY_H, '#059669', 8);// Study / Master Bath shear wall!
+        s += line(SUITE_W, 0, SUITE_W, 7550, '#059669', 8);   // East outer shear wall
+        s += line(MB_X, 4400, MB_X, SUITE_H, '#059669', 8);   // Master / Mid-bed shear wall
+        s += line(MB_X, SUITE_H, 2150, SUITE_H, '#059669', 8);// Master SW pier
+
+        // ====== WINDOWS ======
+        s += line(600, 0, 2150, 0, '#0284c7', 7);             // North Study 2-panel window (155cm)
+        s += line(3350, 0, 4450, 0, '#0284c7', 7);            // Master Bath north window
+        s += line(2150, SUITE_H, SUITE_W, SUITE_H, '#0284c7', 7); // Master SE corner window ZJC3717
+        s += line(SUITE_W, 7550, SUITE_W, SUITE_H, '#0284c7', 7);
+        s += rect(560, 0, 1630, 160, 'rgba(148,163,184,0.16)', 'rgba(100,116,139,0.45)', 0.8, 'stroke-dasharray="3 2"');
+        s += rect(2110, SUITE_H - 180, 2940, 180, 'rgba(148,163,184,0.16)', 'rgba(100,116,139,0.45)', 0.8, 'stroke-dasharray="3 2"');
+
+        // ====== YELLOW LIGHTWEIGHT WALLS (KEPT) ======
+        s += line(0, 0, 0, STUDY_H, '#eab308', 6.5);          // West study yellow wall
+        s += line(0, STUDY_H, 400, STUDY_H, '#eab308', 6.5);  // West stub south of study (kept!)
+        s += line(STUDY_W, STUDY_H, 2950, STUDY_H, '#eab308', 6.5); // Master bath south stub
+        s += line(3750, STUDY_H, SUITE_W, STUDY_H, '#eab308', 6.5); // Master bath south east
+
+        // Sealed Master Bedroom original West door M0923 (BLUE SOLID NEW WALL!)
+        s += line(MB_X, STUDY_H, MB_X, 4400, '#0284c7', 7);
+        if (L.demo) {
+          s += rect(MB_X - 70, STUDY_H + 60, 140, 1380, 'rgba(2,132,199,0.18)', '#0284c7', 1.2, 'rx="2"');
+          s += label(MB_X - 380, 3650, '封主卧原门', 'svg-sub', 8, '#0369a1');
+          s += label(MB_X - 380, 3880, 'M0923', 'svg-sub', 7.6, '#0369a1');
+        }
+
+        // Original North Study door M0921 kept as SOLE suite entry!
+        if (L.arcs) {
+          s += arcPath(1220, STUDY_H, 820, 180, 270, '#059669', 1.25);
+          s += arcPath(3750, STUDY_H, 800, 270, 180, 'var(--muted-foreground)', 1);
+        }
+        s += label(820, STUDY_H + 170, '套房入口 M0921', 'svg-sub', 8, '#047857');
+
+        // ====== DEMOLISHED EAST 150cm SEGMENT OF NORTH STUDY SOUTH WALL (RED DASHED) ======
+        if (L.demo) {
+          s += line(MB_X, STUDY_H, STUDY_W, STUDY_H, '#ef4444', 3.8, 'stroke-dasharray="8 5"');
+          s += label(2000, STUDY_H + 170, '拆东段 150cm 黄墙', 'svg-sub', 8.1, '#dc2626');
+        }
+
+        // ====== 3-BAY ARCHED OAK BOOKCASE (285×40cm — NOW ZERO CLASH!) ======
+        const bookY1 = 50; // ends flush at Y=2900 open corner!
+        s += rect(STUDY_W - BOOK_D, bookY1, BOOK_D, BOOK_LEN, 'color-mix(in srgb, #b45309 28%, var(--card))', '#92400e', 1.8, 'rx="2"');
+        for (let i = 1; i < 3; i++) {
+          const by = bookY1 + (BOOK_LEN / 3) * i;
+          s += line(STUDY_W - BOOK_D, by, STUDY_W, by, '#92400e', 0.9);
+        }
+        if (L.arcs) {
+          s += arcPath(STUDY_W - BOOK_D, 100, 450, 180, 90, '#b45309', 0.8);
+        }
+        const [bx, by] = px(STUDY_W - BOOK_D / 2, bookY1 + BOOK_LEN / 2);
+        s += `<text x="${bx}" y="${by}" class="svg-sub" font-size="8.6" font-weight="700" fill="#78350f" transform="rotate(-90 ${bx} ${by})">三组大书柜 285×40 (齐平收口)</text>`;
+
+        // ====== MASTER BEDROOM FINALIZED 东床西柜 LAYOUT ======
+        const mbFootX = SUITE_W - 2070; // 2980
+        const mbBedY = 4320;
+        // Nightstands + Bed
+        s += rect(SUITE_W - 480, mbBedY - 670, 480, 670, 'rgba(180,83,9,0.20)', '#92400e', 1, 'rx="2"');
+        s += rect(mbFootX, mbBedY, 2070, 1900, 'color-mix(in srgb, #92400e 15%, var(--card))', '#78350f', 1.5, 'rx="4"');
+        s += rect(SUITE_W - 100, mbBedY + 30, 90, 1840, '#78350f', 'none', 0, 'rx="2"');
+        s += label(SUITE_W - 1150, mbBedY + 950, '主卧大床 190×207', 'svg-label', 9.5, '#78350f');
+        s += rect(SUITE_W - 480, mbBedY + 1900, 480, 670, 'rgba(180,83,9,0.20)', '#92400e', 1, 'rx="2"');
+        // Wardrobe on West wall of Master Bedroom (X=1250..1830, Y=4500..6550)
+        s += rect(MB_X, 4500, 580, 2050, 'color-mix(in srgb, #b45309 22%, var(--card))', '#92400e', 1.4, 'rx="2"');
+        const [wx, wy] = px(MB_X + 290, 5525);
+        s += `<text x="${wx}" y="${wy}" class="svg-sub" font-size="8.4" font-weight="700" fill="#78350f" transform="rotate(-90 ${wx} ${wy})">四门衣柜 205×58</text>`;
+        // SW European single armchair
+        const [acx, acy] = px(MB_X + 820, 7500);
+        s += `<g transform="translate(${acx} ${acy}) rotate(32)"><rect x="-56" y="-42" width="112" height="84" rx="8" fill="rgba(16,185,129,0.22)" stroke="#047857" stroke-width="1.3" /></g>`;
+        s += label(MB_X + 820, 7500, '单人沙发', 'svg-sub', 7.8, '#065f46');
+
+        // ====== STUDY DESK + CHAIR (SCHEMES A / B / C / D) ======
+        let mainClearTitle = '';
+        let mainClearVal = '';
+        let mainClearSub = '';
+        let lightLabel = '南北双窗对流';
+
+        if (state.preset === 'west_desk') {
+          const dy = Math.max(220, Math.min(480, 360 + off));
+          s += rect(0, dy, DESK_D, DESK_W, 'color-mix(in srgb, #92400e 22%, var(--card))', '#78350f', 1.6, 'rx="4"');
+          s += label(DESK_D / 2, dy + DESK_W / 2, '书桌 157×80', 'svg-label', 9, '#78350f');
+          const [cx, cy] = px(DESK_D + 290, dy + DESK_W / 2);
+          s += `<circle cx="${cx}" cy="${cy}" r="21" fill="rgba(16,185,129,0.25)" stroke="#047857" stroke-width="1.4" />`;
+          s += label(DESK_D + 290, dy + DESK_W / 2, '椅', 'svg-sub', 8.2, '#065f46');
+          mainClearTitle = '书桌 ↔ 大书柜净距';
+          mainClearVal = '155 cm';
+          mainClearSub = '中轴贯通直达主卧';
+          lightLabel = '✅ 155cm 南北对流轴线';
+          if (L.dims) s += dimLine(DESK_D, 1450, STUDY_W - BOOK_D, 1450, '155cm', '#059669');
+        } else if (state.preset === 'window_desk') {
+          const dx = Math.max(80, Math.min(STUDY_W - BOOK_D - DESK_W - 40, 390 + off));
+          const dy = 200;
+          s += rect(dx, dy, DESK_W, DESK_D, 'color-mix(in srgb, #92400e 22%, var(--card))', '#78350f', 1.6, 'rx="4"');
+          s += label(dx + DESK_W / 2, dy + DESK_D / 2, '书桌 157×80', 'svg-label', 9, '#78350f');
+          const [cx, cy] = px(dx + DESK_W / 2, dy + DESK_D + 290);
+          s += `<circle cx="${cx}" cy="${cy}" r="21" fill="rgba(2,132,199,0.24)" stroke="#0369a1" stroke-width="1.4" />`;
+          s += label(dx + DESK_W / 2, dy + DESK_D + 290, '椅', 'svg-sub', 8.2, '#0c4a6e');
+          const rightGap = Math.round((STUDY_W - BOOK_D - (dx + DESK_W)) / 10);
+          mainClearTitle = '桌后连通主卧前厅';
+          mainClearVal = '340 cm';
+          mainClearSub = `右侧距书柜 ${rightGap}cm`;
+          lightLabel = '☀️ 直面 28F 蒲河景';
+          if (L.dims) s += dimLine(dx + DESK_W, 600, STUDY_W - BOOK_D, 600, `${rightGap}cm`, '#059669');
+        } else if (state.preset === 'ceo_desk') {
+          const dx = Math.max(480, Math.min(STUDY_W - BOOK_D - DESK_D - 700, 650 + off));
+          const dy = 680;
+          s += rect(dx, dy, DESK_D, DESK_W, 'color-mix(in srgb, #92400e 22%, var(--card))', '#78350f', 1.6, 'rx="4"');
+          s += label(dx + DESK_D / 2, dy + DESK_W / 2, '书桌 157×80', 'svg-label', 9, '#78350f');
+          const [cx, cy] = px(dx + DESK_D + 290, dy + DESK_W / 2);
+          s += `<circle cx="${cx}" cy="${cy}" r="21" fill="rgba(99,102,241,0.24)" stroke="#4f46e5" stroke-width="1.4" />`;
+          s += label(dx + DESK_D + 290, dy + DESK_W / 2, '椅', 'svg-sub', 8.2, '#3730a3');
+          const frontGap = Math.round(dx / 10);
+          const backGap = Math.round((STUDY_W - BOOK_D - (dx + DESK_D)) / 10);
+          mainClearTitle = '背柜椅位净距';
+          mainClearVal = `${backGap} cm`;
+          mainClearSub = `西侧过道 ${frontGap}cm`;
+          lightLabel = '☀️ 北窗侧向柔和光';
+          if (L.dims) {
+            s += dimLine(0, 1450, dx, 1450, `${frontGap}cm`, '#6366f1');
+            s += dimLine(dx + DESK_D, 1450, STUDY_W - BOOK_D, 1450, `${backGap}cm`, '#0284c7');
+          }
+        } else {
+          // Scheme D: Peninsula desk attached to West wall, facing South (clears M0921 82cm arc!)
+          const dy = Math.max(1180, Math.min(1260, 1220 + Math.round(off * 0.2)));
+          s += rect(0, dy, DESK_W, DESK_D, 'color-mix(in srgb, #92400e 22%, var(--card))', '#78350f', 1.6, 'rx="4"');
+          s += label(DESK_W / 2, dy + DESK_D / 2, '半岛书桌 157×80 (朝南)', 'svg-label', 8.6, '#78350f');
+          const [cx, cy] = px(DESK_W / 2, dy - 290);
+          s += `<circle cx="${cx}" cy="${cy}" r="21" fill="rgba(217,119,6,0.24)" stroke="#b45309" stroke-width="1.4" />`;
+          s += label(DESK_W / 2, dy - 290, '椅', 'svg-sub', 8.2, '#92400e');
+          const rightPassage = Math.round((STUDY_W - BOOK_D - DESK_W) / 10);
+          const chairBack = Math.round(dy / 10);
+          mainClearTitle = '半岛右侧通行净宽';
+          mainClearVal = `${rightPassage} cm`;
+          mainClearSub = `北窗到桌背 ${chairBack}cm`;
+          lightLabel = '☀️ 坐北朝南环绕采光';
+          if (L.dims) {
+            s += dimLine(DESK_W, dy + DESK_D / 2, STUDY_W - BOOK_D, dy + DESK_D / 2, `${rightPassage}cm`, '#d97706');
+          }
+        }
+
+        // Circulation Flow Arrow: hallway -> M0921 -> study -> east 150cm opening -> Master Bedroom
+        if (L.flow) {
+          const [fx0, fy0] = px(820, 3520);
+          const [fx1, fy1] = px(820, 2320);
+          const [fx2, fy2] = px(1980, 2320);
+          const [fx3, fy3] = px(1980, 4050);
+          s += `<polyline points="${fx0},${fy0} ${fx1},${fy1} ${fx2},${fy2} ${fx3},${fy3}" fill="none" stroke="#0ea5e9" stroke-width="2.1" stroke-dasharray="6 4" marker-end="url(#flow-arr)" opacity="0.88" />`;
+          s += label(1980, 3580, '经书房进主卧动线', 'svg-sub', 8.2, '#0284c7');
+        }
+
+        if (L.dims) {
+          s += dimLine(MB_X + 580, 5500, mbFootX, 5500, '115cm', '#0284c7');
+        }
+
+        // Outer dimension labels
+        const outer = `
+          <g fill="var(--muted-foreground)" stroke="var(--muted-foreground)" stroke-width="0.9">
+            <line x1="0" y1="-24" x2="275" y2="-24" /><line x1="0" y1="-30" x2="0" y2="-18" /><line x1="275" y1="-30" x2="275" y2="-18" />
+            <text x="137.5" y="-36" stroke="none" class="svg-dim" font-size="10.2">275cm（北卧北窗）</text>
+            <line x1="275" y1="-24" x2="505" y2="-24" /><line x1="505" y1="-30" x2="505" y2="-18" />
+            <text x="390" y="-36" stroke="none" class="svg-dim" font-size="10.2">230cm（主卫）</text>
+            <line x1="125" y1="854" x2="505" y2="854" /><line x1="125" y1="848" x2="125" y2="860" /><line x1="505" y1="848" x2="505" y2="860" />
+            <text x="315" y="870" stroke="none" class="svg-dim" font-size="10.5">380cm（主卧南转角窗 ZJC3717）</text>
+            <line x1="530" y1="0" x2="530" y2="290" /><line x1="524" y1="0" x2="536" y2="0" /><line x1="524" y1="290" x2="536" y2="290" />
+            <text x="548" y="145" stroke="none" class="svg-dim" font-size="10" transform="rotate(90 548 145)">290cm (主卫)</text>
+            <line x1="530" y1="290" x2="530" y2="830" /><line x1="524" y1="830" x2="536" y2="830" />
+            <text x="548" y="560" stroke="none" class="svg-dim" font-size="10" transform="rotate(90 548 560)">540cm (主卧东墙)</text>
+            <line x1="-26" y1="0" x2="-26" y2="440" /><line x1="-32" y1="0" x2="-20" y2="0" /><line x1="-32" y1="440" x2="-20" y2="440" />
+            <text x="-44" y="220" stroke="none" class="svg-dim" font-size="10" transform="rotate(-90 -44 220)">440cm (书房+前厅)</text>
+          </g>`;
+
+        svgEl.innerHTML = s + outer;
+
+        clearanceCards.innerHTML = `
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
+            <div class="text-[11px] text-[var(--muted-foreground)]">${mainClearTitle}</div>
+            <div class="text-lg font-extrabold tabular-nums text-[var(--primary)]">${mainClearVal}</div>
+            <div class="text-[10px] text-[var(--muted-foreground)]">${mainClearSub}</div>
+          </div>
+          <div class="rounded-xl border border-emerald-500/40 bg-emerald-500/5 p-3">
+            <div class="text-[11px] text-[var(--muted-foreground)]">285cm 大书柜落位</div>
+            <div class="text-lg font-extrabold text-emerald-600 dark:text-emerald-400">✅ 零卡死</div>
+            <div class="text-[10px] text-[var(--muted-foreground)]">拆南墙后转角齐平收口</div>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
+            <div class="text-[11px] text-[var(--muted-foreground)]">套房面积 & 西墙</div>
+            <div class="text-lg font-extrabold tabular-nums text-emerald-600 dark:text-emerald-400">28.5 ㎡</div>
+            <div class="text-[10px] text-[var(--muted-foreground)]">含主卫 35.2㎡ · 西墙 5.4m 整墙</div>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
+            <div class="text-[11px] text-[var(--muted-foreground)]">采光 & 视野</div>
+            <div class="text-xs font-bold text-sky-700 dark:text-sky-300 pt-1 leading-snug">${lightLabel}</div>
+          </div>`;
+
+        presetVerdict.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <strong class="text-sm">${p.label}</strong>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${p.pillClass}">${p.badge}</span>
+          </div>
+          <p class="text-[var(--foreground)]">${p.verdict}</p>
+          <div class="text-[11px] text-[var(--muted-foreground)] space-y-0.5 pt-1 border-t border-[var(--border)]">
+            <div><strong class="text-emerald-600 dark:text-emerald-400">优点：</strong>${p.pros}</div>
+            <div><strong class="text-amber-600 dark:text-amber-400">注意：</strong>${p.cons}</div>
+          </div>`;
+
+        document.querySelectorAll('[data-preset]').forEach((btn) => {
+          const act = btn.dataset.preset === state.preset;
+          btn.className = `px-3 py-1.5 rounded-xl border text-xs font-semibold transition-colors whitespace-nowrap ${
+            act
+              ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]'
+              : 'border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)]/60 text-[var(--foreground)]'
+          }`;
+        });
+      }
+
+      presetTabs.innerHTML = Object.values(PRESETS)
+        .map((p) => `<button type="button" data-preset="${p.key}">${p.tabLabel}</button>`)
+        .join('');
+
+      presetTabs.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-preset]');
+        if (!btn) return;
+        state.preset = btn.dataset.preset;
+        state.deskOffsetCm = 0;
+        deskOffsetSlider.value = '0';
+        deskOffsetVal.textContent = '0 cm';
+        renderPlan();
+        renderHeroImage();
+      });
+
+      deskOffsetSlider.addEventListener('input', () => {
+        state.deskOffsetCm = Number(deskOffsetSlider.value);
+        deskOffsetVal.textContent = `${state.deskOffsetCm > 0 ? '+' : ''}${state.deskOffsetCm} cm`;
+        renderPlan();
+      });
+      ['dims', 'demo', 'arcs', 'flow'].forEach((k) =>
+        document.getElementById(`layer-${k}`).addEventListener('change', (e) => {
+          state.layers[k] = e.target.checked;
+          renderPlan();
+        })
+      );
+
+      // Section 2: Single Large 16:9 Render with A / B / C / D Switcher
+      const renderSwitcher = document.getElementById('render-switcher');
+      const heroImg = document.getElementById('hero-render-img');
+      const heroBadge = document.getElementById('hero-render-badge');
+      const heroTag = document.getElementById('hero-render-tag');
+      const heroTitle = document.getElementById('hero-render-title');
+      const heroDesc = document.getElementById('hero-render-desc');
+      const heroRaw = document.getElementById('hero-render-raw');
+      const heroZoom = document.getElementById('hero-render-zoom');
+
+      renderSwitcher.innerHTML = RENDERS.map((r) => {
+        const shortLabel = r.label.replace(/^方案\s*/, '') + (r.code === 'A' ? ' ★' : '');
+        return `<button type="button" role="tab" data-rkey="${r.key}">${shortLabel}</button>`;
+      }).join('');
+
+      function renderHeroImage() {
+        const cur = RENDERS.find((r) => r.key === state.preset) || RENDERS[0];
+        heroImg.src = cur.img;
+        heroImg.alt = cur.label;
+        heroImg.dataset.caption = `${cur.label} — ${cur.desc}`;
+        heroBadge.textContent = cur.label;
+        heroTag.textContent = cur.badge;
+        heroTag.className = `absolute top-3 right-3 px-2.5 py-1 rounded-full text-xs font-bold shadow-sm pointer-events-none ${cur.badgeClass}`;
+        heroTitle.textContent = cur.label;
+        heroDesc.textContent = cur.desc;
+        heroRaw.href = cur.img;
+
+        renderSwitcher.querySelectorAll('button[data-rkey]').forEach((btn) => {
+          const act = btn.dataset.rkey === cur.key;
+          btn.setAttribute('aria-selected', act ? 'true' : 'false');
+          btn.className = `px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap ${
+            act
+              ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] shadow-sm'
+              : 'border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)]/60 text-[var(--foreground)]'
+          }`;
+        });
+      }
+
+      renderSwitcher.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-rkey]');
+        if (!btn) return;
+        state.preset = btn.dataset.rkey;
+        state.deskOffsetCm = 0;
+        deskOffsetSlider.value = '0';
+        deskOffsetVal.textContent = '0 cm';
+        renderPlan();
+        renderHeroImage();
+      });
+
+      heroZoom.addEventListener('click', () => {
+        const cur = RENDERS.find((r) => r.key === state.preset) || RENDERS[0];
+        if (window.GuideUI && window.GuideUI.openLightbox) {
+          window.GuideUI.openLightbox(cur.img, `${cur.label} — ${cur.desc}`);
+        }
+      });
+
+      renderPlan();
+      renderHeroImage();
+    })();
+  </script>
+</body>
+</html>

@@ -30,6 +30,13 @@
       href: '/pages/g1-155/master-bedroom.html',
     },
     {
+      key: 'study',
+      emoji: '📚',
+      label: '北卧书房',
+      sub: '2.75×2.90m · 大书柜 + 书桌 4 方案',
+      href: '/pages/g1-155/north-study.html',
+    },
+    {
       key: 'kitchen',
       emoji: '🍽️',
       label: '厨房',
@@ -45,13 +52,60 @@
     },
   ];
 
+  const EXTEND_ITEMS = [
+    {
+      key: 'rooms',
+      emoji: '✨',
+      label: '理想效果图',
+      sub: '2.69m 纯平原顶 · 15 图 / 7 空间',
+      href: '/pages/g1-155/rooms.html',
+    },
+    {
+      key: 'compare',
+      emoji: '🪟',
+      label: '实景对比',
+      sub: '欧式老家具 vs 理想家具 · 3 组 A/B',
+      href: '/pages/g1-155/real-living-compare.html',
+    },
+    {
+      key: 'guide',
+      emoji: '📖',
+      label: '设计画册',
+      sub: '7 大理想视觉画册 · 95 图 + 清单',
+      href: '/pages/g1-155/design-guide.html',
+    },
+    {
+      key: 'volumes',
+      emoji: '📚',
+      label: '40 辑专栏',
+      sub: 'Vol.01–40 深度设计专栏全目录',
+      href: '/pages/g1-155/guide/vol-01-subtraction.html',
+    },
+    {
+      key: 'masters',
+      emoji: '🏛️',
+      label: '极简大师',
+      sub: '8 位极简建筑宗师真实作品集',
+      href: '/pages/minimalist-masters/index.html',
+    },
+  ];
+
   const NAV_ITEMS = [
     { id: 'floorplan', href: '/pages/g1-155/index.html', label: '户型结构' },
-    { id: 'furniture', href: '/pages/g1-155/furniture.html', label: '家具布置', children: FURNITURE_ITEMS },
-    { id: 'rooms', href: '/pages/g1-155/rooms.html', label: '全屋效果图' },
-    { id: 'compare', href: '/pages/g1-155/real-living-compare.html', label: '实景对比' },
-    { id: 'guide', href: '/pages/g1-155/design-guide.html', label: '设计画册' },
-    { id: 'masters', href: '/pages/minimalist-masters/index.html', label: '极简大师' },
+    {
+      id: 'furniture',
+      href: '/pages/g1-155/furniture.html',
+      label: '家具布置',
+      children: FURNITURE_ITEMS,
+      dropdownHead: '全屋家具布置 · 5 大空间',
+      dropdownFoot: '查看家具布置总览 →',
+    },
+    {
+      id: 'extend',
+      label: '设计拓展',
+      children: EXTEND_ITEMS,
+      dropdownHead: '设计拓展 · 5 大专题',
+    },
   ];
 
   function esc(str) {
@@ -72,15 +126,17 @@
     if (p.endsWith('/pages/g1-155/furniture.html')) return { tab: 'furniture', sub: '' };
     if (p.endsWith('/pages/g1-155/living-room.html')) return { tab: 'furniture', sub: 'living' };
     if (p.endsWith('/pages/g1-155/master-bedroom.html')) return { tab: 'furniture', sub: 'bedroom' };
+    if (p.endsWith('/pages/g1-155/north-study.html')) return { tab: 'furniture', sub: 'study' };
     if (p.endsWith('/pages/g1-155/rooms.html')) {
       if (h === 'kitchen' || h === 'bath') return { tab: 'furniture', sub: h };
-      return { tab: 'rooms', sub: '' };
+      return { tab: 'extend', sub: 'rooms' };
     }
-    if (p.endsWith('/pages/g1-155/real-living-compare.html')) return { tab: 'compare', sub: '' };
+    if (p.endsWith('/pages/g1-155/real-living-compare.html')) return { tab: 'extend', sub: 'compare' };
+    if (p.indexOf('/pages/g1-155/guide/vol-') !== -1) return { tab: 'extend', sub: 'volumes' };
     if (p.endsWith('/pages/g1-155/design-guide.html') || p.indexOf('/pages/g1-155/guide/') !== -1) {
-      return { tab: 'guide', sub: '' };
+      return { tab: 'extend', sub: 'guide' };
     }
-    if (p.indexOf('/pages/minimalist-masters') !== -1) return { tab: 'masters', sub: '' };
+    if (p.indexOf('/pages/minimalist-masters') !== -1) return { tab: 'extend', sub: 'masters' };
     return { tab: '', sub: '' };
   }
 
@@ -103,16 +159,24 @@
         })
         .join('');
 
+      const triggerInner = item.href
+        ? `<a class="rgn-link${isAct ? ' is-active' : ''}" data-nav-id="${esc(item.id)}" href="${esc(item.href)}">${esc(item.label)}</a>
+          <button type="button" class="rgn-dd-caret" data-reno-dd-btn aria-haspopup="menu" aria-expanded="false" aria-label="展开${esc(item.label)}子菜单">▾</button>`
+        : `<button type="button" class="rgn-link rgn-dd-btn${isAct ? ' is-active' : ''}" data-nav-id="${esc(item.id)}" data-reno-dd-btn aria-haspopup="menu" aria-expanded="false"><span>${esc(item.label)}</span><span class="rgn-dd-caret" aria-hidden="true">▾</span></button>`;
+
+      const footHtml = item.dropdownFoot && item.href
+        ? `<a class="rgn-dd-foot" href="${esc(item.href)}">${esc(item.dropdownFoot)}</a>`
+        : '';
+
       return `<div class="rgn-dd" data-reno-dd>
         <div class="rgn-dd-trigger${isAct ? ' is-active' : ''}" data-nav-trigger="${esc(item.id)}">
-          <a class="rgn-link${isAct ? ' is-active' : ''}" data-nav-id="${esc(item.id)}" href="${esc(item.href)}">${esc(item.label)}</a>
-          <button type="button" class="rgn-dd-caret" data-reno-dd-btn aria-haspopup="menu" aria-expanded="false" aria-label="展开${esc(item.label)}子菜单">▾</button>
+          ${triggerInner}
         </div>
         <div class="rgn-dd-panel" data-reno-dd-panel role="menu">
           <div class="rgn-dd-menu">
-            <div class="rgn-dd-head">全屋家具布置 · 4 大空间</div>
+            <div class="rgn-dd-head">${esc(item.dropdownHead || item.label)}</div>
             ${itemsHtml}
-            <a class="rgn-dd-foot" href="${esc(item.href)}">查看家具布置总览 →</a>
+            ${footHtml}
           </div>
         </div>
       </div>`;
@@ -253,6 +317,8 @@ html.dark .rgn-link.is-active {
   transition: background 0.15s;
 }
 .rgn-dd-trigger .rgn-link { padding-right: 4px; border-radius: 8px 0 0 8px; background: transparent !important; }
+.rgn-dd-btn { border: none; background: transparent !important; cursor: pointer; font-family: inherit; gap: 4px; padding-right: 9px !important; border-radius: 8px !important; }
+.rgn-dd-btn .rgn-dd-caret { padding: 0; }
 .rgn-dd-trigger.is-active { background: rgba(15, 118, 110, 0.12); }
 html.dark .rgn-dd-trigger.is-active { background: rgba(45, 212, 191, 0.16); }
 .rgn-dd-trigger:hover { background: #ebe7de; }
@@ -317,6 +383,7 @@ html.dark .rgn-dd-head {
   border-bottom: 1px solid rgba(227, 223, 214, 0.6);
   transition: background 0.12s;
 }
+.rgn-dd-item:last-child { border-bottom: none; }
 html.dark .rgn-dd-item { border-bottom-color: rgba(31, 42, 61, 0.7); }
 .rgn-dd-item:hover { background: #f3f0e9; }
 html.dark .rgn-dd-item:hover { background: #1a2438; }
@@ -410,13 +477,23 @@ section[id] {
 
     // Dropdown wiring
     const canHover = window.matchMedia && window.matchMedia('(hover: hover)').matches;
-    header.querySelectorAll('[data-reno-dd]').forEach((dd) => {
+    const dds = Array.from(header.querySelectorAll('[data-reno-dd]'));
+    dds.forEach((dd) => {
       const btn = dd.querySelector('[data-reno-dd-btn]');
       let timer = null;
       function setOpen(next) {
         if (timer) {
           clearTimeout(timer);
           timer = null;
+        }
+        if (next) {
+          dds.forEach((other) => {
+            if (other !== dd) {
+              other.classList.remove('is-open');
+              const ob = other.querySelector('[data-reno-dd-btn]');
+              if (ob) ob.setAttribute('aria-expanded', 'false');
+            }
+          });
         }
         dd.classList.toggle('is-open', next);
         if (btn) btn.setAttribute('aria-expanded', String(next));
