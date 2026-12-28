@@ -250,7 +250,7 @@
       <div>尺寸与墙体性质已对照 AX-G1-HXFD（东边户）结构图校准；实际拆改前仍须向物业提交施工报备并核对现场标高与管位。</div>
       <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
         <a href="./ax-g1-hxfd-original.dxf" download="AX-G1-HXFD_原结构图_东边户.dxf" class="hover:text-[var(--primary)] underline-offset-2 hover:underline transition-colors">下载原结构图 DXF</a>
-        <a href="./ax-g1-hxfd-plan-d.dxf" download="AX-G1-HXFD_方案B_美式隐藏衣帽间改造图.dxf" class="hover:text-[var(--primary)] underline-offset-2 hover:underline transition-colors">下载方案B CAD (.dxf)</a>
+        <a href="./ax-g1-hxfd-plan-d.dxf" download="AX-G1-HXFD_方案E_美式隐藏衣帽间改造图.dxf" class="hover:text-[var(--primary)] underline-offset-2 hover:underline transition-colors">下载方案E CAD (.dxf)</a>
       </div>
     </footer>
   </div>
@@ -841,7 +841,7 @@
               title: '电视墙/沙发墙/主次卧隔墙均为绿墙',
               area: '承重剪力墙 · 严禁开洞',
               summary: '核对 AX-G1-HXFD 后确认：电视墙（x=3750）、沙发墙（x=8550）、主卧与中次卧隔墙（x=11750）、厨房与公卫隔墙、北书房与主卫隔墙均为绿色剪力墙，绝对不可敲墙或新开洞。',
-              tip: '原 SW 卧室仅保留既有 M0921 门洞（y=6000..6920），方案 A/C/E 已修正为门洞内退，100% 避开绿墙。'
+              tip: '原 SW 卧室仅保留既有 M0921 门洞（y=6000..6920），方案 B/D 已修正为门洞内退，100% 避开绿墙。'
             },
             {
               id: 2, x: 6900, y: 1950, tone: 'green',
@@ -876,7 +876,7 @@
               title: '西南暗卫双立管 + 黄色轻质隔墙',
               area: '靠西户分户墙 x=0..450',
               summary: '暗卫的东、南墙均为黄色轻质隔墙（可拆改），但靠西分户墙一侧有 2 根排水立管 + 排风竖井（红点）。',
-              tip: '方案 A/C/E 拆黄墙改“玄关800库 + 次卧衣柜”时，必须用隔音棉+阻尼片包裹西侧立管并预留可拆卸检修口。'
+              tip: '方案 B/D 拆黄墙改“玄关800库 + 次卧衣柜”时，必须用隔音棉+阻尼片包裹西侧立管并预留可拆卸检修口。'
             }
           ],
           renderOverlay(layers) {
@@ -964,19 +964,21 @@
           key: 'planA',
           shortTitle: 'A · 当前方案',
           title: '方案 A（当前方案）：封主卧原门 · 经北书房进主卧 · 零动绿墙',
-          subtitle: '封堵主卧西门 M0923，拆北书房南黄墙东段 1.50m 并入主卧，从北书房原门 M0921 进套房；285cm 大书柜零卡死，主卧西墙变 5.4m 完整整墙',
+          subtitle: '封堵主卧西门 M0923，拆北书房南黄墙东段 1.50m 并入主卧，从北书房原门 M0921 进套房；客厅西沙发 + 东 5m 电视墙 + 南窗贵妃椅；西南暗卫直接砸黄墙包立管，并入次卧得 ~18.5㎡ 方正大卧',
           layoutLabel: '2+1 房(含套房书房) · 2 明卫 · 1 家政',
           audience: '自住定稿 · 书房主卧联动',
-          storageLabel: '★★★★★ 书柜+800库',
+          storageLabel: '★★★★☆ 大书柜+成品衣柜',
           masterLabel: '★★★★★ 经书房进主卧',
-          demolitionDelta: 16000,
-          demoLabel: '+1.2～1.8 万',
+          demolitionDelta: 13000,
+          demoLabel: '+1.0～1.5 万',
           cabinetArea: 52,
           rating: '★ 当前定稿',
           wallsToVerify: [
             '封堵主卧原西门 M0923（x=11750, y=4500..6000）做轻质隔音墙，与南侧绿色剪力墙找平齐平',
             '仅拆除北书房南侧黄色轻质墙东段 1.50m（x=11750..13250），保留西侧北书房原门 M0921 作为套房唯一入口',
             '北书房与主卫隔墙（x=13250）及主卧/中次卧隔墙（x=11750）均为绿色剪力墙，100% 保留不动',
+            '西南暗卫东/南两面黄色轻质墙全部拆除（不做嵌入式衣帽间/不砌新隔墙），西侧立管与风井(x=0..440)做双层静音包管 + 检修口，原排污口与地漏密封防返味',
+            '客厅西沙发 + 东 5m 电视墙：从地面找平层走管迁强弱电至东墙 + 竖向浅槽/50mm 穿线管（绿墙禁开长横槽）；南窗配柔光白纱防西斜反光',
             '拆厨房 TLM1621 两侧黄垛做全开放餐厨（不碰绿色角墙与北侧设备平台承重结构）',
             '家政间北门 M0721 轻质墙扩洞至 800mm，避开东南角红点排水立管；保留中次卧安全房防火门 FMZ0921',
             '玄关/餐厅 FL-0.100 与客卧 FL-0.150 高差 50mm 提前放线找平'
@@ -1011,18 +1013,18 @@
               tip: '沈阳开放式厨房须提前核实燃气验收要求并标配报警切断阀；28F 排烟选静压 ≥1000Pa 油烟机。'
             },
             {
-              id: 5, x: 6200, y: 8600, tone: 'green',
-              title: '大书柜迁入北书房 → 客厅彻底释放更显大',
-              area: '保留欧式沙发+茶几 · 动线极松弛',
-              summary: '把 285cm 三组大书柜迁入北书房后，客厅 4.80m 厅宽不再被厚重书柜挤压，仅保留欧式三人沙发（220×100）+ 茶几（143×80）+ 电视墙，空间感瞬间打开。',
-              tip: '客厅采用 2.69m 纯平原顶 + 白色明装防眩小筒灯，简洁通透。'
+              id: 5, x: 7050, y: 8550, tone: 'green',
+              title: '客厅定稿：西沙发 + 东 5m 电视墙 + 南窗贵妃椅',
+              area: '进门直望干净大电视墙 · 贵妃椅头西脚东',
+              summary: '大书柜迁入北书房后客厅彻底松弛：220cm 三人沙发靠西墙偏南放（离北端 M0921 留 70–90cm 缓冲），东侧 5.05m 无门洞整墙做极简电视墙，推门第一眼干净大气；实拍贵妃椅横靠南窗头西脚东，躺下顺向直看东墙电视。',
+              tip: '电视强弱电走地面找平层迁至东墙，墙面仅开竖向浅槽并预埋 50mm 穿线管（不伤绿色剪力墙）；28F 南窗配双轨柔光白纱柔化下午西斜反光。'
             },
             {
-              id: 6, x: 9420, y: 6050, tone: 'blue',
-              title: '家政间 M0721 扩宽至 800mm + 保留安全房',
-              area: '零动绿墙 · 800库同步落地',
-              summary: '家政间北门 M0721 扩宽至 800mm 保障洗烘机进出，避开东南红点立管；保留中次卧安全房防火门 FMZ0921；西南暗卫拆黄墙改 800 库与过渡玄关。',
-              tip: '西侧两根排水立管务必做双层静音棉包管并预留可拆卸检修口。'
+              id: 6, x: 2550, y: 7550, tone: 'blue',
+              title: '西南暗卫直接砸黄墙 + 西侧立管静音包管',
+              area: '不做嵌入式衣帽间 · 并入次卧得 ~18.5㎡ 大卧',
+              summary: '取消美式嵌入式衣帽间，直接把西南暗卫东、南两面黄色轻质墙全砸掉，不做多余隔墙和折叠门；仅把靠西户分户墙的两根排水立管与风井做双层静音包管（留检修口），整块空间彻底并入西南次卧，北墙可自由贴墙摆成品衣柜或书桌。',
+              tip: '立管务必用阻尼片 + 隔音棉双层包裹并预留可拆卸检修口；原暗卫地漏与马桶排污口做好密封防水防返味。'
             }
           ],
           renderOverlay(layers) {
@@ -1035,9 +1037,6 @@
             s += lightWall(10550, 6000, 10550, 7850, st);
             s += lightWall(8550, 7250, 10550, 7250, st);
             s += doorArc(11620, 6000, 820, 180, 270, '#f59e0b');
-            // SW dark bath -> zero-green-wall 800库 + vestibule
-            s += swBathTo800ZeroGreen(layers);
-
             // Keep North Study West south-wall stub + original M0921 suite entry door
             s += lightWall(10500, 4500, 10900, 4500, st);
             s += doorArc(11720, 4500, 820, 180, 90, 'var(--muted-foreground)');
@@ -1048,6 +1047,9 @@
               // Kitchen TLM1621 demolition
               s += demoLine(5250, 2050, 5700, 2050);
               s += demoLine(8100, 2050, 8550, 2050);
+              // SW dark bath yellow walls demolition (no built-in closet)
+              s += demoLine(2550, 6000, 2550, 7850);
+              s += demoLine(0, 7850, 2550, 7850);
               // Laundry M0721 widened 700 -> 800
               s += demoLine(8900, 6000, 9820, 6000);
               s += doorArc(8960, 6000, 800, 0, 90, '#0284c7');
@@ -1060,16 +1062,24 @@
               s += doorArc(8960, 6000, 800, 0, 90, 'var(--muted-foreground)');
             }
 
+            // SW bedroom: dark bath yellow walls demolished; wrap west risers + vent shaft only
+            s += rect(40, 6080, 410, 1180, 'rgba(225,29,72,0.12)', '#e11d48', 1.2, 'stroke-dasharray="3 2"');
+            s += doorArc(3750, 6080, 820, 90, 180, 'var(--muted-foreground)');
+
             if (layers.furniture) {
               s += kitchenPuheBalcony(layers);
               s += diningOpenRiverView();
-              // Living room freed of bookcase (moved to North Study!)
-              s += rect(7480, 7250, 1000, 2200, 'color-mix(in srgb, var(--chart-2) 18%, var(--card))', 'color-mix(in srgb, var(--foreground) 32%, transparent)', 1.2, 'rx="6"');
-              s += rect(5980, 7650, 800, 1430, 'var(--card)', 'var(--muted-foreground)', 1, 'rx="5"');
-              s += rect(3800, 7250, 360, 2750, 'color-mix(in srgb, var(--foreground) 10%, var(--card))', 'var(--muted-foreground)', 1, 'rx="2"');
-              s += rect(3750, 7650, 90, 1950, 'var(--foreground)', 'none', 0, 'rx="1"');
-              // SW bed + Laundry + Safe room bed
-              s += bed(60, 8250, 2000, 1800, 'left');
+              // Living room: West sofa (220×100) + coffee table (143×80) + East 5m TV wall + South-window chaise (head West, feet East)
+              s += rect(3790, 7450, 1000, 2200, 'color-mix(in srgb, var(--chart-2) 18%, var(--card))', 'color-mix(in srgb, var(--foreground) 32%, transparent)', 1.2, 'rx="6"');
+              s += rect(3810, 7510, 160, 2080, 'color-mix(in srgb, var(--chart-2) 38%, var(--card))', 'none', 0, 'rx="3"');
+              s += rect(5240, 7835, 800, 1430, 'var(--card)', 'var(--muted-foreground)', 1, 'rx="5"');
+              s += rect(8050, 7500, 500, 2100, 'color-mix(in srgb, var(--foreground) 10%, var(--card))', 'var(--muted-foreground)', 1, 'rx="2"');
+              s += rect(8460, 7700, 90, 1700, 'var(--foreground)', 'none', 0, 'rx="1"');
+              s += rect(5150, 10030, 1850, 780, 'color-mix(in srgb, #10b981 18%, var(--card))', '#047857', 1.1, 'rx="8"');
+              s += rect(5190, 10090, 360, 660, 'color-mix(in srgb, #047857 32%, var(--card))', 'none', 0, 'rx="4"');
+              // SW bedroom open plan: freestanding north-wall wardrobe (clears M0921 swing) + bed
+              s += cabinet(520, 6060, 2200, 600, '');
+              s += bed(60, 8350, 2000, 1800, 'left');
               s += rect(8720, 6220, 660, 660, 'color-mix(in srgb, #0ea5e9 18%, var(--card))', '#0284c7', 1.2, 'rx="3"');
               s += `<text x="${tx(9050)}" y="${ty(6550)}" class="svg-sub" font-size="11.5" fill="#0369a1">洗烘</text>`;
               s += cabinet(8580, 7280, 1960, 560, '');
@@ -1096,10 +1106,9 @@
             s += roomLabel(9525, 2980, '公卫', '明卫');
             s += roomLabel(11880, 2900, '北书房(套房入口)', '285书柜+157书桌');
             s += roomLabel(14400, 2980, '主卫', '明卫');
-            s += roomLabel(1920, 6920, '800库', '东开');
-            s += roomLabel(880, 7420, '衣帽', '次卧');
-            s += roomLabel(1850, 10450, '西南次卧', '内退开门');
-            s += roomLabel(6150, 10450, '大宽厅', '书柜已移出');
+            s += roomLabel(1620, 7180, '暗卫打通', '砸黄墙 · 仅包立管');
+            s += roomLabel(1850, 10520, '西南大次卧', '约 18.5㎡ 敞亮方正');
+            s += roomLabel(6150, 6600, '大宽厅', '西沙发 · 东5m电视墙');
             s += roomLabel(9600, 6920, '家政间', '扩M0821');
             s += roomLabel(10150, 10450, '中次卧', '安全房');
             s += roomLabel(13650, 9450, '主卧(封原门)', '东床西柜 · 5.4m西整墙');
@@ -1107,10 +1116,10 @@
           }
         },
 
-        planC: {
-          key: 'planC',
-          shortTitle: '方案C · 大套房品质版',
-          title: '方案 C：零动绿墙 · 大套房品质版',
+        planB: {
+          key: 'planB',
+          shortTitle: '方案B · 大套房品质版',
+          title: '方案 B：零动绿墙 · 大套房品质版',
           subtitle: '修正版：保留全部绿墙，门洞内退得 800 库，拆北书房黄墙并入主卧成总统套房',
           layoutLabel: '3 房 · 2 明卫 · 1 独立家政',
           audience: '2～3 口品质改善',
@@ -1250,10 +1259,10 @@
           }
         },
 
-        planD: {
-          key: 'planD',
-          shortTitle: '方案D · 全功能三代版',
-          title: '方案 D：零动绿墙 · 全功能三代版',
+        planC: {
+          key: 'planC',
+          shortTitle: '方案C · 全功能三代版',
+          title: '方案 C：零动绿墙 · 全功能三代版',
           subtitle: '最小拆改最稳妥：保留 3+1 房 3 卫与安全房 FMZ0921，重点升级公卫干湿分离与 M0721 扩洞',
           layoutLabel: '3+1 房 · 3 卫 · 1 家政',
           audience: '三代同堂 / 二胎家庭',
@@ -1403,10 +1412,10 @@
           }
         },
 
-        planE: {
-          key: 'planE',
-          shortTitle: '方案E · 均衡改善版',
-          title: '方案 E：零动绿墙 · 均衡改善版',
+        planD: {
+          key: 'planD',
+          shortTitle: '方案D · 均衡改善版',
+          title: '方案 D：零动绿墙 · 均衡改善版',
           subtitle: '修正版：800库 + 16㎡大次卧(立管包进衣柜) + 洗烘进公卫干区防冻 + 独立玻璃门书房',
           layoutLabel: '3+1 房 · 2 明卫 · 大 800 库',
           audience: '改善三口 / 居家办公',
@@ -1553,10 +1562,10 @@
           }
         },
 
-        planB: {
-          key: 'planB',
-          shortTitle: '方案B · 美式隐藏衣帽间',
-          title: '方案 B：美式隐藏嵌入式衣帽间版（西南 1.3m 正面开大壁橱 + 主卧 5.5㎡ 步入式）',
+        planE: {
+          key: 'planE',
+          shortTitle: '方案E · 美式隐藏衣帽间',
+          title: '方案 E：美式隐藏嵌入式衣帽间版（西南 1.3m 正面开大壁橱 + 主卧 5.5㎡ 步入式）',
           subtitle: '100% 避开绿墙：西南按立管齐平做 1.3m 深正面全开嵌入式衣帽间（零凸角、无窄过道），释放 14.1㎡ 方正大卧',
           layoutLabel: '3+1 房 · 2 明卫 · 4 隐藏衣帽间',
           audience: '爱极简/大次卧/重环保',
@@ -1932,7 +1941,7 @@
                 <span class="px-2 py-0.5 rounded-full text-xs font-semibold ${
                   k === 'planA'
                     ? 'bg-emerald-600 text-white'
-                    : (k === 'planB' || k === 'planC' || k === 'planE')
+                    : (k === 'planB' || k === 'planD' || k === 'planE')
                       ? 'bg-[var(--primary)]/15 text-[var(--primary)]'
                       : 'bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]'
                 }">${esc(p.rating)}</span>
