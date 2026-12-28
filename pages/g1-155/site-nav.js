@@ -30,6 +30,13 @@
       href: '/pages/g1-155/master-bedroom.html',
     },
     {
+      key: 'sw-bedroom',
+      emoji: '🛏️',
+      label: '西次卧',
+      sub: '3.75×5.05m · 暗卫管位处理 + 4 方案',
+      href: '/pages/g1-155/sw-bedroom.html',
+    },
+    {
       key: 'study',
       emoji: '📚',
       label: '北卧书房',
@@ -104,7 +111,7 @@
       href: '/pages/g1-155/furniture.html',
       label: '家具布置',
       children: FURNITURE_ITEMS,
-      dropdownHead: '全屋家具布置 · 6 大空间',
+      dropdownHead: '全屋家具布置 · 7 大空间',
       dropdownFoot: '查看家具布置总览 →',
     },
     {
@@ -133,6 +140,7 @@
     if (p.endsWith('/pages/g1-155/furniture.html')) return { tab: 'furniture', sub: '' };
     if (p.endsWith('/pages/g1-155/living-room.html')) return { tab: 'furniture', sub: 'living' };
     if (p.endsWith('/pages/g1-155/master-bedroom.html')) return { tab: 'furniture', sub: 'bedroom' };
+    if (p.endsWith('/pages/g1-155/sw-bedroom.html')) return { tab: 'furniture', sub: 'sw-bedroom' };
     if (p.endsWith('/pages/g1-155/north-study.html')) return { tab: 'furniture', sub: 'study' };
     if (p.endsWith('/pages/g1-155/kitchen.html')) return { tab: 'furniture', sub: 'kitchen' };
     if (p.endsWith('/pages/g1-155/master-bath.html')) return { tab: 'furniture', sub: 'bath' };

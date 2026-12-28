@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AX-G1-HXFD · 西次卧设计工作台（3.75×5.05m 暗卫管道处理 + 4 套效果图）</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #64748b;
+      --primary: #0284c7;
+      --primary-foreground: #ffffff;
+    }
+    html.dark {
+      --background: #0b1120;
+      --card: #111827;
+      --border: #1f2937;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --primary: #38bdf8;
+      --primary-foreground: #082f49;
+    }
+    html { scroll-behavior: smooth; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .zoomable { cursor: zoom-in; }
+    input[type="checkbox"], input[type="range"] { accent-color: var(--primary); }
+    .svg-label {
+      font-weight: 700;
+      text-anchor: middle;
+      dominant-baseline: middle;
+      pointer-events: none;
+    }
+    .svg-sub {
+      text-anchor: middle;
+      dominant-baseline: middle;
+      pointer-events: none;
+    }
+    .svg-dim {
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+      text-anchor: middle;
+      dominant-baseline: middle;
+      pointer-events: none;
+    }
+    .plan-grid {
+      background-image:
+        linear-gradient(to right, color-mix(in srgb, var(--border) 38%, transparent) 1px, transparent 1px),
+        linear-gradient(to bottom, color-mix(in srgb, var(--border) 38%, transparent) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    section[id] { scroll-margin-top: 4.5rem; }
+  </style>
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('g1-155-theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5">
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5">
+      <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
+        <div class="space-y-1.5 min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-600 text-white">
+              AX-G1-HXFD · 西次卧（西南大次卧）
+            </span>
+            <span class="text-xs font-medium text-[var(--muted-foreground)]">
+              3.75m × 5.05m = 18.94㎡ · 原暗卫 2.55×1.85m 管道专项处理 · 4 张 16:9 锁机位效果图（1344×756）
+            </span>
+          </div>
+          <h1 class="text-lg sm:text-2xl font-bold tracking-tight">
+            西次卧设计：隔层排水顶管 + 立管静音处理 & 四套方案对比
+          </h1>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] max-w-3xl">
+            基于实拍暗卫管位照片与 CAD 结构图校准：<strong>西/北/南及东侧南段（电视墙）均为绿色剪力墙禁动，暗卫东/南黄墙可拆</strong>。重点解决<strong>楼上隔层排水顶管（严禁锯改）+ 西北双立管 + 排风竖井 + 本户地面预留口</strong>，对比「砸黄墙大卧+通顶衣柜藏管」「L 型藏管高柜+书桌」「长虹玻璃步入式衣帽间」「保留独立套卫」4 套方案。
+          </p>
+        </div>
+        <button id="theme-toggle" type="button" class="px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-semibold transition-colors whitespace-nowrap self-start shrink-0">
+          🌙 深色模式
+        </button>
+      </div>
+    </header>
+
+    <!-- Quick Jump Bar -->
+    <nav class="sticky top-2 z-30 bg-[var(--card)]/95 backdrop-blur border border-[var(--border)] rounded-2xl px-3 py-2 overflow-x-auto no-scrollbar shadow-sm">
+      <div class="inline-flex sm:flex items-center gap-1.5 min-w-max sm:min-w-0 text-xs font-semibold">
+        <a href="#floorplan-calc" class="px-3 py-1.5 rounded-lg bg-[var(--primary)]/10 text-[var(--primary)] hover:bg-[var(--primary)]/20 transition-colors">📐 上北下南 1:1 平面图</a>
+        <a href="#renders-compare" class="px-3 py-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--background)] transition-colors">🖼️ A / B / C / D 效果图</a>
+        <a href="#decision" class="px-3 py-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--background)] transition-colors">🔧 实拍管道处理 6 大铁律</a>
+      </div>
+    </nav>
+
+    <!-- Core Verdict Callout -->
+    <div class="rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-4 py-3 text-xs sm:text-sm space-y-1">
+      <div class="font-bold text-emerald-700 dark:text-emerald-300">
+        ✅ 实拍管位诊断结论：顶部横管为楼上隔层排水管（严禁锯改），首选「方案 A · 砸黄墙 + 北侧 1.85m 局部平顶 + 北墙通顶衣柜藏管」
+      </div>
+      <p class="text-[var(--foreground)] leading-relaxed">
+        <strong>实拍照片看点（站原暗卫望西北角）：</strong>西北角有 <strong>35×36cm 排风竖井</strong> + <strong>西墙双立管（110mm 主排污 + 辅通气管，带检查口盖）</strong>，顶部伸出 3 路 <strong>楼上隔层排水横支管</strong>（南弯 110mm 马桶管下坠约 <strong>32–35cm</strong>，斜跨东侧 75/50mm 支管下坠约 <strong>22–28cm</strong>）。推荐将北侧 <code>1.85m</code> 管区做 <strong>局部下吊平顶（~36–38cm）+ 高低顶 3000K 洗墙灯槽</strong>，立管与风井静音包柱直接藏进北墙 <strong>通顶衣柜</strong>，南侧睡眠区完整保留 <strong>2.69m 纯平原顶</strong>，既消除了管道压抑感又留足双隐形检修口。
+      </p>
+    </div>
+
+    <!-- Section 1: North-South 1:1 Interactive Floor Plan -->
+    <section id="floorplan-calc" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold">1. 上北下南 1:1 互动平面图 & 管位投影测算</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">标准 CAD 朝向（上北下南 · 左西右东），默认展示「★ 方案 A · 砸墙大卧+通顶藏管」，支持切换「楼上顶管投影」查看横管与局部吊顶范围</p>
+        </div>
+        <span class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--background)] text-xs font-semibold text-[var(--muted-foreground)] whitespace-nowrap self-start">
+          🧭 固定朝向：上北下南（含顶管投影）
+        </span>
+      </div>
+
+      <div id="preset-tabs" class="flex flex-wrap gap-2"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <!-- SVG Canvas -->
+        <div class="lg:col-span-7 xl:col-span-8 bg-[var(--background)] border border-[var(--border)] rounded-2xl overflow-hidden min-w-0">
+          <div class="px-3.5 py-2 border-b border-[var(--border)] flex flex-wrap items-center gap-x-3.5 gap-y-1 text-[11px] text-[var(--muted-foreground)]">
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-2 rounded-sm bg-emerald-600 inline-block"></span>剪力墙(禁动)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-2 rounded-sm bg-amber-400 border border-amber-600 inline-block"></span>轻质墙(可拆)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-2 rounded-sm bg-sky-500 inline-block"></span>南窗 / 长虹玻</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span>双立管 / 排风井</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-0.5 border-t-2 border-dashed border-fuchsia-500 inline-block"></span>楼上顶管投影</span>
+            <span class="ml-auto font-semibold text-[var(--primary)]">📷 站东南望西北：左床 · 中北柜 · 右门</span>
+          </div>
+          <div class="plan-grid p-3 sm:p-5 flex justify-center items-center">
+            <svg id="swbed-svg" viewBox="-72 -58 468 538" class="w-full max-w-[490px] h-auto block select-none" role="img" aria-label="西次卧 3.75×5.05m 上北下南 1:1 平面图"></svg>
+          </div>
+        </div>
+
+        <!-- Right Controls + Live Readouts -->
+        <aside class="lg:col-span-5 xl:col-span-4 space-y-3 min-w-0">
+          <div id="clearance-cards" class="grid grid-cols-2 gap-2.5"></div>
+          <div id="preset-verdict" class="rounded-2xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-2 text-xs leading-relaxed"></div>
+
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-3.5 text-xs">
+            <div class="font-bold text-sm">关键尺寸与图层控制</div>
+
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-medium">床垫规格（靠西墙）</span>
+              <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--card)] p-0.5">
+                <button type="button" data-bed="180" class="bed-btn px-2.5 py-1 rounded-md text-xs font-semibold">180×200</button>
+                <button type="button" data-bed="150" class="bed-btn px-2.5 py-1 rounded-md text-xs font-semibold">150×200</button>
+              </div>
+            </div>
+
+            <div class="space-y-1">
+              <div class="flex items-center justify-between">
+                <label for="cab-depth-slider" class="font-medium">北墙藏管柜 / 包管深度</label>
+                <span id="cab-depth-val" class="font-bold tabular-nums text-[var(--primary)]">60 cm</span>
+              </div>
+              <input id="cab-depth-slider" type="range" min="60" max="75" step="5" value="60" class="w-full" />
+              <div class="flex justify-between text-[10px] text-[var(--muted-foreground)]"><span>60cm（标准）</span><span>65cm</span><span>75cm（宽裕检修）</span></div>
+            </div>
+
+            <div class="pt-2 border-t border-[var(--border)] flex flex-wrap gap-x-3.5 gap-y-2">
+              <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="layer-dims" checked /> 尺寸标注</label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="layer-arcs" checked /> 开门弧线</label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="layer-pipes" checked /> 立管与拆改</label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="layer-overhead" checked /> 楼上顶管投影</label>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Section 2: Single Large 16:9 Render with A / B / C / D Switcher -->
+    <section id="renders-compare" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+      <div>
+        <h2 class="text-base sm:text-lg font-bold">2. 四套西次卧效果图（A / B / C / D）</h2>
+        <p class="text-xs text-[var(--muted-foreground)]">统一站东南角望西北角锁机位 16:9 大图（1344×756），左侧西墙 1.8m 大床、中间北墙原暗卫管区、右侧东墙 M0921 入口门，点击 A / B / C / D 瞬切大图</p>
+      </div>
+
+      <div id="render-switcher" class="flex flex-wrap gap-2" role="tablist" aria-label="切换西次卧效果图方案"></div>
+
+      <div class="rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--background)]">
+        <div class="relative aspect-video bg-slate-900/5 overflow-hidden">
+          <img id="hero-render-img" src="./sw-bedroom/sw_a_open_wardrobe.jpg" data-caption="方案 A · 砸黄墙敞亮大卧 + 通顶衣柜藏管" alt="方案 A · 砸黄墙敞亮大卧 + 通顶衣柜藏管" class="zoomable w-full h-full object-cover block" />
+          <span id="hero-render-badge" class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold bg-slate-900/75 text-white backdrop-blur pointer-events-none">方案 A · 砸黄墙敞亮大卧 + 通顶衣柜藏管</span>
+          <span id="hero-render-tag" class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-600 text-white shadow-sm pointer-events-none">★ 首选推荐</span>
+        </div>
+        <div class="p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-t border-[var(--border)]">
+          <div class="space-y-0.5 min-w-0">
+            <div id="hero-render-title" class="font-bold text-sm">方案 A · 砸黄墙敞亮大卧 + 通顶衣柜藏管</div>
+            <p id="hero-render-desc" class="text-xs text-[var(--muted-foreground)] leading-relaxed"></p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button type="button" id="hero-render-zoom" class="px-3 py-1.5 rounded-xl border border-[var(--primary)]/40 bg-[var(--primary)]/10 hover:bg-[var(--primary)]/20 text-xs font-semibold text-[var(--primary)] transition-colors whitespace-nowrap">
+              🔍 全屏放大
+            </button>
+            <a id="hero-render-raw" href="./sw-bedroom/sw_a_open_wardrobe.jpg" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] text-xs font-semibold text-[var(--primary)] transition-colors whitespace-nowrap">
+              原图 (1344×756) ↗
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Real Site Pipe Reference Card -->
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3.5 py-3 flex items-center gap-3.5">
+        <img src="./sw-bedroom/site_pipes_orig.jpg" data-caption="西次卧暗卫管道实拍原图（站原暗卫望西北角：排风竖井 + 双立管 + 楼上 3 路横支管 + 蓝防水预留管）" alt="西次卧暗卫管道实拍原图" class="zoomable w-16 h-24 object-cover rounded-lg border border-[var(--border)] shrink-0" loading="lazy" />
+        <div class="text-xs space-y-1 min-w-0">
+          <div class="font-semibold">西次卧暗卫管道实拍原图解剖（站原暗卫内望西北角，点击放大）</div>
+          <div class="text-[var(--muted-foreground)] leading-relaxed">
+            ① <strong>西北角砌体排风竖井（~35×36cm）</strong>：顶部带圆形金属排风口 → 改卧室必须镀锌钢板+抗裂砂浆严密封死防楼上油烟/卫生间串味；
+            ② <strong>西墙双立管</strong>：110mm 主排污 + 辅通气管（H 型连接），南侧立管带 <strong>圆形检查口盖</strong> → 阻尼片+隔音棉双层包覆，柜内留可拆检修板；
+            ③ <strong>顶部 3 路楼上隔层排水横支管（最关键）</strong>：南弯 110mm 主支管（下坠约 <strong>32–35cm</strong>）+ 斜跨东侧 75/50mm 支管（下坠约 <strong>22–28cm</strong>）+ 西北短支管 → <strong>严禁锯改</strong>，只能北侧局部平顶全包；
+            ④ <strong>地面蓝色防水 + 本户 PVC 下水预留管</strong>：不可砸烂，切低地面 2cm 后用 PVC 堵头胶封 + 堵漏王 + 二次防水防返味；
+            ⑤ <strong>暗卫东/南黄墙</strong>：非承重轻质墙，方案 A/B/C 可放心完整拆除，西/北/东(南段)/南绿墙 100% 不动。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: 4-Option Decision Cards & Pipe Treatment Checklist -->
+    <section id="decision" class="space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold">3. 四方案选型对比</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">围绕暗卫顶管隐蔽、隔音效果、检修便利度、卧室通透感与家庭成员需求综合比较</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="rounded-xl border border-emerald-500/50 bg-emerald-500/8 p-4 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <strong class="text-sm text-emerald-700 dark:text-emerald-300">★ 方案 A · 敞亮大卧+通顶柜</strong>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-600 text-white">首选推荐</span>
+            </div>
+            <p class="leading-relaxed">砸黄墙得 <strong>18.5㎡</strong> 敞亮方正大卧，北侧 1.85m 做局部下吊平顶 + 暗藏灯槽全遮横管，<strong>立管与风井彻底藏进北墙 2.35m 通顶衣柜</strong>。</p>
+            <div class="text-[var(--muted-foreground)] pt-1 border-t border-emerald-500/20">关键：左侧柜内背板必须做活动可拆检修门（对准原检查口）。</div>
+          </div>
+
+          <div class="rounded-xl border border-sky-500/40 bg-sky-500/5 p-4 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <strong class="text-sm text-sky-700 dark:text-sky-300">方案 B · L型藏管柜+书桌</strong>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-600 text-white">功能满分</span>
+            </div>
+            <p class="leading-relaxed">西墙北段做通顶静音包管高柜吞掉双立管与风井，转角顺势延出 <strong>1.6m 悬浮白橡书桌/梳妆台 + 吊柜</strong>，学习办公梳妆一步到位。</p>
+            <div class="text-[var(--muted-foreground)] pt-1 border-t border-sky-500/20">取舍：衣物收纳容积比方案 A 少约 1/3，但桌面空间更舒展。</div>
+          </div>
+
+          <div class="rounded-xl border border-indigo-400/40 bg-indigo-500/5 p-4 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <strong class="text-sm text-indigo-700 dark:text-indigo-300">方案 C · 长虹玻衣帽间</strong>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-600 text-white">原顶零高差</span>
+            </div>
+            <p class="leading-relaxed">在原 <code>2.55×1.85m</code> 管区改建 <strong>极窄铝框超白长虹玻璃 L 型步入式衣帽间</strong>，顶管只吊在衣帽间内部，卧室主体保持完整 <strong>2.69m 纯平原顶</strong>。</p>
+            <div class="text-[var(--muted-foreground)] pt-1 border-t border-indigo-500/20">取舍：多一套极窄玻璃隔断预算（约 ¥5k–9k），透光高级感极强。</div>
+          </div>
+
+          <div class="rounded-xl border border-amber-500/40 bg-amber-500/5 p-4 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <strong class="text-sm text-amber-700 dark:text-amber-300">方案 D · 保留独立套卫</strong>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-600 text-white">三代同堂</span>
+            </div>
+            <p class="leading-relaxed"><strong>零封管、保留 3 卫格局！</strong> 把暗卫厚门改极窄超白长虹玻璃门借光，内铺奶油莱姆石 + 防水平顶 + 静音包管，适合老人房或常驻多口之家。</p>
+            <div class="text-[var(--muted-foreground)] pt-1 border-t border-amber-500/20">提示：必配大风量静音强排风 + 全金属止逆阀 + 深水封地漏。</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 Golden Construction Rules for the Pipes -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base sm:text-lg font-bold">4. 西次卧暗卫管道处理 6 大施工铁律</h2>
+          <span class="text-xs text-[var(--muted-foreground)]">针对实拍照片「隔层排水横管 + 双立管 + 排风井 + 地面下水口」逐项落锁</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs leading-relaxed">
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-1">
+            <div class="font-bold text-[var(--foreground)]">① 楼上横管严禁锯改 → 局部下吊平顶</div>
+            <p class="text-[var(--muted-foreground)]">顶部 3 路横管属于<strong>楼上住户排水</strong>，绝对不可切割或改低坡度。方案 A/B 沿北侧 <strong>1.85m</strong> 管区整体做平顶下吊（下吊约 <strong>36–38cm</strong> 盖过最深 110mm 弯头 + 隔音棉），高低顶交界嵌 <strong>3000K 暖光洗墙灯槽</strong> 弱化落差。</p>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-1">
+            <div class="font-bold text-[var(--foreground)]">② 双层静音降噪（深夜零冲水声）</div>
+            <p class="text-[var(--muted-foreground)]">紧贴卧室必须上顶配静音：所有立管与横管弯头先缠 <strong>2–3mm 丁基橡胶阻尼片</strong>（压制共振），再满包 <strong>25mm 高密度波浪隔音棉</strong> 扎带收紧；外部轻钢龙骨夹层再塞岩棉并封双层石膏板，隔音可达 30–35dB 以上。</p>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-1">
+            <div class="font-bold text-[var(--foreground)]">③ 必留「双隐形检修口」（千万别封死）</div>
+            <p class="text-[var(--muted-foreground)]">① <strong>立管检查口</strong>：对准南侧立管圆形检查盖，在衣柜背板或包管高柜侧做 <strong>≥30×30cm 可拆活动板/磁吸门</strong>；② <strong>吊顶横管检修口</strong>：在顶部三通弯头正下方做 <strong>40×40cm 按压式隐形石膏板检修口</strong>，防后期漏水砸柜拆顶。</p>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-1">
+            <div class="font-bold text-[var(--foreground)]">④ 本户地面 PVC 下水口严密封堵</div>
+            <p class="text-[var(--muted-foreground)]">地面蓝防水区的预留管与马桶/地漏口切忌直接用水泥塞死或暴力砸裂。正确做法：切至 <strong>低于完成面 2cm</strong>，涂 PVC 胶粘紧专用堵头，周边刷 <strong>堵漏王 + 柔性防水</strong> 二次闭合，先做完防潮找平再通铺木地板（严防沼气返味）。</p>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-1">
+            <div class="font-bold text-[var(--foreground)]">⑤ 西北角排风竖井彻底密封防串味</div>
+            <p class="text-[var(--muted-foreground)]">改卧室（方案 A/B/C）时，原西北角竖井顶部的 <strong>圆形金属排风孔</strong> 是楼上卫生间返味源头。须拆掉旧接口，用 <strong>镀锌钢板/水泥板 + 防火发泡胶 + 抗裂砂浆</strong> 双层封平并做防水腻子，杜绝串味与潮气。</p>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-1">
+            <div class="font-bold text-[var(--foreground)]">⑥ 床头绝不压管区 + 沈阳冬季保暖</div>
+            <p class="text-[var(--muted-foreground)]">无论选哪套方案，大床均靠 <strong>西墙南段（y=2.35–4.50m）</strong> 远离立管与顶管区，彻底告别心理压迫与水声；南向 2.50m 大窗建议升级 <strong>三玻两腔 Low-E 窗</strong> 并配双轨柔光白纱，方案 D 保留套卫务必加装大风量带止逆阀暖风机。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+      <div>AX-G1-HXFD · 西次卧设计工作台（3.75m × 5.05m = 18.94㎡ · 原暗卫 2.55×1.85m）</div>
+      <div class="flex flex-wrap gap-3">
+        <a href="./index.html" class="hover:text-[var(--primary)] font-semibold">📐 平面结构图</a>
+        <a href="./furniture.html" class="hover:text-[var(--primary)] font-semibold">🛋️ 家具布置总览</a>
+        <a href="./master-bedroom.html" class="hover:text-[var(--primary)] font-semibold">🛏️ 主卧工作台</a>
+        <a href="./guest-bath.html" class="hover:text-[var(--primary)] font-semibold">🚿 客卫工作台</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="./site-nav.js"></script>
+  <script src="./guide/guide-shared.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const ROOM_W = 3750; // West (0) -> East (3750)
+      const ROOM_D = 5050; // North (0) -> South (5050)
+      const S = 0.084;     // 1mm -> 0.084px
+
+      const BATH_W = 2550; // Former dark bath width (West -> East)
+      const BATH_D = 1850; // Former dark bath depth (North -> South)
+      const WIN_X1 = 600;
+      const WIN_X2 = 3100;
+      const DOOR_Y1 = 80;
+      const DOOR_Y2 = 950; // M0921 east entrance door
+
+      const PRESETS = {
+        open_wardrobe: {
+          key: 'open_wardrobe',
+          code: 'A',
+          tabLabel: '★ 方案 A · 砸墙大卧+通顶藏管',
+          label: '方案 A · 砸黄墙敞亮大卧 + 通顶衣柜藏管',
+          badge: '★ 首选推荐',
+          badgeClass: 'bg-emerald-600 text-white',
+          pillClass: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300',
+          img: './sw-bedroom/sw_a_open_wardrobe.jpg',
+          mode: 'open_wardrobe',
+          ceilingLabel: '北 1.85m 局部平顶',
+          noiseLabel: '阻尼+棉+柜体三重',
+          verdict: '综合体验最优！彻底拆除暗卫东/南黄墙释放 18.5㎡ 敞亮方正大卧；北侧 1.85m 管区做局部平顶下吊（~36–38cm）+ 3000K 洗墙灯槽隐藏全部楼上横管，西北角双立管与风井静音包柱无缝嵌入北墙 2.35m 通顶衣柜（管道 100% 消失），柜内预留可拆检修板。',
+          pros: '空间最显大、视觉最干净、衣柜收纳满分、三重静音隔绝楼上冲水声。',
+          cons: '比保留暗卫少 1 个卫生间；施工务必确认柜内背板对准南侧立管检查口。'
+        },
+        l_cabinet_desk: {
+          key: 'l_cabinet_desk',
+          code: 'B',
+          tabLabel: '方案 B · L型藏管高柜+书桌',
+          label: '方案 B · 一体式 L 型藏管高柜 + 书桌/梳妆区',
+          badge: '功能满分',
+          badgeClass: 'bg-sky-600 text-white',
+          pillClass: 'bg-sky-500/15 text-sky-700 dark:text-sky-300',
+          img: './sw-bedroom/sw_b_l_cabinet_desk.jpg',
+          mode: 'l_cabinet_desk',
+          ceilingLabel: '北 1.85m 局部平顶',
+          noiseLabel: '高柜+吊柜双层包裹',
+          verdict: '最适合作为「学习房 / 书房兼客卧 / 女儿房」！沿西墙北段做通顶 1.85m 静音包管高柜吞掉双立管与排风井，转角顺势沿北墙延展出 1.6m 悬浮白橡书桌/梳妆台 + 齐平上方吊柜，同样搭配北侧 1.85m 局部平顶隐藏楼上横管。',
+          pros: '独立办公/梳妆动线顺手、立管高柜侧直接留检修门超方便、采光不受挡。',
+          cons: '挂衣收纳量较方案 A 减少约 1/3，更适合对书桌需求高于大衣柜的居住者。'
+        },
+        walkin_closet: {
+          key: 'walkin_closet',
+          code: 'C',
+          tabLabel: '方案 C · 长虹玻步入式衣帽间',
+          label: '方案 C · 极窄长虹玻璃步入式衣帽间',
+          badge: '原顶零高差',
+          badgeClass: 'bg-indigo-600 text-white',
+          pillClass: 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300',
+          img: './sw-bedroom/sw_c_walkin_closet.jpg',
+          mode: 'walkin_closet',
+          ceilingLabel: '睡眠区 2.69m 纯平',
+          noiseLabel: '独立玻璃间再降噪',
+          verdict: '强迫症最爱的零高低顶方案！恰好在原 2.55×1.85m 管区范围改建极窄香槟金铝框 + 超白长虹玻璃 L 型步入式衣帽间，楼上横管只吊在衣帽间内部；外侧 3.75×3.20m 睡眠区完整拥有 2.69m 纯平原顶，透光轻盈高级感拉满。',
+          pros: '睡眠区棚顶完全无高低差、衣帽区独立封闭再加一层隔音、检修就在衣帽间内。',
+          cons: '增加一套极窄金属长虹玻璃隔断定制预算（约 ¥5k–9k），注意选超白防爆玻。'
+        },
+        keep_ensuite: {
+          key: 'keep_ensuite',
+          code: 'D',
+          tabLabel: '方案 D · 保留独立套卫（升级）',
+          label: '方案 D · 保留独立套卫（长虹玻明快升级）',
+          badge: '三代同堂',
+          badgeClass: 'bg-amber-600 text-white',
+          pillClass: 'bg-amber-500/15 text-amber-700 dark:text-amber-300',
+          img: './sw-bedroom/sw_d_keep_ensuite.jpg',
+          mode: 'keep_ensuite',
+          ceilingLabel: '套卫防水平顶包管',
+          noiseLabel: '贴砖静音包管+强排',
+          verdict: '三代同堂 / 老人房零折腾定稿！保留原 2.55×1.85m 暗卫全部下水（零封管），把沉闷实木门升级为极窄超白长虹玻璃门引入南窗微光；内部奶油莱姆石防滑大砖、西北角贴砖静音包管、顶部纯平防水吊顶全遮 3 路横管，配大风量止逆阀排风。',
+          pros: '保留全屋 3 卫格局、起夜方便不打扰客卫、无需封堵地面下水口与排风井。',
+          cons: '暗卫无外窗需全天防潮强排风；室内可用卧室面积最小（约 14.2㎡）。'
+        }
+      };
+
+      const RENDERS = Object.values(PRESETS).map((p) => ({
+        key: p.key, code: p.code, label: p.label, badge: p.badge, badgeClass: p.badgeClass, img: p.img, desc: p.verdict
+      }));
+
+      const state = {
+        preset: 'open_wardrobe',
+        bedWidthCm: 180,
+        cabDepthCm: 60,
+        layers: { dims: true, arcs: true, pipes: true, overhead: true }
+      };
+
+      const svgEl = document.getElementById('swbed-svg');
+      const presetTabs = document.getElementById('preset-tabs');
+      const clearanceCards = document.getElementById('clearance-cards');
+      const presetVerdict = document.getElementById('preset-verdict');
+      const cabSlider = document.getElementById('cab-depth-slider');
+      const cabVal = document.getElementById('cab-depth-val');
+
+      function px(x, y) { return [x * S, y * S]; }
+      function rect(x, y, w, h, fill, stroke = 'none', sw = 1, extra = '') {
+        const [rx, ry] = px(x, y);
+        return `<rect x="${rx}" y="${ry}" width="${w * S}" height="${h * S}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" ${extra} />`;
+      }
+      function line(x1, y1, x2, y2, stroke, sw = 1, extra = '') {
+        const [ax, ay] = px(x1, y1);
+        const [bx, by] = px(x2, y2);
+        return `<line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="${stroke}" stroke-width="${sw}" ${extra} />`;
+      }
+      function label(x, y, text, cls, size, fill) {
+        const [cx, cy] = px(x, y);
+        return `<text x="${cx}" y="${cy}" class="${cls}" font-size="${size}" fill="${fill}">${text}</text>`;
+      }
+      function dimLine(x1, y1, x2, y2, text, color = '#0284c7') {
+        const [ax, ay] = px(x1, y1);
+        const [bx, by] = px(x2, y2);
+        const mx = (ax + bx) / 2, my = (ay + by) / 2;
+        const w = Math.max(46, text.length * 5.8 + 12);
+        return `<g><line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="${color}" stroke-width="1.15" stroke-dasharray="3 2" /><circle cx="${ax}" cy="${ay}" r="2.2" fill="${color}" /><circle cx="${bx}" cy="${by}" r="2.2" fill="${color}" /><rect x="${mx - w / 2}" y="${my - 7.5}" width="${w}" height="15" rx="4" fill="var(--card)" stroke="${color}" stroke-width="0.9" /><text x="${mx}" y="${my + 0.5}" class="svg-dim" font-size="8.8" font-weight="700" fill="${color}">${text}</text></g>`;
+      }
+      function arcPath(cx0, cy0, rMm, startDeg, endDeg, stroke, sw = 1.1) {
+        const rad = (d) => (d * Math.PI) / 180;
+        const [ox, oy] = px(cx0, cy0);
+        const [sx, sy] = px(cx0 + rMm * Math.cos(rad(startDeg)), cy0 + rMm * Math.sin(rad(startDeg)));
+        const [ex, ey] = px(cx0 + rMm * Math.cos(rad(endDeg)), cy0 + rMm * Math.sin(rad(endDeg)));
+        return `<path d="M ${ox} ${oy} L ${sx} ${sy} A ${rMm * S} ${rMm * S} 0 0 ${endDeg > startDeg ? 1 : 0} ${ex} ${ey}" fill="none" stroke="${stroke}" stroke-width="${sw}" stroke-dasharray="3 2" />`;
+      }
+
+      function renderPlan() {
+        const L = state.layers;
+        const p = PRESETS[state.preset];
+        const bedW = state.bedWidthCm * 10;
+        const bedLen = 2000;
+        const cabD = state.cabDepthCm * 10;
+        const isKeepBath = p.mode === 'keep_ensuite';
+        const isCloset = p.mode === 'walkin_closet';
+        const isLCab = p.mode === 'l_cabinet_desk';
+        const isOpenWard = p.mode === 'open_wardrobe';
+
+        const floorFill = 'color-mix(in srgb, #d6cec2 22%, var(--card))';
+        let s = rect(0, 0, ROOM_W, ROOM_D, floorFill);
+
+        // Dropped ceiling soffit tint (visualizes north pipe zone)
+        if (L.overhead) {
+          const sofW = (isKeepBath || isCloset) ? BATH_W : ROOM_W;
+          s += rect(0, 0, sofW, BATH_D, 'rgba(192,38,211,0.065)', '#c026d3', 1.1, 'stroke-dasharray="5 3"');
+          if (!isKeepBath && !isCloset) {
+            s += line(0, BATH_D, ROOM_W, BATH_D, '#f59e0b', 2.0, 'stroke-dasharray="6 3"');
+            s += label(3060, BATH_D - 110, '高低顶灯槽', 'svg-sub', 6.5, '#b45309');
+          }
+        }
+
+        // Scheme-specific layout inside former dark bath (0..2550, 0..1850)
+        if (isOpenWard) {
+          // Demolished yellow walls indicator
+          if (L.pipes) {
+            s += line(BATH_W, 0, BATH_W, BATH_D, '#ef4444', 2.4, 'stroke-dasharray="6 4"');
+            s += line(0, BATH_D, BATH_W, BATH_D, '#ef4444', 2.4, 'stroke-dasharray="6 4"');
+          }
+          // Full-height cream wardrobe along north wall concealing shaft + twin risers!
+          s += rect(0, 0, 2400, cabD, 'color-mix(in srgb, #b45309 18%, var(--card))', '#92400e', 1.4, 'rx="3"');
+          s += line(0, cabD * 0.5, 2400, cabD * 0.5, '#92400e', 0.6, 'stroke-opacity="0.35" stroke-dasharray="3 2"');
+          s += label(1440, cabD * 0.5, `通顶藏管衣柜 (240×${state.cabDepthCm})`, 'svg-sub', 7.1, '#78350f');
+          // Hidden west riser box inside left end of wardrobe (0..440, 0..cabD)
+          s += rect(0, 0, 440, Math.max(cabD, 1180), 'color-mix(in srgb, #e11d48 13%, var(--card))', '#e11d48', 1.15, 'stroke-dasharray="3 2" rx="2"');
+          s += label(220, 960, '包管', 'svg-sub', 6.2, '#be123c');
+          // Clean foyer recess on East (2400..3750)
+          s += label(3080, 920, '宽敞前厅', 'svg-sub', 6.9, 'var(--muted-foreground)');
+        } else if (isLCab) {
+          if (L.pipes) {
+            s += line(BATH_W, 0, BATH_W, BATH_D, '#ef4444', 2.4, 'stroke-dasharray="6 4"');
+            s += line(0, BATH_D, BATH_W, BATH_D, '#ef4444', 2.4, 'stroke-dasharray="6 4"');
+          }
+          // West-wall full-height cabinet boxing risers + shaft completely (60-75cm deep × 185cm)
+          s += rect(0, 0, cabD, BATH_D, 'color-mix(in srgb, #b45309 18%, var(--card))', '#92400e', 1.4, 'rx="3"');
+          s += label(cabD / 2, BATH_D / 2 + 120, '包管高柜', 'svg-sub', 6.7, '#78350f');
+          // Floating oak desk / vanity along North wall (cabD..cabD+1620, 0..580)
+          s += rect(cabD + 10, 0, 1620, 580, 'color-mix(in srgb, #0284c7 14%, var(--card))', '#0369a1', 1.3, 'rx="3"');
+          s += label(cabD + 820, 290, '悬浮书桌/梳妆 (162×58)', 'svg-sub', 6.7, '#0369a1');
+          // Chair circle
+          const [chx, chy] = px(cabD + 820, 820);
+          s += `<circle cx="${chx}" cy="${chy}" r="${230 * S}" fill="var(--card)" stroke="#0369a1" stroke-width="1" stroke-dasharray="2 2" />`;
+          s += label(cabD + 820, 820, '椅', 'svg-sub', 6.4, '#0369a1');
+        } else if (isCloset) {
+          // Framed fluted-glass walk-in closet strictly within former dark bath 2550×1850
+          s += rect(0, 0, BATH_W, BATH_D, 'color-mix(in srgb, #6366f1 10%, var(--card))', 'none');
+          // West L-rack boxing risers
+          s += rect(0, 0, 520, BATH_D - 40, 'color-mix(in srgb, #b45309 18%, var(--card))', '#92400e', 1.2, 'rx="2"');
+          s += label(260, 1380, '挂衣', 'svg-sub', 6.2, '#78350f');
+          // North hanging rack
+          s += rect(520, 0, BATH_W - 560, 480, 'color-mix(in srgb, #b45309 18%, var(--card))', '#92400e', 1.2, 'rx="2"');
+          s += label(1500, 240, '挂衣柜 (200×48)', 'svg-sub', 6.7, '#78350f');
+          s += label(1540, 1080, '步入式衣帽间', 'svg-label', 7.3, '#4338ca');
+          s += label(1540, 1300, '顶管独立平顶', 'svg-sub', 6.3, '#6366f1');
+          // Fluted-glass partitions (East + South leaving sliding door gap on South-East)
+          s += line(BATH_W, 0, BATH_W, BATH_D, '#0284c7', 4.6);
+          s += line(BATH_W, 0, BATH_W, BATH_D, '#e0f2fe', 1.3, 'stroke-dasharray="5 3"');
+          s += line(0, BATH_D, 1520, BATH_D, '#0284c7', 4.6);
+          s += line(0, BATH_D, 1520, BATH_D, '#e0f2fe', 1.3, 'stroke-dasharray="5 3"');
+          s += line(1520, BATH_D, 2450, BATH_D, '#38bdf8', 2.4, 'stroke-dasharray="4 2"');
+          s += label(1980, BATH_D + 125, '长虹移门', 'svg-sub', 6.3, '#0369a1');
+        } else {
+          // Scheme D: Keep independent en-suite dark bath (upgraded glass door)
+          s += rect(0, 0, BATH_W, BATH_D, 'rgba(14,165,233,0.12)', 'none');
+          // Shower zone NE-East
+          s += rect(1540, 0, 1010, 960, 'rgba(14,165,233,0.15)', '#0284c7', 1.0, 'stroke-dasharray="3 2"');
+          s += label(2045, 480, '淋浴', 'svg-sub', 6.8, '#0369a1');
+          // Toilet along West wall south of risers
+          s += rect(460, 0, 620, 480, 'var(--card)', 'var(--foreground)', 1.1, 'rx="10"');
+          s += label(770, 240, '马桶', 'svg-sub', 6.6, 'var(--foreground)');
+          // Vanity along South wall inside bath
+          s += rect(40, 1340, 1180, 470, 'color-mix(in srgb, #b45309 18%, var(--card))', '#92400e', 1.2, 'rx="3"');
+          s += label(630, 1575, '台盆', 'svg-sub', 6.6, '#78350f');
+          // Kept yellow divider walls + upgraded narrow fluted-glass door
+          s += line(BATH_W, 0, BATH_W, BATH_D, '#ca8a04', 5.2);
+          s += line(0, BATH_D, 1580, BATH_D, '#ca8a04', 5.2);
+          s += line(2360, BATH_D, BATH_W, BATH_D, '#ca8a04', 5.2);
+          s += line(1580, BATH_D, 2360, BATH_D, '#0284c7', 3.4);
+          if (L.arcs) s += arcPath(1580, BATH_D, 760, 0, -90, '#0284c7');
+          s += label(1440, 920, '独立套卫', 'svg-label', 7.2, '#0369a1');
+        }
+
+        // NW exhaust shaft + Twin drainage risers (ALWAYS real structural items)
+        if (L.pipes) {
+          s += rect(0, 0, 360, 360, 'color-mix(in srgb, #e11d48 24%, var(--card))', '#e11d48', 1.3);
+          s += line(0, 0, 360, 360, '#e11d48', 0.9);
+          s += label(180, 235, '风井', 'svg-sub', 5.6, '#be123c');
+          const [r1x, r1y] = px(185, 565);
+          const [r2x, r2y] = px(185, 865);
+          s += `<circle cx="${r1x}" cy="${r1y}" r="4.6" fill="#e11d48" stroke="var(--card)" stroke-width="1" />`;
+          s += `<circle cx="${r2x}" cy="${r2y}" r="4.6" fill="#e11d48" stroke="var(--card)" stroke-width="1" />`;
+          // Ground reserved PVC drain dots in Scheme A/B/C
+          if (!isKeepBath) {
+            const [g1x, g1y] = px(1080, 310);
+            const [g2x, g2y] = px(680, 1180);
+            s += `<circle cx="${g1x}" cy="${g1y}" r="2.7" fill="none" stroke="#be123c" stroke-width="1.2" />`;
+            s += `<circle cx="${g2x}" cy="${g2y}" r="2.7" fill="none" stroke="#be123c" stroke-width="1.2" />`;
+          }
+        }
+
+        // Overhead horizontal pipes projection (matches real site photo!)
+        if (L.overhead) {
+          const [ox0, oy0] = px(200, 680);
+          const [oxS, oyS] = px(200, 1740);
+          const [oxE, oyE] = px(2460, 240);
+          const [oxN, oyN] = px(480, 110);
+          s += `<g opacity="0.88" pointer-events="none">`;
+          s += `<line x1="${ox0}" y1="${oy0}" x2="${oxS}" y2="${oyS}" stroke="#c026d3" stroke-width="2.6" stroke-dasharray="6 3" />`;
+          s += `<line x1="${ox0}" y1="${oy0}" x2="${oxE}" y2="${oyE}" stroke="#c026d3" stroke-width="2.1" stroke-dasharray="6 3" />`;
+          s += `<line x1="${ox0}" y1="${oy0}" x2="${oxN}" y2="${oyN}" stroke="#c026d3" stroke-width="1.8" stroke-dasharray="4 3" />`;
+          s += label(1500, 490, '楼上顶管(严禁锯改)', 'svg-sub', 6.1, '#a21caf');
+          s += `</g>`;
+        }
+
+        // Main Bedroom Bed on West Wall (south half, completely clear of pipe zone!)
+        const bedTop = 2480;
+        s += rect(30, bedTop, bedLen, bedW, 'color-mix(in srgb, #f59e0b 14%, var(--card))', '#92400e', 1.35, 'rx="6"');
+        // Pillows at west headboard
+        const pH = bedW * 0.36;
+        s += rect(140, bedTop + bedW * 0.1, 320, pH, 'var(--card)', '#92400e', 0.9, 'rx="4"');
+        s += rect(140, bedTop + bedW * 0.54, 320, pH, 'var(--card)', '#92400e', 0.9, 'rx="4"');
+        s += label(1120, bedTop + bedW / 2, `双人床 (${state.bedWidthCm}×200)`, 'svg-sub', 7.3, '#78350f');
+        // Nightstands
+        s += rect(30, bedTop - 480, 440, 440, 'var(--card)', '#92400e', 1, 'rx="3"');
+        if (bedTop + bedW + 460 < ROOM_D - 80) {
+          s += rect(30, bedTop + bedW + 40, 440, 440, 'var(--card)', '#92400e', 1, 'rx="3"');
+        }
+
+        // Live Clearance Dimension Lines
+        const walkCm = Math.round((ROOM_W - bedLen) / 10);
+        if (L.dims) {
+          s += dimLine(bedLen, bedTop + bedW / 2, ROOM_W, bedTop + bedW / 2, `床尾净宽 ${walkCm}cm`, '#059669');
+          if (!isKeepBath && !isCloset) {
+            const gapCm = Math.round((bedTop - 480 - cabD) / 10);
+            if (isOpenWard) s += dimLine(1520, cabD, 1520, bedTop - 10, `北柜前净距 ${Math.round((bedTop - cabD) / 10)}cm`, '#0284c7');
+            else s += dimLine(1880, 580, 1880, bedTop - 10, `书桌前净距 ${Math.round((bedTop - 580) / 10)}cm`, '#0284c7');
+          }
+        }
+
+        // Outer Green Shear Structural Walls
+        s += line(0, 0, ROOM_W, 0, '#059669', 7.2);              // North shear
+        s += line(0, 0, 0, ROOM_D, '#059669', 7.2);              // West party shear
+        s += line(3750, DOOR_Y2, ROOM_W, ROOM_D, '#059669', 7.2);// East TV shear wall (south of M0921)
+        s += line(0, ROOM_D, WIN_X1, ROOM_D, '#059669', 7.2);    // South shear left
+        s += line(WIN_X2, ROOM_D, ROOM_W, ROOM_D, '#059669', 7.2);// South shear right
+        s += line(WIN_X1, ROOM_D, WIN_X2, ROOM_D, '#0284c7', 6.2);// South window 2.50m
+
+        // Entry door M0921 opening at NE corner
+        s += line(ROOM_W, 0, ROOM_W, DOOR_Y1, '#059669', 7.2);
+        s += line(ROOM_W, DOOR_Y1, ROOM_W, DOOR_Y2, 'var(--card)', 6.8);
+        if (L.arcs) {
+          s += arcPath(ROOM_W, DOOR_Y1, DOOR_Y2 - DOOR_Y1, 180, 90, '#0284c7');
+          s += label(ROOM_W - 420, 480, 'M0921', 'svg-sub', 6.3, 'var(--muted-foreground)');
+        }
+
+        // Outer dimension chains
+        const outer = `
+          <g fill="var(--muted-foreground)" stroke="var(--muted-foreground)" stroke-width="0.9">
+            <line x1="0" y1="-20" x2="${ROOM_W * S}" y2="-20" />
+            <line x1="0" y1="-26" x2="0" y2="-14" /><line x1="${ROOM_W * S}" y1="-26" x2="${ROOM_W * S}" y2="-14" />
+            <text x="${(ROOM_W * S) / 2}" y="-32" stroke="none" class="svg-dim" font-size="10">375 cm（北剪力墙 · 含原暗卫 255cm）</text>
+            <line x1="-20" y1="0" x2="-20" y2="${ROOM_D * S}" />
+            <line x1="-26" y1="0" x2="-14" y2="0" /><line x1="-26" y1="${ROOM_D * S}" x2="-14" y2="${ROOM_D * S}" />
+            <text x="-35" y="${(ROOM_D * S) / 2}" stroke="none" class="svg-dim" font-size="10" transform="rotate(-90 -35 ${(ROOM_D * S) / 2})">505 cm（西分户绿墙 · 双立管）</text>
+            <line x1="${ROOM_W * S + 20}" y1="0" x2="${ROOM_W * S + 20}" y2="${ROOM_D * S}" />
+            <line x1="${ROOM_W * S + 14}" y1="0" x2="${ROOM_W * S + 26}" y2="0" /><line x1="${ROOM_W * S + 14}" y1="${ROOM_D * S}" x2="${ROOM_W * S + 26}" y2="${ROOM_D * S}" />
+            <text x="${ROOM_W * S + 35}" y="${(ROOM_D * S) / 2}" stroke="none" class="svg-dim" font-size="10" transform="rotate(90 ${ROOM_W * S + 35} ${(ROOM_D * S) / 2})">505 cm（东绿墙 · 邻客厅电视墙）</text>
+            <text x="${(ROOM_W * S) / 2}" y="${ROOM_D * S + 22}" stroke="none" class="svg-dim" font-size="10">南窗 250 cm（采光极佳 · 三玻两腔）</text>
+          </g>`;
+
+        svgEl.innerHTML = s + outer;
+
+        const areaText = isKeepBath ? '14.2 ㎡' : isCloset ? '14.2 + 4.7' : '18.5 ㎡';
+        const areaSub = isKeepBath ? '另有 4.7㎡ 套卫' : isCloset ? '衣帽间独立封闭' : '暗卫并入敞亮大卧';
+
+        clearanceCards.innerHTML = `
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
+            <div class="text-[11px] text-[var(--muted-foreground)]">床尾至东墙净宽</div>
+            <div class="text-lg font-extrabold tabular-nums text-emerald-600 dark:text-emerald-400">${walkCm} cm</div>
+            <div class="text-[10px] text-[var(--muted-foreground)]">极度宽敞 · 零碰撞</div>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
+            <div class="text-[11px] text-[var(--muted-foreground)]">卧室有效面积</div>
+            <div class="text-lg font-extrabold tabular-nums text-[var(--primary)]">${areaText}</div>
+            <div class="text-[10px] text-[var(--muted-foreground)]">${areaSub}</div>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
+            <div class="text-[11px] text-[var(--muted-foreground)]">顶部横管处理</div>
+            <div class="text-xs font-bold pt-1 text-emerald-700 dark:text-emerald-300 leading-snug">${p.ceilingLabel}</div>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
+            <div class="text-[11px] text-[var(--muted-foreground)]">静音与检修</div>
+            <div class="text-xs font-bold pt-1 text-[var(--foreground)] leading-snug">${p.noiseLabel}</div>
+          </div>`;
+
+        presetVerdict.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <strong class="text-sm">${p.label}</strong>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${p.pillClass}">${p.badge}</span>
+          </div>
+          <p class="text-[var(--foreground)]">${p.verdict}</p>
+          <div class="text-[11px] text-[var(--muted-foreground)] space-y-0.5 pt-1 border-t border-[var(--border)]">
+            <div><strong class="text-emerald-600 dark:text-emerald-400">优点：</strong>${p.pros}</div>
+            <div><strong class="text-amber-600 dark:text-amber-400">留意：</strong>${p.cons}</div>
+          </div>`;
+
+        document.querySelectorAll('[data-preset]').forEach((btn) => {
+          const act = btn.dataset.preset === state.preset;
+          btn.className = `px-3 py-1.5 rounded-xl border text-xs font-semibold transition-colors whitespace-nowrap ${
+            act ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]' : 'border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)]/60 text-[var(--foreground)]'
+          }`;
+        });
+        document.querySelectorAll('.bed-btn').forEach((btn) => {
+          const act = Number(btn.dataset.bed) === state.bedWidthCm;
+          btn.className = `bed-btn px-2.5 py-1 rounded-md text-xs font-semibold transition-colors ${
+            act ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
+          }`;
+        });
+      }
+
+      presetTabs.innerHTML = Object.values(PRESETS).map((p) => `<button type="button" data-preset="${p.key}">${p.tabLabel}</button>`).join('');
+      presetTabs.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-preset]');
+        if (!btn) return;
+        state.preset = btn.dataset.preset;
+        renderPlan();
+        renderHeroImage();
+      });
+
+      document.querySelectorAll('.bed-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.bedWidthCm = Number(btn.dataset.bed);
+          renderPlan();
+        });
+      });
+
+      cabSlider.addEventListener('input', () => {
+        state.cabDepthCm = Number(cabSlider.value);
+        cabVal.textContent = `${state.cabDepthCm} cm`;
+        renderPlan();
+      });
+
+      ['dims', 'arcs', 'pipes', 'overhead'].forEach((k) =>
+        document.getElementById(`layer-${k}`).addEventListener('change', (e) => { state.layers[k] = e.target.checked; renderPlan(); })
+      );
+
+      // Section 2: Hero 16:9 Render Switcher
+      const renderSwitcher = document.getElementById('render-switcher');
+      const heroImg = document.getElementById('hero-render-img');
+      const heroBadge = document.getElementById('hero-render-badge');
+      const heroTag = document.getElementById('hero-render-tag');
+      const heroTitle = document.getElementById('hero-render-title');
+      const heroDesc = document.getElementById('hero-render-desc');
+      const heroRaw = document.getElementById('hero-render-raw');
+      const heroZoom = document.getElementById('hero-render-zoom');
+
+      renderSwitcher.innerHTML = RENDERS.map((r) => `<button type="button" role="tab" data-rkey="${r.key}">${r.label.replace(/^方案\s*/, '')}${r.code === 'A' ? ' ★' : ''}</button>`).join('');
+      function renderHeroImage() {
+        const cur = RENDERS.find((r) => r.key === state.preset) || RENDERS[0];
+        heroImg.src = cur.img;
+        heroImg.alt = cur.label;
+        heroImg.dataset.caption = `${cur.label} — ${cur.desc}`;
+        heroBadge.textContent = cur.label;
+        heroTag.textContent = cur.badge;
+        heroTag.className = `absolute top-3 right-3 px-2.5 py-1 rounded-full text-xs font-bold shadow-sm pointer-events-none ${cur.badgeClass}`;
+        heroTitle.textContent = cur.label;
+        heroDesc.textContent = cur.desc;
+        heroRaw.href = cur.img;
+        renderSwitcher.querySelectorAll('button[data-rkey]').forEach((btn) => {
+          const act = btn.dataset.rkey === cur.key;
+          btn.setAttribute('aria-selected', act ? 'true' : 'false');
+          btn.className = `px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap ${
+            act ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] shadow-sm' : 'border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)]/60 text-[var(--foreground)]'
+          }`;
+        });
+      }
+      renderSwitcher.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-rkey]');
+        if (!btn) return;
+        state.preset = btn.dataset.rkey;
+        renderPlan();
+        renderHeroImage();
+      });
+      heroZoom.addEventListener('click', () => {
+        const cur = RENDERS.find((r) => r.key === state.preset) || RENDERS[0];
+        if (window.GuideUI && window.GuideUI.openLightbox) window.GuideUI.openLightbox(cur.img, `${cur.label} — ${cur.desc}`);
+      });
+
+      renderPlan();
+      renderHeroImage();
+    })();
+  </script>
+</body>
+</html>
